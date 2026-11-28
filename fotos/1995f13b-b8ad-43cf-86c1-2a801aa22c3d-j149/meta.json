@@ -1,0 +1,27 @@
+{
+  "id": "1995f13b-b8ad-43cf-86c1-2a801aa22c3d-j149",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 1500,
+      "altura": 844,
+      "url_imagem": "https://www.palmeiras.com.br/wp-content/uploads/2026/10/18102026_cg_palmeiras_1958_35.jpg",
+      "pagina": "https://www.palmeiras.com.br/wp-content/uploads/2026/10/18102026_cg_palmeiras_1958_35.jpg",
+      "credito": "Cesar Greco / Palmeiras",
+      "rotulo": "Palmeiras Gómez (alta)",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 969,
+      "altura": 545,
+      "url_imagem": "https://www.palmeiras.com.br/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-16-at-17.55.12cortada.jpeg",
+      "pagina": "https://www.palmeiras.com.br/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-16-at-17.55.12cortada.jpeg",
+      "credito": "Palmeiras",
+      "rotulo": "Palmeiras nov (alta)",
+      "baixa_resolucao": true
+    }
+  ]
+}
