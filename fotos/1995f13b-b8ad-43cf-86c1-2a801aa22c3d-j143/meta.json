@@ -1,0 +1,60 @@
+{
+  "id": "1995f13b-b8ad-43cf-86c1-2a801aa22c3d-j143",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 340,
+      "altura": 191,
+      "url_imagem": "https://www.palmeiras.com.br/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-16-at-17.55.12cortada-340x191.jpeg",
+      "pagina": "https://palmeiras.com.br/?p=292794",
+      "credito": "Palmeiras",
+      "rotulo": "Palmeiras final",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 340,
+      "altura": 191,
+      "url_imagem": "https://palmeiras.com.br/wp-content/uploads/2021/11/25112021_cg_palmeiras_2887_25-340x191.jpg",
+      "pagina": "https://www.palmeiras.com.br/pt-br/noticias/abel-comanda-atividade-tatica-no-primeiro-treino-do-palmeiras-em-montevideu",
+      "credito": "Palmeiras",
+      "rotulo": "Palmeiras Montevidéu",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "3.png",
+      "largura": 1576,
+      "altura": 2560,
+      "url_imagem": "https://estudiantesdelaplata.com/wp-content/uploads/2026/08/cropped-logo_edlp-scaled-1-png.webp",
+      "pagina": "https://estudiantesdelaplata.com/en-montevideo-con-plantel-completo/",
+      "credito": "Estudiantes de La Plata",
+      "rotulo": "Estudiantes Montevidéu",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "4.png",
+      "largura": 1576,
+      "altura": 2560,
+      "url_imagem": "https://estudiantesdelaplata.com/wp-content/uploads/2026/08/cropped-logo_edlp-scaled-1-png.webp",
+      "pagina": "https://estudiantesdelaplata.com/la-gran-final-2/",
+      "credito": "Estudiantes de La Plata",
+      "rotulo": "Estudiantes La gran final",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "5.png",
+      "largura": 1576,
+      "altura": 2560,
+      "url_imagem": "https://estudiantesdelaplata.com/wp-content/uploads/2026/08/cropped-logo_edlp-scaled-1-png.webp",
+      "pagina": "https://estudiantesdelaplata.com/es-una-gran-sensacion-de-felicidad/",
+      "credito": "Estudiantes de La Plata",
+      "rotulo": "Estudiantes felicidad",
+      "baixa_resolucao": false
+    }
+  ]
+}

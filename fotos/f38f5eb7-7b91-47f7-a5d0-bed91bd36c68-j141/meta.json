@@ -1,0 +1,54 @@
+{
+  "id": "f38f5eb7-7b91-47f7-a5d0-bed91bd36c68-j141",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1200,
+      "altura": 921,
+      "url_imagem": "https://www.eintracht.com/fileadmin/_processed_/b/4/csm_Vorschau_Wolfsburg_Bundesliga_Getty_692a8edf77.jpg",
+      "pagina": "https://www.eintracht.com/news/artikel/kein-langer-aufenthalt-gewuenscht",
+      "credito": "Eintracht Braunschweig",
+      "rotulo": "Braunschweig pré-Wolfsburg",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 1200,
+      "altura": 630,
+      "url_imagem": "https://imgproxy.neusta-sports.de/F2AItVUFOq3hHPonHdw1FZMvM95YEcAQIQ-011lV3YQ/sh:1/q:90/g:fp:0.5:0.605/rt:fill/el:1/w:1200/h:630/aHR0cHM6Ly93d3cuc2NmcmVpYnVyZy5jb20vZmlsZWFkbWluLzAxX0NvbnRlbnQvMDFfQmlsZGVyLzA3X05ld3MvMDJfUHJvZmlzLzIwMjZfMjcvVm9yYmVyaWNodGUvMjAyNjExMjdfVm9yYmVyaWNodF9MZWlwemlnLmpwZw",
+      "pagina": "https://www.scfreiburg.com/en/latest/first-team/match-previews/2026-27/team-effort-needed-to-contain-leipzigs-attacking-threat/",
+      "credito": "SC Freiburg",
+      "rotulo": "Freiburg pré-Leipzig",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.tsg-hoffenheim.de/aktuelles/news/2026/11/tsgfca-vorbeiziehen-erwuenscht",
+      "erro": "robô simples: HTTP Error 403: Forbidden · navegador: página sem imagem principal (título: 403 Forbidden)"
+    },
+    {
+      "ok": true,
+      "arquivo": "4.png",
+      "largura": 1200,
+      "altura": 630,
+      "url_imagem": "https://imgproxy.neusta-sports.de/qyrLVILlcSsc7o0BVBhc3ywf8-vHuiFAO7APGUk5Ky4/sh:1/q:90/g:fp:0.66:0.45/rt:fill/el:1/w:1200/h:630/aHR0cHM6Ly93d3cuc2NmcmVpYnVyZy5jb20vZmlsZWFkbWluLzAxX0NvbnRlbnQvMDFfQmlsZGVyLzA3X05ld3MvMDJfUHJvZmlzLzIwMjZfMjcvTmFjaGJlcmljaHRlLzIwMjYxMTI2X1NDRlR3ZW50ZV9TcGllbGJlcmljaHRfbmV1LmpwZw",
+      "pagina": "https://www.scfreiburg.com/en/latest/first-team/match-reports/2026-27/sc-snatch-dramatic-stoppage-time-winner-against-fc-twente/",
+      "credito": "SC Freiburg",
+      "rotulo": "Freiburg x Twente",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "5.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://www.fcaugsburg.de/media/fca/article_stage/0002/28/thumb_127376_article_stage_hd.jpeg",
+      "pagina": "https://www.fcaugsburg.de/en/article/baum-we-want-to-play-with-courage-and-purpose-23735",
+      "credito": "FC Augsburg",
+      "rotulo": "Augsburg pré-Hoffenheim",
+      "baixa_resolucao": false
+    }
+  ]
+}

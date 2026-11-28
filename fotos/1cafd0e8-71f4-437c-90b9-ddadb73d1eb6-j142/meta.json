@@ -1,0 +1,32 @@
+{
+  "id": "1cafd0e8-71f4-437c-90b9-ddadb73d1eb6-j142",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1200,
+      "altura": 921,
+      "url_imagem": "https://www.eintracht.com/fileadmin/_processed_/e/4/csm_Spielbericht_EBSWOB_94fd93db56.jpg",
+      "pagina": "https://www.eintracht.com/news/artikel/knappe-12-niederlage-gegen-wolfsburg",
+      "credito": "Eintracht Braunschweig",
+      "rotulo": "Braunschweig x Wolfsburg",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.eintracht.com/news/artikel/ticket-und-vorverkaufsinfos-zum-heimspiel-gegen-den-vfl-wolfsburg",
+      "erro": "robô simples: página sem imagem principal (og:image) · navegador: página sem imagem principal (título: )"
+    },
+    {
+      "ok": true,
+      "arquivo": "3.jpg",
+      "largura": 1200,
+      "altura": 921,
+      "url_imagem": "https://www.eintracht.com/fileadmin/_processed_/4/2/csm_eFootball_Vorstellung-10_oe_b2e2f47049.jpg",
+      "pagina": "https://www.eintracht.com/news/artikel/derbysieg-fuer-die-eloewen",
+      "credito": "Eintracht Braunschweig",
+      "rotulo": "Braunschweig Derby",
+      "baixa_resolucao": false
+    }
+  ]
+}
