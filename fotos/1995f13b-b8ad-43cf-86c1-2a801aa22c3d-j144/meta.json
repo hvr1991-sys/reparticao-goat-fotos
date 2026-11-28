@@ -1,0 +1,49 @@
+{
+  "id": "1995f13b-b8ad-43cf-86c1-2a801aa22c3d-j144",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 340,
+      "altura": 191,
+      "url_imagem": "https://www.palmeiras.com.br/wp-content/uploads/2026/10/18102026_cg_palmeiras_1958_35-340x191.jpg",
+      "pagina": "https://www.palmeiras.com.br/noticias/gomez-cita-consistencia-e-comenta-quarta-final-de-libertadores-pelo-palmeiras-merecemos/",
+      "credito": "Palmeiras",
+      "rotulo": "Palmeiras Gómez final",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 1576,
+      "altura": 2560,
+      "url_imagem": "https://estudiantesdelaplata.com/wp-content/uploads/2026/08/cropped-logo_edlp-scaled-1-png.webp",
+      "pagina": "https://estudiantesdelaplata.com/maracanazo-y-a-la-final/",
+      "credito": "Estudiantes de La Plata",
+      "rotulo": "Estudiantes Maracanazo",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.png",
+      "largura": 1576,
+      "altura": 2560,
+      "url_imagem": "https://estudiantesdelaplata.com/wp-content/uploads/2026/08/cropped-logo_edlp-scaled-1-png.webp",
+      "pagina": "https://estudiantesdelaplata.com/una-noche-epica/",
+      "credito": "Estudiantes de La Plata",
+      "rotulo": "Estudiantes noche épica",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "4.png",
+      "largura": 1576,
+      "altura": 2560,
+      "url_imagem": "https://estudiantesdelaplata.com/wp-content/uploads/2026/08/cropped-logo_edlp-scaled-1-png.webp",
+      "pagina": "https://estudiantesdelaplata.com/medio-siglo-de-mistica/",
+      "credito": "Estudiantes de La Plata",
+      "rotulo": "Estudiantes mística",
+      "baixa_resolucao": false
+    }
+  ]
+}
