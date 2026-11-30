@@ -1,0 +1,27 @@
+{
+  "id": "b3ab8fca-1bdb-4337-99bc-494314cb05ee-j164",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/elepq6j2sjea8oqu6etj",
+      "pagina": "https://www.spl.com.sa/en/news/1064416/toney-hits-record-hat-trick-to-snatch-lead-in-golden-boot-race",
+      "credito": "Saudi Pro League",
+      "rotulo": "Toney Al Ahli",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_q-good/prd/assets/site%20image/Slide_16_9_-_1_clou9h.jpg",
+      "pagina": "https://www.spl.com.sa/en/news/873401/toney-on-target-rsls-sharpest-shooter-taking-aim-at-ronaldo-title",
+      "credito": "Saudi Pro League",
+      "rotulo": "Toney Al Ahli 2",
+      "baixa_resolucao": false
+    }
+  ]
+}

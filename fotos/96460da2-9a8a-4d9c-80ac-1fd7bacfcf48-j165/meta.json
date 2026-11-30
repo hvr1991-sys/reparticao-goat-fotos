@@ -1,0 +1,27 @@
+{
+  "id": "96460da2-9a8a-4d9c-80ac-1fd7bacfcf48-j165",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://assets.bundesliga.com/matchteaser/DFL-COM-000001/DFL-SEA-0001KA/DFL-MAT-J043IW_prematch_en.png?fit=1200,630",
+      "pagina": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/11/sport-club-freiburg-vs-rb-leipzig",
+      "credito": "Bundesliga",
+      "rotulo": "Freiburg x Leipzig",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://assets.bundesliga.com/matchteaser/DFL-COM-000001/DFL-SEA-0001KA/DFL-MAT-J043IW_prematch_en.png?fit=1200,630",
+      "pagina": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/11/sport-club-freiburg-vs-rb-leipzig/news",
+      "credito": "Bundesliga",
+      "rotulo": "Freiburg x Leipzig 2",
+      "baixa_resolucao": false
+    }
+  ]
+}
