@@ -1,0 +1,38 @@
+{
+  "id": "bb0db957-6bd4-41a0-a1a1-56256d8eef2d-j174",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 1200,
+      "altura": 833,
+      "url_imagem": "https://portal.gremio.net/_next/image?url=https%3A%2F%2Fgremio.file.force.com%2Fsfc%2Fdist%2Fversion%2FrenditionDownload%3Frendition%3DORIGINAL_Png%26versionId%3D068bJ00000xSODX%26operationContext%3DDELIVERY%26contentId%3D05TbJ00001ItYY7%26page%3D0%26d%3D%2Fa%2FbJ00000WSfSQ%2FTtFwlyQqq9U_rB1mSi0b20SEhq82Uoqpc91cLKEB9pk%26oid%3D00DHs000001QWWd%26&w=1200&q=60",
+      "pagina": "https://portal.gremio.net/noticias/gremio-x-mirassol-socios-terao-direito-a-tres-acompanhantes-gratuitos-27-11-2026",
+      "credito": "Grêmio FBPA",
+      "rotulo": "Grêmio x Mirassol",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 5000,
+      "altura": 4000,
+      "url_imagem": "https://mirassolfc.com.br/cdn/shop/articles/0X3A8909_734a231a-38b3-4117-be1a-f81ab53c4e92.jpg?v=1796051877",
+      "pagina": "https://mirassolfc.com.br/blogs/news/mirassol-vence-o-athletico-pr-por-3-a-0-no-maiao-e-fica-muito-proximo-da-permanencia-na-serie-a",
+      "credito": "Mirassol FC",
+      "rotulo": "Mirassol comemora",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.jpg",
+      "largura": 1280,
+      "altura": 853,
+      "url_imagem": "https://mirassolfc.com.br/cdn/shop/articles/WhatsApp_Image_2026-08-06_at_09.58.38.jpg?v=1786022202",
+      "pagina": "https://mirassolfc.com.br/blogs/news/mirassol-e-superado-pelo-gremio-na-arena-e-termina-copa-do-brasil-com-melhor-participacao-na-historia-do-clube",
+      "credito": "Mirassol FC",
+      "rotulo": "Grêmio x Mirassol Arena",
+      "baixa_resolucao": false
+    }
+  ]
+}

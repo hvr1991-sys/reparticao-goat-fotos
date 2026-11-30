@@ -1,0 +1,38 @@
+{
+  "id": "82ceadfa-87d5-4f23-b6cd-6ccac79e33ef-j176",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 1100,
+      "altura": 733,
+      "url_imagem": "https://media.eintracht.de/image/upload/ar_3:2,c_fill,dpr_1.0,f_auto,g_xy_center,q_40,w_1100,x_w_mul_0.55,y_h_mul_0.54/v1761666199/dfb-pokal-eintracht-frankfurt-borussia-dortmund-heimspiel-stadion-deutsche-bank-park-videowuerfel-f71d?_a=BACCd2DL",
+      "pagina": "https://profis.eintracht.de/news/mittwochabend-gegen-dortmund-180244/",
+      "credito": "Eintracht Frankfurt",
+      "rotulo": "Frankfurt x Dortmund",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1280,
+      "altura": 854,
+      "url_imagem": "https://s7g10.scene7.com/is/image/BORUSSIADORTMUNDGMBHANDCOKGAA/Auslosung-Kugel",
+      "pagina": "https://www.bvb.de/de/de/aktuelles/news/news.html/2026/11/1/BVB-im-Achtelfinale-des-DFB-Pokals-gegen-Eintracht-Frankfurt.html",
+      "credito": "Borussia Dortmund",
+      "rotulo": "BVB Pokal Frankfurt",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.png",
+      "largura": 1100,
+      "altura": 733,
+      "url_imagem": "https://media.eintracht.de/image/upload/ar_3:2,c_fill,dpr_1.0,f_auto,g_xy_center,q_40,w_1100,x_w_mul_0.54,y_h_mul_0.58/v1779033857/20251029-dfb-pokal-eintracht-frankfurt-borussia-dortmund-zuschauer-balkenschal-heimspiel-stadion-deutsche-bank-park-fans-besucher-publikum-0348?_a=BACCd2DL",
+      "pagina": "https://profis.eintracht.de/news/pokaltickets-gegen-borussia-dortmund-180390/",
+      "credito": "Eintracht Frankfurt",
+      "rotulo": "Eintracht Pokal",
+      "baixa_resolucao": false
+    }
+  ]
+}

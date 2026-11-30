@@ -1,0 +1,27 @@
+{
+  "id": "e28ce1de-f832-4716-99de-caeb78c9ce80-j175",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 640,
+      "altura": 427,
+      "url_imagem": "https://gremio.blob.core.windows.net/imgs-site/md-noticias-gra-mio-a--superado-pelo-mirassol-na-volta-do-brasileira-o--48146.jpg",
+      "pagina": "https://gremio.net/noticias/detalhes/30621/gremio-e-superado-pelo-mirassol-na-volta-do-brasileirao-",
+      "credito": "Grêmio FBPA",
+      "rotulo": "Grêmio atleta",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1400,
+      "altura": 900,
+      "url_imagem": "https://intprdbrscms.internacional.com.br/cms/assets/home_thumb_sci_7134080944.jpg",
+      "pagina": "https://internacional.com.br/",
+      "credito": "SC Internacional",
+      "rotulo": "Inter atleta",
+      "baixa_resolucao": false
+    }
+  ]
+}
