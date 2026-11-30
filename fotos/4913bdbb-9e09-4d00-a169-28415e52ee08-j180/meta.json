@@ -1,0 +1,27 @@
+{
+  "id": "4913bdbb-9e09-4d00-a169-28415e52ee08-j180",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 3000,
+      "altura": 1958,
+      "url_imagem": "https://content.herthabsc.com/site/binaries/_bsc_1795356649823/content/gallery/news/citypress_seguin-jubel-fcebsc-2627.jpeg",
+      "pagina": "https://www.herthabsc.com/de/nachrichten/2026/11/spielbericht-fcebsc-2627",
+      "credito": "Hertha BSC",
+      "rotulo": "Hertha em Cottbus",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 3000,
+      "altura": 1886,
+      "url_imagem": "https://content.herthabsc.com/site/binaries/_bsc_1795877926742/content/gallery/news/citypress_pressekonferenz-leitl-karlsruhe_bscksc_2627.jpeg",
+      "pagina": "https://www.herthabsc.com/de/nachrichten/2026/11/pressekonferenz-nach-bscksc-2627",
+      "credito": "Hertha BSC",
+      "rotulo": "Hertha x KSC",
+      "baixa_resolucao": false
+    }
+  ]
+}

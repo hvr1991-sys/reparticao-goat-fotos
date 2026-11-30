@@ -1,0 +1,38 @@
+{
+  "id": "e28ce1de-f832-4716-99de-caeb78c9ce80-j181",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 4316,
+      "altura": 2877,
+      "url_imagem": "https://static.internacional.com.br/cms/assets/20261119vascoxinter_RDUARTE_21394_jpg_4e5e6a63c3.jpg",
+      "pagina": "https://internacional.com.br/noticias/masculino/cronica-vasco-da-gama-x-internacional-35-rodada-brasileirao-2026-1",
+      "credito": "SC Internacional",
+      "rotulo": "Inter atleta",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 2048,
+      "altura": 1365,
+      "url_imagem": "https://static.internacional.com.br/cms/assets/RFD_8738_jpg_27e58bb726.jpeg",
+      "pagina": "https://internacional.com.br/noticias/masculino/raio-x-inter-recebe-o-vitoria-pela-36-rodada-do-brasileirao",
+      "credito": "SC Internacional",
+      "rotulo": "Inter atleta 2",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.png",
+      "largura": 1200,
+      "altura": 675,
+      "url_imagem": "https://portal.gremio.net/assets/client/Gre/images/news-placeholder.png",
+      "pagina": "https://portal.gremio.net/noticias",
+      "credito": "Grêmio FBPA",
+      "rotulo": "Grêmio atleta",
+      "baixa_resolucao": false
+    }
+  ]
+}
