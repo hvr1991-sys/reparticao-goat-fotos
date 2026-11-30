@@ -1,0 +1,38 @@
+{
+  "id": "51c85d4e-7c2f-408c-b649-421251923753-j151",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_q-good/prd/assets/site%20image/Slide_16_9_-_1_clou9h.jpg",
+      "pagina": "https://www.spl.com.sa/en/match/e9da5971c4544c5f9a1a58007dbfa114/al-hazem-vs-al-nassr/lineups",
+      "credito": "Saudi Pro League",
+      "rotulo": "Al Hazem x Al Nassr",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_q-good/prd/assets/site%20image/Slide_16_9_-_1_clou9h.jpg",
+      "pagina": "https://www.spl.com.sa/en/news/762250/well-keep-fighting-at-top-ronaldo-hits-landmark-as-al-nassr-stay-perfect",
+      "credito": "Saudi Pro League",
+      "rotulo": "Al Nassr Ronaldo",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/s6ewgw6o7puafiwczlmx",
+      "pagina": "https://www.spl.com.sa/en/videos/youtube/samu-costa-s-strike-wins-it-for-al-nassr-powered-by-toyota",
+      "credito": "Saudi Pro League",
+      "rotulo": "Al Nassr Samu Costa",
+      "baixa_resolucao": false
+    }
+  ]
+}

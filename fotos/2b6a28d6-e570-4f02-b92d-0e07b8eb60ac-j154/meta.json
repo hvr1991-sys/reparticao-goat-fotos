@@ -1,0 +1,21 @@
+{
+  "id": "2b6a28d6-e570-4f02-b92d-0e07b8eb60ac-j154",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://b04-ep-media-prod.azureedge.net/pickerimages/crop_20261129_FS2_0319_986766_XL.jpg",
+      "pagina": "https://www.bayer04.de/en-us/news/bundesliga/21-in-dortmund-werkself-led-by-100-goal-man-schick-defeat-league-leaders",
+      "credito": "Bayer 04 Leverkusen",
+      "rotulo": "Leverkusen em Dortmund",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.bundesliga.com/en/bundesliga/news/borussia-dortmund-bayer-leverkusen-match-report-highlights-matchday-11-40220",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x7d6d7309a520>"
+    }
+  ]
+}

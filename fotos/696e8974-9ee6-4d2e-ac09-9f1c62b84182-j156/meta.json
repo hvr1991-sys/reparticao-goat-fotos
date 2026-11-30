@@ -1,0 +1,15 @@
+{
+  "id": "696e8974-9ee6-4d2e-ac09-9f1c62b84182-j156",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://www.vilanovafc.com.br/",
+      "erro": "robô simples: HTTP Error 403: Forbidden · navegador: página sem imagem principal (título: Um momento…)"
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.vilanovafc.com.br/noticias/555-venda-de-ingressos-vila-nova-x-atletico-go-serie-b-2026-playoffs",
+      "erro": "robô simples: HTTP Error 403: Forbidden · navegador: página sem imagem principal (título: Um momento…)"
+    }
+  ]
+}

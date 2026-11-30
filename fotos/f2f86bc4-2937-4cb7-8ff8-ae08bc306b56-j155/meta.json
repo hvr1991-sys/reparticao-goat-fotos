@@ -1,0 +1,20 @@
+{
+  "id": "f2f86bc4-2937-4cb7-8ff8-ae08bc306b56-j155",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://fortaleza1918.com.br/fortaleza-bate-o-vila-nova-em-casa-sob-o-comando-de-vojvoda/",
+      "erro": "robô simples: HTTP Error 403: Forbidden · navegador: página sem imagem principal (título: Um momento…)"
+    },
+    {
+      "ok": false,
+      "pagina": "https://fortaleza1918.com.br/fortaleza-inicia-preparacao-visando-jogo-da-volta-dos-playoffs-contra-o-criciuma/",
+      "erro": "robô simples: HTTP Error 403: Forbidden · navegador: página sem imagem principal (título: Um momento…)"
+    },
+    {
+      "ok": false,
+      "pagina": "https://fortaleza1918.com.br/fortaleza-x-criciuma-check-in-e-venda-de-ingressos-para-jogo-da-volta-pelos-playoffs-da-serie-b/",
+      "erro": "robô simples: HTTP Error 403: Forbidden · navegador: página sem imagem principal (título: Um momento…)"
+    }
+  ]
+}
