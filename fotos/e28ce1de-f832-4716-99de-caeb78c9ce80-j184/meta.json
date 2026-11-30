@@ -1,0 +1,27 @@
+{
+  "id": "e28ce1de-f832-4716-99de-caeb78c9ce80-j184",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 1200,
+      "altura": 801,
+      "url_imagem": "https://portal.gremio.net/_next/image?url=https%3A%2F%2Fimages.gremio.net%2Fcogny%2Fa1ObJ00000aKiGIUA0%2F068bJ00000wybTBQAY_55669417982_096a10b5c9_k.jpg&w=1200&q=60",
+      "pagina": "https://portal.gremio.net/noticias/gremio-bate-santos-fora-de-casa-24-11-2026",
+      "credito": "Grêmio FBPA",
+      "rotulo": "Grêmio atleta Santos",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 1200,
+      "altura": 800,
+      "url_imagem": "https://portal.gremio.net/_next/image?url=https%3A%2F%2Fimages.gremio.net%2Fcogny%2Fa1ObJ00000aCNP7UAO%2F068bJ00000wPrBAQA0_55661528554_5eb9c529f6_o.jpg&w=1200&q=60",
+      "pagina": "https://portal.gremio.net/noticias/gremio-empata-sem-gols-com-o-bahia-19-11-2026",
+      "credito": "Grêmio FBPA",
+      "rotulo": "Grêmio atleta Bahia",
+      "baixa_resolucao": false
+    }
+  ]
+}
