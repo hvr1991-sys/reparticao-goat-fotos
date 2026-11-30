@@ -1,0 +1,38 @@
+{
+  "id": "9df97999-b804-4022-9ce3-75f77777945f-j196",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1280,
+      "altura": 854,
+      "url_imagem": "https://s7g10.scene7.com/is/image/BORUSSIADORTMUNDGMBHANDCOKGAA/17M-Leverkusen-2",
+      "pagina": "https://www.bvb.de/de/en/news/news-overview/news.html/2026/11/29/BVB-Falls-to-Leverkusen-But-Stays-in-First-Place.html",
+      "credito": "Borussia Dortmund",
+      "rotulo": "BVB x Leverkusen",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1280,
+      "altura": 854,
+      "url_imagem": "https://s7g10.scene7.com/is/image/BORUSSIADORTMUNDGMBHANDCOKGAA/16M-Kivac",
+      "pagina": "https://www.bvb.de/de/en/news/news-overview/news.html/2026/11/29/Postgame-Reactions-Congrats-to-Leverkusen-but.html",
+      "credito": "Borussia Dortmund",
+      "rotulo": "BVB pós-jogo",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.jpg",
+      "largura": 1280,
+      "altura": 854,
+      "url_imagem": "https://s7g10.scene7.com/is/image/BORUSSIADORTMUNDGMBHANDCOKGAA/Kovac-Bank-2",
+      "pagina": "https://www.bvb.de/de/de/aktuelles/news/news.html/2026/11/27/Kovac-vor-Leverkusen-Gegen-Dortmund-ist-es-schwierig-zu-spielen.html",
+      "credito": "Borussia Dortmund",
+      "rotulo": "BVB Kovac",
+      "baixa_resolucao": false
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "96460da2-9a8a-4d9c-80ac-1fd7bacfcf48-j195",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 1200,
+      "altura": 630,
+      "url_imagem": "https://imgproxy.neusta-sports.de/yvDmqzGCdmHT1nwv2TGCO8qlB-AAgor_feuAWAo8v40/sh:1/q:90/g:fp:0.5:0.5/rt:fill/el:1/w:1200/h:630/aHR0cHM6Ly93d3cuc2NmcmVpYnVyZy5jb20vZmlsZWFkbWluLzAxX0NvbnRlbnQvMDFfQmlsZGVyLzA3X05ld3MvMDJfUHJvZmlzLzIwMjZfMjcvTmFjaGJlcmljaHRlLzIwMjYxMTI5X0J1ZWhuZV9uYWNoX0xlaXB6aWcuanBn",
+      "pagina": "https://www.scfreiburg.com/aktuell/nachrichten/profis/spielberichte/2026/27-1/unglueckliches-remis-nach-starkem-auftritt",
+      "credito": "SC Freiburg",
+      "rotulo": "Freiburg x Leipzig relato",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 1200,
+      "altura": 630,
+      "url_imagem": "https://imgproxy.neusta-sports.de/0lpdeh0frZVw7Cgd1TcN-GGCw0HWjQ9XWg9nvo6MrBU/sh:1/q:90/g:fp:0.5:0.5/rt:fill/el:1/w:1200/h:630/aHR0cHM6Ly93d3cuc2NmcmVpYnVyZy5jb20vZmlsZWFkbWluLzAxX0NvbnRlbnQvMDFfQmlsZGVyLzA3X05ld3MvMDJfUHJvZmlzLzIwMjZfMjcvR2FsZXJpZW4vMjAyNjExMjlfU0NGUkJMX0dhbGVyaWUxLmpwZw",
+      "pagina": "https://www.scfreiburg.com/aktuell/nachrichten/profis/galerien/2026/27/die-bilder-zum-spiel-gegen-leipzig",
+      "credito": "SC Freiburg",
+      "rotulo": "Freiburg x Leipzig galeria",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.png",
+      "largura": 1200,
+      "altura": 630,
+      "url_imagem": "https://imgproxy.neusta-sports.de/EOuFPRd9V2RZMqfOJ8ErMJCINBRCLXKQvb8-VfYbhrs/sh:1/q:90/g:fp:0.48:0.31/rt:fill/el:1/w:1200/h:630/aHR0cHM6Ly93d3cuc2NmcmVpYnVyZy5jb20vZmlsZWFkbWluLzAxX0NvbnRlbnQvMDFfQmlsZGVyLzA3X05ld3MvMDJfUHJvZmlzLzIwMjZfMjcvTmV3cy8yMDI2MTEyOV9TdGltbWVuX0xlaXB6aWcuanBn",
+      "pagina": "https://www.scfreiburg.com/aktuell/nachrichten/profis/news/2026/27/die-stimmen-zum-spiel-gegen-leipzig",
+      "credito": "SC Freiburg",
+      "rotulo": "Freiburg x Leipzig vozes",
+      "baixa_resolucao": false
+    }
+  ]
+}
