@@ -1,0 +1,27 @@
+{
+  "id": "966ec351-ba52-4336-8be5-ca729524b3db-j168",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/bjalznmhlmaddtruzrvt",
+      "pagina": "https://www.spl.com.sa/en/news/felix-on-fire-costa-celebrates-ronaldo-revels-postecoglou-s-al-nassr-debut-dazzles",
+      "credito": "Saudi Pro League",
+      "rotulo": "Al Nassr comemora",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/meplraisesj64aptoal6",
+      "pagina": "https://www.spl.com.sa/en/news/so-happy-ronaldo-completes-another-comeback-becomes-al-nassr-s-all-time-top-scorer",
+      "credito": "Saudi Pro League",
+      "rotulo": "Al Nassr comemora 2",
+      "baixa_resolucao": false
+    }
+  ]
+}
