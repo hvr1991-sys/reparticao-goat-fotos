@@ -37,7 +37,7 @@ jobs:
       - run: pip install pillow==11.1.0 numpy==2.2.3 playwright==1.49.1 "opencv-python-headless==4.10.0.84"
       - name: Verificar worker sem IA e acesso a fila
         run: |
-          python -m py_compile tools/processar.py tools/baixar.py kit/render.py
+          python -m py_compile tools/processar.py tools/baixar.py kit/render.py kit/render_goat.py
           python - <<'PY'
           from tools.processar import chamar
           r = chamar("POST", [])

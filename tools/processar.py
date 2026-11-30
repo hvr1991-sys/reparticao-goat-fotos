@@ -6,7 +6,10 @@ A rodada agendada grava pedidos na tabela rg_jobs do Supabase; este script busca
 
 - kind "fotos": payload {"fotos": [{url, credito, rotulo}, ...]}
   Baixa com tools/baixar.py para fotos/<card>-j<id>/ (meta.json com origem e tamanho).
-- kind "arte":  payload {"n": 1, "spec": {...spec do kit/render.py...}}
+- kind "arte":  payload {"n": 1, "spec": {...}}
+  Artes novas: spec do gerador Artes GOAT ({"gerador": "artes-goat", "modelo": ..., "campos": ..., "imagens": ...}),
+  montado por kit/render_goat.py (skill artes-goat). É o caminho oficial de produção.
+  Spec antigo (com "tipo", do kit/render.py) só continua valendo para reeditar artes já feitas nesse formato.
   Caminhos de foto no spec são relativos ao repositório (ex.: "fotos/<pasta>/1.png").
   Monta a arte em arts/<card>-<n>.png e envia ao painel (rg-arte-upload).
 
@@ -54,6 +57,12 @@ def resolver(spec):
             raise ValueError(f"foto fora de fotos/ ou inexistente: {v}")
         return str(p)
 
+    if spec.get("gerador") == "artes-goat":
+        imagens = spec.get("imagens") or {}
+        if not isinstance(imagens, dict):
+            raise ValueError('"imagens" precisa ser um objeto: {"foto": "fotos/<pasta>/1.jpg", ...}')
+        spec["imagens"] = {k: [fix(x) for x in v] if isinstance(v, list) else fix(v) for k, v in imagens.items()}
+        return spec
     for k in ("foto", "fundo"):
         if spec.get(k):
             spec[k] = fix(spec[k])
@@ -77,9 +86,14 @@ def arte(job, token):
     env = {**os.environ, "RG_EXIGIR_EQUIPE": "1"}
     if p.get("edicao_gestor"):
         env["RG_SEM_CONFERENCIA"] = "1"  # edição direta do Gestor no painel: a decisão é dele
-    r = subprocess.run([sys.executable, str(ROOT / "kit" / "render.py"), str(tmp), str(out)], capture_output=True, text=True, env=env)
+    novo = spec.get("gerador") == "artes-goat"
+    if not novo and not spec.get("tipo"):
+        return "erro", {"erro": 'spec sem "gerador": "artes-goat". As artes são montadas pelo gerador Artes GOAT (skill artes-goat).'}
+    motor = "render_goat.py" if novo else "render.py"
+    r = subprocess.run([sys.executable, str(ROOT / "kit" / motor), str(tmp), str(out)], capture_output=True, text=True, env=env)
     if r.returncode != 0 or not out.exists():
         return "erro", {"erro": (r.stderr or r.stdout)[-800:]}
+    avisos = [l for l in (r.stderr or "").splitlines() if l.startswith("AVISO")]
     req = urllib.request.Request(f"{UPLOAD}?card={card}&n={n}", data=out.read_bytes(), method="POST",
                                  headers={"Authorization": "Bearer " + token, "Content-Type": "image/png"})
     try:
@@ -87,7 +101,7 @@ def arte(job, token):
             up = json.load(resp)
     except Exception as e:
         return "erro", {"erro": f"arte montada, mas o envio ao painel falhou: {e}", "arquivo": str(out.relative_to(ROOT))}
-    return "feito", {"arquivo": str(out.relative_to(ROOT)), "art_path": up.get("path")}
+    return "feito", {"arquivo": str(out.relative_to(ROOT)), "art_path": up.get("path"), **({"avisos": avisos[:5]} if avisos else {})}
 
 
 JOBS_URL = "https://llmigqclpddpzcvpeufi.supabase.co/functions/v1/rg-jobs"
@@ -122,7 +136,8 @@ def modelo(job):
     return "feito", {"arquivo": f"modelos/{tipo}/{nome}"}
 
 
-PASTA_TIPO = {"agenda": "agenda-do-dia", "jogo_unico": "jogo-unico", "manchete": "manchete", "chamada": "chamada", "estatisticas": "estatisticas"}
+PASTA_TIPO = {"anuncio": "jogo-unico", "stats": "estatisticas", "carrossel": "carrossel", "stories": "story", "thjogo": "tarja-video", "thmm": "tarja-video", "thgeral": "tarja-video",
+              "agenda": "agenda-do-dia", "jogo_unico": "jogo-unico", "manchete": "manchete", "chamada": "chamada", "estatisticas": "estatisticas"}
 
 
 def referencia(job):
@@ -132,7 +147,7 @@ def referencia(job):
     if not UUID.match(card):
         return "erro", {"erro": "card inválido"}
     spec = p.get("spec") or {}
-    pasta = ROOT / "modelos" / PASTA_TIPO.get(spec.get("tipo"), "outros")
+    pasta = ROOT / "modelos" / PASTA_TIPO.get(spec.get("tipo") or spec.get("modelo"), "outros")
     pasta.mkdir(parents=True, exist_ok=True)
     src = ROOT / "arts" / f"{card}.png"
     url = p.get("url")
