@@ -1,0 +1,20 @@
+{
+  "id": "4e9ce862-3f20-4527-92a1-fc82bf45103e-j187",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://www.bundesliga.com/en/bundesliga/news/harry-kane-record-100-goal-involvements-bayern-munich-heidenheim-35306",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x7a001caf2570>"
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.bundesliga.com/en/bundesliga/news/bayern-munich-s-harry-kane-the-complete-striker-erling-haaland-cristiano-ronaldo-34158",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x7a001c1cbd80>"
+    },
+    {
+      "ok": false,
+      "pagina": "https://fcbayern.com/en/news/2025/12/100-goal-contributions-harry-kane-sets-yet-another-record-in-the-bundesliga",
+      "erro": "robô simples: The read operation timed out · navegador: página sem imagem principal (título: FC Bayern München - Support)"
+    }
+  ]
+}

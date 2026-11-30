@@ -1,0 +1,32 @@
+{
+  "id": "730fab88-4d94-4283-bd56-312fff0d732c-j186",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://storage.schalke04.de/sites/1/2026/06/revierderby-en.jpg",
+      "pagina": "https://schalke04.de/en/bundesliga-en/revierderby-matchday-2627/",
+      "credito": "FC Schalke 04",
+      "rotulo": "Revierderby Schalke",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1280,
+      "altura": 854,
+      "url_imagem": "https://s7g10.scene7.com/is/image/BORUSSIADORTMUNDGMBHANDCOKGAA/Fans-Stadion-11",
+      "pagina": "https://www.bvb.de/de/en/news/news-overview/news.html/2026/11/5/Derby-and-Other-Bundesliga-Matches-Scheduled-Advance-Ticket-Sales-for-Home-Games-Begin-Next-Week.html",
+      "credito": "Borussia Dortmund",
+      "rotulo": "Revierderby BVB",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": false,
+      "pagina": "https://bundesliga.com/en/bundesliga/news/revierderby-return-borussia-dortmund-schalke-2026-27-37946",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x75b5cafc4d60>"
+    }
+  ]
+}

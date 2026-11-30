@@ -1,0 +1,26 @@
+{
+  "id": "b5423167-f42d-48f2-846b-101d6bce2981-j185",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://www.bundesliga.com/de/bundesliga/news/patrik-schick-bayer-04-leverkusen-stuermer-tore-39980",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x7a1f05bb6570>"
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://b04-ep-media-prod.azureedge.net/pickerimages/crop_20250802_FS_VVL_PS2030_178089_798768_XL.jpg",
+      "pagina": "https://www.bayer04.de/en-us/news/bayer04/top-striker-patrik-schick-agrees-new-deal-to-2030",
+      "credito": "Bayer 04 Leverkusen",
+      "rotulo": "Schick 2",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.bundesliga.com/en/bundesliga/news/patrik-schick-equals-bayer-leverkusen-scoring-record-eighth-goal-patrick-helmes-39949",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x7a1f052cfbf0>"
+    }
+  ]
+}
