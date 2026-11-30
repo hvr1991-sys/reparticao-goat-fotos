@@ -1,0 +1,15 @@
+{
+  "id": "4e9ce862-3f20-4527-92a1-fc82bf45103e-j179",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://www.bundesliga.com/en/bundesliga/news/harry-kane-100-goals-record-bayern-munich-stuttgart-schalke-union-berlin-38258",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x798606e8e570>"
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.bundesliga.com/en/bundesliga/news/how-has-harry-kane-scored-his-first-100-goals-bayern-munich-39302",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x7986065c3ab0>"
+    }
+  ]
+}
