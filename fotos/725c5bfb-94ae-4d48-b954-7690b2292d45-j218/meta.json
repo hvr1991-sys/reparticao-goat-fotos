@@ -1,0 +1,20 @@
+{
+  "id": "725c5bfb-94ae-4d48-b954-7690b2292d45-j218",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://www.bundesliga.com/de/bundesliga/news/fc-bayern-munchen-joshua-kimmich-rote-karte-hsvh-hamburger-sv-sperre-urteil-40236",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x7ab3bbb31b20>"
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.bundesliga.com/en/bundesliga/news/bayern-munich-joshua-kimmich-pays-tribute-to-late-father-goal-39939",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x7ab3bb6cbc90>"
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.bundesliga.com/en/bundesliga/news/joshua-kimmich-bayern-munich-germany-footballing-icon-new-contract-extension-31129",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x7ab3bb6cbf60>"
+    }
+  ]
+}
