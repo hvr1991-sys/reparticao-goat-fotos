@@ -1,0 +1,27 @@
+{
+  "id": "3a2922cf-7910-4753-809b-57a8312a5479-j211",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://fck.de/wp-content/uploads/2026/09/Spielbericht_FCMFCK2627_Bild.jpg",
+      "pagina": "https://fck.de/blog/spielbericht-fcmfck2627/",
+      "credito": "1. FC Kaiserslautern",
+      "rotulo": "Magdeburg x FCK 26/27",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 788,
+      "altura": 500,
+      "url_imagem": "https://www.fcn.de/typo3temp/_processed_/4/d/csm_20250208_fcm_fcn_dama_zink_0068_c5991a526a.jpg",
+      "pagina": "https://www.fcn.de/news/artikel/43-wahnsinn-in-magdeburg/",
+      "credito": "1. FC Nürnberg",
+      "rotulo": "Magdeburg x Nürnberg",
+      "baixa_resolucao": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "b074b517-5acf-4513-9f55-5120a04f0293-j212",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1280,
+      "altura": 854,
+      "url_imagem": "https://crboficial.com.br/images/2026/5/55276938764_df7ae22017_o.jpeg",
+      "pagina": "https://crboficial.com.br/futebol/crb-vence-na-ilha-do-retiro-e-chega-a-3-vitoria-seguida-na-serie-b",
+      "credito": "CRB",
+      "rotulo": "CRB Ilha do Retiro",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 2048,
+      "altura": 1365,
+      "url_imagem": "https://crboficial.com.br/images/2026/8/IMG_6643.jpeg",
+      "pagina": "https://crboficial.com.br/futebol/crb-vence-o-criciuma-por-2x1-e-retorna-ao-g6-da-serie-b",
+      "credito": "CRB",
+      "rotulo": "CRB x Criciúma",
+      "baixa_resolucao": false
+    }
+  ]
+}

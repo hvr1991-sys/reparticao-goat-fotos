@@ -1,0 +1,27 @@
+{
+  "id": "3fc6a3fe-2808-4886-a8cb-06dab962dd44-j213",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/yxtrq0kqnb9tob21ekxp",
+      "pagina": "https://www.spl.com.sa/en/news/al-nassr-vs-al-qadsiah-ronaldo-and-nacho-face-off-and-other-key-battles",
+      "credito": "Saudi Pro League",
+      "rotulo": "Al Nassr x Al Qadsiah",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/qwhttzneaakxmxoitas5",
+      "pagina": "https://www.spl.com.sa/en/news/1078199/fight-on-all-fronts-rodgers-prepping-al-qadsiah-for-major-season",
+      "credito": "Saudi Pro League",
+      "rotulo": "Al Qadsiah",
+      "baixa_resolucao": false
+    }
+  ]
+}
