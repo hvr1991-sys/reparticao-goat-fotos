@@ -1,0 +1,27 @@
+{
+  "id": "c8ca2639-8ddb-4da4-b070-4f2fe22a15e2-j201",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 2000,
+      "altura": 1333,
+      "url_imagem": "https://www.gremionovorizontino.com.br/wp-content/uploads/2026/11/coletiva-furia_novorizontino-1-1-scaled.webp",
+      "pagina": "https://www.gremionovorizontino.com.br/2026/11/30/furia-novorizontino-oficializa-parceria-apresenta-projeto-para-2027-anuncia-renovacao-com-o-tecnico-enderson-moreira/",
+      "credito": "Grêmio Novorizontino",
+      "rotulo": "Enderson renova",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 2000,
+      "altura": 1333,
+      "url_imagem": "https://www.gremionovorizontino.com.br/wp-content/uploads/2026/08/treino-26-08-26-11-scaled.webp",
+      "pagina": "https://www.gremionovorizontino.com.br/2026/08/26/enderson-moreira-completa-um-ano-no-comando-do-tigre-e-fazendo-historia-em-busca-do-acesso-ao-brasileirao/",
+      "credito": "Grêmio Novorizontino",
+      "rotulo": "Enderson 1 ano",
+      "baixa_resolucao": false
+    }
+  ]
+}

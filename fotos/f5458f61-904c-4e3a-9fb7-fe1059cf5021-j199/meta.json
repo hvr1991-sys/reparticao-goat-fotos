@@ -1,0 +1,26 @@
+{
+  "id": "f5458f61-904c-4e3a-9fb7-fe1059cf5021-j199",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://www.bundesliga.com/en/bundesliga/news/ibrahim-maza-contract-extended-bayer-leverkusen-2031-40227",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x780cfbeb2610>"
+    },
+    {
+      "ok": false,
+      "pagina": "https://bundesliga.com/de/bundesliga/news/ibrahim-maza-bayer-04-leverkusen-vertragsverlangerung-40229",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x780cfb5c7d80>"
+    },
+    {
+      "ok": true,
+      "arquivo": "3.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://b04-ep-media-prod.azureedge.net/pickerimages/Bayer04_Logo_2324_hintergrund_589927_XL.jpg",
+      "pagina": "https://www.bayer04.de/en-us/player/werkself/bayer-04-leverkusen/ibrahim-maza",
+      "credito": "Bayer 04 Leverkusen",
+      "rotulo": "Maza perfil",
+      "baixa_resolucao": false
+    }
+  ]
+}

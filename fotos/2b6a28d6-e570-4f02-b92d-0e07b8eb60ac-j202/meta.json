@@ -1,0 +1,21 @@
+{
+  "id": "2b6a28d6-e570-4f02-b92d-0e07b8eb60ac-j202",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://b04-ep-media-prod.azureedge.net/pickerimages/crop_imago1086565249h_986805_XL.jpg",
+      "pagina": "https://bayer04.de/de-de/news/bayer04/schick-knackt-100-tore-marke-in-der-bundesliga",
+      "credito": "Bayer 04 Leverkusen",
+      "rotulo": "Schick 100 gols",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": false,
+      "pagina": "https://bundesliga.com/de/bundesliga/news/borussia-dortmund-bayer-04-leverkusen-spieltag-11-spielbericht-highlights-40219",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x7aaae6246700>"
+    }
+  ]
+}
