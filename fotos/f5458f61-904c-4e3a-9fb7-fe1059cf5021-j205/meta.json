@@ -1,0 +1,27 @@
+{
+  "id": "f5458f61-904c-4e3a-9fb7-fe1059cf5021-j205",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://b04-ep-media-prod.azureedge.net/pickerimages/crop_Gp2V5ptXIAAvB4N_726042_XL.jpg",
+      "pagina": "https://www.bayer04.de/en-us/news/bayer04/hungry-for-success-and-highly-talented-profile-of-new-signing-ibrahim-maza",
+      "credito": "Bayer 04 Leverkusen",
+      "rotulo": "Maza perfil contratação",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://b04-ep-media-prod.azureedge.net/pickerimages/crop_20250427_JS_VU_Ibrahim_Maza_0054_725945_XL.jpg",
+      "pagina": "https://www.bayer04.de/en-us/news/bayer04/bayer-04-sign-maza-from-hertha-berlin",
+      "credito": "Bayer 04 Leverkusen",
+      "rotulo": "Maza contratação",
+      "baixa_resolucao": false
+    }
+  ]
+}
