@@ -1,0 +1,27 @@
+{
+  "id": "fc499881-e1ec-4a50-bebf-2d96b4207235-j243",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1600,
+      "altura": 800,
+      "url_imagem": "https://www.scp07.de/medium/Kettemann_PK_Schalke_Hinspiel_2627.jpg?m=28594&w=1600&h=800&g=0",
+      "pagina": "https://www.scp07.de/Newsarchiv/Historisch.html",
+      "credito": "SC Paderborn 07",
+      "rotulo": "Paderborn historisch 8x1",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1440,
+      "altura": 720,
+      "url_imagem": "https://www.scp07.de/medium/Tjark-Vorschau-Bayern.jpg?m=28606&amp;w=1440&amp;h=720&amp;g=0",
+      "pagina": "https://www.scp07.de/SC-Paderborn-07.html",
+      "credito": "SC Paderborn 07",
+      "rotulo": "Paderborn home",
+      "baixa_resolucao": false
+    }
+  ]
+}
