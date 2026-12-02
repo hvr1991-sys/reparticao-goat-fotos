@@ -18,4 +18,6 @@ Remotion, GSAP, Motion, Lottie, three.js, HyperFrames CLI. Instalar: `cd video &
 - **Herk Edit Kit**: cortar pausas e erros, legendas, reels. Usar de dentro da pasta do kit.
 - **OpenMontage**: produção completa, vídeos longos em curtos. Licença AGPL-3.0: não copiar código para este repositório.
 
-Precisa de `ffmpeg` (já presente no ambiente de nuvem).
+Legendas: `python3 video/tools/transcrever.py video.mp4` gera `.srt` e `.words.json` (tempo por palavra) com Whisper local, em português por padrão.
+
+Precisa de `ffmpeg` (já presente no ambiente de nuvem). O ambiente `reparticao-goat-fotos` tem um script de preparação que instala Whisper, bibliotecas e kits a cada sessão nova.
