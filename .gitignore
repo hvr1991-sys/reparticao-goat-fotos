@@ -10,3 +10,6 @@ video/projetos/**/*.mp4
 video/projetos/**/*.mov
 .hyperframes/
 video/projetos/*/node_modules/
+video/projetos/*/work-*/
+video/projetos/*/.*-hf-transaction-*/
+video/projetos/*/.*.hf-transaction-*/
