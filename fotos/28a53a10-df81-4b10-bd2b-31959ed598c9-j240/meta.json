@@ -1,0 +1,32 @@
+{
+  "id": "28a53a10-df81-4b10-bd2b-31959ed598c9-j240",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 1200,
+      "altura": 628,
+      "url_imagem": "https://brand.vfb.de/vfb-ogimg.png",
+      "pagina": "https://brand.vfb.de/en",
+      "credito": "VfB Stuttgart",
+      "rotulo": "Escudo Stuttgart (brand)",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1120,
+      "altura": 630,
+      "url_imagem": "https://assets.bundesliga.com/placeholder/fallback-bundesliga-2026-2027.jpg?fit=1200,630",
+      "pagina": "https://www.bundesliga.com/en/bundesliga/clubs/sv-07-elversberg",
+      "credito": "Bundesliga",
+      "rotulo": "Escudo Elversberg (liga)",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.bundesliga.com/en/bundesliga/clubs/vfb-stuttgart",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x7b3c56292020>"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "6542f4c2-690b-46e0-8638-7760e6c58a49-j239",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_q-good/prd/assets/site%20image/Slide_16_9_-_1_clou9h.jpg",
+      "pagina": "https://spl.com.sa/en/teams/3082/al-ittihad/overview",
+      "credito": "Saudi Pro League",
+      "rotulo": "Al Ittihad SPL",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_q-good/prd/assets/site%20image/Slide_16_9_-_1_clou9h.jpg",
+      "pagina": "https://spl.com.sa/en/players/84058/houssem-aouar",
+      "credito": "Saudi Pro League",
+      "rotulo": "Aouar",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_q-good/prd/assets/site%20image/Slide_16_9_-_1_clou9h.jpg",
+      "pagina": "https://www.spl.com.sa/en/players/84224/steven-bergwijn",
+      "credito": "Saudi Pro League",
+      "rotulo": "Bergwijn",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "4.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/jojuwrcshg32ecasgant",
+      "pagina": "https://www.spl.com.sa/en/players/80386/n-golo-kante",
+      "credito": "Saudi Pro League",
+      "rotulo": "Kante",
+      "baixa_resolucao": false
+    }
+  ]
+}
