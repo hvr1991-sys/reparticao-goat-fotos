@@ -1,0 +1,53 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #im-a { position: absolute; left: 0; top: 0; width: 1080px; height: 640px; }
+    #im-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.7) 0%, rgba(0,0,0,.3) 60%, rgba(0,0,0,0) 100%); }
+    #im-ese { position: absolute; left: 0; top: 290px; width: 1080px; text-align: center; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 200px; line-height: 1; color: #ffd318; text-transform: uppercase; }
+    #im-world { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #im-img { position: absolute; left: -1100px; top: 200px; width: 3400px; height: auto; }
+    #im-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,.15) 20%, rgba(0,0,0,.85) 100%), linear-gradient(180deg, #000 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,0) 70%, #000 100%); }
+    #im-dark { position: absolute; inset: 0; background: #000; }
+    #im-q { position: absolute; left: 130px; top: 340px; width: 820px; text-align: center; font-family: "EB Garamond", serif; font-style: italic; font-size: 88px; line-height: 1.05; color: #fff; }
+    #im-x { position: absolute; left: 0; top: 520px; width: 1080px; text-align: center; text-transform: uppercase; }
+    #im-x1 { font-family: "Barlow Condensed", sans-serif; font-weight: 500; font-size: 52px; letter-spacing: .34em; color: rgba(255,255,255,.75); }
+    #im-x2 { font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 128px; line-height: .92; color: #fff; margin-top: 16px; }
+    #im-x3 { font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 128px; line-height: .92; color: #ffd318; }
+  </style>
+  <div id="root" data-composition-id="imagine" data-width="1080" data-height="1920">
+    <div id="im-a" class="clip" data-start="0.35" data-duration="0.9" data-track-index="0">
+      <div id="im-scrim"></div>
+      <div id="im-ese">E se...?</div>
+    </div>
+    <div id="im-scene" class="clip" data-start="1.25" data-duration="5.85" data-track-index="1" style="position:absolute;inset:0">
+      <div id="im-world">
+        <img id="im-img" src="assets/img/titanic.jpg" alt="" />
+        <div id="im-shade"></div>
+        <div id="im-dark"></div>
+      </div>
+      <div id="im-q">E se ele tivesse embarcado naquele navio?</div>
+      <div id="im-x">
+        <div id="im-x1">Simplesmente</div>
+        <div id="im-x2">o Fortaleza</div>
+        <div id="im-x3">não existiria</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#im-ese", { opacity: 0, scale: 1.3, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 0.35);
+    // O navio de novo, agora fechado na proa e escuro: a mesma imagem, outro estado
+    tl.fromTo("#im-world", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 1.25);
+    tl.fromTo("#im-img", { scale: 1.0, x: 0 }, { scale: 1.12, x: 90, duration: 4.4, ease: "none" }, 1.25);
+    tl.fromTo("#im-dark", { opacity: 0.35 }, { opacity: 0.35, duration: 0.01 }, 1.25);
+    tl.fromTo("#im-q", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 1.55);
+    tl.to("#im-q", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, 3.55);
+    // "Simplesmente" (51,68) · "o Fortaleza" (52,28) · "não iria existir" (53,44): o navio afunda no preto
+    tl.fromTo("#im-x1", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, 3.72);
+    tl.fromTo("#im-x2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 4.32);
+    tl.to("#im-dark", { opacity: 1, duration: 0.6, ease: "power2.inOut" }, 5.2);
+    tl.fromTo("#im-x3", { opacity: 0, scale: 1.25, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 5.48);
+    tl.to("#im-x", { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, 6.85);
+    window.__timelines["imagine"] = tl;
+  </script>
+</template>

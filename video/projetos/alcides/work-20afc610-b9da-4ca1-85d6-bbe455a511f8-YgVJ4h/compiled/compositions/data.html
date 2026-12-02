@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #dt-ground { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, #1a1a1a 0%, #0b0b0b 70%); }
+    #dt-k { position: absolute; left: 0; top: 330px; width: 1080px; text-align: center; font-family: "EB Garamond", serif; font-style: italic; font-size: 64px; color: rgba(255,255,255,.9); }
+    #dt-day { position: absolute; left: 0; top: 470px; width: 1080px; text-align: center; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 300px; line-height: .9; color: #fff; }
+    #dt-month { position: absolute; left: 0; top: 760px; width: 1080px; text-align: center; font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 96px; letter-spacing: .4em; text-indent: .4em; color: #ffd318; text-transform: uppercase; }
+    #dt-year { position: absolute; left: 0; top: 880px; width: 1080px; display: flex; justify-content: center; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 250px; color: #fff; }
+    .dt-col { height: 250px; overflow: hidden; line-height: 250px; }
+    .dt-reel { display: flex; flex-direction: column; }
+    #dt-rule { position: absolute; left: 240px; top: 1150px; width: 600px; height: 4px; background: #ffd318; transform-origin: 50% 50%; }
+  </style>
+  <div id="root" data-composition-id="data" data-width="1080" data-height="1920">
+    <div id="dt-scene" class="clip" data-start="0" data-duration="5.05" data-track-index="0">
+      <div id="dt-ground"></div>
+      <div id="dt-k">o sonho virou realidade</div>
+      <div id="dt-day">18</div>
+      <div id="dt-month">Outubro</div>
+      <div id="dt-year" data-layout-ignore>
+        <div class="dt-col"><div class="dt-reel" id="dt-r0"><span>0</span><span>1</span></div></div>
+        <div class="dt-col"><div class="dt-reel" id="dt-r1"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div></div>
+        <div class="dt-col"><div class="dt-reel" id="dt-r2"><span>0</span><span>1</span></div></div>
+        <div class="dt-col"><div class="dt-reel" id="dt-r3"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div></div>
+      </div>
+      <div id="dt-rule"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#dt-ground", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power2.out" }, 0);
+    tl.fromTo("#dt-k", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, 0.8);
+    // Data dita palavra a palavra: 18 (29,16) · outubro (29,84) · 1918 (30,42)
+    tl.fromTo("#dt-day", { opacity: 0, scale: 1.25, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 2.4);
+    tl.fromTo("#dt-month", { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "expo.out" }, 3.08);
+    // Ano rola como um contador mecânico até 1918 (cada coluna para na sua vez)
+    tl.fromTo("#dt-year", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 3.2);
+    const land = (id, idx, t) => tl.fromTo(id, { y: 0 }, { y: -250 * idx, duration: 0.7, ease: "power3.out" }, t);
+    land("#dt-r0", 1, 3.2);
+    land("#dt-r1", 9, 3.28);
+    land("#dt-r2", 1, 3.36);
+    land("#dt-r3", 8, 3.44);
+    tl.fromTo("#dt-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, 3.95);
+    tl.to(["#dt-k", "#dt-day", "#dt-month", "#dt-year", "#dt-rule"], { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, 4.86);
+    window.__timelines["data"] = tl;
+  </script>
+</template>

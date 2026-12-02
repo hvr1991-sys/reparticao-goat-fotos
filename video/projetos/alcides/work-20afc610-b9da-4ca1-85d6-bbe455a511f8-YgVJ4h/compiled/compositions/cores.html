@@ -1,0 +1,74 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .co-top { position: absolute; left: 0; top: 0; width: 1080px; height: 640px; }
+    .co-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.7) 0%, rgba(0,0,0,.35) 55%, rgba(0,0,0,0) 100%); }
+    .co-line { position: absolute; left: 0; top: 310px; width: 1080px; text-align: center; font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; color: #fff; }
+    .co-k { font-weight: 500; font-size: 42px; letter-spacing: .32em; opacity: .85; }
+    .co-b { font-weight: 700; font-size: 104px; line-height: .95; margin-top: 8px; }
+    .co-b em { font-style: normal; color: #ffd318; }
+    #co-flag-rule { display: flex; width: 240px; height: 10px; margin: 18px auto 0; }
+    #co-flag-rule i { flex: 1; }
+    #co-bars { position: absolute; inset: 0; display: flex; }
+    .co-bar { position: relative; flex: 1; height: 1920px; }
+    #co-b1 { background: #0055a4; } #co-b2 { background: #f5f3ee; } #co-b3 { background: #ef4135; }
+    #co-chips { position: absolute; left: 0; top: 860px; width: 1080px; display: flex; justify-content: center; gap: 18px; }
+    .co-lbl { padding: 10px 26px 4px; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 72px; text-transform: uppercase; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+    #co-l1 { background: #0055a4; color: #fff; } #co-l2 { background: #fff; color: #0d1b2e; } #co-l3 { background: #ef4135; color: #fff; }
+    #co-flag { position: absolute; inset: 0; overflow: hidden; background: #0b0b0b; }
+    #co-img { position: absolute; left: -760px; top: 0; height: 1920px; width: auto; }
+    #co-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.75) 0%, rgba(0,0,0,.1) 38%, rgba(0,0,0,.1) 60%, rgba(0,0,0,.8) 100%); }
+    #co-t1 { position: absolute; left: 0; top: 330px; width: 1080px; text-align: center; font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; color: #fff; }
+    #co-t1 .co-k { font-size: 44px; }
+    #co-t1 .co-b { font-size: 100px; }
+    #co-t2 { position: absolute; left: 0; top: 330px; width: 1080px; text-align: center; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; text-transform: uppercase; line-height: .9; }
+    #co-t2-a { font-size: 150px; color: #fff; }
+    #co-t2-b { font-size: 150px; color: #ffd318; }
+  </style>
+  <div id="root" data-composition-id="cores" data-width="1080" data-height="1920">
+    <div id="co-a" class="co-top clip" data-start="1.5" data-duration="3.35" data-track-index="0">
+      <div class="co-scrim"></div>
+      <div class="co-line"><div class="co-k">Uma homenagem</div><div class="co-b" id="co-a-b">à terra onde <em>amou o futebol</em></div><div id="co-flag-rule"><i style="background:#0055a4"></i><i style="background:#fff"></i><i style="background:#ef4135"></i></div></div>
+    </div>
+    <div id="co-world" class="clip" data-start="5.65" data-duration="4.55" data-track-index="1" style="position:absolute;inset:0">
+      <div id="co-flag">
+        <img id="co-img" src="assets/img/franca.jpg" alt="Bandeira da França" />
+        <div id="co-shade"></div>
+        <div id="co-t1"><div class="co-k">As cores da</div><div class="co-b">bandeira da <em style="font-style:normal;color:#ffd318">França</em></div></div>
+        <div id="co-t2"><div id="co-t2-a">Movem milhões</div><div id="co-t2-b">de corações</div></div>
+      </div>
+      <div id="co-bars">
+        <div class="co-bar" id="co-b1"></div>
+        <div class="co-bar" id="co-b2"></div>
+        <div class="co-bar" id="co-b3"></div>
+      </div>
+      <div id="co-chips"><div class="co-lbl" id="co-l1">Azul</div><div class="co-lbl" id="co-l2">Branco</div><div class="co-lbl" id="co-l3">Vermelho</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#co-a .co-k", { opacity: 0 }, { opacity: 0.85, duration: 0.5, ease: "expo.out" }, 1.5);
+    tl.fromTo("#co-a-b", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 2.75);
+    tl.fromTo("#co-flag-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 2.95);
+    tl.to("#co-a", { opacity: 0, duration: 0.14, ease: "power2.in" }, 4.7);
+    // Faixas caem uma a uma no instante de cada cor: azul (43,46) · branco (43,92) · vermelho (44,32)
+    tl.fromTo("#co-b1", { yPercent: -100 }, { yPercent: 0, duration: 0.42, ease: "expo.out" }, 5.7);
+    tl.fromTo("#co-b2", { yPercent: 100 }, { yPercent: 0, duration: 0.42, ease: "expo.out" }, 6.16);
+    tl.fromTo("#co-b3", { yPercent: -100 }, { yPercent: 0, duration: 0.42, ease: "expo.out" }, 6.56);
+    tl.fromTo(".co-lbl", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.3, stagger: { each: 0.43 }, ease: "expo.out" }, 5.78);
+    tl.fromTo("#co-flag", { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, 7.0);
+    // As faixas se abrem como cortina e revelam a bandeira real ("bandeira da França", 44,9 s)
+    tl.to("#co-b1", { xPercent: -100, duration: 0.45, ease: "power3.in" }, 7.05);
+    tl.to("#co-b3", { xPercent: 100, duration: 0.45, ease: "power3.in" }, 7.05);
+    tl.to("#co-b2", { scaleX: 0, duration: 0.45, ease: "power3.in" }, 7.05);
+    tl.to("#co-chips", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 7.0);
+    tl.fromTo("#co-img", { scale: 1.15 }, { scale: 1.0, duration: 3.2, ease: "power2.out" }, 7.0);
+    tl.fromTo("#co-t1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, 7.3);
+    tl.to("#co-t1", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 8.3);
+    // "move milhões de corações" (46,2 s)
+    tl.fromTo("#co-t2-a", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 8.5);
+    tl.fromTo("#co-t2-b", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 8.95);
+    tl.to("#co-t2", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 10.0);
+    window.__timelines["cores"] = tl;
+  </script>
+</template>

@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #fd-ground { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, #1d1d1d 0%, #0b0b0b 70%); }
+    #fd-stack { position: absolute; left: 0; top: 470px; width: 1080px; text-align: center; text-transform: uppercase; }
+    .fd-mask { overflow: hidden; }
+    #fd-kicker { font-family: "Barlow Condensed", sans-serif; font-weight: 500; font-size: 44px; letter-spacing: .34em; color: rgba(255,255,255,.7); margin-bottom: 18px; }
+    #fd-w1 { font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 270px; line-height: .92; color: #ffd318; }
+    #fd-rule { width: 760px; height: 6px; margin: 26px auto 22px; background: #ffd318; transform-origin: 50% 50%; }
+    #fd-w2, #fd-w3 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 150px; line-height: .95; color: #fff; }
+  </style>
+  <div id="root" data-composition-id="ford" data-width="1080" data-height="1920">
+    <div id="fd-scene" class="clip" data-start="0" data-duration="1.95" data-track-index="0">
+      <div id="fd-ground"></div>
+      <div id="fd-stack">
+        <div id="fd-kicker">um visionário</div>
+        <div class="fd-mask"><div id="fd-w1">Pioneiro</div></div>
+        <div id="fd-rule"></div>
+        <div class="fd-mask"><div id="fd-w2">da Ford</div></div>
+        <div class="fd-mask"><div id="fd-w3">no Brasil</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Cada palavra sobe de dentro da máscara no instante em que é dita
+    tl.fromTo("#fd-ground", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power2.out" }, 0);
+    tl.fromTo("#fd-kicker", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power3.out" }, 0.02);
+    tl.fromTo("#fd-w1", { yPercent: 105 }, { yPercent: 0, duration: 0.42, ease: "expo.out" }, 0.05);
+    tl.fromTo("#fd-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 0.3);
+    tl.fromTo("#fd-w2", { yPercent: 105 }, { yPercent: 0, duration: 0.4, ease: "expo.out" }, 0.47);
+    tl.fromTo("#fd-w3", { yPercent: 105 }, { yPercent: 0, duration: 0.4, ease: "expo.out" }, 1.05);
+    tl.to("#fd-stack", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 1.78);
+    window.__timelines["ford"] = tl;
+  </script>
+</template>

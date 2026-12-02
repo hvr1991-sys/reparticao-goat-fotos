@@ -4,3 +4,9 @@ kit/fonts/private/
 equipe/private/
 video/node_modules/
 video/kits/
+video/projetos/*/brutos/
+video/projetos/*/analise/
+video/projetos/**/*.mp4
+video/projetos/**/*.mov
+.hyperframes/
+video/projetos/*/node_modules/
