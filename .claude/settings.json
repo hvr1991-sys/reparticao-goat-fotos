@@ -1,0 +1,34 @@
+{
+  "enabledPlugins": {
+    "ponytail@ponytail": true,
+    "bang-motion@bang-motion": true,
+    "hyperframes@hyperframes": true,
+    "openfilm@openfilm": true
+  },
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "bang-motion": {
+      "source": {
+        "source": "github",
+        "repo": "bangtutorial/bang-motion"
+      }
+    },
+    "hyperframes": {
+      "source": {
+        "source": "github",
+        "repo": "heygen-com/hyperframes"
+      }
+    },
+    "openfilm": {
+      "source": {
+        "source": "github",
+        "repo": "openfilm/openfilm"
+      }
+    }
+  }
+}

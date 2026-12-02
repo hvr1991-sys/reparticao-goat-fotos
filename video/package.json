@@ -1,0 +1,19 @@
+{
+  "name": "goat-video",
+  "private": true,
+  "description": "Base do agente de edição de vídeo: bibliotecas de animação e renderização.",
+  "scripts": {
+    "kits": "bash setup-kits.sh"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "gsap": "^3.15.1",
+    "hyperframes": "^0.10.9",
+    "lottie-web": "^5.13.0",
+    "motion": "^14.14.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.548",
+    "three": "^0.187.0"
+  }
+}

@@ -1,0 +1,21 @@
+# Vídeo: ferramentas do agente de edição
+
+## Plugins (`.claude/settings.json`, carregados a cada sessão)
+- **ponytail**: modo "dev sênior preguiçoso" (soluções mínimas)
+- **bang-motion**: motion graphics em HTML (aberturas, vinhetas, tipografia cinética, lower thirds)
+- **hyperframes** (HeyGen): vídeo a partir de HTML, legendas, GSAP, render
+- **openfilm**: filmes como páginas web, timeline visual
+
+## Skills (`.claude/skills/`)
+- `remotion-*`: skills oficiais do Remotion (remotion-dev/skills)
+- `threejs-*`: three.js (cloudai-x/threejs-skills, MIT; licença em `licencas/`)
+
+## Bibliotecas (`video/package.json`)
+Remotion, GSAP, Motion, Lottie, three.js, HyperFrames CLI. Instalar: `cd video && npm install`.
+
+## Kits completos (fora do git)
+`bash video/setup-kits.sh` baixa em `video/kits/`:
+- **Herk Edit Kit**: cortar pausas e erros, legendas, reels. Usar de dentro da pasta do kit.
+- **OpenMontage**: produção completa, vídeos longos em curtos. Licença AGPL-3.0: não copiar código para este repositório.
+
+Precisa de `ffmpeg` (já presente no ambiente de nuvem).
