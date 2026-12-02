@@ -35,9 +35,9 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#im-ese", { opacity: 0, scale: 1.3, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 0.35);
+    tl.fromTo("#im-ese", { opacity: 0, scale: 1.6, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.28, ease: "expo.out" }, 0.35);
     // O navio de novo, agora fechado na proa e escuro: a mesma imagem, outro estado
-    tl.fromTo("#im-world", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 1.25);
+    
     tl.fromTo("#im-img", { scale: 1.0, x: 0 }, { scale: 1.12, x: 90, duration: 4.4, ease: "none" }, 1.25);
     tl.fromTo("#im-dark", { opacity: 0.35 }, { opacity: 0.35, duration: 0.01 }, 1.25);
     tl.fromTo("#im-q", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 1.55);

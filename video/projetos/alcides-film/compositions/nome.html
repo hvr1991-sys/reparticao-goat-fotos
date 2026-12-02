@@ -33,7 +33,7 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#nm-ground", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power2.out" }, 0);
+    
     tl.fromTo("#nm-k", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power3.out" }, 0.04);
     // "Fortaleza" (32,36 s) letra a letra; "Sporting Club" (33,06 s) abre o espaçamento
     tl.fromTo("#nm-name span", { opacity: 0.25, filter: "blur(8px)", y: 18 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.2, stagger: 0.045, ease: "power3.out" }, 0.5);
