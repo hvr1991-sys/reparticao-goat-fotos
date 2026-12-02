@@ -1,40 +1,46 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; overflow: hidden; perspective: 1600px; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
     .kam { position: absolute; inset: 0; transform-origin: 50% 45%; }
-    #fi-l { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: repeating-linear-gradient(90deg, #0b0b0b 0 70px, #f4f1ea 70px 140px); clip-path: polygon(0 0, 62% 0, 38% 100%, 0 100%); }
-    #fi-r { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: repeating-linear-gradient(90deg, #0d3b8c 0 70px, #0b0b0b 70px 140px); clip-path: polygon(62% 0, 100% 0, 100% 100%, 38% 100%); }
-    #fi-dim { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,.35) 0%, rgba(0,0,0,.82) 80%); }
-    #fi-k { position: absolute; left: 0; top: 400px; width: 1080px; text-align: center; font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 52px; letter-spacing: .4em; text-indent: .4em; color: #ffd318; text-transform: uppercase; }
-    #fi-vs { position: absolute; left: 0; top: 500px; width: 1080px; text-align: center; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; text-transform: uppercase; color: #fff; }
-    #fi-a { font-size: 190px; line-height: .9; }
-    #fi-x { font-family: "EB Garamond", serif; font-style: italic; font-weight: 400; font-size: 90px; color: #ffd318; line-height: 1.1; }
-    #fi-b { font-size: 190px; line-height: .9; }
-    #fi-sub { position: absolute; left: 0; top: 1090px; width: 1080px; text-align: center; font-family: "EB Garamond", serif; font-style: italic; font-size: 64px; color: #fff; }
+    #tr-l, #tr-r { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #tr-l { background: repeating-linear-gradient(90deg, #111 0 80px, #efeadd 80px 160px); clip-path: polygon(0 0, 58% 0, 55% 6%, 60% 12%, 54% 19%, 59% 26%, 53% 33%, 58% 40%, 52% 47%, 57% 54%, 51% 61%, 56% 68%, 50% 75%, 55% 82%, 49% 89%, 54% 95%, 50% 100%, 0 100%); }
+    #tr-r { background: repeating-linear-gradient(90deg, #0d3b8c 0 80px, #0b0b0b 80px 120px, #efeadd 120px 140px); clip-path: polygon(58% 0, 100% 0, 100% 100%, 50% 100%, 54% 95%, 49% 89%, 55% 82%, 50% 75%, 56% 68%, 51% 61%, 57% 54%, 52% 47%, 58% 40%, 53% 33%, 59% 26%, 54% 19%, 60% 12%, 55% 6%); }
+    #tr-dim { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,.25) 0%, rgba(0,0,0,.8) 85%); }
+    #tr-k { position: absolute; left: 0; top: 370px; width: 1080px; text-align: center; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 50px; letter-spacing: .4em; text-indent: .4em; color: #ffd318; text-transform: uppercase; }
+    .tr-n { position: absolute; width: 1080px; text-align: center; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 200px; line-height: .9; text-transform: uppercase; color: #fff; text-shadow: 0 10px 40px rgba(0,0,0,.7); }
+    #tr-a { left: 0; top: 470px; } #tr-b { left: 0; top: 800px; }
+    #tr-x { position: absolute; left: 0; top: 650px; width: 1080px; text-align: center; font-family: "Caveat", cursive; font-weight: 700; font-size: 120px; color: #ffd318; line-height: 1; }
+    #tr-sub { position: absolute; left: 0; top: 1040px; width: 1080px; text-align: center; font-family: "Caveat", cursive; font-weight: 700; font-size: 70px; color: #fff; }
   </style>
   <div id="root" data-composition-id="final" data-width="1080" data-height="1920">
-    <div id="fi-scene" class="clip" data-start="0" data-duration="2.85" data-track-index="0">
-      <div class="kam" id="fi-kam">
-        <div id="fi-l"></div><div id="fi-r"></div><div id="fi-dim"></div>
-        <div id="fi-k">A grande final</div>
-        <div id="fi-vs"><div id="fi-a">Ceará</div><div id="fi-x">contra o</div><div id="fi-b">Grêmio</div></div>
-        <div id="fi-sub">uma façanha impressionante</div>
+    <div id="tr-scene" class="clip" data-start="0" data-duration="2.85" data-track-index="0">
+      <div class="kam" id="tr-kam">
+        <div id="tr-l"></div><div id="tr-r"></div><div id="tr-dim"></div>
+        <div id="tr-k">A grande final</div>
+        <div class="tr-n" id="tr-a">Ceará</div>
+        <div id="tr-x">contra</div>
+        <div class="tr-n" id="tr-b">Grêmio</div>
+        <div id="tr-sub">uma façanha impressionante</div>
       </div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    // Os dois lados (alvinegro × tricolor gaúcho) fecham a tela vindo de lados opostos
-    tl.fromTo("#fi-l", { xPercent: -100 }, { xPercent: 0, duration: 0.32, ease: "power3.out" }, 0);
-    tl.fromTo("#fi-r", { xPercent: 100 }, { xPercent: 0, duration: 0.32, ease: "power3.out" }, 0);
-    tl.fromTo("#fi-k", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.15);
-    tl.fromTo("#fi-a", { x: -500, opacity: 0, filter: "blur(12px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0.1);
-    tl.fromTo("#fi-b", { x: 500, opacity: 0, filter: "blur(12px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0.2);
-    tl.fromTo("#fi-x", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 0.45);
+    // As duas metades de papel rasgado colidem no centro (alvinegro × tricolor gaúcho)
+    tl.fromTo("#tr-l", { xPercent: -70 }, { xPercent: 0, duration: 0.34, ease: "power4.out" }, 0);
+    tl.fromTo("#tr-r", { xPercent: 70 }, { xPercent: 0, duration: 0.34, ease: "power4.out" }, 0);
+    tl.fromTo("#tr-kam", { x: 0 }, { keyframes: { x: [0, -14, 10, -5, 0] }, duration: 0.26, ease: "none", immediateRender: false }, 0.32);
+    tl.fromTo("#tr-k", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.2);
+    tl.fromTo("#tr-a", { opacity: 0, y: -80, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 0.1);
+    tl.fromTo("#tr-b", { opacity: 0, y: 80, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 0.2);
+    tl.fromTo("#tr-x", { opacity: 0, scale: 0.5, rotation: -10 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.4, ease: "back.out(1.8)" }, 0.45);
     // "façanha" (43,29)
-    tl.fromTo("#fi-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 0.84);
-    tl.fromTo("#fi-kam", { scale: 1.12 }, { scale: 1.02, duration: 2.6, ease: "power2.out" }, 0);
-    tl.to("#fi-kam", { scale: "+=0.3", filter: "blur(12px)", duration: 0.22, ease: "power3.in" }, 2.63);
+    tl.fromTo("#tr-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.84);
+    tl.fromTo("#tr-kam", { scale: 1.1, rotation: 1 }, { scale: 1.0, rotation: 0, duration: 2.6, ease: "power2.out", immediateRender: false }, 0);
+    // Saída: as metades se abrem de novo e revelam o próximo plano
+    tl.to("#tr-l", { xPercent: -100, duration: 0.22, ease: "power3.in" }, 2.63);
+    tl.to("#tr-r", { xPercent: 100, duration: 0.22, ease: "power3.in" }, 2.63);
+    tl.to(["#tr-k", "#tr-a", "#tr-b", "#tr-x", "#tr-sub", "#tr-dim"], { opacity: 0, duration: 0.12 }, 2.63);
     window.__timelines["final"] = tl;
   </script>
 </template>

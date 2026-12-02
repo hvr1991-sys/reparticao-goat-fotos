@@ -1,6 +1,6 @@
 # Créditos para a descrição do post
 
-Música: "Heroic Age" — Kevin MacLeod (incompetech.com)
+Música: "Inspired" — Kevin MacLeod (incompetech.com)
 Licensed under Creative Commons: By Attribution 4.0
 http://creativecommons.org/licenses/by/4.0/
 
