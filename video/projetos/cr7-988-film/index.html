@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Six Caps"; font-weight: 400; src: url("assets/fonts/SixCaps.woff2") format("woff2"); }
+      @font-face { font-family: "Barlow Condensed"; font-weight: 300; src: url("assets/fonts/BarlowCondensed-Light.woff2") format("woff2"); }
+      @font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("assets/fonts/BarlowCondensed-SemiBold.woff2") format("woff2"); }
+      @font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("assets/fonts/BarlowCondensed-Bold.woff2") format("woff2"); }
+      @font-face { font-family: "Barlow Semi Condensed"; font-weight: 800; src: url("assets/fonts/BarlowSemiCondensed-800.woff2") format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0b; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      /* Câmera: tudo do estúdio se move junto (como na referência); a origem fica no peito do atleta */
+      #cam { position: absolute; inset: 0; transform-origin: 50% 47%; }
+      /* Estúdio: parede quase preta no alto, amarelo-queimado embaixo; chão mais saturado */
+      #wall { position: absolute; left: -200px; top: -200px; width: 1480px; height: 2320px;
+        background: radial-gradient(ellipse 55% 38% at 50% 50%, #1c1c1c 0%, rgba(28,28,28,0) 100%), #0b0b0b; }
+      #floor { position: absolute; left: -200px; top: 1610px; width: 1480px; height: 520px;
+        background: linear-gradient(180deg, rgba(20,20,20,0) 0%, #161616 10%, #101010 50%, #070707 100%); }
+      #tx { position: absolute; left: 0; top: 240px; width: 1080px; height: 1200px; overflow: visible; }
+      .tw { position: absolute; left: 0; top: 0; white-space: nowrap; font-family: "Six Caps", sans-serif; font-size: 1300px; line-height: 1; color: #ffd318; -webkit-text-stroke: 16px #ffd318; letter-spacing: .03em; }
+      #t2 { opacity: 0; }
+      /* Luz sobre o letreiro: centro aceso, bordas caindo para o escuro (fica parada enquanto o texto corre) */
+      #txlight { position: absolute; left: -200px; top: -200px; width: 1480px; height: 2320px;
+        background: radial-gradient(ellipse 48% 34% at 50% 48%, rgba(11,11,11,0) 0%, rgba(11,11,11,.15) 55%, rgba(11,11,11,.7) 100%); }
+      #dust { position: absolute; inset: 0; opacity: .55; }
+      #contact { position: absolute; left: 270px; top: 1715px; width: 500px; height: 110px; border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,.75) 0%, rgba(0,0,0,0) 70%); }
+      #pl { position: absolute; left: 315px; top: 330px; width: 449px; height: 1440px; }
+      #pl img { position: absolute; inset: 0; width: 449px; height: 1440px; filter: drop-shadow(0 34px 60px rgba(0,0,0,.6)); }
+      /* Luz de recorte: pernas mais escuras, tronco aceso (como o spot da referência) */
+      #pl-shade { position: absolute; inset: 0; -webkit-mask: url("assets/img/cr7.png") 0 0 / 100% 100% no-repeat; mask: url("assets/img/cr7.png") 0 0 / 100% 100% no-repeat;
+        background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,.45) 100%); }
+      /* Cabeçalho fino, como o da referência (some quando a câmera aproxima) */
+      .hd { position: absolute; top: 206px; color: #efe6cf; font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; }
+      #hd-l { left: 70px; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-style: italic; font-size: 34px; letter-spacing: .02em; }
+      #hd-c { left: 390px; width: 300px; text-align: center; top: 196px; }
+      #hd-c b { display: block; font-weight: 700; font-size: 22px; letter-spacing: .12em; line-height: 1.1; }
+      #hd-c i { display: block; font-style: normal; font-weight: 300; font-size: 11px; letter-spacing: .04em; line-height: 1.35; opacity: .75; margin-top: 6px; }
+      #hd-r { left: 70px; top: 252px; font-weight: 300; font-size: 28px; letter-spacing: .06em; }
+      #hd-r strong { font-weight: 700; }
+      #vig { position: absolute; inset: 0; z-index: 25; pointer-events: none; background: radial-gradient(ellipse 80% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920" data-motion-blur="on">
+      <div id="cam">
+        <div id="wall"></div>
+        <div id="floor"></div>
+        <div id="tx">
+          <div class="tw" id="t1" data-layout-allow-occlusion>Faltam 12 gols</div>
+          <div class="tw" id="t2" data-layout-allow-occlusion>988 gols</div>
+        </div>
+        <div id="txlight"></div>
+        <img id="dust" src="assets/img/poeira.png" alt="" />
+        <div id="contact"></div>
+        <div id="pl"><img src="assets/img/cr7.png" alt="Cristiano Ronaldo de braços cruzados" /><div id="pl-shade"></div></div>
+      </div>
+      <div id="vig"></div>
+
+      <img id="logo" data-layout-ignore class="clip" src="assets/img/logo-goat-150.png" data-start="0" data-duration="10" data-track-index="3" alt="Canal GOAT" style="position:absolute;top:150px;right:56px;width:150px;z-index:40;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))" />
+      <div id="grain" class="clip" data-start="0" data-duration="10" data-track-index="11" style="position:absolute;inset:0;overflow:hidden;z-index:26;pointer-events:none"><img id="grain-img" src="assets/img/grain.png" alt="" style="position:absolute;left:-180px;top:-320px;width:1440px;height:2560px;opacity:.13;mix-blend-mode:overlay" /></div>
+
+      <!-- Trilha: a volta da música (116,17 s) cai na troca para "988 gols" (4,9 s) -->
+      <audio id="music" class="clip" src="assets/music/trilha.mp3" data-start="0" data-duration="10" data-media-start="111.27" data-track-index="10" data-volume="0.5" data-fade-in="0.4" data-fade-out="1.4"></audio>
+      <!-- SFX pré-cortados com fade; whoosh do Mixkit com o pico (1,043 s) alinhado à troca -->
+      <audio id="sfx-abre" class="clip" src="assets/sfx-limpo/whoosh-cinematic.wav" data-start="0.05" data-duration="1.6" data-track-index="20" data-volume="0.35"></audio>
+      <audio id="sfx-push" class="clip" src="assets/sfx-limpo/cinematic-whoosh-fast-transition.wav" data-start="3.857" data-duration="1.314917" data-track-index="21" data-volume="0.5"></audio>
+      <audio id="sfx-988" class="clip" src="assets/sfx-limpo/impact-bass-2.wav" data-start="4.9" data-duration="1.8" data-track-index="20" data-volume="0.6"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const T = 4.9; // troca FALTAM 12 → 988
+      // Câmera: abre perto do atleta e afasta; deriva; empurra rápido para a troca; afasta de novo na volta da música
+      tl.fromTo("#cam", { scale: 1.7 }, { scale: 1.0, duration: 2.7, ease: "sine.inOut" }, 0);
+      tl.to("#cam", { scale: 0.975, duration: 1.4, ease: "none" }, 2.7);
+      tl.to("#cam", { scale: 1.75, duration: T - 4.1, ease: "power3.in" }, 4.1);
+      tl.to("#cam", { scale: 1.0, duration: 2.6, ease: "expo.out" }, T);
+      tl.to("#cam", { scale: 0.97, duration: 10 - (T + 2.6), ease: "none" }, T + 2.6);
+      // Tremor curto no impacto
+      tl.fromTo("#cam", { x: 0, rotation: 0 }, { keyframes: { x: [0, -16, 12, -7, 3, 0], rotation: [0, -0.5, 0.4, -0.2, 0, 0] }, duration: 0.32, ease: "none", immediateRender: false }, T + 0.02);
+      // Letreiro gigante correndo atrás do atleta (do começo ao fim da frase)
+      tl.fromTo("#t1", { xPercent: 0, x: 40 }, { xPercent: -100, x: 1040, duration: T, ease: "sine.inOut" }, 0);
+      tl.set("#t1", { opacity: 0 }, T);
+      tl.set("#t2", { opacity: 1 }, T);
+      // "988" fica inteiro e enquadrado enquanto a câmera abre; depois corre até "GOLS"
+      tl.fromTo("#t2", { xPercent: 0, x: 120 }, { xPercent: 0, x: 90, duration: 1.8, ease: "none" }, T);
+      tl.to("#t2", { xPercent: -100, x: 1040, duration: 10 - T - 1.8, ease: "sine.inOut" }, T + 1.8);
+      // Poeira flutuando devagar
+      tl.fromTo("#dust", { y: 0, x: 0 }, { y: -60, x: 20, duration: 10, ease: "none" }, 0);
+      // Granulação determinística
+      tl.fromTo("#grain-img", { x: 0, y: 0 }, { keyframes: { x: [0, -90, 60, -140, 110, -30, 80, -120, 20, 0], y: [0, 70, -110, 40, -60, 130, -20, 90, -140, 0] }, duration: 0.42, ease: "steps(10)", repeat: 23 }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
