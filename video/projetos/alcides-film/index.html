@@ -128,7 +128,7 @@
       cut(12.88, 1.28);     // "Mas calma"
       punch(13.55, 1.28, 1.44); // "...fica melhor"
       cut(19.3, 1.28);
-      cut(22.08, 1.4);      // "ideia fixa na cabeça"
+      cut(22.08, 1.28);     // "ideia fixa na cabeça": sem aproximação, para a frase atrás da cabeça respirar
       cut(37.75, 1.28);
       cut(40.82, 1.4);      // "aprendeu a amar o futebol"
       cut(47.95, 1.46);     // "Agora imagine"
@@ -136,7 +136,6 @@
       punch(55.45, 1.28, 1.4);
       cut(57.2, 1.28);
       // Janelas do recorte: texto atrás da pessoa (fora delas o recorte some e as cenas de tela cheia ficam por cima)
-      tl.set("#cam-cut", { autoAlpha: 0 }, 0);
       [[0, 2.15], [20.0, 24.62], [40.1, 42.62], [48.25, 49.2], [57.25, 61.0]].forEach(([a, b]) => {
         tl.set("#cam-cut", { autoAlpha: 1 }, a);
         tl.set("#cam-cut", { autoAlpha: 0 }, b);

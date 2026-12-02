@@ -25,9 +25,9 @@
     const tl = gsap.timeline({ paused: true });
     // Cada palavra sobe de dentro da máscara no instante em que é dita
     tl.fromTo("#fd-ground", { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.22, ease: "power3.out" }, 0);
-    tl.fromTo("#fd-kicker", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power3.out" }, 0.02);
-    tl.fromTo("#fd-w1", { yPercent: 105 }, { yPercent: 0, duration: 0.42, ease: "expo.out" }, 0.05);
-    tl.fromTo("#fd-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 0.3);
+    tl.fromTo("#fd-kicker", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power3.out" }, 0.2);
+    tl.fromTo("#fd-w1", { yPercent: 105 }, { yPercent: 0, duration: 0.42, ease: "expo.out" }, 0.2);
+    tl.fromTo("#fd-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 0.4);
     tl.fromTo("#fd-w2", { yPercent: 105 }, { yPercent: 0, duration: 0.4, ease: "expo.out" }, 0.47);
     tl.fromTo("#fd-w3", { yPercent: 105 }, { yPercent: 0, duration: 0.4, ease: "expo.out" }, 1.05);
     tl.to("#fd-stack", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 1.78);
