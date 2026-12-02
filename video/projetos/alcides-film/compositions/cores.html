@@ -29,13 +29,7 @@
     #co-t2-b { font-size: 150px; color: #ffd318; }
   </style>
   <div id="root" data-composition-id="cores" data-width="1080" data-height="1920">
-    <div id="co-a" class="co-top clip" data-start="1.5" data-duration="3.35" data-track-index="0">
-      <div class="co-scrim"></div>
-      <div class="co-line"><div class="co-k">Uma homenagem</div><div class="co-b" id="co-a-b">ao país do futebol</div></div>
-      <div id="co-giant" data-layout-allow-overlap><span>França</span></div>
-    </div>
     <div id="co-world" class="clip" data-start="5.65" data-duration="4.55" data-track-index="1" style="position:absolute;inset:0">
-      <div id="co-solid"></div>
       <div id="co-flag">
         <img id="co-img" src="assets/img/franca.jpg" alt="Bandeira da França" />
         <div id="co-shade"></div>
@@ -52,12 +46,6 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#co-a .co-k", { opacity: 0 }, { opacity: 0.85, duration: 0.5, ease: "expo.out" }, 1.5);
-    tl.fromTo("#co-a-b", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 1.6);
-    // "o país" (40,14): FRANÇA cresce atrás dele
-    tl.fromTo("#co-giant", { opacity: 0, scale: 1.6, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.28, ease: "expo.out" }, 2.37);
-    
-    tl.to(["#co-a .co-line", "#co-giant"], { opacity: 0, filter: "blur(10px)", duration: 0.15, ease: "power2.in" }, 4.68);
     // Faixas caem uma a uma no instante de cada cor: azul (43,46) · branco (43,92) · vermelho (44,32)
     tl.fromTo("#co-b1", { yPercent: -100 }, { yPercent: 0, duration: 0.42, ease: "expo.out" }, 5.68);
     tl.fromTo("#co-b2", { yPercent: 100 }, { yPercent: 0, duration: 0.42, ease: "expo.out" }, 6.16);

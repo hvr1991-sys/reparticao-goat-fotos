@@ -14,17 +14,6 @@
     #ct-handle { position: absolute; left: 0; top: 1060px; width: 1080px; text-align: center; font-family: "Barlow Condensed", sans-serif; font-weight: 500; font-size: 44px; letter-spacing: .4em; color: rgba(255,255,255,.75); text-transform: uppercase; }
   </style>
   <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
-    <div id="ct-a" class="clip" data-start="0.05" data-duration="3.75" data-track-index="0">
-      <div id="ct-scrim"></div>
-      <div id="ct-text">
-        <div id="ct-k">Conhece alguém que não sabia?</div>
-        <div id="ct-l1">Manda pra um</div>
-      </div>
-        <div id="ct-l2" data-layout-allow-overlap>
-          <span id="ct-word">tricolor</span>
-          <svg id="ct-icon" viewBox="0 0 24 24" fill="none" stroke="#ffd318" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13" /><path d="M22 2 15 22l-4-9-9-4 20-7z" /></svg>
-        </div>
-    </div>
     <div id="ct-b" class="clip" data-start="3.8" data-duration="2.3" data-track-index="1" style="position:absolute;inset:0">
       <div id="ct-end"></div>
       <img id="ct-logo" src="assets/img/logo-amarelo.png" alt="GOAT" />
@@ -33,12 +22,6 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#ct-k", { opacity: 0 }, { opacity: 0.85, duration: 0.5, ease: "expo.out" }, 0.05);
-    // "manda" (57,76) · "tricolor" (59,10): o avião de papel sai voando no fim da frase
-    tl.fromTo("#ct-l1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0.55);
-    tl.fromTo("#ct-word", { opacity: 0, scale: 1.6, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.28, ease: "expo.out" }, 1.86);
-    tl.fromTo("#ct-icon", { opacity: 0, x: -40, y: 40, rotation: -20 }, { opacity: 1, x: 0, y: 0, rotation: 0, duration: 0.45, ease: "back.out(1.4)" }, 2.1);
-    tl.to("#ct-icon", { x: 260, y: -260, opacity: 0, duration: 0.45, ease: "power3.in" }, 3.0);
     // Assinatura final
     tl.fromTo("#ct-end", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power2.out" }, 3.8);
     tl.fromTo("#ct-logo", { opacity: 0, scale: 0.85, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 3.85);

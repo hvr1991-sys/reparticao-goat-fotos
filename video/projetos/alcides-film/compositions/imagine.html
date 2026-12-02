@@ -15,10 +15,6 @@
     #im-x3 { font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 128px; line-height: .92; color: #ffd318; }
   </style>
   <div id="root" data-composition-id="imagine" data-width="1080" data-height="1920">
-    <div id="im-a" class="clip" data-start="0.35" data-duration="0.9" data-track-index="0">
-      <div id="im-scrim"></div>
-      <div id="im-ese" data-layout-allow-overlap>E se...?</div>
-    </div>
     <div id="im-scene" class="clip" data-start="1.25" data-duration="5.85" data-track-index="1" style="position:absolute;inset:0">
       <div id="im-world">
         <img id="im-img" src="assets/img/titanic.jpg" alt="" />
@@ -35,7 +31,6 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#im-ese", { opacity: 0, scale: 1.6, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.28, ease: "expo.out" }, 0.35);
     // O navio de novo, agora fechado na proa e escuro: a mesma imagem, outro estado
     
     tl.fromTo("#im-img", { scale: 1.0, x: 0 }, { scale: 1.12, x: 90, duration: 4.4, ease: "none" }, 1.25);

@@ -17,15 +17,6 @@
     #px-s2 { font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 330px; line-height: .86; letter-spacing: -.01em; }
   </style>
   <div id="root" data-composition-id="paixao" data-width="1080" data-height="1920">
-    <div id="px-a" class="px-top clip" data-start="0.72" data-duration="2.1" data-track-index="0">
-      <div class="px-scrim"></div>
-      <div class="px-line"><div class="px-k">Completamente</div><div class="px-b" id="px-a-b">apaixonado por</div></div>
-      <div class="px-giant" id="px-a-g" data-layout-allow-overlap>Futebol</div>
-    </div>
-    <div id="px-b" class="px-top clip" data-start="3.5" data-duration="1.82" data-track-index="0">
-      <div class="px-scrim"></div>
-      <div class="px-giant" id="px-b-g" data-layout-allow-overlap>Ideia fixa</div>
-    </div>
     <div id="px-c" class="clip" data-start="5.32" data-duration="2.13" data-track-index="1" style="position:absolute;inset:0">
       <div id="px-flood"></div>
       <div id="px-stack">
@@ -37,11 +28,6 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#px-a-b", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0.72);
-    tl.fromTo("#px-a-g", { opacity: 0, scale: 1.6, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.28, ease: "expo.out" }, 1.72);
-    tl.to("#px-a", { opacity: 0, duration: 0.14, ease: "power2.in" }, 2.66);
-    // "ideia" (22,86) · "fixa" (23,16): a frase cresce atrás da cabeça
-    tl.fromTo("#px-b-g", { opacity: 0, scale: 1.6, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.28, ease: "expo.out" }, 3.54);
     // Inundação amarela sobe do chão e vira o mundo do "clube forte"
     tl.fromTo("#px-flood", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.38, ease: "power2.inOut" }, 5.32);
     tl.fromTo("#px-s1", { yPercent: 110 }, { yPercent: 0, duration: 0.4, ease: "expo.out" }, 5.42);
