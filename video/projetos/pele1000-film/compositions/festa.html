@@ -1,6 +1,6 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; overflow: hidden; }
+    #root { position: absolute; inset: 0; overflow: hidden; perspective: 1600px; }
     #fe-ground { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 38%, #2a2110 0%, #0b0b0b 70%); }
     #fe-confetti { position: absolute; inset: 0; }
     .fe-c { position: absolute; top: -40px; width: 16px; height: 26px; border-radius: 3px; }
@@ -8,14 +8,17 @@
     #fe-word { position: absolute; left: 0; top: 680px; width: 1080px; text-align: center; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 270px; line-height: 1; text-transform: uppercase; }
     #fe-word span { display: inline-block; background: linear-gradient(180deg, #fff3b0 0%, #ffd318 45%, #b8860b 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
     #fe-sub { position: absolute; left: 0; top: 980px; width: 1080px; text-align: center; font-family: "EB Garamond", serif; font-style: italic; font-size: 64px; color: #fff; }
+    .kam { position: absolute; inset: 0; transform-origin: 50% 45%; }
   </style>
   <div id="root" data-composition-id="festa" data-width="1080" data-height="1920">
     <div id="fe-scene" class="clip" data-start="0" data-duration="3.8" data-track-index="0">
+      <div class="kam" id="fe-kam">
       <div id="fe-ground"></div>
       <div id="fe-confetti"></div>
       <div id="fe-k">Uma das maiores</div>
       <div id="fe-word"><span>F</span><span>e</span><span>s</span><span>t</span><span>a</span><span>s</span></div>
       <div id="fe-sub">da história do futebol brasileiro</div>
+          </div>
     </div>
   </div>
   <script>
@@ -42,6 +45,8 @@
     tl.fromTo("#fe-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power3.out" }, 1.95);
     // Estraga-festa: tudo despenca no fim
     tl.to(["#fe-word", "#fe-k", "#fe-sub"], { y: 900, rotation: 6, duration: 0.5, ease: "power3.in", stagger: 0.04 }, 3.2);
+    // Câmera da cena: movimento contínuo e suave sobre textos e imagens
+    tl.fromTo("#fe-kam", { scale: 1.14, rotation: -1.2 }, { ...{ scale: 1.02, rotation: 0 }, duration: 3.8, ease: "power2.out" }, 0);
     window.__timelines["festa"] = tl;
   </script>
 </template>

@@ -1,6 +1,6 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; overflow: hidden; }
+    #root { position: absolute; inset: 0; overflow: hidden; perspective: 1600px; }
     #vi-ground { position: absolute; inset: 0; background: repeating-linear-gradient(115deg, #0b0b0b 0 90px, #161616 90px 180px); }
     #vi-photo { position: absolute; inset: 0; overflow: hidden; }
     #vi-bg { position: absolute; left: -1380px; top: 0; width: 3840px; height: 1920px; image-rendering: pixelated; }
@@ -18,9 +18,11 @@
     #vi-scorers { position: absolute; left: 0; top: 1060px; width: 1080px; display: flex; justify-content: center; gap: 24px; }
     .vi-chip { display: flex; align-items: center; gap: 14px; padding: 14px 30px 10px; background: #fff; color: #141414; border-radius: 60px; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 58px; text-transform: uppercase; box-shadow: 0 14px 30px rgba(0,0,0,.5); }
     .vi-chip svg { width: 46px; height: 46px; }
+    .kam { position: absolute; inset: 0; transform-origin: 50% 45%; }
   </style>
   <div id="root" data-composition-id="virada" data-width="1080" data-height="1920">
     <div id="vi-scene" class="clip" data-start="0" data-duration="5.1" data-track-index="0">
+      <div class="kam" id="vi-kam">
       <div id="vi-ground"></div>
       <div id="vi-photo"><img id="vi-bg" src="assets/img/gol-dacosta-px.png" alt="" /><div id="vi-photo-shade"></div><div id="vi-frame"><img id="vi-img" src="assets/img/gol-dacosta.jpg" alt="Gol de Da Costa" /></div></div>
       <div id="vi-k">A virada</div>
@@ -32,6 +34,7 @@
         <div class="vi-chip" id="vi-s1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#fff" stroke="#141414" stroke-width="2" /><path d="M12 6.5l3.2 2.3-1.2 3.8h-4l-1.2-3.8z" fill="#141414" /></svg>Samuel</div>
         <div class="vi-chip" id="vi-s2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#fff" stroke="#141414" stroke-width="2" /><path d="M12 6.5l3.2 2.3-1.2 3.8h-4l-1.2-3.8z" fill="#141414" /></svg>Da Costa</div>
       </div>
+          </div>
     </div>
   </div>
   <script>
@@ -56,6 +59,9 @@
     tl.fromTo("#vi-frame", { y: 140, rotation: 4, scale: 0.9 }, { y: 0, rotation: -1.5, scale: 1, duration: 0.5, ease: "expo.out" }, 4.38);
     tl.fromTo("#vi-img", { scale: 1.0 }, { scale: 1.06, duration: 0.7, ease: "none" }, 4.4);
     tl.fromTo("#vi-bg", { x: 0 }, { x: -80, duration: 0.8, ease: "none" }, 4.3);
+    // Câmera da cena: movimento contínuo e suave sobre textos e imagens
+    tl.fromTo("#vi-kam", { rotationX: 16, scale: 1.14, y: 80 }, { ...{ rotationX: 0, scale: 1.04, y: 0 }, duration: 1.1, ease: "expo.out" }, 0);
+    tl.to("#vi-kam", { scale: "+=0.32", filter: "blur(12px)", duration: 0.24, ease: "power3.in" }, 4.86);
     window.__timelines["virada"] = tl;
   </script>
 </template>

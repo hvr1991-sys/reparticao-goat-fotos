@@ -1,14 +1,16 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; overflow: hidden; }
+    #root { position: absolute; inset: 0; overflow: hidden; perspective: 1600px; }
     #ch-ground { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, #1d2a33 0%, #0b0b0b 72%); }
     #ch-glass { position: absolute; left: 340px; top: 560px; width: 400px; height: 560px; }
     #ch-k { position: absolute; left: 0; top: 1150px; width: 1080px; text-align: center; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 130px; line-height: .95; color: #fff; text-transform: uppercase; }
     #ch-k em { font-style: normal; color: #6fc3ff; }
     #ch-drop { position: absolute; left: 515px; top: 380px; width: 50px; height: 70px; }
+    .kam { position: absolute; inset: 0; transform-origin: 50% 45%; }
   </style>
   <div id="root" data-composition-id="chope" data-width="1080" data-height="1920">
     <div id="ch-scene" class="clip" data-start="0" data-duration="2.95" data-track-index="0">
+      <div class="kam" id="ch-kam">
       <div id="ch-ground"></div>
       <svg id="ch-glass" viewBox="0 0 400 560">
         <defs><clipPath id="ch-clip"><path d="M60 40 L340 40 L310 520 Q308 545 285 545 L115 545 Q92 545 90 520 Z" /></clipPath></defs>
@@ -22,6 +24,7 @@
       </svg>
       <svg id="ch-drop" viewBox="0 0 50 70"><path d="M25 0 C25 0 0 32 0 46 A25 24 0 0 0 50 46 C50 32 25 0 25 0Z" fill="#6fc3ff" /></svg>
       <div id="ch-k">Água no <em>chope</em></div>
+          </div>
     </div>
   </div>
   <script>
@@ -38,6 +41,8 @@
     tl.to("#ch-foam", { y: 90, opacity: 0, duration: 0.5, ease: "power2.in" }, 1.4);
     tl.fromTo("#ch-glass", { rotation: 0 }, { keyframes: { rotation: [0, -4, 3, -2, 0] }, duration: 0.45, ease: "none", immediateRender: false }, 1.42);
     tl.to(["#ch-glass", "#ch-k"], { opacity: 0, filter: "blur(10px)", duration: 0.16, ease: "power2.in" }, 2.78);
+    // Câmera da cena: movimento contínuo e suave sobre textos e imagens
+    tl.fromTo("#ch-kam", { scale: 1.04, rotation: -1 }, { ...{ scale: 1.1, rotation: 0.8 }, duration: 2.95, ease: "sine.inOut" }, 0);
     window.__timelines["chope"] = tl;
   </script>
 </template>

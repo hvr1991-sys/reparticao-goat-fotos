@@ -1,6 +1,6 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; overflow: hidden; }
+    #root { position: absolute; inset: 0; overflow: hidden; perspective: 1600px; }
     #im-ground { position: absolute; inset: 0; background: #0b0b0b; overflow: hidden; }
     #im-paper { position: absolute; left: -1200px; top: -900px; width: 3600px; height: auto; opacity: .22; }
     #im-vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(11,11,11,.2) 0%, rgba(11,11,11,.95) 75%); }
@@ -12,9 +12,11 @@
     #im-l2 em { font-style: normal; color: #ffd318; }
     #im-l3 { font-family: "EB Garamond", serif; font-style: italic; text-transform: none; font-size: 60px; color: rgba(255,255,255,.9); margin-top: 26px; }
     .im-ch { display: inline-block; }
+    .kam { position: absolute; inset: 0; transform-origin: 50% 45%; }
   </style>
   <div id="root" data-composition-id="imprensa" data-width="1080" data-height="1920">
     <div id="im-scene" class="clip" data-start="0" data-duration="3.5" data-track-index="0">
+      <div class="kam" id="im-kam">
       <div id="im-ground"><img id="im-paper" src="assets/img/jornal.jpg" alt="" /><div id="im-vig"></div></div>
       <div class="im-flash" id="im-f1" style="left:-300px;top:200px"></div>
       <div class="im-flash" id="im-f2" style="left:520px;top:900px"></div>
@@ -26,6 +28,7 @@
         <div id="im-l2">Brasil <em>inteiro</em></div>
         <div id="im-l3">pronta para cobrir a festa</div>
       </div>
+          </div>
     </div>
   </div>
   <script>
@@ -42,6 +45,9 @@
     tl.fromTo("#im-l2", { opacity: 0, scale: 1.25, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 0.6);
     tl.fromTo("#im-l3", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 2.1);
     tl.to(["#im-text", "#im-cam"], { opacity: 0, filter: "blur(10px)", duration: 0.16, ease: "power2.in" }, 3.32);
+    // Câmera da cena: movimento contínuo e suave sobre textos e imagens
+    tl.fromTo("#im-kam", { scale: 1.02, rotation: -0.6 }, { ...{ scale: 1.12, rotation: 0.6 }, duration: 3.5, ease: "power1.inOut" }, 0);
+    tl.to("#im-kam", { scale: "+=0.32", filter: "blur(12px)", duration: 0.24, ease: "power3.in" }, 3.26);
     window.__timelines["imprensa"] = tl;
   </script>
 </template>
