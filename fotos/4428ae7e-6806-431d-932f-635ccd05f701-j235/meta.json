@@ -1,0 +1,38 @@
+{
+  "id": "4428ae7e-6806-431d-932f-635ccd05f701-j235",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1600,
+      "altura": 900,
+      "url_imagem": "https://www.vfb.de/?proxy=img/og_image_vfb.jpg",
+      "pagina": "https://www.vfb.de/en/vfb/team/squad/2526/finn-jeltsch/portrait",
+      "credito": "VfB Stuttgart",
+      "rotulo": "Jeltsch retrato",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 960,
+      "altura": 540,
+      "url_imagem": "https://www.vfb.de/images/redaktion/images/neues/profis/2026-2027/News/26-07-24-VfB_Jeltsch_00000_frz_960x540.jpg",
+      "pagina": "https://www.vfb.de/en/vfb/latest/news/professionals/2627/finn-jeltsch-bei-vfb-tv-zur-saisonvorbereitung/",
+      "credito": "VfB Stuttgart",
+      "rotulo": "Jeltsch VfB TV",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "3.jpg",
+      "largura": 960,
+      "altura": 540,
+      "url_imagem": "https://www.vfb.de/images/redaktion/images/neues/profis/2025-2026/News-Profis/P0100198-2_00000_frz_960x540.jpg",
+      "pagina": "https://www.vfb.de/en/vfb/latest/news/professionals/2526/finn-jeltsch-erhaelt-fritz-walter-medaille-in-gold-/",
+      "credito": "VfB Stuttgart",
+      "rotulo": "Jeltsch medalha",
+      "baixa_resolucao": true
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "8bfd3656-efa7-4ad9-9ae2-30ed9cae5fa4-j233",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_q-good/prd/assets/site%20image/Slide_16_9_-_1_clou9h.jpg",
+      "pagina": "https://www.spl.com.sa/en/news/879001/in-form-fashion-sakala-wins-it-for-al-fayha-in-last-minute",
+      "credito": "Saudi Pro League",
+      "rotulo": "Al Fayha Sakala",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/v1793522539/prd/uz1e5j1minex7ubl9zc2",
+      "pagina": "https://www.spl.com.sa/en/news/super-sakala-king-of-sudair-derby-as-al-fayha-win-in-style",
+      "credito": "Saudi Pro League",
+      "rotulo": "Al Fayha derby",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.jpg",
+      "largura": 1180,
+      "altura": 786,
+      "url_imagem": "https://www.mainz05.de/cdn-cgi/image/trim.left=0,trim.top=0,trim.width=6000,trim.height=4000,width=1180,dpr=1,fit=scale-down,metadata=none,quality=80,format=auto/getContentAsset/6b2cd03c-29a5-4d8e-9aa9-5f9cd843b701/1c457d02-c081-4a55-b6c8-5b026d97b66e/FCHM05-max-1-HZ-3219.jpg?language=de-DE&vd=639145498144650690",
+      "pagina": "https://www.mainz05.de/en/news-en/fchm05-match-report-16052026",
+      "credito": "1. FSV Mainz 05",
+      "rotulo": "Mainz 05 fim de temporada",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "4.jpg",
+      "largura": 1180,
+      "altura": 786,
+      "url_imagem": "https://www.mainz05.de/cdn-cgi/image/trim.left=0,trim.top=0,trim.width=6000,trim.height=4000,width=1180,dpr=1,fit=scale-down,metadata=none,quality=80,format=auto/getContentAsset/94b228e3-8651-4295-a5f0-fdedd0fe41ec/1c457d02-c081-4a55-b6c8-5b026d97b66e/BMGM05-max-2-HZ-5625.jpg?language=de-DE&vd=639122315535162093",
+      "pagina": "https://www.mainz05.de/en/news-en/bmgm05-match-report-bundesliga-190426",
+      "credito": "1. FSV Mainz 05",
+      "rotulo": "Mainz 05 Gladbach",
+      "baixa_resolucao": false
+    }
+  ]
+}

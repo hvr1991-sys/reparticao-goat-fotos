@@ -1,0 +1,38 @@
+{
+  "id": "5554d00f-8c3b-4103-bc25-ebec0dbef271-j236",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 750,
+      "altura": 485,
+      "url_imagem": "https://cdn.conmebol.com/wp-content/uploads/2017/01/copalibert.jpg",
+      "pagina": "https://www.conmebol.com/noticias/una-renovada-copa-conmebol-libertadores-bridgestone/",
+      "credito": "CONMEBOL",
+      "rotulo": "Taça renovada",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 750,
+      "altura": 485,
+      "url_imagem": "https://cdn.conmebol.com/wp-content/uploads/2018/04/gre_campe_0.jpg",
+      "pagina": "https://www.conmebol.com/noticias/gremio-exhibira-su-tercera-copa-conmebol-libertadores/",
+      "credito": "CONMEBOL",
+      "rotulo": "Taça Libertadores",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "3.jpg",
+      "largura": 750,
+      "altura": 485,
+      "url_imagem": "https://cdn.conmebol.com/wp-content/uploads/2017/01/logo_0.jpg",
+      "pagina": "https://conmebol.com/es/empezo-rodar-el-sueno-en-la-nueva-conmebol-libertadores-bridgestone",
+      "credito": "CONMEBOL",
+      "rotulo": "Libertadores começo",
+      "baixa_resolucao": true
+    }
+  ]
+}
