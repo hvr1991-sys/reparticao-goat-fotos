@@ -21,3 +21,5 @@ Remotion, GSAP, Motion, Lottie, three.js, HyperFrames CLI. Instalar: `cd video &
 Legendas: `python3 video/tools/transcrever.py video.mp4` gera `.srt` e `.words.json` (tempo por palavra) com Whisper local, em português por padrão.
 
 Precisa de `ffmpeg` (já presente no ambiente de nuvem). O ambiente `reparticao-goat-fotos` tem um script de preparação que instala Whisper, bibliotecas e kits a cada sessão nova.
+
+Recorte do apresentador (só trechos de gancho): `python3 video/tools/recorte_ganchos.py assets/presenter.mp4 0-2.15 14.45-15.15 ...` gera `assets/cut/gancho-NN.webm`, mede o topo da cabeça e imprime as tags `<video>` para o `index.html`. Regras completas do canal: `CLAUDE.md`.
