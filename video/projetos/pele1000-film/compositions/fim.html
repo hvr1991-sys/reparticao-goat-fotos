@@ -1,0 +1,22 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #fi-end { position: absolute; inset: 0; background: #0b0b0b; }
+    #fi-logo { position: absolute; left: 290px; top: 700px; width: 500px; }
+    #fi-handle { position: absolute; left: 0; top: 1060px; width: 1080px; text-align: center; font-family: "Barlow Condensed", sans-serif; font-weight: 500; font-size: 44px; letter-spacing: .4em; color: rgba(255,255,255,.75); text-transform: uppercase; }
+  </style>
+  <div id="root" data-composition-id="fim" data-width="1080" data-height="1920">
+    <div id="fi-scene" class="clip" data-start="0" data-duration="2.6" data-track-index="0">
+      <div id="fi-end"></div>
+      <img id="fi-logo" src="assets/img/logo-amarelo.png" alt="GOAT" />
+      <div id="fi-handle">Canal GOAT</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#fi-end", { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(120% at 50% 50%)", duration: 0.35, ease: "power3.in" }, 0);
+    tl.fromTo("#fi-logo", { opacity: 0, scale: 0.8, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0.2);
+    tl.fromTo("#fi-handle", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 0.45);
+    window.__timelines["fim"] = tl;
+  </script>
+</template>

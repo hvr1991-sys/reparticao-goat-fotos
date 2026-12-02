@@ -1,5 +1,6 @@
 """Gera compositions/legendas.html (karaokê: a palavra dita fica amarela no instante em que é falada).
-Uso: python3 gerar_legendas.py <palavras.json> <saida.html>
+Uso: python3 legendas.py <palavras.json> <saida.html> ["de=para" ...]
+Correções extras por vídeo: "vozão=Vozão" ou várias palavras "da Costa.=Da Costa." (casam em sequência).
 Aceita o .words.json do transcrever.py ([{w,start,end}]) ou {"words":[{text,start,end}]}."""
 import json, html, re, sys
 
@@ -19,7 +20,14 @@ for i, w in enumerate(words):
             w = {**w, "s": W.pop()["s"]}
         t = "Alcides" + punct
     W.append({**w, "t": t})
-assert len(W) > 150, len(W)
+assert len(W) > 30, len(W)
+
+for arg in sys.argv[3:]:
+    de, para = (x.split() for x in arg.split("=", 1))
+    for i in range(len(W) - len(de) + 1):
+        if [x["t"] for x in W[i:i + len(de)]] == de:
+            for k, novo in enumerate(para):
+                W[i + k]["t"] = novo
 
 groups, cur = [], []
 for i, w in enumerate(W):
@@ -35,7 +43,7 @@ rows, js = [], []
 for gi, g in enumerate(groups):
     start = max(0.1, g[0]["s"] - 0.05)
     nxt_start = groups[gi + 1][0]["s"] - 0.05 if gi + 1 < len(groups) else g[-1]["e"] + 0.4
-    end = min(nxt_start, g[-1]["e"] + 0.6, 61.15)
+    end = min(nxt_start, g[-1]["e"] + 0.6, words[-1]["e"] + 0.8)
     spans = []
     for wi, w in enumerate(g):
         wid = f"lg-{gi}-{wi}"

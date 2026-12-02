@@ -1,0 +1,18 @@
+janela 0.0-2.9: topo da cabeça 456px → zoom máximo 0.96
+janela 12.6-14.65: topo da cabeça 552px → zoom máximo 1.02
+janela 21.1-22.95: topo da cabeça 552px → zoom máximo 1.02
+janela 26.5-28.75: topo da cabeça 552px → zoom máximo 1.02
+janela 31.0-33.1: topo da cabeça 548px → zoom máximo 1.02
+janela 41.5-43.4: topo da cabeça 556px → zoom máximo 1.03
+janela 48.5-50.2: topo da cabeça 552px → zoom máximo 1.02
+janela 52.5-53.85: topo da cabeça 520px → zoom máximo 1.00
+janela 58.5-60.29: topo da cabeça 512px → zoom máximo 0.99
+<video id="cut-00" class="clip" src="assets/cut/gancho-00.webm" data-start="0.0" data-media-start="0" data-duration="2.9" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>
+<video id="cut-01" class="clip" src="assets/cut/gancho-01.webm" data-start="12.6" data-media-start="0" data-duration="2.05" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>
+<video id="cut-02" class="clip" src="assets/cut/gancho-02.webm" data-start="21.1" data-media-start="0" data-duration="1.85" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>
+<video id="cut-03" class="clip" src="assets/cut/gancho-03.webm" data-start="26.5" data-media-start="0" data-duration="2.25" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>
+<video id="cut-04" class="clip" src="assets/cut/gancho-04.webm" data-start="31.0" data-media-start="0" data-duration="2.1" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>
+<video id="cut-05" class="clip" src="assets/cut/gancho-05.webm" data-start="41.5" data-media-start="0" data-duration="1.9" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>
+<video id="cut-06" class="clip" src="assets/cut/gancho-06.webm" data-start="48.5" data-media-start="0" data-duration="1.7" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>
+<video id="cut-07" class="clip" src="assets/cut/gancho-07.webm" data-start="52.5" data-media-start="0" data-duration="1.35" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>
+<video id="cut-08" class="clip" src="assets/cut/gancho-08.webm" data-start="58.5" data-media-start="0" data-duration="1.79" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>
