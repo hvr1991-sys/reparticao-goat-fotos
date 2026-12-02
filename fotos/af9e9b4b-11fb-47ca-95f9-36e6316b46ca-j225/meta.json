@@ -1,0 +1,20 @@
+{
+  "id": "af9e9b4b-11fb-47ca-95f9-36e6316b46ca-j225",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://www.werder.de/news/maenner/2026-2027/kurzpaesse-30112026",
+      "erro": "robô simples: HTTP Error 429: Too Many Requests · navegador: página sem imagem principal (título: Vercel Security Checkpoint)"
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.werder.de/news/maenner/2026-2027/fuellkrug-hoffenheim-31102026",
+      "erro": "robô simples: HTTP Error 429: Too Many Requests · navegador: página sem imagem principal (título: Vercel Security Checkpoint)"
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.werder.de/news/maenner/2026-2027/spielbericht-gladbach-27112026",
+      "erro": "robô simples: HTTP Error 429: Too Many Requests · navegador: página sem imagem principal (título: Vercel Security Checkpoint)"
+    }
+  ]
+}

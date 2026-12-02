@@ -1,0 +1,26 @@
+{
+  "id": "8a389001-0b7d-4834-b3ac-0f7ec752953e-j226",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 8256,
+      "altura": 5504,
+      "url_imagem": "https://img.rbleipzig.com/images/f_auto/2026/11/24/gqcte6qm2wl5ukzw9cqp/victory-against-rc-lens",
+      "pagina": "https://rbleipzig.com/en/match-news/match-report-rb-leipzig-vs-rc-lens-uefa-champions-league-24-november-2026",
+      "credito": "RB Leipzig",
+      "rotulo": "Nusa x Lens",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": false,
+      "pagina": "https://rbleipzig.com/en/news/review-union-berlin-vs-rb-leipzig-bundesliga-22-november-2026",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x78c03afe46d0>"
+    },
+    {
+      "ok": false,
+      "pagina": "https://rbleipzig.com/en/match-news/match-report-sc-freiburg-vs-rb-leipzig-bundesliga-29-november-2026",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x78c03afe4450>"
+    }
+  ]
+}

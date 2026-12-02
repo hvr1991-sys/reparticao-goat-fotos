@@ -1,0 +1,38 @@
+{
+  "id": "c0ff7394-4245-4e19-84de-111c2014e3b0-j224",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 2050,
+      "altura": 1367,
+      "url_imagem": "https://d2m68vyp61dni.cloudfront.net/image/975050198774/image_rlr943tuet03nbsfgeu5au4m6i/-FWEBP",
+      "pagina": "https://www.borussia.de/news/zu-zehnt-alles-reingeworfen",
+      "credito": "Borussia Mönchengladbach",
+      "rotulo": "Gladbach zu zehnt",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 2050,
+      "altura": 1367,
+      "url_imagem": "https://d2m68vyp61dni.cloudfront.net/image/975050198774/image_jiikok63691ffa091e1ks6qt6i/-FWEBP",
+      "pagina": "https://www.borussia.de/news/stimmen-zu-bmgbvb-2627",
+      "credito": "Borussia Mönchengladbach",
+      "rotulo": "Gladbach x BVB",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.png",
+      "largura": 2050,
+      "altura": 1367,
+      "url_imagem": "https://d2m68vyp61dni.cloudfront.net/image/975050198774/image_8uv8vlvvul7ldedmd6rph2nk2f/-FWEBP",
+      "pagina": "https://www.borussia.de/news/kuehn-mit-startelfdebuet",
+      "credito": "Borussia Mönchengladbach",
+      "rotulo": "Gladbach Kühn",
+      "baixa_resolucao": false
+    }
+  ]
+}

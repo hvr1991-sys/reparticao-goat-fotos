@@ -1,0 +1,27 @@
+{
+  "id": "d4012f51-f5ee-488f-920e-ab9492dd6b39-j227",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 1200,
+      "altura": 630,
+      "url_imagem": "https://a.storyblok.com/f/288632720777569/1200x630/d47d213140/ksc.webp/m/1200x630/",
+      "pagina": "https://www.ksc.de/aktuelles/news/spielbericht-ksc-vfl-osnabrueck",
+      "credito": "Karlsruher SC",
+      "rotulo": "KSC x Osnabrück",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 1200,
+      "altura": 630,
+      "url_imagem": "https://a.storyblok.com/f/288632720777569/1200x630/d47d213140/ksc.webp/m/1200x630/",
+      "pagina": "https://www.ksc.de/aktuelles/news/das-ist-osnabrueck",
+      "credito": "Karlsruher SC",
+      "rotulo": "Osnabrück",
+      "baixa_resolucao": false
+    }
+  ]
+}
