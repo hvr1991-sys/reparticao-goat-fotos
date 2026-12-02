@@ -1,0 +1,20 @@
+{
+  "id": "d4012f51-f5ee-488f-920e-ab9492dd6b39-j228",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://www.vfl.de/news/termine-kw-48",
+      "erro": "robô simples: página sem imagem principal (og:image) · navegador: APIRequestContext.get: Protocol \"data:\" not supported. Expected \"http:\""
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.vfl.de/news/faninfos-karlsruhe",
+      "erro": "robô simples: página sem imagem principal (og:image) · navegador: APIRequestContext.get: Protocol \"data:\" not supported. Expected \"http:\""
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.vfl.de/news/zuschauerinfos-h96",
+      "erro": "robô simples: página sem imagem principal (og:image) · navegador: APIRequestContext.get: Protocol \"data:\" not supported. Expected \"http:\""
+    }
+  ]
+}
