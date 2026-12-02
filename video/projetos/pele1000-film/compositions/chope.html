@@ -3,9 +3,9 @@
     #root { position: absolute; inset: 0; overflow: hidden; }
     #ch-ground { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, #1d2a33 0%, #0b0b0b 72%); }
     #ch-glass { position: absolute; left: 340px; top: 560px; width: 400px; height: 560px; }
-    #ch-k { position: absolute; left: 0; top: 310px; width: 1080px; text-align: center; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 130px; line-height: .95; color: #fff; text-transform: uppercase; }
+    #ch-k { position: absolute; left: 0; top: 1150px; width: 1080px; text-align: center; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 130px; line-height: .95; color: #fff; text-transform: uppercase; }
     #ch-k em { font-style: normal; color: #6fc3ff; }
-    #ch-drop { position: absolute; left: 515px; top: 300px; width: 50px; height: 70px; }
+    #ch-drop { position: absolute; left: 515px; top: 380px; width: 50px; height: 70px; }
   </style>
   <div id="root" data-composition-id="chope" data-width="1080" data-height="1920">
     <div id="ch-scene" class="clip" data-start="0" data-duration="2.95" data-track-index="0">
@@ -32,7 +32,7 @@
     tl.fromTo(["#ch-beer", "#ch-water"], { y: 420 }, { y: 0, duration: 0.6, ease: "power2.out" }, 0.25);
     tl.fromTo("#ch-foam", { y: 420 }, { y: 0, duration: 0.6, ease: "power2.out" }, 0.25);
     tl.fromTo("#ch-k", { opacity: 0, scale: 1.3, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 0.1);
-    tl.fromTo("#ch-drop", { y: -40, opacity: 0 }, { y: 300, opacity: 1, duration: 0.45, ease: "power2.in" }, 0.95);
+    tl.fromTo("#ch-drop", { y: -40, opacity: 0 }, { y: 220, opacity: 1, duration: 0.45, ease: "power2.in" }, 0.95);
     tl.set("#ch-drop", { opacity: 0 }, 1.41);
     tl.to("#ch-water", { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 1.4);
     tl.to("#ch-foam", { y: 90, opacity: 0, duration: 0.5, ease: "power2.in" }, 1.4);

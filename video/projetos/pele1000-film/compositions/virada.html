@@ -3,24 +3,26 @@
     #root { position: absolute; inset: 0; overflow: hidden; }
     #vi-ground { position: absolute; inset: 0; background: repeating-linear-gradient(115deg, #0b0b0b 0 90px, #161616 90px 180px); }
     #vi-photo { position: absolute; inset: 0; overflow: hidden; }
-    #vi-img { position: absolute; left: -700px; top: 260px; width: 2400px; height: auto; }
-    #vi-photo-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,11,11,.85) 0%, rgba(11,11,11,.35) 30%, rgba(11,11,11,.35) 55%, rgba(11,11,11,.95) 85%); }
+    #vi-bg { position: absolute; left: -1380px; top: 0; width: 3840px; height: 1920px; image-rendering: pixelated; }
+    #vi-photo-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(11,11,11,.35) 0%, rgba(11,11,11,.8) 80%); }
+    #vi-frame { position: absolute; left: 40px; top: 640px; width: 1000px; height: 497px; overflow: hidden; outline: 10px solid #f4f1ea; box-shadow: 0 40px 90px rgba(0,0,0,.7); }
+    #vi-img { position: absolute; left: 0; top: 0; width: 1000px; height: 497px; }
     #vi-k { position: absolute; left: 0; top: 330px; width: 1080px; text-align: center; font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 52px; letter-spacing: .34em; color: #ffd318; text-transform: uppercase; }
-    #vi-board { position: absolute; left: 90px; top: 440px; width: 900px; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; text-transform: uppercase; }
+    #vi-board { position: absolute; left: 90px; top: 580px; width: 900px; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; text-transform: uppercase; }
     .vi-row { display: flex; align-items: center; height: 200px; margin-bottom: 14px; border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.6); }
     .vi-name { flex: 1; padding-left: 50px; font-size: 96px; letter-spacing: .02em; }
     .vi-digit { width: 220px; height: 200px; overflow: hidden; background: #ffd318; color: #141414; text-align: center; font-size: 170px; line-height: 200px; }
     .vi-reel { display: flex; flex-direction: column; }
     #vi-r1 { background: #141414; color: #fff; border: 4px solid #fff; }
     #vi-r2 { background: #f4f1ea; color: #141414; }
-    #vi-scorers { position: absolute; left: 0; top: 920px; width: 1080px; display: flex; justify-content: center; gap: 24px; }
+    #vi-scorers { position: absolute; left: 0; top: 1060px; width: 1080px; display: flex; justify-content: center; gap: 24px; }
     .vi-chip { display: flex; align-items: center; gap: 14px; padding: 14px 30px 10px; background: #fff; color: #141414; border-radius: 60px; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 58px; text-transform: uppercase; box-shadow: 0 14px 30px rgba(0,0,0,.5); }
     .vi-chip svg { width: 46px; height: 46px; }
   </style>
   <div id="root" data-composition-id="virada" data-width="1080" data-height="1920">
     <div id="vi-scene" class="clip" data-start="0" data-duration="5.1" data-track-index="0">
       <div id="vi-ground"></div>
-      <div id="vi-photo"><img id="vi-img" src="assets/img/gol-dacosta.jpg" alt="Gol de Da Costa" /><div id="vi-photo-shade"></div></div>
+      <div id="vi-photo"><img id="vi-bg" src="assets/img/gol-dacosta-px.png" alt="" /><div id="vi-photo-shade"></div><div id="vi-frame"><img id="vi-img" src="assets/img/gol-dacosta.jpg" alt="Gol de Da Costa" /></div></div>
       <div id="vi-k">A virada</div>
       <div id="vi-board">
         <div class="vi-row" id="vi-r1"><div class="vi-name">Ceará</div><div class="vi-digit" data-layout-ignore><div class="vi-reel" id="vi-c"><span>0</span><span>1</span><span>2</span></div></div></div>
@@ -47,9 +49,13 @@
     // Autores dos gols: Samuel (36,65) · Da Costa (37,47) — a foto do gol de cabeça aparece no "Da Costa"
     tl.fromTo("#vi-s1", { opacity: 0, y: 40, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, 3.55);
     tl.fromTo("#vi-s2", { opacity: 0, y: 40, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, 4.37);
-    tl.fromTo("#vi-photo", { clipPath: "inset(0% 0% 100% 0%)", opacity: 1 }, { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 0.35, ease: "power3.inOut", immediateRender: false }, 4.3);
-    tl.fromTo("#vi-img", { scale: 1.15 }, { scale: 1.0, duration: 0.8, ease: "power2.out" }, 4.3);
-    tl.to(["#vi-board", "#vi-scorers", "#vi-k"], { opacity: 0, filter: "blur(10px)", duration: 0.16, ease: "power2.in" }, 4.92);
+    // "Da Costa": o placar sobe e sai, a ficha dele vai para o topo e a foto do gol de cabeça pousa inteira na moldura
+    tl.to(["#vi-board", "#vi-k", "#vi-s1"], { y: -260, opacity: 0, duration: 0.25, ease: "power3.in" }, 4.3);
+    tl.fromTo("#vi-photo", { clipPath: "inset(0% 0% 100% 0%)", opacity: 1 }, { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 0.3, ease: "power3.inOut", immediateRender: false }, 4.3);
+    tl.fromTo("#vi-scorers", { y: 0 }, { y: -560, duration: 0.45, ease: "expo.out" }, 4.4);
+    tl.fromTo("#vi-frame", { y: 140, rotation: 4, scale: 0.9 }, { y: 0, rotation: -1.5, scale: 1, duration: 0.5, ease: "expo.out" }, 4.38);
+    tl.fromTo("#vi-img", { scale: 1.0 }, { scale: 1.06, duration: 0.7, ease: "none" }, 4.4);
+    tl.fromTo("#vi-bg", { x: 0 }, { x: -80, duration: 0.8, ease: "none" }, 4.3);
     window.__timelines["virada"] = tl;
   </script>
 </template>
