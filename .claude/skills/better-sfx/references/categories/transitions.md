@@ -1,0 +1,22 @@
+# Transitions
+
+- `swoosh-fast` (0.16s). A quick rush of air.
+- `swoosh-slow` (0.49s). A slow, soft sweep of air.
+- `swipe` (0.115s). A downward swipe for dismissing a card.
+- `whoosh-deep` (0.46s). A big, low pass-by.
+- `modal-open` (0.135s). A soft rising tone for something appearing.
+- `modal-close` (0.135s). A soft falling tone for something leaving.
+- `drawer-slide` (0.225s). A short slide that clicks into place.
+- `zoom-in` (0.285s). A rising sweep for zooming in.
+- `riser` (0.615s). A half-second build that opens up.
+- `tab-switch` (0.085s). A quick sideways step between tabs.
+- `glass-open` (0.575s). An airy upward sweep and two rising notes with bright, airy glass.
+- `glass-close` (0.605s). An airy downward sweep and two falling notes with bright, airy glass.
+- `wood-open` (0.365s). An airy upward sweep and two rising notes with warm, dry wood.
+- `wood-close` (0.36s). An airy downward sweep and two falling notes with warm, dry wood.
+- `soft-open` (0.495s). An airy upward sweep and two rising notes with soft, rounded tones.
+- `soft-close` (0.54s). An airy downward sweep and two falling notes with soft, rounded tones.
+- `retro-open` (0.31s). An airy upward sweep and two rising notes with a buzzy 8-bit tone.
+- `retro-close` (0.31s). An airy downward sweep and two falling notes with a buzzy 8-bit tone.
+- `mechanical-open` (0.295s). An airy upward sweep and two rising notes with a sharp metallic edge.
+- `mechanical-close` (0.29s). An airy downward sweep and two falling notes with a sharp metallic edge.
