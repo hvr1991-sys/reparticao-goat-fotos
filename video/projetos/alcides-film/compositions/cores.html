@@ -1,11 +1,13 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; }
-    .co-top { position: absolute; left: 0; top: 0; width: 1080px; height: 640px; }
+    .co-top { position: absolute; left: 0; top: 0; width: 1080px; height: 820px; }
     .co-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.7) 0%, rgba(0,0,0,.35) 55%, rgba(0,0,0,0) 100%); }
-    .co-line { position: absolute; left: 0; top: 310px; width: 1080px; text-align: center; font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; color: #fff; }
+    .co-line { position: absolute; left: 0; top: 292px; width: 1080px; text-align: center; font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; color: #fff; }
     .co-k { font-weight: 500; font-size: 42px; letter-spacing: .32em; opacity: .85; }
-    .co-b { font-weight: 700; font-size: 104px; line-height: .95; margin-top: 8px; }
+    .co-b { font-weight: 700; font-size: 72px; line-height: .95; margin-top: 6px; }
+    #co-giant { position: absolute; left: 0; top: 450px; width: 1080px; text-align: center; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 290px; line-height: .9; text-transform: uppercase; }
+    #co-giant span { background: linear-gradient(90deg, #2f7bdc 0 33.3%, #ffffff 33.3% 66.6%, #ef4135 66.6% 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .co-b em { font-style: normal; color: #ffd318; }
     #co-flag-rule { display: flex; width: 240px; height: 10px; margin: 18px auto 0; }
     #co-flag-rule i { flex: 1; }
@@ -28,7 +30,8 @@
   <div id="root" data-composition-id="cores" data-width="1080" data-height="1920">
     <div id="co-a" class="co-top clip" data-start="1.5" data-duration="3.35" data-track-index="0">
       <div class="co-scrim"></div>
-      <div class="co-line"><div class="co-k">Uma homenagem</div><div class="co-b" id="co-a-b">à terra onde <em>amou o futebol</em></div><div id="co-flag-rule"><i style="background:#0055a4"></i><i style="background:#fff"></i><i style="background:#ef4135"></i></div></div>
+      <div class="co-line"><div class="co-k">Uma homenagem</div><div class="co-b" id="co-a-b">ao país do futebol</div></div>
+      <div id="co-giant" data-layout-allow-overlap><span>França</span></div>
     </div>
     <div id="co-world" class="clip" data-start="5.65" data-duration="4.55" data-track-index="1" style="position:absolute;inset:0">
       <div id="co-flag">
@@ -48,8 +51,9 @@
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#co-a .co-k", { opacity: 0 }, { opacity: 0.85, duration: 0.5, ease: "expo.out" }, 1.5);
-    tl.fromTo("#co-a-b", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 2.75);
-    tl.fromTo("#co-flag-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 2.95);
+    tl.fromTo("#co-a-b", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 1.6);
+    // "o país" (40,14): FRANÇA cresce atrás dele
+    tl.fromTo("#co-giant", { opacity: 0, scale: 1.12, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 2.39);
     tl.to("#co-a", { opacity: 0, duration: 0.14, ease: "power2.in" }, 4.7);
     // Faixas caem uma a uma no instante de cada cor: azul (43,46) · branco (43,92) · vermelho (44,32)
     tl.fromTo("#co-b1", { yPercent: -100 }, { yPercent: 0, duration: 0.42, ease: "expo.out" }, 5.7);

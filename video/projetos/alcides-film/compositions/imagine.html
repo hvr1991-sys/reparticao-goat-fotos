@@ -3,7 +3,7 @@
     #root { position: absolute; inset: 0; overflow: hidden; }
     #im-a { position: absolute; left: 0; top: 0; width: 1080px; height: 640px; }
     #im-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.7) 0%, rgba(0,0,0,.3) 60%, rgba(0,0,0,0) 100%); }
-    #im-ese { position: absolute; left: 0; top: 290px; width: 1080px; text-align: center; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 200px; line-height: 1; color: #ffd318; text-transform: uppercase; }
+    #im-ese { position: absolute; left: 0; top: 300px; width: 1080px; text-align: center; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 330px; line-height: 1; color: #ffd318; text-transform: uppercase; }
     #im-world { position: absolute; inset: 0; overflow: hidden; background: #000; }
     #im-img { position: absolute; left: -1100px; top: 200px; width: 3400px; height: auto; }
     #im-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,.15) 20%, rgba(0,0,0,.85) 100%), linear-gradient(180deg, #000 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,0) 70%, #000 100%); }
@@ -17,7 +17,7 @@
   <div id="root" data-composition-id="imagine" data-width="1080" data-height="1920">
     <div id="im-a" class="clip" data-start="0.35" data-duration="0.9" data-track-index="0">
       <div id="im-scrim"></div>
-      <div id="im-ese">E se...?</div>
+      <div id="im-ese" data-layout-allow-overlap>E se...?</div>
     </div>
     <div id="im-scene" class="clip" data-start="1.25" data-duration="5.85" data-track-index="1" style="position:absolute;inset:0">
       <div id="im-world">

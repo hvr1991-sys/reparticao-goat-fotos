@@ -21,7 +21,9 @@
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--night); }
       #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Barlow Condensed", sans-serif; }
-      #cam { position: absolute; inset: 0; transform-origin: 50% 0%; }
+      #cam, #cam-cut { position: absolute; inset: 0; transform-origin: 50% 0%; }
+      #cam-cut { z-index: 20; }
+      #presenter-cut { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
       #presenter { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
       #logo-wrap { position: absolute; top: 150px; right: 56px; width: 150px; z-index: 40; }
       #logo { width: 150px; opacity: 0.92; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35)); }
@@ -47,6 +49,22 @@
           data-duration="61.2"
           data-track-index="0"
           data-has-audio="true"
+          playsinline
+        ></video>
+      </div>
+
+      <!-- Recorte do apresentador (sem fundo): fica na frente dos letterings gigantes, só nas janelas em que eles aparecem -->
+      <div id="cam-cut">
+        <video
+          id="presenter-cut"
+          class="clip"
+          src="assets/presenter-cutout.webm"
+          data-start="0"
+          data-media-start="0"
+          data-duration="61.2"
+          data-track-index="6"
+          data-layout-allow-occlusion
+          muted
           playsinline
         ></video>
       </div>
@@ -93,8 +111,8 @@
       const tl = gsap.timeline({ paused: true });
       // Enquadramento ancorado no topo: o rosto sobe e libera a faixa da legenda; y mantém a base do quadro coberta
       const f = (s) => ({ scale: s, y: -(s - 1) * 1920 });
-      const cut = (t, s) => tl.set("#cam", f(s), t);
-      const punch = (t, a, b) => tl.fromTo("#cam", f(a), { ...f(b), duration: 0.5, ease: "expo.out" }, t);
+      const cut = (t, s) => tl.set(["#cam", "#cam-cut"], f(s), t);
+      const punch = (t, a, b) => tl.fromTo(["#cam", "#cam-cut"], f(a), { ...f(b), duration: 0.5, ease: "expo.out" }, t);
       cut(0, 1.28);
       cut(3.75, 1.42);      // "Olha só que figura"
       cut(12.88, 1.28);     // "Mas calma"
@@ -107,6 +125,12 @@
       cut(55.05, 1.28);     // alívio
       punch(55.45, 1.28, 1.4);
       cut(57.2, 1.28);
+      // Janelas do recorte: texto atrás da pessoa (fora delas o recorte some e as cenas de tela cheia ficam por cima)
+      tl.set("#cam-cut", { autoAlpha: 0 }, 0);
+      [[0, 2.15], [20.0, 24.62], [40.1, 42.62], [48.25, 49.2], [57.25, 61.0]].forEach(([a, b]) => {
+        tl.set("#cam-cut", { autoAlpha: 1 }, a);
+        tl.set("#cam-cut", { autoAlpha: 0 }, b);
+      });
       window.__timelines["main"] = tl;
     </script>
   </body>

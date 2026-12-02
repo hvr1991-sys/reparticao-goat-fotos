@@ -1,13 +1,13 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; }
-    #ct-a { position: absolute; left: 0; top: 0; width: 1080px; height: 700px; }
+    #ct-a { position: absolute; left: 0; top: 0; width: 1080px; height: 820px; }
     #ct-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.6) 60%, rgba(0,0,0,0) 100%); }
-    #ct-text { position: absolute; left: 0; top: 300px; width: 1080px; text-align: center; text-transform: uppercase; color: #fff; }
+    #ct-text { position: absolute; left: 0; top: 288px; width: 1080px; text-align: center; text-transform: uppercase; color: #fff; }
     #ct-k { font-family: "Barlow Condensed", sans-serif; font-weight: 500; font-size: 32px; letter-spacing: .2em; opacity: .85; }
-    #ct-l1 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 100px; line-height: .95; margin-top: 8px; }
-    #ct-l2 { display: inline-flex; align-items: center; gap: 22px; margin-top: 6px; }
-    #ct-word { font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 150px; line-height: .9; color: #ffd318; }
+    #ct-l1 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 78px; line-height: .95; margin-top: 6px; }
+    #ct-l2 { position: absolute; left: 0; top: 460px; width: 1080px; display: flex; justify-content: center; align-items: center; gap: 18px; }
+    #ct-word { font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 230px; line-height: .9; color: #ffd318; }
     #ct-icon { width: 104px; height: 104px; }
     #ct-end { position: absolute; inset: 0; background: #0b0b0b; }
     #ct-logo { position: absolute; left: 290px; top: 700px; width: 500px; }
@@ -19,11 +19,11 @@
       <div id="ct-text">
         <div id="ct-k">Conhece alguém que não sabia?</div>
         <div id="ct-l1">Manda pra um</div>
-        <div id="ct-l2">
+      </div>
+        <div id="ct-l2" data-layout-allow-overlap>
           <span id="ct-word">tricolor</span>
           <svg id="ct-icon" viewBox="0 0 24 24" fill="none" stroke="#ffd318" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13" /><path d="M22 2 15 22l-4-9-9-4 20-7z" /></svg>
         </div>
-      </div>
     </div>
     <div id="ct-b" class="clip" data-start="3.8" data-duration="2.3" data-track-index="1" style="position:absolute;inset:0">
       <div id="ct-end"></div>

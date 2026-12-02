@@ -13,3 +13,4 @@ video/projetos/*/node_modules/
 video/projetos/*/work-*/
 video/projetos/*/.*-hf-transaction-*/
 video/projetos/*/.*.hf-transaction-*/
+video/projetos/**/*.webm
