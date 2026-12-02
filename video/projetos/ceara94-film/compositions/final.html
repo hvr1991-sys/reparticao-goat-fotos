@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; perspective: 1600px; }
+    .kam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    #fi-l { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: repeating-linear-gradient(90deg, #0b0b0b 0 70px, #f4f1ea 70px 140px); clip-path: polygon(0 0, 62% 0, 38% 100%, 0 100%); }
+    #fi-r { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: repeating-linear-gradient(90deg, #0d3b8c 0 70px, #0b0b0b 70px 140px); clip-path: polygon(62% 0, 100% 0, 100% 100%, 38% 100%); }
+    #fi-dim { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,.35) 0%, rgba(0,0,0,.82) 80%); }
+    #fi-k { position: absolute; left: 0; top: 400px; width: 1080px; text-align: center; font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 52px; letter-spacing: .4em; text-indent: .4em; color: #ffd318; text-transform: uppercase; }
+    #fi-vs { position: absolute; left: 0; top: 500px; width: 1080px; text-align: center; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; text-transform: uppercase; color: #fff; }
+    #fi-a { font-size: 190px; line-height: .9; }
+    #fi-x { font-family: "EB Garamond", serif; font-style: italic; font-weight: 400; font-size: 90px; color: #ffd318; line-height: 1.1; }
+    #fi-b { font-size: 190px; line-height: .9; }
+    #fi-sub { position: absolute; left: 0; top: 1090px; width: 1080px; text-align: center; font-family: "EB Garamond", serif; font-style: italic; font-size: 64px; color: #fff; }
+  </style>
+  <div id="root" data-composition-id="final" data-width="1080" data-height="1920">
+    <div id="fi-scene" class="clip" data-start="0" data-duration="2.85" data-track-index="0">
+      <div class="kam" id="fi-kam">
+        <div id="fi-l"></div><div id="fi-r"></div><div id="fi-dim"></div>
+        <div id="fi-k">A grande final</div>
+        <div id="fi-vs"><div id="fi-a">Ceará</div><div id="fi-x">contra o</div><div id="fi-b">Grêmio</div></div>
+        <div id="fi-sub">uma façanha impressionante</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Os dois lados (alvinegro × tricolor gaúcho) fecham a tela vindo de lados opostos
+    tl.fromTo("#fi-l", { xPercent: -100 }, { xPercent: 0, duration: 0.32, ease: "power3.out" }, 0);
+    tl.fromTo("#fi-r", { xPercent: 100 }, { xPercent: 0, duration: 0.32, ease: "power3.out" }, 0);
+    tl.fromTo("#fi-k", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.15);
+    tl.fromTo("#fi-a", { x: -500, opacity: 0, filter: "blur(12px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0.1);
+    tl.fromTo("#fi-b", { x: 500, opacity: 0, filter: "blur(12px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0.2);
+    tl.fromTo("#fi-x", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 0.45);
+    // "façanha" (43,29)
+    tl.fromTo("#fi-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 0.84);
+    tl.fromTo("#fi-kam", { scale: 1.12 }, { scale: 1.02, duration: 2.6, ease: "power2.out" }, 0);
+    tl.to("#fi-kam", { scale: "+=0.3", filter: "blur(12px)", duration: 0.22, ease: "power3.in" }, 2.63);
+    window.__timelines["final"] = tl;
+  </script>
+</template>

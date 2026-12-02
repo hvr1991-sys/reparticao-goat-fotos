@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; perspective: 1600px; }
+    .kam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    #cp-ground { position: absolute; inset: 0; background: repeating-linear-gradient(115deg, #0b0b0b 0 90px, #141414 90px 180px); }
+    #cp-glow { position: absolute; left: 140px; top: 260px; width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, rgba(255,211,24,.32) 0%, rgba(255,211,24,0) 65%); }
+    #cp-rays { position: absolute; left: -460px; top: -340px; width: 2000px; height: 2000px; background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,211,24,.08) 0deg 5deg, rgba(255,211,24,0) 5deg 15deg); }
+    #cp-cup { position: absolute; left: 390px; top: 330px; width: 300px; height: 380px; }
+    #cp-year { position: absolute; left: 0; top: 720px; width: 1080px; text-align: center; font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 46px; letter-spacing: .5em; text-indent: .5em; color: rgba(255,255,255,.75); }
+    #cp-a { position: absolute; left: 0; top: 800px; width: 1080px; text-align: center; text-transform: uppercase; }
+    #cp-a1 { font-family: "Barlow Condensed", sans-serif; font-weight: 500; font-size: 54px; letter-spacing: .3em; color: #fff; }
+    #cp-a2 { font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 190px; line-height: .95; }
+    #cp-a2 span { background: linear-gradient(180deg, #fff3b0 0%, #ffd318 50%, #b8860b 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    #cp-b { position: absolute; left: 0; top: 1060px; width: 1080px; text-align: center; text-transform: uppercase; color: #fff; }
+    #cp-b1 { font-family: "Barlow Condensed", sans-serif; font-weight: 500; font-size: 44px; letter-spacing: .3em; opacity: .8; }
+    #cp-b2 { font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 100px; line-height: 1; }
+  </style>
+  <div id="root" data-composition-id="campanha" data-width="1080" data-height="1920">
+    <div id="cp-scene" class="clip" data-start="0" data-duration="6.4" data-track-index="0">
+      <div class="kam" id="cp-kam">
+        <div id="cp-ground"></div>
+        <div id="cp-rays"></div>
+        <div id="cp-glow"></div>
+        <svg id="cp-cup" viewBox="0 0 300 380">
+          <defs><linearGradient id="cp-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0" /><stop offset=".45" stop-color="#ffd318" /><stop offset="1" stop-color="#9c7207" /></linearGradient></defs>
+          <path d="M70 20 H230 V110 Q230 200 150 225 Q70 200 70 110 Z" fill="url(#cp-gold)" />
+          <path d="M70 45 Q20 45 20 95 Q20 150 82 160" fill="none" stroke="url(#cp-gold)" stroke-width="16" />
+          <path d="M230 45 Q280 45 280 95 Q280 150 218 160" fill="none" stroke="url(#cp-gold)" stroke-width="16" />
+          <rect x="132" y="222" width="36" height="70" fill="url(#cp-gold)" />
+          <path d="M85 292 H215 L230 350 H70 Z" fill="url(#cp-gold)" />
+          <rect x="60" y="348" width="180" height="24" rx="4" fill="#9c7207" />
+        </svg>
+        <div id="cp-year">1994</div>
+        <div id="cp-a"><div id="cp-a1">Uma campanha</div><div id="cp-a2"><span>Histórica</span></div></div>
+        <div id="cp-b"><div id="cp-b1">Até a decisão da</div><div id="cp-b2">Copa do Brasil</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Cortina diagonal limpa; a taça sobe girando no eixo Y e assenta; raios giram devagar
+    tl.fromTo("#cp-ground", { clipPath: "polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)" }, { clipPath: "polygon(0% 0%, 130% 0%, 100% 100%, 0% 100%)", duration: 0.32, ease: "power3.out" }, 0);
+    tl.fromTo("#cp-rays", { rotation: 0 }, { rotation: 30, duration: 6.4, ease: "none" }, 0);
+    tl.fromTo("#cp-cup", { y: 220, rotationY: -90, opacity: 0 }, { y: 0, rotationY: 0, opacity: 1, duration: 0.9, ease: "expo.out" }, 0.15);
+    tl.fromTo("#cp-glow", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.0, ease: "power2.out" }, 0.3);
+    tl.fromTo("#cp-year", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.6);
+    // "campanha" (4,43) · "histórica" (4,85)
+    tl.fromTo("#cp-a1", { opacity: 0, y: 20, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out" }, 2.15);
+    tl.fromTo("#cp-a2", { opacity: 0, scale: 1.6, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, 2.6);
+    // "decisão" (6,21) · "Copa do Brasil" (6,87)
+    tl.fromTo("#cp-b1", { opacity: 0, y: 16 }, { opacity: 0.8, y: 0, duration: 0.4, ease: "power3.out" }, 3.95);
+    tl.fromTo("#cp-b2", { opacity: 0, y: 40, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 4.6);
+    // Câmera: pull-back suave e saída atravessando a cena
+    tl.fromTo("#cp-kam", { scale: 1.16, rotation: -1 }, { scale: 1.02, rotation: 0, duration: 6.1, ease: "power2.out" }, 0);
+    tl.to("#cp-kam", { scale: "+=0.32", filter: "blur(12px)", duration: 0.24, ease: "power3.in" }, 6.16);
+    window.__timelines["campanha"] = tl;
+  </script>
+</template>

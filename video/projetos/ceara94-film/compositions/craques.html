@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; perspective: 1600px; }
+    .kam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    #cq-ground { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, #12382a 0%, #071a12 60%, #040c08 100%); }
+    #cq-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px); background-size: 100% 90px; }
+    #cq-k { position: absolute; left: 0; top: 320px; width: 1080px; text-align: center; font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 46px; letter-spacing: .32em; color: #8fd19e; text-transform: uppercase; }
+    #cq-list { position: absolute; left: 0; top: 420px; width: 1080px; text-align: center; }
+    .cq-n { font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 104px; line-height: 1.02; color: #fff; text-transform: uppercase; }
+    #cq-end { position: absolute; left: 0; top: 760px; width: 1080px; text-align: center; text-transform: uppercase; }
+    #cq-e1 { font-family: "Barlow Condensed", sans-serif; font-weight: 500; font-size: 56px; letter-spacing: .3em; color: #fff; }
+    #cq-e2 { font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 170px; line-height: .95; color: #ffd318; }
+  </style>
+  <div id="root" data-composition-id="craques" data-width="1080" data-height="1920">
+    <div id="cq-scene" class="clip" data-start="0" data-duration="9.0" data-track-index="0">
+      <div class="kam" id="cq-kam">
+        <div id="cq-ground"></div><div id="cq-grid"></div>
+        <div id="cq-k">Um Palmeiras de estrelas</div>
+        <div id="cq-list">
+          <div class="cq-n" id="cq-1">Velloso</div>
+          <div class="cq-n" id="cq-2">Roberto Carlos</div>
+          <div class="cq-n" id="cq-3">César Sampaio</div>
+          <div class="cq-n" id="cq-4">Zinho</div>
+          <div class="cq-n" id="cq-5">Rivaldo</div>
+          <div class="cq-n" id="cq-6">Edmundo</div>
+          <div class="cq-n" id="cq-7">Evair</div>
+        </div>
+        <div id="cq-end"><div id="cq-e1">E muitos outros</div><div id="cq-e2">Craques</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cq-ground", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.28, ease: "power3.out" }, 0);
+    tl.fromTo("#cq-k", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.3);
+    // Cada nome bate no instante em que é dito; o anterior apaga para cinza e a lista sobe como um placar
+    const T = [1.75, 2.33, 3.31, 4.73, 5.07, 5.65, 6.21];
+    T.forEach((t, i) => {
+      tl.fromTo(`#cq-${i + 1}`, { opacity: 0, scale: 1.5, filter: "blur(14px)", color: "#ffd318" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.26, ease: "expo.out" }, t);
+      if (i > 0) tl.to(`#cq-${i}`, { color: "rgba(255,255,255,.45)", duration: 0.2 }, t);
+    });
+    tl.set(".cq-n", { opacity: 0 }, 0);
+    tl.to("#cq-k", { opacity: 0, y: -20, duration: 0.3, ease: "power2.in" }, 3.0);
+    tl.fromTo("#cq-list", { y: 0 }, { y: -170, duration: 3.6, ease: "power1.inOut" }, 3.1);
+    // "muitos outros craques" (38,61): a lista recua e o fecho entra
+    tl.to("#cq-list", { opacity: 0, scale: 0.85, filter: "blur(10px)", duration: 0.3, ease: "power2.in" }, 6.95);
+    tl.fromTo("#cq-e1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 7.1);
+    tl.fromTo("#cq-e2", { opacity: 0, scale: 1.6, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 7.9);
+    // Câmera: dolly lateral com leve giro
+    tl.fromTo("#cq-kam", { scale: 1.05, x: 30, rotation: 0.6 }, { scale: 1.02, x: -30, rotation: -0.6, duration: 8.76, ease: "sine.inOut" }, 0);
+    tl.to("#cq-kam", { scale: "+=0.3", filter: "blur(12px)", duration: 0.24, ease: "power3.in" }, 8.76);
+    window.__timelines["craques"] = tl;
+  </script>
+</template>

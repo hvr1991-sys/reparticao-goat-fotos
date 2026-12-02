@@ -16,3 +16,6 @@ video/projetos/*/.*.hf-transaction-*/
 video/projetos/**/*.webm
 video/projetos/*/musica/
 video/projetos/*/*.log
+video/projetos/*/assets/sfx-mixkit/*.wav
+video/projetos/*/assets/sfx-limpo/cinematic-*.wav
+video/projetos/*/assets/sfx-limpo/paper-slide.wav

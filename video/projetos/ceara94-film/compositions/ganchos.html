@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .gw { position: absolute; left: 0; top: 300px; width: 1080px; text-align: center; white-space: nowrap; }
+    .gw span { display: inline-block; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 240px; line-height: 1; letter-spacing: -.01em; text-transform: uppercase; color: #ffd318; text-shadow: 0 10px 40px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.4); }
+    .gw .tri { background: linear-gradient(90deg, #2f7bdc 0 33.3%, #ffffff 33.3% 66.6%, #ef4135 66.6% 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 8px 26px rgba(0,0,0,.45)); }
+    #g-flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    .gw-scrim { position: absolute; left: 0; top: -300px; width: 1080px; height: 820px; background: linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.45) 50%, rgba(0,0,0,0) 100%); }
+    .gw span { position: relative; }
+  </style>
+  <div id="root" data-composition-id="ganchos" data-width="1080" data-height="1920">
+    <div id="g-g94" class="gw clip" data-start="0" data-duration="2.2" data-track-index="0" data-layout-allow-overlap><div class="gw-scrim"></div><span>1994</span></div>
+    <div id="g-conhece" class="gw clip" data-start="8.6" data-duration="1.45" data-track-index="0" data-layout-allow-overlap><div class="gw-scrim"></div><span>Conhece?</span></div>
+    <div id="g-vozao" class="gw clip" data-start="17.7" data-duration="1.9" data-track-index="0" data-layout-allow-overlap><div class="gw-scrim"></div><span>Vozão</span></div>
+    <div id="g-final" class="gw clip" data-start="40.5" data-duration="1.95" data-track-index="0" data-layout-allow-overlap><div class="gw-scrim"></div><span>Final</span></div>
+    <div id="g-historia" class="gw clip" data-start="48.7" data-duration="1.05" data-track-index="0" data-layout-allow-overlap><div class="gw-scrim"></div><span>História</span></div>
+    <div id="g-taca" class="gw clip" data-start="53.0" data-duration="2.0" data-track-index="0" data-layout-allow-overlap><div class="gw-scrim"></div><span>Taça</span></div>
+    <div id="g-doloroso" class="gw clip" data-start="70.2" data-duration="1.2" data-track-index="0" data-layout-allow-overlap><div class="gw-scrim"></div><span>Doloroso</span></div>
+    <div id="g-comenta" class="gw clip" data-start="76.8" data-duration="2.4" data-track-index="0" data-layout-allow-overlap><div class="gw-scrim"></div><span>Comenta!</span></div>
+    <div id="g-segue" class="gw clip" data-start="82.6" data-duration="2.0" data-track-index="0" data-layout-allow-overlap><div class="gw-scrim"></div><span>Segue!</span></div>
+    <div id="g-flash-host" class="clip" data-start="0" data-duration="85.7" data-track-index="1" style="position:absolute;inset:0"><div id="g-flash"></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Cada gancho: bate grande e desfocado, assenta parado; um clarão curto marca o impacto; sai borrando
+    // Cada palavra cabe na largura útil (medido uma vez, antes de montar a timeline)
+    document.querySelectorAll(".gw span").forEach((el) => { let fs = 240; el.style.fontSize = `${fs}px`; while (el.offsetWidth > 980 && fs > 120) { fs -= 4; el.style.fontSize = `${fs}px`; } });
+    tl.set("#g-flash", { opacity: 0 }, 0);
+    const hook = (id, t, end, flash = true) => {
+      tl.fromTo(`${id} span`, { opacity: 0, scale: 2.3, filter: "blur(20px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.26, ease: "expo.out" }, t);
+      if (flash) tl.fromTo("#g-flash", { opacity: 0.42 }, { opacity: 0, duration: 0.2, ease: "power2.out", immediateRender: false }, t + 0.02);
+      tl.to(`${id} span`, { opacity: 0, filter: "blur(12px)", scale: 0.96, duration: 0.14, ease: "power2.in" }, end - 0.15);
+    };
+    // Frame 0 é a capa: 1994 já legível, só assenta (sem clarão no primeiro quadro)
+    tl.fromTo("#g-g94 span", { scale: 1.18 }, { scale: 1, duration: 0.3, ease: "expo.out" }, 0);
+    tl.to("#g-g94 span", { opacity: 0, filter: "blur(12px)", duration: 0.12, ease: "power2.in" }, 2.07);
+    hook("#g-conhece", 8.87, 10.05);
+    hook("#g-vozao", 17.97, 19.6);
+    hook("#g-final", 41.61, 42.45);
+    hook("#g-historia", 48.98, 49.75);
+    hook("#g-taca", 53.11, 55.0);
+    hook("#g-doloroso", 70.55, 71.4);
+    hook("#g-comenta", 77.05, 79.2);
+    hook("#g-segue", 82.77, 84.6);
+    window.__timelines["ganchos"] = tl;
+  </script>
+</template>

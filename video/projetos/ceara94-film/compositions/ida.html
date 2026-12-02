@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; perspective: 1600px; }
+    .kam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    #id-ground { position: absolute; inset: 0; overflow: hidden; background: #0b0b0b; }
+    #id-bg { position: absolute; left: -900px; top: 0; width: 2880px; height: 1920px; image-rendering: pixelated; }
+    #id-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(11,11,11,.35) 0%, rgba(11,11,11,.82) 80%); }
+    #id-k { position: absolute; left: 0; top: 390px; width: 1080px; text-align: center; text-transform: uppercase; }
+    #id-k1 { font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 50px; letter-spacing: .34em; color: #ffd318; }
+    #id-k2 { font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 100px; line-height: 1; color: #fff; }
+    #id-frame { position: absolute; left: 80px; top: 580px; width: 920px; height: 690px; overflow: hidden; outline: 10px solid #f4f1ea; box-shadow: 0 40px 90px rgba(0,0,0,.7); }
+    #id-img { position: absolute; left: 0; top: 0; width: 920px; height: 690px; }
+    #id-board { position: absolute; left: 140px; top: 1150px; width: 800px; height: 120px; display: flex; border-radius: 14px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.6); font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; text-transform: uppercase; }
+    .id-t { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 58px; }
+    #id-c { background: #141414; color: #fff; } #id-g { background: #0d3b8c; color: #fff; }
+    #id-s { width: 230px; display: flex; align-items: center; justify-content: center; background: #ffd318; color: #141414; font-size: 80px; }
+  </style>
+  <div id="root" data-composition-id="ida" data-width="1080" data-height="1920">
+    <div id="id-scene" class="clip" data-start="0" data-duration="3.25" data-track-index="0">
+      <div class="kam" id="id-kam">
+        <div id="id-ground"><img id="id-bg" src="assets/img/castelao-px.png" alt="" /><div id="id-shade"></div></div>
+        <div id="id-k"><div id="id-k1">Jogo de ida</div><div id="id-k2">Castelão</div></div>
+        <div id="id-frame"><img id="id-img" src="assets/img/castelao.jpg" alt="Castelão, Fortaleza" /></div>
+        <div id="id-board"><div class="id-t" id="id-c">Ceará</div><div id="id-s">0 × 0</div><div class="id-t" id="id-g">Grêmio</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#id-ground", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.28, ease: "power3.out" }, 0);
+    tl.fromTo("#id-bg", { x: 0 }, { x: -110, duration: 3.25, ease: "none" }, 0);
+    tl.fromTo("#id-frame", { y: 140, rotation: 4, scale: 0.9, opacity: 0 }, { y: 0, rotation: -1.5, scale: 1, opacity: 1, duration: 0.6, ease: "expo.out" }, 0.08);
+    tl.fromTo("#id-img", { scale: 1.0 }, { scale: 1.08, duration: 3.1, ease: "none" }, 0.1);
+    tl.fromTo("#id-k1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.2);
+    tl.fromTo("#id-k2", { opacity: 0, y: 30, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 0.4);
+    // "0 a 0" (51,53): placar sobe sobre a foto
+    tl.fromTo("#id-board", { y: 200, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.4)" }, 1.7);
+    tl.fromTo("#id-kam", { scale: 1.06, x: 20 }, { scale: 1.0, x: -20, duration: 3.25, ease: "sine.inOut" }, 0);
+    window.__timelines["ida"] = tl;
+  </script>
+</template>

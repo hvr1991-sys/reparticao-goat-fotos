@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "sounds": {
+    "cinematic-whoosh-fast-transition.wav": {
+      "file": "cinematic-whoosh-fast-transition.wav",
+      "title": "Cinematic whoosh fast transition",
+      "source": "mixkit",
+      "ref": "mixkit:1492",
+      "creator": "Mixkit",
+      "license": "mixkit",
+      "licenseName": "Mixkit Sound Effects Free License",
+      "licenseUrl": "https://mixkit.co/license/#sfxFree",
+      "landingUrl": "https://mixkit.co/free-sound-effects/cinematic",
+      "attribution": "\"Cinematic whoosh fast transition\" from Mixkit (Sound Effects Free License)",
+      "needsCredit": false,
+      "redistributable": false,
+      "query": null,
+      "prompt": null,
+      "synth": null,
+      "trim": {
+        "start": null,
+        "end": null
+      },
+      "durationSec": 1.315,
+      "hitSec": 1.043,
+      "activeDb": -20,
+      "peakDb": -4.9,
+      "addedAt": "2026-12-02"
+    },
+    "cinematic-whoosh-deep-impact.wav": {
+      "file": "cinematic-whoosh-deep-impact.wav",
+      "title": "Cinematic whoosh deep impact",
+      "source": "mixkit",
+      "ref": "mixkit:1143",
+      "creator": "Mixkit",
+      "license": "mixkit",
+      "licenseName": "Mixkit Sound Effects Free License",
+      "licenseUrl": "https://mixkit.co/license/#sfxFree",
+      "landingUrl": "https://mixkit.co/free-sound-effects/impact",
+      "attribution": "\"Cinematic whoosh deep impact\" from Mixkit (Sound Effects Free License)",
+      "needsCredit": false,
+      "redistributable": false,
+      "query": null,
+      "prompt": null,
+      "synth": null,
+      "trim": {
+        "start": null,
+        "end": null
+      },
+      "durationSec": 2.572,
+      "hitSec": 0.402,
+      "activeDb": -20,
+      "peakDb": -13.3,
+      "addedAt": "2026-12-02"
+    },
+    "paper-slide.wav": {
+      "file": "paper-slide.wav",
+      "title": "Paper slide",
+      "source": "mixkit",
+      "ref": "mixkit:1530",
+      "creator": "Mixkit",
+      "license": "mixkit",
+      "licenseName": "Mixkit Sound Effects Free License",
+      "licenseUrl": "https://mixkit.co/license/#sfxFree",
+      "landingUrl": "https://mixkit.co/free-sound-effects/slide",
+      "attribution": "\"Paper slide\" from Mixkit (Sound Effects Free License)",
+      "needsCredit": false,
+      "redistributable": false,
+      "query": null,
+      "prompt": null,
+      "synth": null,
+      "trim": {
+        "start": null,
+        "end": null
+      },
+      "durationSec": 0.476,
+      "hitSec": 0.354,
+      "activeDb": -23.7,
+      "peakDb": -1,
+      "addedAt": "2026-12-02"
+    }
+  }
+}

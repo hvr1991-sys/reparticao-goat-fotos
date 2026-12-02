@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; perspective: 1600px; }
+    .kam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    #ch-ground { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, #1c1c1c 0%, #0b0b0b 72%); }
+    #ch-title { position: absolute; left: 0; top: 330px; width: 1080px; text-align: center; text-transform: uppercase; }
+    #ch-t1 { font-family: "Barlow Condensed", sans-serif; font-weight: 500; font-size: 46px; letter-spacing: .32em; color: rgba(255,255,255,.8); }
+    #ch-t2 { font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 100px; line-height: .95; color: #ffd318; white-space: nowrap; }
+    .ch-row { position: absolute; left: 70px; width: 940px; height: 130px; display: flex; align-items: center; border-radius: 16px; overflow: hidden; background: #f4f1ea; box-shadow: 0 24px 50px rgba(0,0,0,.55); font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; text-transform: uppercase; }
+    .ch-ph { width: 210px; height: 100%; display: flex; align-items: center; justify-content: center; background: #141414; color: #ffd318; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 40px; letter-spacing: .12em; }
+    .ch-op { flex: 1; padding-left: 34px; font-size: 64px; color: #141414; }
+    .ch-sc { padding-right: 34px; font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 40px; color: #555; letter-spacing: .06em; }
+    #ch-r1 { top: 600px; } #ch-r2 { top: 745px; } #ch-r3 { top: 890px; } #ch-r4 { top: 1035px; }
+    #ch-r4 { background: #ffd318; } #ch-r4 .ch-sc { color: #141414; }
+    .ch-x { position: absolute; left: 230px; top: 61px; width: 560px; height: 8px; background: #d7261e; transform-origin: 0% 50%; border-radius: 4px; }
+    .ch-tag { position: absolute; right: 26px; top: 26px; padding: 10px 22px 6px; border: 5px solid #d7261e; color: #d7261e; border-radius: 10px; font-size: 44px; background: rgba(244,241,234,.92); }
+    #ch-chip { position: absolute; left: 0; top: 1180px; width: 1080px; text-align: center; }
+    #ch-chip span { display: inline-block; padding: 12px 30px 8px; background: #0f5132; color: #fff; border-radius: 60px; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 44px; letter-spacing: .12em; text-transform: uppercase; }
+  </style>
+  <div id="root" data-composition-id="chave" data-width="1080" data-height="1920">
+    <div id="ch-scene" class="clip" data-start="0" data-duration="9.3" data-track-index="0">
+      <div class="kam" id="ch-kam">
+        <div id="ch-ground"></div>
+        <div id="ch-title"><div id="ch-t1">O caminho até a final</div><div id="ch-t2">Derrubando gigantes</div></div>
+        <div class="ch-row" id="ch-r1"><div class="ch-ph">Oitavas</div><div class="ch-op">Palmeiras</div><div class="ch-sc">0×0 · 1×1</div><div class="ch-x" id="ch-x1"></div><div class="ch-tag" id="ch-k1" data-layout-allow-overlap>Eliminado</div></div>
+        <div class="ch-row" id="ch-r2"><div class="ch-ph">Quartas</div><div class="ch-op">Internacional</div><div class="ch-sc">1×0 · 1×2</div><div class="ch-x" id="ch-x2"></div><div class="ch-tag" id="ch-k2" data-layout-allow-overlap>Eliminado</div></div>
+        <div class="ch-row" id="ch-r3"><div class="ch-ph">Semi</div><div class="ch-op">Linhares</div><div class="ch-sc">0×0 · 1×0</div></div>
+        <div class="ch-row" id="ch-r4"><div class="ch-ph">Final</div><div class="ch-op">Grêmio</div><div class="ch-sc">Agosto · 1994</div></div>
+        <div id="ch-chip"><span id="ch-chip-s">O Palmeiras galáctico</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ch-ground", { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(120% at 50% 50%)", duration: 0.4, ease: "power3.in" }, 0);
+    // "derrubando" (22,21) · "gigantes" (23,35)
+    tl.fromTo("#ch-t1", { opacity: 0, y: 16 }, { opacity: 0.8, y: 0, duration: 0.4, ease: "power3.out" }, 0.1);
+    tl.fromTo("#ch-t2", { opacity: 0, scale: 1.5, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, 1.12);
+    // As fases sobem em sequência como um chaveamento
+    tl.fromTo([".ch-row"], { y: 160, opacity: 0, rotationX: -40 }, { y: 0, opacity: 1, rotationX: 0, duration: 0.6, stagger: 0.14, ease: "expo.out" }, 1.6);
+    tl.set([".ch-x"], { scaleX: 0 }, 0);
+    tl.set([".ch-tag"], { opacity: 0 }, 0);
+    // "Internacional" (26,35) e "Palmeiras" (27,81): risco vermelho + carimbo ELIMINADO na hora que ele fala
+    tl.fromTo("#ch-x2", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, 4.12);
+    tl.fromTo("#ch-k2", { opacity: 0, scale: 1.8, rotation: -14 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.26, ease: "expo.out", immediateRender: false }, 4.2);
+    tl.to("#ch-r2 .ch-sc", { opacity: 0.15, duration: 0.2 }, 4.12);
+    tl.to("#ch-r1 .ch-sc", { opacity: 0.15, duration: 0.2 }, 5.58);
+    tl.fromTo("#ch-x1", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, 5.58);
+    tl.fromTo("#ch-k1", { opacity: 0, scale: 1.8, rotation: -14 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.26, ease: "expo.out", immediateRender: false }, 5.66);
+    // "bicampeonato" (29,27): o rótulo do Palmeiras da época
+    tl.fromTo("#ch-chip-s", { opacity: 0, y: 30, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 7.0);
+    // Câmera: começa alta e desce pelo chaveamento (tilt), depois aproxima do Palmeiras
+    tl.fromTo("#ch-kam", { rotationX: 10, scale: 1.08, y: -60 }, { rotationX: 0, scale: 1.02, y: 0, duration: 3.5, ease: "power2.out" }, 0);
+    tl.to("#ch-kam", { scale: 1.1, y: 60, duration: 4.0, ease: "sine.inOut" }, 5.0);
+    tl.to("#ch-kam", { scale: "+=0.3", filter: "blur(12px)", duration: 0.24, ease: "power3.in" }, 9.06);
+    window.__timelines["chave"] = tl;
+  </script>
+</template>

@@ -26,8 +26,11 @@ for arg in sys.argv[3:]:
     de, para = (x.split() for x in arg.split("=", 1))
     for i in range(len(W) - len(de) + 1):
         if [x["t"] for x in W[i:i + len(de)]] == de:
-            for k, novo in enumerate(para):
-                W[i + k]["t"] = novo
+            for k in range(len(de)):  # menos palavras no "para" junta as sobras na última (ex.: "na quela=naquela")
+                W[i + k]["t"] = para[k] if k < len(para) else ""
+            if len(para) < len(de):
+                W[i + len(para) - 1]["e"] = W[i + len(de) - 1]["e"]
+    W = [w for w in W if w["t"]]
 
 groups, cur = [], []
 for i, w in enumerate(W):
