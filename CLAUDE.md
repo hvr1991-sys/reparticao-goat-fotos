@@ -2,6 +2,8 @@
 
 ## Vídeos (agente de edição)
 
+Pedidos chegam pelo painel online "Produção GOAT": ver `video/painel/COMO-PRODUZIR.md`.
+
 Ferramentas e plugins: ver `video/README.md`. Projeto de referência de estilo aprovado: `video/projetos/alcides-film/` (HyperFrames, 9:16).
 
 Regras do canal para toda edição de vídeo:
