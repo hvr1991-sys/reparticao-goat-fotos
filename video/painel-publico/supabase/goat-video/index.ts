@@ -38,10 +38,10 @@ async function assinar(path: string, segundos: number) {
   return data?.signedUrl ?? null;
 }
 
-async function dispararClaude(id: string, token: string, titulo: string) {
+async function dispararClaude(id: string, token: string, titulo: string, extra = "") {
   const url = Deno.env.get("CLAUDE_ROUTINE_URL") ?? "https://api.anthropic.com/v1/claude_code/routines/trig_011ECL5ETGdDRZAAsZq693it/fire", key = Deno.env.get("CLAUDE_ROUTINE_TOKEN");
   if (!url || !key) return { ok: false, motivo: "A rotina do Claude ainda não foi conectada (falta o segredo CLAUDE_ROUTINE_TOKEN na função)." };
-  const text = `Novo pedido do painel GOAT.\npedido=${id}\ntoken=${token}\napi=${FN_URL}\ntitulo=${titulo}`;
+  const text = `${extra ? "AJUSTE de pedido entregue" : "Novo pedido"} do painel GOAT.\npedido=${id}\ntoken=${token}\napi=${FN_URL}\ntitulo=${titulo}${extra}`;
   const r = await fetch(url, {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "anthropic-version": "2023-06-01", "anthropic-beta": "experimental-cc-routine-2026-04-01", "Content-Type": "application/json" },
@@ -68,12 +68,16 @@ Deno.serve(async (req) => {
         const { data: refs } = await sb.from("goat_referencias").select("id,nome,link,notas,tags").in("id", p.referencias.length ? p.referencias : ["00000000-0000-0000-0000-000000000000"]);
         const comUrl = async (l: any[]) => Promise.all(l.map(async (i) => (i.path ? { ...i, url: await assinar(i.path, 6 * 3600) } : i)));
         const { worker_token: _t, ...pub } = p;
-        return json({ pedido: { ...pub, bruto: await comUrl(p.bruto), apoio: await comUrl(p.apoio) }, referencias: refs ?? [] });
+        const mosca_arquivo = p.mosca_arquivo?.path ? { ...p.mosca_arquivo, url: await assinar(p.mosca_arquivo.path, 6 * 3600) } : null;
+        return json({ pedido: { ...pub, bruto: await comUrl(p.bruto), apoio: await comUrl(p.apoio), mosca_arquivo, ajustes: await Promise.all(p.ajustes.map(async (x: any) => ({ ...x, anexos: await comUrl(x.anexos ?? []) }))) }, referencias: refs ?? [] });
       }
       if (acao === "w_status") {
         const status = ["producao", "pronto", "erro"].includes(b.status) ? b.status : null;
         if (!status) return fail("Status inválido.");
-        await sb.from("goat_pedidos").update({ status, notas: txt(b.notas, 4000) || p.notas, atualizado_em: new Date().toISOString() }).eq("id", p.id);
+        const upd: Record<string, unknown> = { status, notas: txt(b.notas, 4000) || p.notas, atualizado_em: new Date().toISOString() };
+        const br = txt(b.projeto?.branch, 200), pasta = txt(b.projeto?.pasta, 200);
+        if (/^[\w./-]+$/.test(br) && /^video\/projetos\/[\w.-]+$/.test(pasta)) upd.projeto = { branch: br, pasta };
+        await sb.from("goat_pedidos").update(upd).eq("id", p.id);
         return json({ ok: true });
       }
       if (acao === "w_upload") {
@@ -100,7 +104,7 @@ Deno.serve(async (req) => {
     if (acao === "listar") {
       const [{ data: refs }, { data: peds }] = await Promise.all([
         sb.from("goat_referencias").select("id,nome,link,notas,tags,capa").order("criado_em"),
-        sb.from("goat_pedidos").select("id,titulo,status,notas,entregas,criado_em,atualizado_em").order("criado_em", { ascending: false }).limit(30),
+        sb.from("goat_pedidos").select("id,titulo,status,notas,entregas,ajustes,mosca,criado_em,atualizado_em").order("criado_em", { ascending: false }).limit(30),
       ]);
       const pedidos = await Promise.all((peds ?? []).map(async (p) => ({
         ...p, entregas: await Promise.all(p.entregas.map(async (e: any) => ({ nome: e.nome, url: await assinar(e.path, 24 * 3600) }))),
@@ -135,11 +139,29 @@ Deno.serve(async (req) => {
         titulo, briefing, roteiro, bruto: itens(b.bruto), apoio: itens(b.apoio), referencias: refs,
         formato: ["9:16", "4:5", "1:1"].includes(b.formato) ? b.formato : "9:16",
         com_legenda: b.comLegenda !== false, sem_legenda: b.semLegenda === true,
+        mosca: ["unifor", "goat", "propria"].includes(b.mosca) ? b.mosca : "goat",
+        mosca_arquivo: b.mosca === "propria" ? (itens([b.moscaArquivo]) as any[])[0] ?? null : null,
       }).select("id,worker_token").single();
       if (error) return fail("Não deu para salvar o pedido.", 500);
       const r = await dispararClaude(p.id, p.worker_token, titulo);
       await sb.from("goat_pedidos").update(r.ok ? { sessao_url: r.sessao } : { status: "erro", notas: r.motivo }).eq("id", p.id);
       return json({ id: p.id, disparado: r.ok, motivo: r.ok ? null : r.motivo });
+    }
+
+    if (acao === "pedirAjuste") {
+      const texto = txt(b.texto, 4000);
+      if (texto.length < 3) return fail("Descreva o ajuste.");
+      const { data: p } = await sb.from("goat_pedidos").select("id,titulo,status,worker_token,ajustes").eq("id", String(b.pedido ?? "")).maybeSingle();
+      if (!p) return fail("Pedido não encontrado.", 404);
+      if (!["pronto", "erro"].includes(p.status)) return fail("Espere o pedido atual terminar para pedir outro ajuste.");
+      const ajustes = [...p.ajustes, { texto, anexos: itens(b.anexos), em: new Date().toISOString() }];
+      // só um ajuste por vez: a troca de status é condicional (dois cliques não disparam duas sessões)
+      const { data: ok } = await sb.from("goat_pedidos").update({ status: "ajuste", ajustes, notas: "Ajuste pedido: " + texto.slice(0, 300), atualizado_em: new Date().toISOString() })
+        .eq("id", p.id).in("status", ["pronto", "erro"]).select("id");
+      if (!ok?.length) return fail("Este pedido já está em ajuste.");
+      const r = await dispararClaude(p.id, p.worker_token, p.titulo, `\najuste=${ajustes.length}`);
+      if (!r.ok) await sb.from("goat_pedidos").update({ status: "erro", notas: r.motivo }).eq("id", p.id);
+      return json({ disparado: r.ok, motivo: r.ok ? null : r.motivo });
     }
 
     if (acao === "trocarSenha") {

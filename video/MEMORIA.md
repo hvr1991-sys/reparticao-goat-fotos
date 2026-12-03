@@ -10,6 +10,10 @@ Ao terminar um vídeo, acrescente aqui o que o dono aprovou, reprovou ou pediu p
   principal (ex.: "988") termina travada no centro, legível, até o fim.
 - **Nada de texto sobreposto a outro texto ou ao logo.** Letreiro pequeno do topo alinhado à esquerda,
   na linha do logo, sem encostar nele (CR7).
+- **Nada encosta na mosca (logo do canto).** No vídeo do Fortaleza (pedido "A reestruturação") letreiros
+  passaram por cima do logo: reservar a faixa superior direita (~x>860, y 120–280) em todas as cenas e conferir
+  nos snapshots.
+- **Mosca conforme o pedido**: GOAT + Unifor, só GOAT, ou a enviada (`kit/artes-goat/img/mosca-*.png`).
 - **Só o logo do Canal GOAT** (`kit/artes-goat/img/logo-branco.png`, sem marcas de parceiros) no canto
   superior direito, ~150 px de largura.
 - **Fundo preto de verdade com letras amarelas**; sem brilho/flare amarelo no fundo.

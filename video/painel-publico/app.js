@@ -6,7 +6,7 @@ const MAX = 50 * 1024 * 1024;
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const okUrl = (u) => /^https:\/\//i.test(u || "");
-const S = { senha: localStorage.getItem("goatSenha") || sessionStorage.getItem("goatSenha") || "", bruto: [], apoio: [], refs: [], sel: new Set(), rCapa: null };
+const S = { rascunhos: {}, mosca: null, senha: localStorage.getItem("goatSenha") || sessionStorage.getItem("goatSenha") || "", bruto: [], apoio: [], refs: [], sel: new Set(), rCapa: null };
 
 async function api(acao, dados = {}) {
   const r = await fetch(API, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ acao, senha: S.senha, ...dados }) });
@@ -68,6 +68,21 @@ for (const key of ["bruto", "apoio"]) {
   drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("on"); upload([...e.dataTransfer.files], key); };
 }
 
+// ---------- mosca ----------
+const moscaSel = () => document.querySelector("input[name=mosca]:checked").value;
+document.querySelectorAll("input[name=mosca]").forEach((r) => r.addEventListener("change", () => { $("#moscaDrop").hidden = moscaSel() !== "propria"; }));
+$("#moscaFile").onchange = async () => {
+  const f = $("#moscaFile").files[0]; if (!f) return;
+  const m = $("#moscaMsg"); m.className = "msg"; m.textContent = "Enviando a mosca…"; S.mosca = { enviando: true };
+  try {
+    const { path, signedUrl } = await api("uploadUrl", { nome: f.name });
+    const r = await fetch(signedUrl, { method: "PUT", headers: { "Content-Type": f.type || "image/png" }, body: f });
+    if (!r.ok) throw new Error();
+    S.mosca = { path, nome: f.name, tipo: f.type }; m.className = "msg ok"; m.textContent = "Mosca pronta: " + f.name;
+  } catch { S.mosca = null; m.className = "msg err"; m.textContent = "Falha ao enviar a mosca."; }
+  renderSum();
+};
+
 // ---------- referências ----------
 function renderRefs() {
   const cards = S.refs.map((r) => `<button type="button" class="ref" data-id="${esc(r.id)}" aria-pressed="${S.sel.has(r.id)}">${/^data:image\//.test(r.capa || "") ? `<img src="${esc(r.capa)}" alt="">` : `<span class="ph">${esc(r.nome).slice(0, 24)}</span>`}<span class="t"><b>${esc(r.nome)}</b><small>${esc((r.tags || []).join(" · "))}</small>${okUrl(r.link) ? `<small><a href="${esc(r.link)}" target="_blank" rel="noopener">abrir referência</a></small>` : ""}</span></button>`).join("");
@@ -112,22 +127,37 @@ const fmt = () => document.querySelector("input[name=fmt]:checked").value;
 function renderSum() {
   const refs = S.refs.filter((r) => S.sel.has(r.id)).map((r) => r.nome);
   const vers = [$("#comLeg").checked && "com legenda", $("#semLeg").checked && "sem legenda"].filter(Boolean);
-  const rows = [["Título", $("#titulo").value.trim() || "—"], ["Bruto", S.bruto.length ? S.bruto.length + " item(ns)" : "—"], ["Apoio", S.apoio.length ? S.apoio.length + " item(ns)" : "—"], ["Referência", refs.join(", ") || "—"], ["Formato", fmt()], ["Versões", vers.join(" e ") || "—"]];
+  const rows = [["Título", $("#titulo").value.trim() || "—"], ["Bruto", S.bruto.length ? S.bruto.length + " item(ns)" : "—"], ["Apoio", S.apoio.length ? S.apoio.length + " item(ns)" : "—"], ["Referência", refs.join(", ") || "—"], ["Formato", fmt()], ["Mosca", { unifor: "GOAT + Unifor", goat: "Apenas GOAT", propria: S.mosca?.nome || "própria (envie o arquivo)" }[moscaSel()]], ["Versões", vers.join(" e ") || "—"]];
   $("#sum").innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
 }
 $("#f").addEventListener("input", renderSum);
 $("#f").addEventListener("change", renderSum);
 $("#f").addEventListener("submit", (e) => e.preventDefault());
 
-const STAT = { enviado: "Enviado", producao: "Em produção", pronto: "Pronto", erro: "Precisa de ajuda" };
+const STAT = { enviado: "Enviado", producao: "Em produção", pronto: "Pronto", erro: "Precisa de ajuda", ajuste: "Ajustando" };
 function renderPeds(list) {
   if (!list.length) { $("#peds").innerHTML = '<div class="empty">Nenhum pedido ainda.</div>'; return; }
   $("#peds").innerHTML = list.map((p) => {
     const st = STAT[p.status] ? p.status : "enviado";
     const ent = (p.entregas || []).filter((e) => okUrl(e.url)).map((e) => /\.(mp4|mov|webm)$/i.test(e.nome) ? `<video controls playsinline preload="metadata" src="${esc(e.url)}"></video><a href="${esc(e.url)}" download>Baixar ${esc(e.nome)}</a>` : `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.nome)}</a>`).join("");
-    return `<article class="ped"><div><h3>${esc(p.titulo)}</h3><small>${esc(new Date(p.criado_em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }))}</small></div><span class="chip ${st}">${STAT[st]}</span>${p.notas ? `<p class="notes">${esc(p.notas)}</p>` : ""}${ent}</article>`;
+    return `<article class="ped"><div><h3>${esc(p.titulo)}</h3><small>${esc(new Date(p.criado_em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }))}</small></div><span class="chip ${st}">${STAT[st]}</span>${p.notas ? `<p class="notes">${esc(p.notas)}</p>` : ""}${ent}${(p.ajustes || []).length ? `<ol class="hist">${p.ajustes.map((a) => `<li>Ajuste pedido: ${esc(a.texto)}</li>`).join("")}</ol>` : ""}${["pronto", "erro"].includes(st) ? `<div class="ajform"><label for="aj-${esc(p.id)}">Pedir ajuste</label><textarea id="aj-${esc(p.id)}" data-aj="${esc(p.id)}" placeholder="Ex.: aos 12 s o letreiro encosta no logo; descer o letreiro e não cobrir a mosca.">${esc(S.rascunhos[p.id] || "")}</textarea><button type="button" class="btn" data-ajbtn="${esc(p.id)}">Enviar ajuste</button><p class="msg" role="status" id="ajm-${esc(p.id)}"></p></div>` : ""}</article>`;
   }).join("");
 }
+
+$("#peds").addEventListener("input", (e) => { const t = e.target.closest("[data-aj]"); if (t) S.rascunhos[t.dataset.aj] = t.value; });
+$("#peds").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-ajbtn]"); if (!b) return;
+  const id = b.dataset.ajbtn, texto = (S.rascunhos[id] || "").trim(), m = document.getElementById("ajm-" + id);
+  if (texto.length < 3) { m.className = "msg err"; m.textContent = "Descreva o ajuste."; return; }
+  b.disabled = true; m.className = "msg"; m.textContent = "Enviando o ajuste…";
+  try {
+    const r = await api("pedirAjuste", { pedido: id, texto });
+    if (r.disparado) delete S.rascunhos[id];
+    m.className = r.disparado ? "msg ok" : "msg err";
+    m.textContent = r.disparado ? "Ajuste enviado. O Claude já começou." : r.motivo;
+    await carregar();
+  } catch (err) { m.className = "msg err"; m.textContent = err.message; b.disabled = false; }
+});
 
 async function carregar() {
   const d = await api("listar");
@@ -139,13 +169,14 @@ $("#go").onclick = async () => {
   msg.className = "msg err";
   if (!titulo) { msg.textContent = "Dê um título ao vídeo."; $("#titulo").focus(); return; }
   if (!briefing && !roteiro) { msg.textContent = "Escreva o briefing ou cole o roteiro."; $("#briefing").focus(); return; }
+  if (moscaSel() === "propria" && !S.mosca?.path) { msg.textContent = "Envie o arquivo da mosca ou escolha outra opção."; return; }
   if (S.bruto.concat(S.apoio).some((i) => i.enviando)) { msg.textContent = "Espere os arquivos terminarem de enviar."; return; }
   $("#go").disabled = true; msg.className = "msg"; msg.textContent = "Enviando o pedido…";
   try {
-    const r = await api("criarPedido", { titulo, briefing, roteiro, bruto: S.bruto, apoio: S.apoio, referencias: [...S.sel], formato: fmt(), comLegenda: $("#comLeg").checked, semLegenda: $("#semLeg").checked });
+    const r = await api("criarPedido", { titulo, briefing, roteiro, bruto: S.bruto, apoio: S.apoio, referencias: [...S.sel], formato: fmt(), mosca: moscaSel(), moscaArquivo: S.mosca, comLegenda: $("#comLeg").checked, semLegenda: $("#semLeg").checked });
     msg.className = r.disparado ? "msg ok" : "msg err";
     msg.textContent = r.disparado ? "Pedido enviado. O Claude já começou: acompanhe o status abaixo." : `Pedido salvo, mas ${r.motivo}`;
-    if (r.disparado) { $("#f").reset(); S.bruto = []; S.apoio = []; S.sel.clear(); renderList("bruto"); renderList("apoio"); }
+    if (r.disparado) { $("#f").reset(); S.bruto = []; S.apoio = []; S.sel.clear(); S.mosca = null; $("#moscaDrop").hidden = true; $("#moscaMsg").textContent = ""; renderList("bruto"); renderList("apoio"); }
     await carregar();
   } catch (err) { msg.className = "msg err"; msg.textContent = err.message; }
   $("#go").disabled = false;
@@ -157,6 +188,6 @@ async function abrir() {
   renderSum();
   try { await carregar(); } catch (err) { $("#refs").innerHTML = `<div class="empty">${esc(err.message)}</div>`; }
   clearInterval(timer);
-  timer = setInterval(() => { if (!document.hidden && S.senha) carregar().catch(() => {}); }, 20000);
+  timer = setInterval(() => { if (!document.hidden && S.senha && !document.activeElement?.matches?.("[data-aj]")) carregar().catch(() => {}); }, 20000);
 }
 if (S.senha) abrir();

@@ -79,6 +79,8 @@ aside{position:sticky;top:16px}
 .chip{font-size:17px;font-weight:700;padding:4px 12px;border-radius:999px;background:#2c2b27;white-space:nowrap}
 .chip.enviado{background:#3a3933}.chip.producao{background:var(--y);color:#0b0b0b}.chip.pronto{background:var(--ok);color:#0b0b0b}.chip.erro{background:var(--err);color:#0b0b0b}
 #login{max-width:420px;margin:12vh auto;padding:0 16px}#login form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}#app[hidden],#login[hidden]{display:none}.lnk{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit;min-height:44px}
+.ajform{grid-column:1/-1;display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}.ajform textarea{min-height:80px}.hist{grid-column:1/-1;color:var(--mute);font-size:14px;margin:0;padding-left:18px}.chip.ajuste{background:#e8a33d;color:#0b0b0b}
+.drop[hidden]{display:none}
 .empty{color:var(--mute);padding:14px;border:1px dashed var(--line);border-radius:12px}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}aside{position:static}}
 @media(prefers-reduced-motion:no-preference){.btn.go:not(:disabled):active{transform:scale(.98)}}
@@ -139,6 +141,18 @@ aside{position:sticky;top:16px}
       <div class="row" style="margin-top:12px"><button type="button" class="btn" id="rSave">Salvar referência</button></div>
       <p class="msg" id="rMsg" role="status"></p>
     </details>
+  </section>
+
+  <section class="blk">
+    <h2>Mosca</h2>
+    <p class="hint">Logo fixo no canto superior direito durante todo o vídeo.</p>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="mosca" value="unifor"> Mosca Unifor (GOAT + Unifor)</label>
+      <label class="opt"><input type="radio" name="mosca" value="goat" checked> Apenas GOAT</label>
+      <label class="opt"><input type="radio" name="mosca" value="propria"> Adicionar mosca</label>
+    </div>
+    <label class="drop" id="moscaDrop" style="margin-top:10px" hidden>Envie a mosca (PNG com fundo transparente, até 50 MB)<input type="file" id="moscaFile" accept="image/png,image/webp,image/svg+xml"></label>
+    <p class="msg" id="moscaMsg" role="status"></p>
   </section>
 
   <section class="blk">
