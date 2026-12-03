@@ -4,7 +4,7 @@
 
 Pedidos chegam pelo painel público "Produção GOAT" (Vercel + Supabase): ver `video/painel-publico/COMO-PRODUZIR.md`.
 
-Ferramentas e plugins: ver `video/README.md`. Projeto de referência de estilo aprovado: `video/projetos/alcides-film/` (HyperFrames, 9:16).
+**Antes de editar, leia `video/MEMORIA.md`** (gosto do dono, estilos aprovados, receitas e checklist; acrescente o que aprender). Ferramentas e plugins: ver `video/README.md`. Projeto de referência de estilo aprovado: `video/projetos/alcides-film/` (HyperFrames, 9:16).
 
 Regras do canal para toda edição de vídeo:
 

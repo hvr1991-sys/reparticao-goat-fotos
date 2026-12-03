@@ -1,0 +1,58 @@
+# Memória do editor (ler antes de começar qualquer vídeo)
+
+O que já foi aprendido com o dono do canal em edições anteriores. Vale junto com as regras do `CLAUDE.md`.
+Ao terminar um vídeo, acrescente aqui o que o dono aprovou, reprovou ou pediu para mudar.
+
+## Gosto do dono (aprovado / reprovado)
+- **Impacto logo no primeiro segundo.** Abertura que mostra só fundo (ex.: tela VHS vazia) "parece erro":
+  o letreiro tem de bater em ~0,2 s, com clarão + tremor + som de impacto (Ceará, campanha.html).
+- **Comunicar claro > enfeitar.** "Dinâmico e impactante, mas que comunique claramente": a mensagem
+  principal (ex.: "988") termina travada no centro, legível, até o fim.
+- **Nada de texto sobreposto a outro texto ou ao logo.** Letreiro pequeno do topo alinhado à esquerda,
+  na linha do logo, sem encostar nele (CR7).
+- **Só o logo do Canal GOAT** (`kit/artes-goat/img/logo-branco.png`, sem marcas de parceiros) no canto
+  superior direito, ~150 px de largura.
+- **Fundo preto de verdade com letras amarelas**; sem brilho/flare amarelo no fundo.
+- **Recortes de foto: usar os que o dono manda.** Recorte automático (remove-background) deixou halo e foi
+  reprovado. Se precisar recortar, conferir a borda em zoom antes de mostrar.
+- **Fotos de atletas** quando o roteiro cita nomes (figurinhas/polaroids com a foto do rosto). Só fotos com
+  licença livre (Wikimedia Commons, com crédito em `CREDITOS.md` do projeto) ou enviadas pelo dono.
+- **Fidelidade à referência**: quando o dono manda uma referência, copiar luz, textura, cor e animação,
+  trocando só as cores para a identidade GOAT.
+- **Entrega em até 45 MB** (H.264 duas passadas) é indistinguível no celular do arquivo de 300 MB.
+
+## Estilos já aprovados (projetos-modelo em `video/projetos/`)
+| Estilo | Projeto | Ideia |
+|---|---|---|
+| Documental com arquivo | `alcides-film/` | apresentador recortado só nos ganchos, fotos P&B, tarjas amarelas inclinadas, datas em serifa itálica |
+| Arquivo VHS anos 90 | `ceara94-film/` | tela VHS (PLAY, data, contador), letreiro com aberração cromática, polaroids e figurinhas |
+| Festa dourada | `pele1000-film/` | fundo preto com confete, letreiro amarelo/dourado, subtítulo em serifa itálica |
+| Pôster com número gigante | `cr7-988-film/` | atleta recortado na frente de número gigante (Six Caps), zoom batendo em cada troca de foto, flash, tremor |
+
+Comece copiando a pasta do projeto-modelo mais próximo (`cp -r`), apague as cenas e troque o conteúdo:
+fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já estão prontos.
+
+## Receitas técnicas que funcionam
+- **HyperFrames CLI**: `HF="node $(ls -d /root/.claude/plugins/cache/hyperframes/hyperframes/*/ | tail -1)skills/hyperframes/scripts/plugin-cli.mjs"`;
+  `$HF check --json` (erros em `.hyperframes/artifacts/checks/*.json`), `$HF snapshot --at 1.2,3.4`
+  (quadros em `.hyperframes/artifacts/snapshots/`), `$HF render --output out.mp4`.
+  Sobreposição intencional: `data-layout-allow-occlusion` / `data-layout-allow-overlap`.
+  Elemento que só aparece depois: deixe `opacity:0` até a entrada, senão o check acusa `text_occluded`.
+- **Zoom de câmera** com `transform-origin` no alto da cabeça (`50% 18%`) para o zoom crescer para baixo e
+  não cortar o letreiro do topo.
+- **Whoosh do Mixkit** ("cinematic-whoosh-fast-transition"): o pico fica em 1,043 s → `data-start = batida − 1,043`.
+- **Música no "drop"**: `data-media-start = tempo_do_drop − tempo_da_batida_no_vídeo`.
+- **Volume**: clipes curtos precisam de loudnorm em **duas passadas** (medir com `print_format=json`, aplicar com
+  `linear=true`); uma passada só deu −15,7 LUFS. Alvo −14 LUFS.
+- **Master**: `-c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -movflags +faststart`.
+  Entrega (≤45 MB): duas passadas com `V = 45*8*1024*1024/dur/1000 − 192` kbps, `-maxrate 9M -bufsize 12M`.
+- **Legendas**: `python3 video/tools/transcrever.py video.mp4 --modelo medium`; posição logo abaixo do queixo;
+  conferir com snapshot que não colidem com letreiros (no Ceará a legenda bateu num letreiro nos "minutos finais").
+- **Wikimedia** limita muitas requisições (429): baixar poucas imagens por vez, com pausa.
+- **Imagens anexadas no chat** que não estão no disco: estão em base64 no transcript JSONL da sessão.
+
+## Checklist antes de entregar
+1. `$HF check --json` sem erros; snapshots dos momentos de texto (abertura, cada gancho, final).
+2. Nenhum texto sobre outro texto, sobre o logo ou cortado na borda; nada cobrindo o rosto.
+3. Som: todo movimento com efeito; nenhum efeito cortado no meio; −14 LUFS no final.
+4. Créditos de música e fotos em `CREDITOS.md` e nas notas da entrega (Kevin MacLeod exige crédito no post).
