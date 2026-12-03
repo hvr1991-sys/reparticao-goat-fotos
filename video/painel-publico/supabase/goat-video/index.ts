@@ -39,8 +39,8 @@ async function assinar(path: string, segundos: number) {
 }
 
 async function dispararClaude(id: string, token: string, titulo: string) {
-  const url = Deno.env.get("CLAUDE_ROUTINE_URL"), key = Deno.env.get("CLAUDE_ROUTINE_TOKEN");
-  if (!url || !key) return { ok: false, motivo: "A rotina do Claude ainda não foi conectada (falta a URL ou o token nos segredos da função)." };
+  const url = Deno.env.get("CLAUDE_ROUTINE_URL") ?? "https://api.anthropic.com/v1/claude_code/routines/trig_011ECL5ETGdDRZAAsZq693it/fire", key = Deno.env.get("CLAUDE_ROUTINE_TOKEN");
+  if (!url || !key) return { ok: false, motivo: "A rotina do Claude ainda não foi conectada (falta o segredo CLAUDE_ROUTINE_TOKEN na função)." };
   const text = `Novo pedido do painel GOAT.\npedido=${id}\ntoken=${token}\napi=${FN_URL}\ntitulo=${titulo}`;
   const r = await fetch(url, {
     method: "POST",
