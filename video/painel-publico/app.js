@@ -117,7 +117,7 @@ $("#rSave").onclick = async () => {
     for (const k of ["rNome", "rLink", "rNotas", "rTags"]) $("#" + k).value = "";
     S.rCapa = null; $("#rFile").value = ""; $("#newref").open = false;
     $("#rMsg").className = "msg ok"; $("#rMsg").textContent = "Referência salva e já selecionada.";
-    await carregar();
+    await carregar(true);
   } catch (err) { $("#rMsg").className = "msg err"; $("#rMsg").textContent = err.message; }
   $("#rSave").disabled = false;
 };
@@ -135,11 +135,20 @@ $("#f").addEventListener("change", renderSum);
 $("#f").addEventListener("submit", (e) => e.preventDefault());
 
 const STAT = { enviado: "Enviado", producao: "Em produção", pronto: "Pronto", erro: "Precisa de ajuda", ajuste: "Ajustando" };
-function renderPeds(list) {
+// Links assinados mudam a cada consulta: guarda o primeiro (vale 24 h) para o player não recarregar.
+const urls = {};
+let assinatura = "";
+function renderPeds(list, forcar = false) {
+  for (const p of list) for (const e of p.entregas || []) e.url = urls[p.id + "/" + e.nome] ||= e.url;
+  const sig = JSON.stringify(list);
+  if (sig === assinatura) return; // nada mudou: não mexe nos players
+  // algum vídeo tocando ou formulário de ajuste em uso: espera a próxima atualização
+  if (!forcar && [...document.querySelectorAll("#peds video")].some((v) => !v.paused && !v.ended) || document.activeElement?.closest?.(".ajform")) return;
+  assinatura = sig;
   if (!list.length) { $("#peds").innerHTML = '<div class="empty">Nenhum pedido ainda.</div>'; return; }
   $("#peds").innerHTML = list.map((p) => {
     const st = STAT[p.status] ? p.status : "enviado";
-    const ent = (p.entregas || []).filter((e) => okUrl(e.url)).map((e) => /\.(mp4|mov|webm)$/i.test(e.nome) ? `<video controls playsinline preload="metadata" src="${esc(e.url)}"></video><a href="${esc(e.url)}" download>Baixar ${esc(e.nome)}</a>` : `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.nome)}</a>`).join("");
+    const ent = (p.entregas || []).filter((e) => okUrl(e.url)).reverse().map((e, i) => i > 0 ? `<a href="${esc(e.url)}" download>Versão anterior: ${esc(e.nome)}</a>` : /\.(mp4|mov|webm)$/i.test(e.nome) ? `<video controls playsinline preload="metadata" src="${esc(e.url)}"></video><a href="${esc(e.url)}" download>Baixar ${esc(e.nome)}</a>` : `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.nome)}</a>`).join("");
     return `<article class="ped"><div><h3>${esc(p.titulo)}</h3><small>${esc(new Date(p.criado_em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }))}</small></div><span class="chip ${st}">${STAT[st]}</span>${p.notas ? `<p class="notes">${esc(p.notas)}</p>` : ""}${ent}${(p.ajustes || []).length ? `<ol class="hist">${p.ajustes.map((a) => `<li>Ajuste pedido: ${esc(a.texto)}${(a.anexos || []).length ? ` (${a.anexos.length} anexo${a.anexos.length > 1 ? "s" : ""})` : ""}</li>`).join("")}</ol>` : ""}${["pronto", "erro"].includes(st) ? `<div class="ajform"><label for="aj-${esc(p.id)}">Pedir ajuste</label><textarea id="aj-${esc(p.id)}" data-aj="${esc(p.id)}" placeholder="Ex.: aos 12 s o letreiro encosta no logo; descer o letreiro e não cobrir a mosca.">${esc(S.rascunhos[p.id] || "")}</textarea><div class="row"><input type="url" data-ajlink="${esc(p.id)}" placeholder="Link (Drive, Instagram, imagem…)" aria-label="Link para o ajuste"><button type="button" class="btn" data-ajlinkbtn="${esc(p.id)}">Adicionar link</button></div><label class="drop">Anexar foto ou vídeo (até 50 MB cada)<input type="file" multiple accept="image/*,video/*,audio/*,application/pdf" data-ajfile="${esc(p.id)}"></label><ul class="items" id="ajl-${esc(p.id)}">${anexosHtml(p.id)}</ul><button type="button" class="btn" data-ajbtn="${esc(p.id)}">Enviar ajuste</button><p class="msg" role="status" id="ajm-${esc(p.id)}"></p></div>` : ""}</article>`;
   }).join("");
 }
@@ -170,13 +179,13 @@ $("#peds").addEventListener("click", async (e) => {
     if (r.disparado) { delete S.rascunhos[id]; delete S.ajAnexos[id]; }
     m.className = r.disparado ? "msg ok" : "msg err";
     m.textContent = r.disparado ? "Ajuste enviado. O Claude já começou." : r.motivo;
-    await carregar();
+    await carregar(true);
   } catch (err) { m.className = "msg err"; m.textContent = err.message; b.disabled = false; }
 });
 
-async function carregar() {
+async function carregar(forcar = false) {
   const d = await api("listar");
-  S.refs = d.referencias; renderRefs(); renderPeds(d.pedidos);
+  S.refs = d.referencias; renderRefs(); renderPeds(d.pedidos, forcar);
 }
 
 $("#go").onclick = async () => {
@@ -192,7 +201,7 @@ $("#go").onclick = async () => {
     msg.className = r.disparado ? "msg ok" : "msg err";
     msg.textContent = r.disparado ? "Pedido enviado. O Claude já começou: acompanhe o status abaixo." : `Pedido salvo, mas ${r.motivo}`;
     if (r.disparado) { $("#f").reset(); S.bruto = []; S.apoio = []; S.sel.clear(); S.mosca = null; $("#moscaDrop").hidden = true; $("#moscaMsg").textContent = ""; renderList("bruto"); renderList("apoio"); }
-    await carregar();
+    await carregar(true);
   } catch (err) { msg.className = "msg err"; msg.textContent = err.message; }
   $("#go").disabled = false;
 };
@@ -201,7 +210,7 @@ let timer = null;
 async function abrir() {
   $("#login").hidden = true; $("#app").hidden = false;
   renderSum();
-  try { await carregar(); } catch (err) { $("#refs").innerHTML = `<div class="empty">${esc(err.message)}</div>`; }
+  try { await carregar(true); } catch (err) { $("#refs").innerHTML = `<div class="empty">${esc(err.message)}</div>`; }
   clearInterval(timer);
   timer = setInterval(() => { if (!document.hidden && S.senha && !document.activeElement?.closest?.(".ajform") && !Object.values(S.ajAnexos).flat().some((i) => i.enviando)) carregar().catch(() => {}); }, 20000);
 }
