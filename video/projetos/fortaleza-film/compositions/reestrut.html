@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #re-bg { position: absolute; inset: -200px; background: repeating-linear-gradient(-28deg, #0f3b8f 0 140px, #0b0b0b 140px 180px, #c8161d 180px 320px, #0b0b0b 320px 360px); }
+    #re-dim { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(11,11,11,.55) 0%, rgba(11,11,11,.93) 75%); }
+    #re-wipe { position: absolute; inset: 0; background: #ffd318; }
+    .re-tarja { position: absolute; left: 50%; white-space: nowrap; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; text-transform: uppercase; line-height: 1; padding: 10px 30px 14px; }
+    #re-t1 { top: 330px; z-index: 3; font-size: 110px; background: #ffd318; color: #0b0b0b; transform: translateX(-50%) rotate(-4deg); }
+    #re-k { position: absolute; left: 0; top: 520px; width: 1080px; text-align: center; font-family: "Liberation Serif", serif; font-style: italic; font-size: 76px; color: #fff; }
+    #re-chart { position: absolute; left: 150px; top: 640px; width: 780px; height: 470px; }
+    .re-bar { position: absolute; bottom: 0; width: 110px; background: rgba(255,255,255,.16); border-top: 6px solid #fff; transform-origin: 50% 100%; }
+    #re-b5 { background: #ffd318; border-top-color: #ffd318; }
+    #re-base { position: absolute; left: 0; bottom: -6px; width: 780px; height: 6px; background: #fff; transform-origin: 0 50%; }
+    #re-t2 { top: 1090px; z-index: 3; font-size: 104px; background: #0b0b0b; color: #ffd318; border: 4px solid #ffd318; transform: translateX(-50%) rotate(3deg); }
+  </style>
+  <div id="root" data-composition-id="reestrut" data-width="1080" data-height="1920">
+    <div id="re-scene" class="clip" data-start="0" data-duration="4.65" data-track-index="0">
+      <div id="re-bg"></div><div id="re-dim"></div>
+      <div id="re-t1" class="re-tarja" data-layout-allow-occlusion>A reestruturação</div>
+      <div id="re-k">na última década</div>
+      <div id="re-chart" data-layout-ignore>
+        <div class="re-bar" id="re-b1" style="left:0;height:90px"></div>
+        <div class="re-bar" id="re-b2" style="left:167px;height:160px"></div>
+        <div class="re-bar" id="re-b3" style="left:334px;height:240px"></div>
+        <div class="re-bar" id="re-b4" style="left:501px;height:330px"></div>
+        <div class="re-bar" id="re-b5" style="left:668px;height:450px"></div>
+        <div id="re-base"></div>
+      </div>
+      <div id="re-t2" class="re-tarja">Patamar inédito</div>
+      <div id="re-wipe"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Entrada: cortina amarela atravessa a tela e revela a cena (borda definida, sem fade)
+    tl.fromTo("#re-wipe", { xPercent: 0 }, { xPercent: 101, duration: 0.32, ease: "power3.inOut" }, 0);
+    tl.fromTo("#re-bg", { x: 0 }, { x: -120, duration: 4.65, ease: "none" }, 0);
+    // "reestruturação" (3,10 → 0,20)
+    tl.fromTo("#re-t1", { opacity: 0, xPercent: -70, rotation: -4 }, { opacity: 1, xPercent: -50, rotation: -4, duration: 0.3, ease: "expo.out" }, 0.22);
+    // "na última década" (4,10 → 1,20)
+    tl.fromTo("#re-k", { opacity: 0, y: 16, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 1.1);
+    tl.fromTo("#re-base", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 1.2);
+    // "levou o Fortaleza" (4,88 → 1,98): as barras sobem em sequência
+    ["#re-b1", "#re-b2", "#re-b3", "#re-b4", "#re-b5"].forEach((b, i) => tl.fromTo(b, { scaleY: 0 }, { scaleY: 1, duration: 0.45, ease: "back.out(1.4)" }, 1.95 + i * 0.25));
+    // "patamar inédito" (6,18 → 3,28)
+    tl.fromTo("#re-t2", { opacity: 0, scale: 1.6, rotation: 3, xPercent: -50 }, { opacity: 1, scale: 1, rotation: 3, xPercent: -50, duration: 0.28, ease: "expo.out" }, 3.28);
+    tl.fromTo("#re-chart", { y: 0 }, { keyframes: { y: [0, 10, -6, 3, 0] }, duration: 0.25, ease: "none", immediateRender: false }, 3.3);
+    window.__timelines["reestrut"] = tl;
+  </script>
+</template>

@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .gw { position: absolute; left: 0; top: 270px; width: 1080px; text-align: center; white-space: nowrap; }
+    .gw span { position: relative; display: inline-block; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 240px; line-height: 1; letter-spacing: -.01em; text-transform: uppercase; color: #ffd318; text-shadow: 0 10px 40px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.4); }
+    #g-flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    .gw-scrim { position: absolute; left: 0; top: -270px; width: 1080px; height: 800px; background: linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.45) 50%, rgba(0,0,0,0) 100%); }
+  </style>
+  <div id="root" data-composition-id="ganchos" data-width="1080" data-height="1920">
+    <div id="g-historia" class="gw clip" data-start="0" data-duration="2.9" data-track-index="0" data-layout-allow-overlap><div class="gw-scrim"></div><span>História</span></div>
+    <div id="g-protag" class="gw clip" data-start="7.55" data-duration="2.15" data-track-index="0" data-layout-allow-overlap><div class="gw-scrim"></div><span>Protagonista</span></div>
+    <div id="g-forca" class="gw clip" data-start="18.35" data-duration="1.45" data-track-index="0" data-layout-allow-overlap><div class="gw-scrim"></div><span>Força</span></div>
+    <div id="g-final" class="gw clip" data-start="27.85" data-duration="1.03" data-track-index="0" data-layout-allow-overlap><div class="gw-scrim"></div><span>Final</span></div>
+    <div id="g-rugiu" class="gw clip" data-start="35.2" data-duration="1.75" data-track-index="0" data-layout-allow-overlap><div class="gw-scrim"></div><span>Rugiu!</span></div>
+    <div id="g-flash-host" class="clip" data-start="0" data-duration="41.8" data-track-index="1" style="position:absolute;inset:0"><div id="g-flash"></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Cada palavra cabe na largura útil (medido uma vez, antes de montar a timeline)
+    document.querySelectorAll(".gw span").forEach((el) => { let fs = 240; el.style.fontSize = `${fs}px`; while (el.offsetWidth > 980 && fs > 120) { fs -= 4; el.style.fontSize = `${fs}px`; } });
+    tl.set("#g-flash", { opacity: 0 }, 0);
+    const hook = (id, t, end, flash = true) => {
+      tl.fromTo(`${id} span`, { opacity: 0, scale: 2.3, filter: "blur(20px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.26, ease: "expo.out" }, t);
+      if (flash) tl.fromTo("#g-flash", { opacity: 0.42 }, { opacity: 0, duration: 0.2, ease: "power2.out", immediateRender: false }, t + 0.02);
+      tl.to(`${id} span`, { opacity: 0, filter: "blur(12px)", scale: 0.96, duration: 0.14, ease: "power2.in" }, end - 0.15);
+    };
+    // Frame 0 é a capa: HISTÓRIA já legível, só assenta
+    tl.fromTo("#g-historia span", { scale: 1.18 }, { scale: 1, duration: 0.3, ease: "expo.out" }, 0);
+    tl.to("#g-historia span", { opacity: 0, filter: "blur(12px)", duration: 0.12, ease: "power2.in" }, 2.76);
+    hook("#g-protag", 7.6, 9.7);    // "protagonista" (7,58)
+    hook("#g-forca", 18.8, 19.8);   // "força" (18,78)
+    hook("#g-final", 27.9, 28.88);  // "final" (27,90)
+    hook("#g-rugiu", 35.64, 36.95); // "rugiu" (35,64)
+    window.__timelines["ganchos"] = tl;
+  </script>
+</template>

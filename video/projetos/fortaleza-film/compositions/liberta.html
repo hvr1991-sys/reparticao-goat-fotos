@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #lb-bgimg { position: absolute; left: -200px; top: -200px; width: 1480px; height: 2320px; object-fit: cover; filter: blur(40px) brightness(.35) grayscale(1); }
+    #lb-frame { position: absolute; left: 40px; top: 290px; width: 1000px; height: 667px; overflow: hidden; border: 8px solid #fff; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+    #lb-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 40%; }
+    #lb-k { position: absolute; left: 0; top: 1100px; width: 1080px; text-align: center; font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 54px; letter-spacing: .32em; text-indent: .32em; color: #fff; text-transform: uppercase; }
+    #lb-year { position: absolute; left: 0; top: 800px; width: 1080px; text-align: center; font-family: "Liberation Serif", serif; font-style: italic; font-weight: 700; font-size: 280px; line-height: 1; color: #ffd318; text-shadow: 0 14px 50px rgba(0,0,0,.6); }
+    #lb-stamp { position: absolute; left: 70px; top: 320px; width: 260px; height: 260px; border-radius: 50%; background: #ffd318; color: #0b0b0b; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; text-transform: uppercase; line-height: .95; box-shadow: 0 14px 40px rgba(0,0,0,.5); }
+    #lb-stamp b { font-size: 110px; } #lb-stamp i { font-style: normal; font-size: 44px; } #lb-stamp s { text-decoration: none; font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 30px; letter-spacing: .08em; margin-top: 6px; }
+    .lb-tarja { position: absolute; left: 50%; white-space: nowrap; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; text-transform: uppercase; line-height: 1; padding: 10px 30px 14px; }
+    #lb-t1 { top: 930px; font-size: 100px; background: #ffd318; color: #0b0b0b; transform: translateX(-50%) rotate(-4deg); }
+    #lb-t2 { top: 1080px; font-size: 84px; background: #0b0b0b; color: #ffd318; border: 4px solid #ffd318; transform: translateX(-50%) rotate(3deg); }
+    #lb-iris { position: absolute; inset: 0; background: #0b0b0b; }
+  </style>
+  <div id="root" data-composition-id="liberta" data-width="1080" data-height="1920">
+    <div id="lb-scene" class="clip" data-start="0" data-duration="8.65" data-track-index="0">
+      <img id="lb-bgimg" src="assets/img/libertadores.jpg" alt="" />
+      <div id="lb-frame"><img id="lb-img" src="assets/img/libertadores.jpg" alt="Fortaleza na Libertadores 2022" /></div>
+      <div id="lb-k">O primeiro grande marco</div>
+      <div id="lb-year">2022</div>
+      <div id="lb-stamp"><b>1ª</b><i>vez</i><s>desde 1918</s></div>
+      <div id="lb-t1" class="lb-tarja">Libertadores</div>
+      <div id="lb-t2" class="lb-tarja">Oitavas de final</div>
+      <div id="lb-iris"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Entrada em íris (círculo de borda definida abre sobre o fundo preto)
+    tl.fromTo("#lb-iris", { clipPath: "circle(150% at 50% 45%)" }, { clipPath: "circle(0% at 50% 45%)", duration: 0.4, ease: "power3.inOut" }, 0);
+    tl.set("#lb-iris", { autoAlpha: 0 }, 0.41);
+    // Foto de arquivo: começa em preto e branco e ganha a cor no "Libertadores"
+    tl.set("#lb-img", { filter: "grayscale(1) contrast(1.12)" }, 0);
+    tl.fromTo("#lb-img", { scale: 1.12 }, { scale: 1.0, duration: 8.65, ease: "power1.out" }, 0);
+    tl.fromTo("#lb-frame", { rotation: -2.5, y: 40 }, { rotation: -1.2, y: 0, duration: 0.6, ease: "expo.out" }, 0.05);
+    // "primeiro grande marco" (9,92 → 0,22)
+    tl.fromTo("#lb-k", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.25);
+    // "2022" (11,28 → 1,58)
+    tl.fromTo("#lb-year", { opacity: 0, scale: 1.35, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, 1.6);
+    // "pela primeira vez" (12,58 → 2,88): selo carimba no canto da foto
+    tl.fromTo("#lb-stamp", { opacity: 0, scale: 2.2, rotation: -30 }, { opacity: 1, scale: 1, rotation: -12, duration: 0.3, ease: "expo.out" }, 2.88);
+    tl.to("#lb-k", { opacity: 0, duration: 0.15 }, 5.75);
+    tl.to("#lb-year", { opacity: 0, filter: "blur(10px)", duration: 0.18 }, 5.75);
+    // "Libertadores" (15,62 → 5,92): a foto ganha cor e a tarja entra batendo
+    tl.to("#lb-img", { filter: "grayscale(0) contrast(1.0)", duration: 0.5, ease: "power2.out" }, 5.92);
+    tl.fromTo("#lb-t1", { opacity: 0, xPercent: -80, rotation: -4 }, { opacity: 1, xPercent: -50, rotation: -4, duration: 0.3, ease: "expo.out" }, 5.92);
+    // "oitavas de final" (17,14 → 7,44)
+    tl.fromTo("#lb-t2", { opacity: 0, scale: 1.6, xPercent: -50, rotation: 3 }, { opacity: 1, scale: 1, xPercent: -50, rotation: 3, duration: 0.28, ease: "expo.out" }, 7.42);
+    window.__timelines["liberta"] = tl;
+  </script>
+</template>
