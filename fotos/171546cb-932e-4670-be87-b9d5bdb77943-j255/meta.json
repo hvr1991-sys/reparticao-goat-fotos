@@ -1,0 +1,49 @@
+{
+  "id": "171546cb-932e-4670-be87-b9d5bdb77943-j255",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 1270,
+      "altura": 795,
+      "url_imagem": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/post.png",
+      "pagina": "https://cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-a/a/brasileirao-supera-mil-gols-pela-primeira-vez-em-15-anos",
+      "credito": "CBF",
+      "rotulo": "Brasileirão mil gols",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 1800,
+      "altura": 1200,
+      "url_imagem": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/Serie_A_Flamengo_x_Chapecoense_384002c85e.png",
+      "pagina": "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-a/a/brasileirao-2026-define-vagas-de-competicoes-conmebol-e-rebaixamento-nesta-quarta-feira",
+      "credito": "CBF",
+      "rotulo": "Última rodada define rebaixamento",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.jpg",
+      "largura": 1024,
+      "altura": 683,
+      "url_imagem": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/54960855370_c7653caca4_b_6d623811d6.jpg",
+      "pagina": "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/serie-a/cbf-publica-tabela-detalhada-das-duas-rodadas-finais-do-brasileirao",
+      "credito": "CBF",
+      "rotulo": "Tabela rodadas finais",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "4.jpg",
+      "largura": 3817,
+      "altura": 2553,
+      "url_imagem": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/IMG_3647_cd7f639e6c.jpeg",
+      "pagina": "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/campeonato-brasileiro-serie-a/onde-assistir-a-ultima-rodada-do-brasileirao-serie-a",
+      "credito": "CBF",
+      "rotulo": "Última rodada",
+      "baixa_resolucao": false
+    }
+  ]
+}
