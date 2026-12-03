@@ -39,6 +39,11 @@ dizendo o que mudou e `projeto` apontando para o branch desta sessão (onde fica
    visível no celular. Vídeo acima de ~2 min: avisar nas notas que a qualidade cai. `w_upload` `{nome:"<slug>-com-legenda.mp4"}` → `signedUrl`;
    `curl -X PUT "$signedUrl" -H "Content-Type: video/mp4" --data-binary @arquivo.mp4`;
    depois `w_entregue` `{path, nome}`.
+   **Capa do Reel** (sempre, também nos ajustes que mudem o visual): JPG 1080×1920, até 2 MB, nome
+   `<slug>-capa.jpg` (ajuste: `<slug>-capa-v2.jpg`). Quadro forte do próprio vídeo (o gancho principal ou a foto
+   mais marcante), com a palavra/título grande em Barlow Condensed amarelo `#FFD318` sobre preto, mosca do pedido
+   no canto superior direito e nada importante nas bordas de 1080×1350 do centro (o feed corta a capa em 4:5).
+   Enviar com `w_upload` + `curl -X PUT ... -H "Content-Type: image/jpeg"` + `w_entregue`, como o vídeo.
 5. `w_status` `{status:"pronto", notas:"<resumo curto, créditos de música para a descrição do post>"}`.
    Se travar (link sem acesso, material faltando): `{status:"erro", notas:"<o que falta, em português simples>"}`.
 6. No `w_status` final, mande também `projeto: {branch: "<branch desta sessão>", pasta: "video/projetos/<slug>-film"}`

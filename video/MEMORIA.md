@@ -56,6 +56,7 @@ fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já est
 - **Imagens anexadas no chat** que não estão no disco: estão em base64 no transcript JSONL da sessão.
 
 ## Checklist antes de entregar
+0. Capa 9:16 entregue junto (`<slug>-capa.jpg`), legível também cortada em 4:5 no feed.
 1. `$HF check --json` sem erros; snapshots dos momentos de texto (abertura, cada gancho, final).
 2. Nenhum texto sobre outro texto, sobre o logo ou cortado na borda; nada cobrindo o rosto.
 3. Som: todo movimento com efeito; nenhum efeito cortado no meio; −14 LUFS no final.

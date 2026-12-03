@@ -1,6 +1,7 @@
 // Função "goat-video": única porta do painel público de produção (senha conferida aqui, no servidor).
 // Ações do painel levam {senha}; ações "w_*" são da sessão do Claude e levam {pedido, token} (worker_token do pedido).
 import { createClient } from "npm:@supabase/supabase-js@2";
+import webpush from "npm:web-push@3.6.7";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const BUCKET = "goat-video";
@@ -36,6 +37,26 @@ function itens(v: unknown) {
 async function assinar(path: string, segundos: number) {
   const { data } = await sb.storage.from(BUCKET).createSignedUrl(path, segundos);
   return data?.signedUrl ?? null;
+}
+
+// Avisos no celular/computador: reaproveita as chaves VAPID do painel da Repartição (rg_secrets).
+async function avisar(payload: { title: string; body: string; tag: string }) {
+  const { data: sec } = await sb.from("rg_secrets").select("name,value").in("name", ["vapid_subject", "vapid_public", "vapid_private"]);
+  const m = Object.fromEntries((sec ?? []).map((r) => [r.name, r.value]));
+  if (!m.vapid_public || !m.vapid_private) return 0;
+  webpush.setVapidDetails(m.vapid_subject, m.vapid_public, m.vapid_private);
+  const { data: subs } = await sb.from("goat_push_subs").select("endpoint,p256dh,auth");
+  let ok = 0;
+  for (const s of subs ?? []) {
+    try {
+      await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify({ ...payload, url: "https://producao-goat.vercel.app/" }), { TTL: 60 * 60 * 12, urgency: "high" });
+      ok++;
+    } catch (e) {
+      const code = (e as { statusCode?: number }).statusCode;
+      if (code === 404 || code === 410) await sb.from("goat_push_subs").delete().eq("endpoint", s.endpoint);
+    }
+  }
+  return ok;
 }
 
 async function dispararClaude(id: string, token: string, titulo: string, extra = "") {
@@ -78,6 +99,11 @@ Deno.serve(async (req) => {
         const br = txt(b.projeto?.branch, 200), pasta = txt(b.projeto?.pasta, 200);
         if (/^[\w./-]+$/.test(br) && /^video\/projetos\/[\w.-]+$/.test(pasta)) upd.projeto = { branch: br, pasta };
         await sb.from("goat_pedidos").update(upd).eq("id", p.id);
+        if (status !== p.status && status !== "producao") {
+          await avisar(status === "pronto"
+            ? { title: "Vídeo pronto", body: p.titulo, tag: "goat-" + p.id }
+            : { title: "Pedido precisa de ajuda", body: `${p.titulo}: ${txt(b.notas, 120)}`, tag: "goat-" + p.id }).catch(() => 0);
+        }
         return json({ ok: true });
       }
       if (acao === "w_upload") {
@@ -104,12 +130,13 @@ Deno.serve(async (req) => {
     if (acao === "listar") {
       const [{ data: refs }, { data: peds }] = await Promise.all([
         sb.from("goat_referencias").select("id,nome,link,notas,tags,capa").order("criado_em"),
-        sb.from("goat_pedidos").select("id,titulo,status,notas,entregas,ajustes,mosca,criado_em,atualizado_em").order("criado_em", { ascending: false }).limit(30),
+        sb.from("goat_pedidos").select("id,titulo,status,notas,entregas,ajustes,mosca,arquivado,criado_em,atualizado_em").order("criado_em", { ascending: false }).limit(30),
       ]);
       const pedidos = await Promise.all((peds ?? []).map(async (p) => ({
         ...p, entregas: await Promise.all(p.entregas.map(async (e: any) => ({ nome: e.nome, url: await assinar(e.path, 24 * 3600) }))),
       })));
-      return json({ referencias: refs ?? [], pedidos });
+      const [{ data: uso }, { data: vp }] = await Promise.all([sb.rpc("goat_uso"), sb.from("rg_secrets").select("value").eq("name", "vapid_public").maybeSingle()]);
+      return json({ referencias: refs ?? [], pedidos, uso: Number(uso ?? 0), limite: 1024 ** 3, vapid: vp?.value ?? null });
     }
 
     if (acao === "salvarRef") {
@@ -151,8 +178,9 @@ Deno.serve(async (req) => {
     if (acao === "pedirAjuste") {
       const texto = txt(b.texto, 4000);
       if (texto.length < 3) return fail("Descreva o ajuste.");
-      const { data: p } = await sb.from("goat_pedidos").select("id,titulo,status,worker_token,ajustes").eq("id", String(b.pedido ?? "")).maybeSingle();
+      const { data: p } = await sb.from("goat_pedidos").select("id,titulo,status,worker_token,ajustes,arquivado").eq("id", String(b.pedido ?? "")).maybeSingle();
       if (!p) return fail("Pedido não encontrado.", 404);
+      if (p.arquivado) return fail("Este pedido foi arquivado (os arquivos foram apagados): faça um pedido novo.");
       if (!["pronto", "erro"].includes(p.status)) return fail("Espere o pedido atual terminar para pedir outro ajuste.");
       const ajustes = [...p.ajustes, { texto, anexos: itens(b.anexos), em: new Date().toISOString() }];
       // só um ajuste por vez: a troca de status é condicional (dois cliques não disparam duas sessões)
@@ -162,6 +190,31 @@ Deno.serve(async (req) => {
       const r = await dispararClaude(p.id, p.worker_token, p.titulo, `\najuste=${ajustes.length}`);
       if (!r.ok) await sb.from("goat_pedidos").update({ status: "erro", notas: r.motivo }).eq("id", p.id);
       return json({ disparado: r.ok, motivo: r.ok ? null : r.motivo });
+    }
+
+    if (acao === "avisosInscrever") {
+      const sub = b.sub ?? {};
+      if (!https(sub.endpoint) || typeof sub.keys?.p256dh !== "string" || typeof sub.keys?.auth !== "string") return fail("Inscrição inválida.");
+      await sb.from("goat_push_subs").upsert({ endpoint: https(sub.endpoint), p256dh: sub.keys.p256dh.slice(0, 200), auth: sub.keys.auth.slice(0, 100) });
+      const n = await avisar({ title: "Produção GOAT", body: "Avisos ativados neste aparelho.", tag: "goat-teste" });
+      return json({ ok: true, enviados: n });
+    }
+
+    if (acao === "arquivar") {
+      const { data: p } = await sb.from("goat_pedidos").select("*").eq("id", String(b.pedido ?? "")).maybeSingle();
+      if (!p) return fail("Pedido não encontrado.", 404);
+      if (!["pronto", "erro"].includes(p.status)) return fail("Só dá para arquivar pedidos prontos ou parados.");
+      const { data: ents } = await sb.storage.from(BUCKET).list(`entregas/${p.id}`, { limit: 1000 });
+      const paths = [
+        ...(ents ?? []).map((o) => `entregas/${p.id}/${o.name}`),
+        ...[...p.bruto, ...p.apoio, ...p.ajustes.flatMap((a: any) => a.anexos ?? []), p.mosca_arquivo].filter((i: any) => i?.path).map((i: any) => i.path),
+      ];
+      if (paths.length) {
+        const { error } = await sb.storage.from(BUCKET).remove(paths);
+        if (error) return fail("Não deu para apagar os arquivos: " + error.message, 500);
+      }
+      await sb.from("goat_pedidos").update({ arquivado: true, entregas: [], atualizado_em: new Date().toISOString() }).eq("id", p.id);
+      return json({ ok: true, apagados: paths.length });
     }
 
     if (acao === "trocarSenha") {

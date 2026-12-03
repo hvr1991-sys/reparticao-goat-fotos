@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Produção GOAT</title>
 <meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="apple-touch-icon" href="icone-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -81,6 +84,10 @@ aside{position:sticky;top:16px}
 #login{max-width:420px;margin:12vh auto;padding:0 16px}#login form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}#app[hidden],#login[hidden]{display:none}.lnk{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit;min-height:44px}
 .ajform{grid-column:1/-1;display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}.ajform textarea{min-height:80px}.hist{grid-column:1/-1;color:var(--mute);font-size:14px;margin:0;padding-left:18px}.chip.ajuste{background:#e8a33d;color:#0b0b0b}
 .drop[hidden]{display:none}
+.capa{grid-column:1/-1;display:flex;gap:12px;align-items:end;flex-wrap:wrap}.capa img{width:120px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.ped .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.ped.arq{opacity:.6}
+.chip.arquivado{background:transparent;border:1px solid var(--line);color:var(--mute)}
+.uso{display:grid;gap:6px;margin:0 0 16px;max-width:420px}.uso .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.uso .bar i{display:block;height:100%;background:var(--y)}.uso.alto .bar i{background:var(--err)}
 .empty{color:var(--mute);padding:14px;border:1px dashed var(--line);border-radius:12px}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}aside{position:static}}
 @media(prefers-reduced-motion:no-preference){.btn.go:not(:disabled):active{transform:scale(.98)}}
@@ -180,8 +187,10 @@ aside{position:sticky;top:16px}
 </div></main>
 
 <section class="band" style="padding-top:0"><div class="wrap">
-  <h2>Pedidos</h2>
+  <div class="row" style="justify-content:space-between;align-items:end"><h2>Pedidos</h2><button type="button" class="btn" id="avisos" hidden>Ativar avisos neste aparelho</button></div>
   <p class="hint">O status muda sozinho enquanto o Claude trabalha.</p>
+  <p class="msg" id="avMsg" role="status"></p>
+  <div class="uso" id="uso" hidden><small id="usoTxt"></small><div class="bar"><i id="usoBar"></i></div></div>
   <div class="peds" id="peds"><div class="empty">Nenhum pedido ainda.</div></div>
 </div></section>
 

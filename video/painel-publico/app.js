@@ -134,7 +134,8 @@ $("#f").addEventListener("input", renderSum);
 $("#f").addEventListener("change", renderSum);
 $("#f").addEventListener("submit", (e) => e.preventDefault());
 
-const STAT = { enviado: "Enviado", producao: "Em produção", pronto: "Pronto", erro: "Precisa de ajuda", ajuste: "Ajustando" };
+const STAT = { enviado: "Enviado", producao: "Em produção", pronto: "Pronto", erro: "Precisa de ajuda", ajuste: "Ajustando", arquivado: "Arquivado" };
+const ehImg = (n) => /\.(jpe?g|png|webp)$/i.test(n);
 // Links assinados mudam a cada consulta: guarda o primeiro (vale 24 h) para o player não recarregar.
 const urls = {};
 let assinatura = "";
@@ -147,9 +148,11 @@ function renderPeds(list, forcar = false) {
   assinatura = sig;
   if (!list.length) { $("#peds").innerHTML = '<div class="empty">Nenhum pedido ainda.</div>'; return; }
   $("#peds").innerHTML = list.map((p) => {
-    const st = STAT[p.status] ? p.status : "enviado";
-    const ent = (p.entregas || []).filter((e) => okUrl(e.url)).reverse().map((e, i) => i > 0 ? `<a href="${esc(e.url)}" download>Versão anterior: ${esc(e.nome)}</a>` : /\.(mp4|mov|webm)$/i.test(e.nome) ? `<video controls playsinline preload="metadata" src="${esc(e.url)}"></video><a href="${esc(e.url)}" download>Baixar ${esc(e.nome)}</a>` : `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.nome)}</a>`).join("");
-    return `<article class="ped"><div><h3>${esc(p.titulo)}</h3><small>${esc(new Date(p.criado_em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }))}</small></div><span class="chip ${st}">${STAT[st]}</span>${p.notas ? `<p class="notes">${esc(p.notas)}</p>` : ""}${ent}${(p.ajustes || []).length ? `<ol class="hist">${p.ajustes.map((a) => `<li>Ajuste pedido: ${esc(a.texto)}${(a.anexos || []).length ? ` (${a.anexos.length} anexo${a.anexos.length > 1 ? "s" : ""})` : ""}</li>`).join("")}</ol>` : ""}${["pronto", "erro"].includes(st) ? `<div class="ajform"><label for="aj-${esc(p.id)}">Pedir ajuste</label><textarea id="aj-${esc(p.id)}" data-aj="${esc(p.id)}" placeholder="Ex.: aos 12 s o letreiro encosta no logo; descer o letreiro e não cobrir a mosca.">${esc(S.rascunhos[p.id] || "")}</textarea><div class="row"><input type="url" data-ajlink="${esc(p.id)}" placeholder="Link (Drive, Instagram, imagem…)" aria-label="Link para o ajuste"><button type="button" class="btn" data-ajlinkbtn="${esc(p.id)}">Adicionar link</button></div><label class="drop">Anexar foto ou vídeo (até 50 MB cada)<input type="file" multiple accept="image/*,video/*,audio/*,application/pdf" data-ajfile="${esc(p.id)}"></label><ul class="items" id="ajl-${esc(p.id)}">${anexosHtml(p.id)}</ul><button type="button" class="btn" data-ajbtn="${esc(p.id)}">Enviar ajuste</button><p class="msg" role="status" id="ajm-${esc(p.id)}"></p></div>` : ""}</article>`;
+    const st = p.arquivado ? "arquivado" : STAT[p.status] ? p.status : "enviado";
+    const capas = (p.entregas || []).filter((e) => okUrl(e.url) && ehImg(e.nome)).reverse();
+    const capa = capas.length ? `<div class="capa"><img src="${esc(capas[0].url)}" alt="Capa"><a href="${esc(capas[0].url)}" download>Baixar capa</a></div>` : "";
+    const ent = capa + (p.entregas || []).filter((e) => okUrl(e.url) && !ehImg(e.nome)).reverse().map((e, i) => i > 0 ? `<a href="${esc(e.url)}" download>Versão anterior: ${esc(e.nome)}</a>` : /\.(mp4|mov|webm)$/i.test(e.nome) ? `<video controls playsinline preload="metadata" src="${esc(e.url)}"></video><a href="${esc(e.url)}" download>Baixar ${esc(e.nome)}</a>` : `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.nome)}</a>`).join("");
+    return `<article class="ped${p.arquivado ? " arq" : ""}"><div><h3>${esc(p.titulo)}</h3><small>${esc(new Date(p.criado_em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }))}</small></div><span class="chip ${st}">${STAT[st]}</span>${p.notas ? `<p class="notes">${esc(p.notas)}</p>` : ""}${ent}${(p.ajustes || []).length ? `<ol class="hist">${p.ajustes.map((a) => `<li>Ajuste pedido: ${esc(a.texto)}${(a.anexos || []).length ? ` (${a.anexos.length} anexo${a.anexos.length > 1 ? "s" : ""})` : ""}</li>`).join("")}</ol>` : ""}${["pronto", "erro"].includes(st) ? `<div class="ajform"><label for="aj-${esc(p.id)}">Pedir ajuste</label><textarea id="aj-${esc(p.id)}" data-aj="${esc(p.id)}" placeholder="Ex.: aos 12 s o letreiro encosta no logo; descer o letreiro e não cobrir a mosca.">${esc(S.rascunhos[p.id] || "")}</textarea><div class="row"><input type="url" data-ajlink="${esc(p.id)}" placeholder="Link (Drive, Instagram, imagem…)" aria-label="Link para o ajuste"><button type="button" class="btn" data-ajlinkbtn="${esc(p.id)}">Adicionar link</button></div><label class="drop">Anexar foto ou vídeo (até 50 MB cada)<input type="file" multiple accept="image/*,video/*,audio/*,application/pdf" data-ajfile="${esc(p.id)}"></label><ul class="items" id="ajl-${esc(p.id)}">${anexosHtml(p.id)}</ul><button type="button" class="btn" data-ajbtn="${esc(p.id)}">Enviar ajuste</button><p class="msg" role="status" id="ajm-${esc(p.id)}"></p></div><div class="acts"><button type="button" class="lnk" data-arq="${esc(p.id)}">Arquivar (apagar os arquivos)</button></div>` : ""}</article>`;
   }).join("");
 }
 
@@ -183,9 +186,50 @@ $("#peds").addEventListener("click", async (e) => {
   } catch (err) { m.className = "msg err"; m.textContent = err.message; b.disabled = false; }
 });
 
+$("#peds").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-arq]"); if (!b) return;
+  const p = (S.peds || []).find((x) => x.id === b.dataset.arq);
+  if (!confirm(`Arquivar "${p ? p.titulo : "este pedido"}"?\n\nO vídeo, a capa e todo o material enviado serão apagados para liberar espaço. O registro do pedido continua na lista. Baixe antes o que quiser guardar.`)) return;
+  b.disabled = true; b.textContent = "Arquivando…";
+  try { await api("arquivar", { pedido: b.dataset.arq }); await carregar(true); }
+  catch (err) { b.disabled = false; b.textContent = "Arquivar (apagar os arquivos)"; alert(err.message); }
+});
+
+// ---------- avisos (push) ----------
+const b64 = (s) => Uint8Array.from(atob((s + "=".repeat((4 - (s.length % 4)) % 4)).replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+const podeAvisar = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+async function prepararAvisos(vapid) {
+  const bt = $("#avisos");
+  if (!vapid) return;
+  if (!podeAvisar) { // iPhone: só funciona com o painel instalado na tela de início
+    if (/iPhone|iPad/.test(navigator.userAgent)) { bt.hidden = false; bt.textContent = "Como ativar avisos no iPhone"; bt.onclick = () => { $("#avMsg").className = "msg"; $("#avMsg").textContent = "No Safari: toque em Compartilhar → Adicionar à Tela de Início, abra o painel pelo ícone novo e toque em “Ativar avisos”."; }; }
+    return;
+  }
+  const reg = await navigator.serviceWorker.register("sw.js");
+  const sub = await reg.pushManager.getSubscription();
+  if (sub && Notification.permission === "granted") { bt.hidden = true; return; }
+  bt.hidden = false;
+  bt.onclick = async () => {
+    const m = $("#avMsg");
+    try {
+      if ((await Notification.requestPermission()) !== "granted") throw new Error("Permissão de notificação negada no navegador.");
+      const s2 = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(vapid) });
+      await api("avisosInscrever", { sub: s2.toJSON() });
+      bt.hidden = true; m.className = "msg ok"; m.textContent = "Avisos ativados: você vai receber uma notificação quando cada vídeo ficar pronto.";
+    } catch (err) { m.className = "msg err"; m.textContent = err.message || "Não deu para ativar os avisos."; }
+  };
+}
+
 async function carregar(forcar = false) {
   const d = await api("listar");
-  S.refs = d.referencias; renderRefs(); renderPeds(d.pedidos, forcar);
+  S.refs = d.referencias; renderRefs(); S.peds = d.pedidos; renderPeds(d.pedidos, forcar);
+  if (d.limite) {
+    const pct = Math.min(100, (d.uso / d.limite) * 100);
+    $("#uso").hidden = false; $("#uso").classList.toggle("alto", pct > 80);
+    $("#usoTxt").textContent = `Armazenamento: ${(d.uso / 1048576).toFixed(0)} MB de ${(d.limite / 1048576).toFixed(0)} MB${pct > 80 ? " — arquive pedidos antigos para liberar espaço" : ""}`;
+    $("#usoBar").style.width = pct.toFixed(1) + "%";
+  }
+  if (!S.avisosProntos) { S.avisosProntos = true; prepararAvisos(d.vapid).catch(() => {}); }
 }
 
 $("#go").onclick = async () => {
