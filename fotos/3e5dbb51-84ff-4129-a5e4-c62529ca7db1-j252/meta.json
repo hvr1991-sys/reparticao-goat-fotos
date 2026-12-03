@@ -1,0 +1,38 @@
+{
+  "id": "3e5dbb51-84ff-4129-a5e4-c62529ca7db1-j252",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://www.holstein-kiel.de/wp-content/uploads/2026/12/Vor-und-Spielbericht-Web-25.png",
+      "pagina": "https://www.holstein-kiel.de/news-profis/der-naechste-magische-pokalabend-52-erfolg-gegen-den-1-fc-koeln/",
+      "credito": "Holstein Kiel",
+      "rotulo": "Kiel 5x2 Köln",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1200,
+      "altura": 800,
+      "url_imagem": "https://www.sv98.de/wordpress/wp-content/uploads/2026/12/DSC05858-1200x800.jpg",
+      "pagina": "https://www.sv98.de/historisch-lilien-im-pokal-viertelfinale/",
+      "credito": "SV Darmstadt 98",
+      "rotulo": "Darmstadt quartas",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.jpg",
+      "largura": 1200,
+      "altura": 800,
+      "url_imagem": "https://www.sv98.de/wordpress/wp-content/uploads/2026/12/BMGSVD-50-1200x800.jpg",
+      "pagina": "https://www.sv98.de/ein-historischer-tag-fuer-die-lilien/",
+      "credito": "SV Darmstadt 98",
+      "rotulo": "Darmstadt dia histórico",
+      "baixa_resolucao": false
+    }
+  ]
+}

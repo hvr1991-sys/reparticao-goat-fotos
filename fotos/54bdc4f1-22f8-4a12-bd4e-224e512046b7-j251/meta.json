@@ -1,0 +1,31 @@
+{
+  "id": "54bdc4f1-22f8-4a12-bd4e-224e512046b7-j251",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://www.bocajuniors.com.ar/noticias/mistica-copera",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x71487d36a840>"
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.bocajuniors.com.ar/noticias/la-estrella-76",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x71487cf317b0>"
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.bocajuniors.com.ar/noticias/el-rey-de-copas",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x71487cf30400>"
+    },
+    {
+      "ok": true,
+      "arquivo": "4.jpg",
+      "largura": 1024,
+      "altura": 512,
+      "url_imagem": "https://gol-cdn.conmebol.com/sites/default/files/styles/og_image_style_2_1/public/2026-11/000_D89W624.jpg?h=3c8a7dce&itok=47xcZL4f",
+      "pagina": "https://gol.conmebol.com/sudamericana/en/news/boca-juniors-beat-mineiro-become-conmebol-sudamericana-champions",
+      "credito": "CONMEBOL",
+      "rotulo": "Boca campeão Conmebol",
+      "baixa_resolucao": true
+    }
+  ]
+}

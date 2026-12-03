@@ -1,0 +1,60 @@
+{
+  "id": "ab120fce-5f60-41eb-bf6a-4255a8ba2755-j253",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 640,
+      "altura": 427,
+      "url_imagem": "https://storage.schalke04.de/2018/12/FC_Schalke_04_wir_leben_dich.jpg",
+      "pagina": "https://schalke04.de/en/bundesliga-en/dortmund-report-home-2223/",
+      "credito": "FC Schalke 04",
+      "rotulo": "Derby 2x2 2023",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://storage.schalke04.de/sites/1/2026/06/revierderby-en.jpg",
+      "pagina": "https://schalke04.de/en/bundesliga-en/revierderby-matchday-2627/",
+      "credito": "FC Schalke 04",
+      "rotulo": "Derby 2026",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.png",
+      "largura": 640,
+      "altura": 427,
+      "url_imagem": "https://storage.schalke04.de/2018/12/FC_Schalke_04_wir_leben_dich.jpg",
+      "pagina": "https://schalke04.de/bundesliga/durchgeklickt-s04bvb-in-bildern/",
+      "credito": "FC Schalke 04",
+      "rotulo": "S04BVB em imagens",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "4.jpg",
+      "largura": 1280,
+      "altura": 673,
+      "url_imagem": "https://s7g10.scene7.com/is/image/BORUSSIADORTMUNDGMBHANDCOKGAA/fallback-de",
+      "pagina": "https://www.bvb.de/switchlanguage/to/eng/144436",
+      "credito": "Borussia Dortmund",
+      "rotulo": "Derby 4x4 2017",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "5.jpg",
+      "largura": 1280,
+      "altura": 854,
+      "url_imagem": "https://s7g10.scene7.com/is/image/BORUSSIADORTMUNDGMBHANDCOKGAA/bvb-frauen-re",
+      "pagina": "https://www.bvb.de/de/en/news/news-overview/news.html/2026/11/10/A-Derby-That-All-of-Soccer-loving-Germany-is-Watching.html",
+      "credito": "Borussia Dortmund",
+      "rotulo": "Derby BVB",
+      "baixa_resolucao": false
+    }
+  ]
+}
