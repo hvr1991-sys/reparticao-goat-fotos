@@ -1,3 +1,5 @@
+> Versão antiga (página do Claude, exige login). A versão em uso é `video/painel-publico/`.
+
 # Painel "Produção GOAT": como atender um pedido
 
 Página: https://claude.ai/artifact/1M2pUAbyKQRNMG9b7xJWHn (slug `02cbfefc-8f70-4d28-867b-dfd72549d139`).

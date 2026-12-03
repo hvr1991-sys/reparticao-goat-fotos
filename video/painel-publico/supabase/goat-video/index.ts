@@ -1,0 +1,155 @@
+// Função "goat-video": única porta do painel público de produção (senha conferida aqui, no servidor).
+// Ações do painel levam {senha}; ações "w_*" são da sessão do Claude e levam {pedido, token} (worker_token do pedido).
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+const BUCKET = "goat-video";
+const FN_URL = `${Deno.env.get("SUPABASE_URL")}/functions/v1/goat-video`;
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
+const fail = (m: string, s = 400) => json({ erro: m }, s);
+const txt = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+const https = (v: unknown) => (typeof v === "string" && /^https:\/\/\S+$/i.test(v.trim()) ? v.trim().slice(0, 1000) : null);
+const safeName = (n: unknown) => (txt(n, 120).normalize("NFD").replace(/[^\w.\-]+/g, "_") || "arquivo");
+
+async function senhaOk(senha: unknown) {
+  const { data, error } = await sb.rpc("goat_senha_ok", { p_senha: typeof senha === "string" ? senha : "" });
+  if (error) throw new Error(error.message.includes("Muitas tentativas") ? error.message : "Falha ao conferir a senha.");
+  return data === true;
+}
+
+// itens de bruto/apoio: {url,nome} ou {path,nome,tipo} (path só dentro de uploads/)
+function itens(v: unknown) {
+  if (!Array.isArray(v)) return [];
+  return v.slice(0, 50).map((i: any) => {
+    const nome = txt(i?.nome, 200);
+    if (typeof i?.path === "string" && /^uploads\/[0-9a-f-]{36}\/[\w.\-]+$/.test(i.path)) return { path: i.path, nome, tipo: txt(i?.tipo, 100) };
+    const url = https(i?.url);
+    return url ? { url, nome: nome || url } : null;
+  }).filter(Boolean);
+}
+
+async function assinar(path: string, segundos: number) {
+  const { data } = await sb.storage.from(BUCKET).createSignedUrl(path, segundos);
+  return data?.signedUrl ?? null;
+}
+
+async function dispararClaude(id: string, token: string, titulo: string) {
+  const url = Deno.env.get("CLAUDE_ROUTINE_URL"), key = Deno.env.get("CLAUDE_ROUTINE_TOKEN");
+  if (!url || !key) return { ok: false, motivo: "A rotina do Claude ainda não foi conectada (falta a URL ou o token nos segredos da função)." };
+  const text = `Novo pedido do painel GOAT.\npedido=${id}\ntoken=${token}\napi=${FN_URL}\ntitulo=${titulo}`;
+  const r = await fetch(url, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "anthropic-version": "2023-06-01", "anthropic-beta": "experimental-cc-routine-2026-04-01", "Content-Type": "application/json" },
+    body: JSON.stringify({ text }),
+  });
+  const b = await r.json().catch(() => ({}));
+  if (!r.ok) return { ok: false, motivo: `A rotina do Claude recusou o chamado (${r.status}${b?.error?.message ? ": " + b.error.message : ""}).` };
+  return { ok: true, sessao: b.claude_code_session_url as string };
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
+  if (req.method !== "POST") return fail("Use POST.", 405);
+  let b: any;
+  try { b = await req.json(); } catch { return fail("JSON inválido."); }
+  const acao = String(b?.acao ?? "");
+
+  try {
+    // ---------- ações da sessão do Claude ----------
+    if (acao.startsWith("w_")) {
+      const { data: p } = await sb.from("goat_pedidos").select("*").eq("id", String(b.pedido ?? "")).maybeSingle();
+      if (!p || typeof b.token !== "string" || b.token !== p.worker_token) return fail("Pedido ou token inválido.", 403);
+      if (acao === "w_pedido") {
+        const { data: refs } = await sb.from("goat_referencias").select("id,nome,link,notas,tags").in("id", p.referencias.length ? p.referencias : ["00000000-0000-0000-0000-000000000000"]);
+        const comUrl = async (l: any[]) => Promise.all(l.map(async (i) => (i.path ? { ...i, url: await assinar(i.path, 6 * 3600) } : i)));
+        const { worker_token: _t, ...pub } = p;
+        return json({ pedido: { ...pub, bruto: await comUrl(p.bruto), apoio: await comUrl(p.apoio) }, referencias: refs ?? [] });
+      }
+      if (acao === "w_status") {
+        const status = ["producao", "pronto", "erro"].includes(b.status) ? b.status : null;
+        if (!status) return fail("Status inválido.");
+        await sb.from("goat_pedidos").update({ status, notas: txt(b.notas, 4000) || p.notas, atualizado_em: new Date().toISOString() }).eq("id", p.id);
+        return json({ ok: true });
+      }
+      if (acao === "w_upload") {
+        const path = `entregas/${p.id}/${safeName(b.nome)}`;
+        const { data, error } = await sb.storage.from(BUCKET).createSignedUploadUrl(path, { upsert: true });
+        if (error) return fail(error.message, 500);
+        return json({ path, signedUrl: data.signedUrl });
+      }
+      if (acao === "w_entregue") {
+        const path = String(b.path ?? "");
+        if (!path.startsWith(`entregas/${p.id}/`)) return fail("Caminho inválido.");
+        const entregas = [...p.entregas.filter((e: any) => e.path !== path), { path, nome: txt(b.nome, 200) || path.split("/").pop() }];
+        await sb.from("goat_pedidos").update({ entregas, atualizado_em: new Date().toISOString() }).eq("id", p.id);
+        return json({ ok: true });
+      }
+      return fail("Ação desconhecida.");
+    }
+
+    // ---------- ações do painel (com senha) ----------
+    if (!(await senhaOk(b.senha))) return fail("Senha incorreta.", 401);
+
+    if (acao === "entrar") return json({ ok: true });
+
+    if (acao === "listar") {
+      const [{ data: refs }, { data: peds }] = await Promise.all([
+        sb.from("goat_referencias").select("id,nome,link,notas,tags,capa").order("criado_em"),
+        sb.from("goat_pedidos").select("id,titulo,status,notas,entregas,criado_em,atualizado_em").order("criado_em", { ascending: false }).limit(30),
+      ]);
+      const pedidos = await Promise.all((peds ?? []).map(async (p) => ({
+        ...p, entregas: await Promise.all(p.entregas.map(async (e: any) => ({ nome: e.nome, url: await assinar(e.path, 24 * 3600) }))),
+      })));
+      return json({ referencias: refs ?? [], pedidos });
+    }
+
+    if (acao === "salvarRef") {
+      const nome = txt(b.nome, 120);
+      if (!nome) return fail("Dê um nome à referência.");
+      const capa = typeof b.capa === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(b.capa) && b.capa.length <= 400000 ? b.capa : null;
+      const tags = Array.isArray(b.tags) ? b.tags.map((t: unknown) => txt(t, 40)).filter(Boolean).slice(0, 10) : [];
+      const { data, error } = await sb.from("goat_referencias").insert({ nome, link: https(b.link), notas: txt(b.notas, 2000), tags, capa }).select("id").single();
+      if (error) return fail("Não deu para salvar a referência.", 500);
+      return json({ id: data.id });
+    }
+
+    if (acao === "uploadUrl") {
+      const path = `uploads/${crypto.randomUUID()}/${safeName(b.nome)}`;
+      const { data, error } = await sb.storage.from(BUCKET).createSignedUploadUrl(path);
+      if (error) return fail(error.message, 500);
+      return json({ path, signedUrl: data.signedUrl });
+    }
+
+    if (acao === "criarPedido") {
+      const titulo = txt(b.titulo, 200);
+      if (!titulo) return fail("Dê um título ao vídeo.");
+      const briefing = txt(b.briefing, 8000), roteiro = txt(b.roteiro, 20000);
+      if (!briefing && !roteiro) return fail("Escreva o briefing ou cole o roteiro.");
+      const refs = Array.isArray(b.referencias) ? b.referencias.filter((r: unknown) => typeof r === "string" && /^[0-9a-f-]{36}$/.test(r)).slice(0, 10) : [];
+      const { data: p, error } = await sb.from("goat_pedidos").insert({
+        titulo, briefing, roteiro, bruto: itens(b.bruto), apoio: itens(b.apoio), referencias: refs,
+        formato: ["9:16", "4:5", "1:1"].includes(b.formato) ? b.formato : "9:16",
+        com_legenda: b.comLegenda !== false, sem_legenda: b.semLegenda === true,
+      }).select("id,worker_token").single();
+      if (error) return fail("Não deu para salvar o pedido.", 500);
+      const r = await dispararClaude(p.id, p.worker_token, titulo);
+      await sb.from("goat_pedidos").update(r.ok ? { sessao_url: r.sessao } : { status: "erro", notas: r.motivo }).eq("id", p.id);
+      return json({ id: p.id, disparado: r.ok, motivo: r.ok ? null : r.motivo });
+    }
+
+    if (acao === "trocarSenha") {
+      const { data, error } = await sb.rpc("goat_trocar_senha", { p_atual: b.senha, p_nova: typeof b.nova === "string" ? b.nova : "" });
+      if (error) return fail(error.message);
+      return json({ ok: data === true });
+    }
+
+    return fail("Ação desconhecida.");
+  } catch (e) {
+    return fail(e instanceof Error ? e.message : "Erro interno.", 500);
+  }
+});

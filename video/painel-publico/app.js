@@ -1,0 +1,162 @@
+// Painel público "Produção GOAT": toda ação passa pela função goat-video, que confere a senha no servidor.
+const API = "https://llmigqclpddpzcvpeufi.supabase.co/functions/v1/goat-video";
+const KEY = "sb_publishable_sNG09hFDvW_IMm-IHakr2Q_bS3eQe9d"; // chave pública (não dá acesso sem a senha)
+const MAX = 50 * 1024 * 1024;
+
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const okUrl = (u) => /^https:\/\//i.test(u || "");
+const S = { senha: localStorage.getItem("goatSenha") || sessionStorage.getItem("goatSenha") || "", bruto: [], apoio: [], refs: [], sel: new Set(), rCapa: null };
+
+async function api(acao, dados = {}) {
+  const r = await fetch(API, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ acao, senha: S.senha, ...dados }) });
+  const b = await r.json().catch(() => ({ erro: "Resposta inválida do servidor." }));
+  if (r.status === 401) { sair(); throw new Error(b.erro || "Senha incorreta."); }
+  if (!r.ok) throw new Error(b.erro || "Falha na conexão.");
+  return b;
+}
+
+// ---------- login ----------
+function sair() { S.senha = ""; localStorage.removeItem("goatSenha"); sessionStorage.removeItem("goatSenha"); $("#app").hidden = true; $("#login").hidden = false; }
+$("#lf").onsubmit = async (e) => {
+  e.preventDefault();
+  S.senha = $("#senha").value; $("#lmsg").textContent = "";
+  try { await api("entrar"); } catch (err) { $("#lmsg").textContent = err.message; return; }
+  ($("#lembrar").checked ? localStorage : sessionStorage).setItem("goatSenha", S.senha);
+  $("#senha").value = ""; abrir();
+};
+$("#sair").onclick = sair;
+$("#trocar").onclick = async () => {
+  const nova = prompt("Nova senha (mínimo 8 caracteres):");
+  if (!nova) return;
+  try { const r = await api("trocarSenha", { nova }); if (r.ok) { S.senha = nova; (localStorage.getItem("goatSenha") ? localStorage : sessionStorage).setItem("goatSenha", nova); $("#goMsg").className = "msg ok"; $("#goMsg").textContent = "Senha trocada."; } }
+  catch (err) { $("#goMsg").className = "msg err"; $("#goMsg").textContent = err.message; }
+};
+
+// ---------- material bruto e apoio ----------
+function renderList(key) {
+  $("#" + key + "List").innerHTML = S[key].map((it, i) => `<li><span>${it.path || it.enviando ? "Arquivo: " : "Link: "}${esc(it.nome)}${it.enviando ? " (enviando…)" : ""}</span><button type="button" class="x" data-k="${key}" data-i="${i}" aria-label="Remover">×</button></li>`).join("");
+  renderSum();
+}
+document.addEventListener("click", (e) => { const b = e.target.closest(".x"); if (!b) return; S[b.dataset.k].splice(+b.dataset.i, 1); renderList(b.dataset.k); });
+function addLink(key) {
+  const inp = $("#" + key + "Link"), u = inp.value.trim();
+  if (!okUrl(u)) { inp.setCustomValidity("Use um link que comece com https://"); inp.reportValidity(); inp.focus(); return; }
+  inp.setCustomValidity(""); S[key].push({ url: u, nome: u }); inp.value = ""; renderList(key);
+}
+$("#brutoAdd").onclick = () => addLink("bruto");
+$("#apoioAdd").onclick = () => addLink("apoio");
+async function upload(files, key) {
+  const msg = $("#goMsg");
+  for (const f of files) {
+    if (f.size > MAX) { msg.className = "msg err"; msg.textContent = `${f.name} passa de 50 MB: envie pelo Google Drive e cole o link.`; continue; }
+    const it = { nome: f.name, tipo: f.type, enviando: true }; S[key].push(it); renderList(key);
+    try {
+      const { path, signedUrl } = await api("uploadUrl", { nome: f.name });
+      const r = await fetch(signedUrl, { method: "PUT", headers: { "Content-Type": f.type || "application/octet-stream" }, body: f });
+      if (!r.ok) throw new Error();
+      it.path = path; delete it.enviando;
+    } catch { S[key].splice(S[key].indexOf(it), 1); msg.className = "msg err"; msg.textContent = `Falha ao enviar ${f.name}.`; }
+    renderList(key);
+  }
+}
+for (const key of ["bruto", "apoio"]) {
+  const drop = $("#" + key + "Drop"), inp = $("#" + key + "File");
+  inp.onchange = () => { upload([...inp.files], key); inp.value = ""; };
+  drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("on"); };
+  drop.ondragleave = () => drop.classList.remove("on");
+  drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("on"); upload([...e.dataTransfer.files], key); };
+}
+
+// ---------- referências ----------
+function renderRefs() {
+  const cards = S.refs.map((r) => `<button type="button" class="ref" data-id="${esc(r.id)}" aria-pressed="${S.sel.has(r.id)}">${/^data:image\//.test(r.capa || "") ? `<img src="${esc(r.capa)}" alt="">` : `<span class="ph">${esc(r.nome).slice(0, 24)}</span>`}<span class="t"><b>${esc(r.nome)}</b><small>${esc((r.tags || []).join(" · "))}</small>${okUrl(r.link) ? `<small><a href="${esc(r.link)}" target="_blank" rel="noopener">abrir referência</a></small>` : ""}</span></button>`).join("");
+  $("#refs").innerHTML = cards + `<button type="button" class="ref add" id="refAdd">+ Adicionar referência</button>`;
+  renderSum();
+}
+$("#refs").addEventListener("click", (e) => {
+  if (e.target.closest("a")) return;
+  if (e.target.closest("#refAdd")) { $("#newref").open = true; $("#rNome").focus(); return; }
+  const c = e.target.closest(".ref[data-id]"); if (!c) return;
+  const id = c.dataset.id; S.sel.has(id) ? S.sel.delete(id) : S.sel.add(id); renderRefs();
+});
+// capa reduzida no aparelho (320 px, JPEG) para caber no banco
+$("#rFile").onchange = async () => {
+  const f = $("#rFile").files[0]; if (!f) return;
+  try {
+    const img = await createImageBitmap(f), w = 320, h = Math.round(img.height * w / img.width);
+    const cv = Object.assign(document.createElement("canvas"), { width: w, height: h });
+    cv.getContext("2d").drawImage(img, 0, 0, w, h);
+    S.rCapa = cv.toDataURL("image/jpeg", 0.72);
+    $("#rMsg").className = "msg ok"; $("#rMsg").textContent = "Capa pronta: " + f.name;
+  } catch { $("#rMsg").className = "msg err"; $("#rMsg").textContent = "Não consegui ler essa imagem."; }
+};
+$("#rSave").onclick = async () => {
+  const nome = $("#rNome").value.trim(), link = $("#rLink").value.trim();
+  if (!nome) { $("#rNome").focus(); return; }
+  if (link && !okUrl(link)) { $("#rMsg").className = "msg err"; $("#rMsg").textContent = "O link precisa começar com https://"; return; }
+  $("#rSave").disabled = true;
+  try {
+    const { id } = await api("salvarRef", { nome, link, notas: $("#rNotas").value.trim(), tags: $("#rTags").value.split(",").map((t) => t.trim()).filter(Boolean), capa: S.rCapa });
+    S.sel.add(id);
+    for (const k of ["rNome", "rLink", "rNotas", "rTags"]) $("#" + k).value = "";
+    S.rCapa = null; $("#rFile").value = ""; $("#newref").open = false;
+    $("#rMsg").className = "msg ok"; $("#rMsg").textContent = "Referência salva e já selecionada.";
+    await carregar();
+  } catch (err) { $("#rMsg").className = "msg err"; $("#rMsg").textContent = err.message; }
+  $("#rSave").disabled = false;
+};
+
+// ---------- resumo e pedidos ----------
+const fmt = () => document.querySelector("input[name=fmt]:checked").value;
+function renderSum() {
+  const refs = S.refs.filter((r) => S.sel.has(r.id)).map((r) => r.nome);
+  const vers = [$("#comLeg").checked && "com legenda", $("#semLeg").checked && "sem legenda"].filter(Boolean);
+  const rows = [["Título", $("#titulo").value.trim() || "—"], ["Bruto", S.bruto.length ? S.bruto.length + " item(ns)" : "—"], ["Apoio", S.apoio.length ? S.apoio.length + " item(ns)" : "—"], ["Referência", refs.join(", ") || "—"], ["Formato", fmt()], ["Versões", vers.join(" e ") || "—"]];
+  $("#sum").innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
+}
+$("#f").addEventListener("input", renderSum);
+$("#f").addEventListener("change", renderSum);
+$("#f").addEventListener("submit", (e) => e.preventDefault());
+
+const STAT = { enviado: "Enviado", producao: "Em produção", pronto: "Pronto", erro: "Precisa de ajuda" };
+function renderPeds(list) {
+  if (!list.length) { $("#peds").innerHTML = '<div class="empty">Nenhum pedido ainda.</div>'; return; }
+  $("#peds").innerHTML = list.map((p) => {
+    const st = STAT[p.status] ? p.status : "enviado";
+    const ent = (p.entregas || []).filter((e) => okUrl(e.url)).map((e) => /\.(mp4|mov|webm)$/i.test(e.nome) ? `<video controls playsinline preload="metadata" src="${esc(e.url)}"></video><a href="${esc(e.url)}" download>Baixar ${esc(e.nome)}</a>` : `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.nome)}</a>`).join("");
+    return `<article class="ped"><div><h3>${esc(p.titulo)}</h3><small>${esc(new Date(p.criado_em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }))}</small></div><span class="chip ${st}">${STAT[st]}</span>${p.notas ? `<p class="notes">${esc(p.notas)}</p>` : ""}${ent}</article>`;
+  }).join("");
+}
+
+async function carregar() {
+  const d = await api("listar");
+  S.refs = d.referencias; renderRefs(); renderPeds(d.pedidos);
+}
+
+$("#go").onclick = async () => {
+  const msg = $("#goMsg"), titulo = $("#titulo").value.trim(), briefing = $("#briefing").value.trim(), roteiro = $("#roteiro").value.trim();
+  msg.className = "msg err";
+  if (!titulo) { msg.textContent = "Dê um título ao vídeo."; $("#titulo").focus(); return; }
+  if (!briefing && !roteiro) { msg.textContent = "Escreva o briefing ou cole o roteiro."; $("#briefing").focus(); return; }
+  if (S.bruto.concat(S.apoio).some((i) => i.enviando)) { msg.textContent = "Espere os arquivos terminarem de enviar."; return; }
+  $("#go").disabled = true; msg.className = "msg"; msg.textContent = "Enviando o pedido…";
+  try {
+    const r = await api("criarPedido", { titulo, briefing, roteiro, bruto: S.bruto, apoio: S.apoio, referencias: [...S.sel], formato: fmt(), comLegenda: $("#comLeg").checked, semLegenda: $("#semLeg").checked });
+    msg.className = r.disparado ? "msg ok" : "msg err";
+    msg.textContent = r.disparado ? "Pedido enviado. O Claude já começou: acompanhe o status abaixo." : `Pedido salvo, mas ${r.motivo}`;
+    if (r.disparado) { $("#f").reset(); S.bruto = []; S.apoio = []; S.sel.clear(); renderList("bruto"); renderList("apoio"); }
+    await carregar();
+  } catch (err) { msg.className = "msg err"; msg.textContent = err.message; }
+  $("#go").disabled = false;
+};
+
+let timer = null;
+async function abrir() {
+  $("#login").hidden = true; $("#app").hidden = false;
+  renderSum();
+  try { await carregar(); } catch (err) { $("#refs").innerHTML = `<div class="empty">${esc(err.message)}</div>`; }
+  clearInterval(timer);
+  timer = setInterval(() => { if (!document.hidden && S.senha) carregar().catch(() => {}); }, 20000);
+}
+if (S.senha) abrir();
