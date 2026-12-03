@@ -6,7 +6,7 @@ const MAX = 50 * 1024 * 1024;
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const okUrl = (u) => /^https:\/\//i.test(u || "");
-const S = { rascunhos: {}, mosca: null, senha: localStorage.getItem("goatSenha") || sessionStorage.getItem("goatSenha") || "", bruto: [], apoio: [], refs: [], sel: new Set(), rCapa: null };
+const S = { rascunhos: {}, ajAnexos: {}, mosca: null, senha: localStorage.getItem("goatSenha") || sessionStorage.getItem("goatSenha") || "", bruto: [], apoio: [], refs: [], sel: new Set(), rCapa: null };
 
 async function api(acao, dados = {}) {
   const r = await fetch(API, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ acao, senha: S.senha, ...dados }) });
@@ -46,18 +46,18 @@ function addLink(key) {
 }
 $("#brutoAdd").onclick = () => addLink("bruto");
 $("#apoioAdd").onclick = () => addLink("apoio");
-async function upload(files, key) {
+async function upload(files, key, lista = S[key], render = () => renderList(key)) {
   const msg = $("#goMsg");
   for (const f of files) {
     if (f.size > MAX) { msg.className = "msg err"; msg.textContent = `${f.name} passa de 50 MB: envie pelo Google Drive e cole o link.`; continue; }
-    const it = { nome: f.name, tipo: f.type, enviando: true }; S[key].push(it); renderList(key);
+    const it = { nome: f.name, tipo: f.type, enviando: true }; lista.push(it); render();
     try {
       const { path, signedUrl } = await api("uploadUrl", { nome: f.name });
       const r = await fetch(signedUrl, { method: "PUT", headers: { "Content-Type": f.type || "application/octet-stream" }, body: f });
       if (!r.ok) throw new Error();
       it.path = path; delete it.enviando;
-    } catch { S[key].splice(S[key].indexOf(it), 1); msg.className = "msg err"; msg.textContent = `Falha ao enviar ${f.name}.`; }
-    renderList(key);
+    } catch { lista.splice(lista.indexOf(it), 1); msg.className = "msg err"; msg.textContent = `Falha ao enviar ${f.name}.`; }
+    render();
   }
 }
 for (const key of ["bruto", "apoio"]) {
@@ -140,19 +140,34 @@ function renderPeds(list) {
   $("#peds").innerHTML = list.map((p) => {
     const st = STAT[p.status] ? p.status : "enviado";
     const ent = (p.entregas || []).filter((e) => okUrl(e.url)).map((e) => /\.(mp4|mov|webm)$/i.test(e.nome) ? `<video controls playsinline preload="metadata" src="${esc(e.url)}"></video><a href="${esc(e.url)}" download>Baixar ${esc(e.nome)}</a>` : `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.nome)}</a>`).join("");
-    return `<article class="ped"><div><h3>${esc(p.titulo)}</h3><small>${esc(new Date(p.criado_em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }))}</small></div><span class="chip ${st}">${STAT[st]}</span>${p.notas ? `<p class="notes">${esc(p.notas)}</p>` : ""}${ent}${(p.ajustes || []).length ? `<ol class="hist">${p.ajustes.map((a) => `<li>Ajuste pedido: ${esc(a.texto)}</li>`).join("")}</ol>` : ""}${["pronto", "erro"].includes(st) ? `<div class="ajform"><label for="aj-${esc(p.id)}">Pedir ajuste</label><textarea id="aj-${esc(p.id)}" data-aj="${esc(p.id)}" placeholder="Ex.: aos 12 s o letreiro encosta no logo; descer o letreiro e não cobrir a mosca.">${esc(S.rascunhos[p.id] || "")}</textarea><button type="button" class="btn" data-ajbtn="${esc(p.id)}">Enviar ajuste</button><p class="msg" role="status" id="ajm-${esc(p.id)}"></p></div>` : ""}</article>`;
+    return `<article class="ped"><div><h3>${esc(p.titulo)}</h3><small>${esc(new Date(p.criado_em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }))}</small></div><span class="chip ${st}">${STAT[st]}</span>${p.notas ? `<p class="notes">${esc(p.notas)}</p>` : ""}${ent}${(p.ajustes || []).length ? `<ol class="hist">${p.ajustes.map((a) => `<li>Ajuste pedido: ${esc(a.texto)}${(a.anexos || []).length ? ` (${a.anexos.length} anexo${a.anexos.length > 1 ? "s" : ""})` : ""}</li>`).join("")}</ol>` : ""}${["pronto", "erro"].includes(st) ? `<div class="ajform"><label for="aj-${esc(p.id)}">Pedir ajuste</label><textarea id="aj-${esc(p.id)}" data-aj="${esc(p.id)}" placeholder="Ex.: aos 12 s o letreiro encosta no logo; descer o letreiro e não cobrir a mosca.">${esc(S.rascunhos[p.id] || "")}</textarea><div class="row"><input type="url" data-ajlink="${esc(p.id)}" placeholder="Link (Drive, Instagram, imagem…)" aria-label="Link para o ajuste"><button type="button" class="btn" data-ajlinkbtn="${esc(p.id)}">Adicionar link</button></div><label class="drop">Anexar foto ou vídeo (até 50 MB cada)<input type="file" multiple accept="image/*,video/*,audio/*,application/pdf" data-ajfile="${esc(p.id)}"></label><ul class="items" id="ajl-${esc(p.id)}">${anexosHtml(p.id)}</ul><button type="button" class="btn" data-ajbtn="${esc(p.id)}">Enviar ajuste</button><p class="msg" role="status" id="ajm-${esc(p.id)}"></p></div>` : ""}</article>`;
   }).join("");
 }
 
+const anexosHtml = (id) => (S.ajAnexos[id] || []).map((it, i) => `<li><span>${it.path || it.enviando ? "Arquivo: " : "Link: "}${esc(it.nome)}${it.enviando ? " (enviando…)" : ""}</span><button type="button" class="ajx x2" data-id="${esc(id)}" data-i="${i}" aria-label="Remover">×</button></li>`).join("");
+const renderAnexos = (id) => { const ul = document.getElementById("ajl-" + id); if (ul) ul.innerHTML = anexosHtml(id); };
+const anexos = (id) => (S.ajAnexos[id] ||= []);
+$("#peds").addEventListener("change", (e) => {
+  const f = e.target.closest("[data-ajfile]"); if (!f) return;
+  const id = f.dataset.ajfile; upload([...f.files], null, anexos(id), () => renderAnexos(id)); f.value = "";
+});
+$("#peds").addEventListener("click", (e) => {
+  const x = e.target.closest(".ajx"); if (x) { anexos(x.dataset.id).splice(+x.dataset.i, 1); renderAnexos(x.dataset.id); return; }
+  const lb = e.target.closest("[data-ajlinkbtn]"); if (!lb) return;
+  const id = lb.dataset.ajlinkbtn, inp = document.querySelector(`[data-ajlink="${id}"]`), u = inp.value.trim();
+  if (!okUrl(u)) { inp.setCustomValidity("Use um link que comece com https://"); inp.reportValidity(); return; }
+  inp.setCustomValidity(""); anexos(id).push({ url: u, nome: u }); inp.value = ""; renderAnexos(id);
+});
 $("#peds").addEventListener("input", (e) => { const t = e.target.closest("[data-aj]"); if (t) S.rascunhos[t.dataset.aj] = t.value; });
 $("#peds").addEventListener("click", async (e) => {
   const b = e.target.closest("[data-ajbtn]"); if (!b) return;
   const id = b.dataset.ajbtn, texto = (S.rascunhos[id] || "").trim(), m = document.getElementById("ajm-" + id);
+  if (anexos(id).some((i) => i.enviando)) { m.className = "msg err"; m.textContent = "Espere os anexos terminarem de enviar."; return; }
   if (texto.length < 3) { m.className = "msg err"; m.textContent = "Descreva o ajuste."; return; }
   b.disabled = true; m.className = "msg"; m.textContent = "Enviando o ajuste…";
   try {
-    const r = await api("pedirAjuste", { pedido: id, texto });
-    if (r.disparado) delete S.rascunhos[id];
+    const r = await api("pedirAjuste", { pedido: id, texto, anexos: anexos(id).map(({ url, path, nome, tipo }) => (path ? { path, nome, tipo } : { url, nome })) });
+    if (r.disparado) { delete S.rascunhos[id]; delete S.ajAnexos[id]; }
     m.className = r.disparado ? "msg ok" : "msg err";
     m.textContent = r.disparado ? "Ajuste enviado. O Claude já começou." : r.motivo;
     await carregar();
@@ -188,6 +203,6 @@ async function abrir() {
   renderSum();
   try { await carregar(); } catch (err) { $("#refs").innerHTML = `<div class="empty">${esc(err.message)}</div>`; }
   clearInterval(timer);
-  timer = setInterval(() => { if (!document.hidden && S.senha && !document.activeElement?.matches?.("[data-aj]")) carregar().catch(() => {}); }, 20000);
+  timer = setInterval(() => { if (!document.hidden && S.senha && !document.activeElement?.closest?.(".ajform") && !Object.values(S.ajAnexos).flat().some((i) => i.enviando)) carregar().catch(() => {}); }, 20000);
 }
 if (S.senha) abrir();

@@ -17,7 +17,8 @@ Todas as chamadas: `POST $api` com cabeçalhos `apikey: sb_publishable_sNG09hFDv
 `Content-Type: application/json`, corpo `{"acao": ..., "pedido": ..., "token": ..., ...}`.
 
 **Ajuste de pedido já entregue** (payload com `ajuste=N`): `w_pedido` traz `projeto` `{branch, pasta}` e
-`ajustes[]`; aplicar só o ajuste N (o último) no projeto existente: `git fetch origin <branch>` e trazer a
+`ajustes[]`; aplicar só o ajuste N (o último) no projeto existente; os `anexos[]` dele (fotos, vídeos, links) trazem `url`
+(arquivo enviado: link assinado por 6 h; link do Drive: `gdown --fuzzy`) e são material para usar no ajuste: `git fetch origin <branch>` e trazer a
 pasta (`git checkout origin/<branch> -- <pasta>`), corrigir, conferir com snapshots, renderizar e entregar com
 sufixo de versão (`<slug>-com-legenda-v2.mp4`, v3…). Marcar `producao` no início e `pronto` no fim, com notas
 dizendo o que mudou e `projeto` apontando para o branch desta sessão (onde fica a versão nova). Registrar a lição no `video/MEMORIA.md`.
