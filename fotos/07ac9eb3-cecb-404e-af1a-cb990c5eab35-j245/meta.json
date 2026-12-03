@@ -1,0 +1,27 @@
+{
+  "id": "07ac9eb3-cecb-404e-af1a-cb990c5eab35-j245",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.alahlifc.sa/image/private/t_ratio16_9-size60/prd/jh5xfbknwaob3xa2e1sd",
+      "pagina": "https://en.alahlifc.sa/news/al-ahli-signs-brazilian-matheus-goncalves-until-2027",
+      "credito": "Al-Ahli FC",
+      "rotulo": "Matheus Gonçalves contratação",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_q-good/prd/assets/site%20image/Slide_16_9_-_1_clou9h.jpg",
+      "pagina": "https://www.spl.com.sa/en/players/84691/matheus-goncalves",
+      "credito": "Saudi Pro League",
+      "rotulo": "Matheus Gonçalves perfil SPL",
+      "baixa_resolucao": false
+    }
+  ]
+}

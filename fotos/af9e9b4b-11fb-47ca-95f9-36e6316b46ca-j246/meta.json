@@ -1,0 +1,25 @@
+{
+  "id": "af9e9b4b-11fb-47ca-95f9-36e6316b46ca-j246",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://www.werder.de/en/news/first-team/2026-2027/fuellkrug-bundesliga-potm-winner-october-121126",
+      "erro": "robô simples: HTTP Error 429: Too Many Requests · navegador: página sem imagem principal (título: Vercel Security Checkpoint)"
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.werder.de/news/maenner/2026-2027/kurzpaesse-30112026",
+      "erro": "robô simples: HTTP Error 429: Too Many Requests · navegador: página sem imagem principal (título: Vercel Security Checkpoint)"
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.werder.de/en/news/first-team/2026-2027/match-report-hoffenheim-311026",
+      "erro": "robô simples: HTTP Error 429: Too Many Requests · navegador: página sem imagem principal (título: Vercel Security Checkpoint)"
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.werder.de/en/news/first-team/2026-2027/niclas-fuellkrug-loan-180826",
+      "erro": "robô simples: <urlopen error [Errno 104] Connection reset by peer> · navegador: página sem imagem principal (título: Vercel Security Checkpoint)"
+    }
+  ]
+}
