@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    #ct-card { position: absolute; left: 60px; top: 250px; width: 790px; padding: 30px 34px 36px; background: rgba(11,11,11,.9); border-left: 14px solid #ffd318; }
+    #ct-q { font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 62px; line-height: 1; text-transform: uppercase; color: #fff; }
+    #ct-q b { color: #ffd318; }
+    .ct-op { display: flex; align-items: baseline; gap: 22px; margin-top: 14px; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 50px; text-transform: uppercase; color: #fff; }
+    .ct-op em { font-family: "Liberation Serif", serif; font-style: italic; font-size: 56px; color: #ffd318; }
+    #ct-end { position: absolute; inset: 0; background: #ffd318; clip-path: inset(0 0 100% 0); }
+    #ct-end-w { position: absolute; left: 0; top: 760px; width: 1080px; text-align: center; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 200px; line-height: 1; text-transform: uppercase; color: #0b0b0b; }
+    #ct-end-s { position: absolute; left: 0; top: 980px; width: 1080px; text-align: center; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 56px; letter-spacing: .2em; text-indent: .2em; text-transform: uppercase; color: #0b0b0b; }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="ct-scene" class="clip" data-start="0" data-duration="4.85" data-track-index="0">
+      <div id="ct-card">
+        <div id="ct-q">Qual foi a <b>mais marcante?</b></div>
+        <div class="ct-op" id="ct-o1"><em>2022</em> Libertadores</div>
+        <div class="ct-op" id="ct-o2"><em>2023</em> Final da Sul-Americana</div>
+      </div>
+      <div id="ct-end"><div id="ct-end-w">Comenta!</div><div id="ct-end-s">Canal GOAT</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // "me conta" (37,18 → 0,23)
+    tl.fromTo("#ct-card", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.32, ease: "expo.out" }, 0.1);
+    // "dessas campanhas" (38,30 → 1,35)
+    tl.fromTo("#ct-o1", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.26, ease: "power3.out" }, 1.35);
+    tl.fromTo("#ct-o2", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.26, ease: "power3.out" }, 1.55);
+    // "marcante" (40,00 → 3,21): cortina amarela fecha o vídeo
+    tl.to("#ct-end", { clipPath: "inset(0 0 0% 0)", duration: 0.35, ease: "power3.inOut" }, 3.75);
+    tl.fromTo("#ct-end-w", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out" }, 3.95);
+    tl.fromTo("#ct-end-s", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 4.1);
+    window.__timelines["cta"] = tl;
+  </script>
+</template>

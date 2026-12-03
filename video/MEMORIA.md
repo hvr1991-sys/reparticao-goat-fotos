@@ -13,6 +13,11 @@ Ao terminar um vídeo, acrescente aqui o que o dono aprovou, reprovou ou pediu p
 - **Nada encosta na mosca (logo do canto).** No vídeo do Fortaleza (pedido "A reestruturação") letreiros
   passaram por cima do logo: reservar a faixa superior direita (~x>860, y 120–280) em todas as cenas e conferir
   nos snapshots.
+- **Ajuste 1 do Fortaleza (mosca, legenda, grão)**: o dono pediu (1) ganchos sem encostar na mosca *sem mudar a
+  posição lateral* → descer a palavra (top 340 em vez de 270; mosca vai até y≈301) e conferir que ainda fica acima da
+  cabeça; fotos/molduras das cenas começando em y≥335; (2) legenda nunca encostar nas animações → nas cenas de motion
+  (sem apresentador) a legenda desce (`bottom` 600 → 380) e volta sob o queixo quando o apresentador reaparece;
+  (3) **grão bem mais leve**: opacidade do grain.png 0,07 → 0,014 (80% menos). Usar 0,014 como padrão daqui em diante.
 - **Mosca conforme o pedido**: GOAT + Unifor, só GOAT, ou a enviada (`kit/artes-goat/img/mosca-*.png`).
 - **Só o logo do Canal GOAT** (`kit/artes-goat/img/logo-branco.png`, sem marcas de parceiros) no canto
   superior direito, ~150 px de largura.

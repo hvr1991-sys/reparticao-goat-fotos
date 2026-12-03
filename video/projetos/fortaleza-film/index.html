@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Barlow Condensed"; font-weight: 300; src: url("assets/fonts/BarlowCondensed-Light.woff2") format("woff2"); }
+      @font-face { font-family: "Barlow Condensed"; font-weight: 500; src: url("assets/fonts/BarlowCondensed-Medium.woff2") format("woff2"); }
+      @font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("assets/fonts/BarlowCondensed-SemiBold.woff2") format("woff2"); }
+      @font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("assets/fonts/BarlowCondensed-Bold.woff2") format("woff2"); }
+      @font-face { font-family: "Barlow Semi Condensed"; font-weight: 800; src: url("assets/fonts/BarlowSemiCondensed-800.woff2") format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0b; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Barlow Condensed", sans-serif; }
+      #cam, #cam-cut { position: absolute; inset: 0; transform-origin: 50% 0%; }
+      #cam-cut { z-index: 20; }
+      #presenter { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="41.8" data-width="1080" data-height="1920" data-motion-blur="on">
+      <!-- Apresentador (iPhone HLG convertido para SDR BT.709) -->
+      <div id="cam">
+        <video id="presenter" class="clip" src="assets/presenter.mp4" data-start="0" data-duration="40.84" data-track-index="0" data-has-audio="true" playsinline></video>
+      </div>
+
+      <!-- Recorte do apresentador SÓ nos trechos de gancho (regra do canal) -->
+      <div id="cam-cut">
+        <video id="cut-00" class="clip" src="assets/cut/gancho-00.webm" data-start="0.0" data-media-start="0" data-duration="2.9" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>
+        <video id="cut-01" class="clip" src="assets/cut/gancho-01.webm" data-start="7.55" data-media-start="0" data-duration="2.15" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>
+        <video id="cut-02" class="clip" src="assets/cut/gancho-02.webm" data-start="18.35" data-media-start="0" data-duration="1.45" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>
+        <video id="cut-03" class="clip" src="assets/cut/gancho-03.webm" data-start="27.85" data-media-start="0" data-duration="1.03" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>
+        <video id="cut-04" class="clip" src="assets/cut/gancho-04.webm" data-start="35.2" data-media-start="0" data-duration="1.75" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>
+      </div>
+
+      <!-- Cenas de motion -->
+      <div id="reestrut" data-composition-id="reestrut" data-composition-src="compositions/reestrut.html" data-start="2.9" data-duration="4.65" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="liberta" data-composition-id="liberta" data-composition-src="compositions/liberta.html" data-start="9.7" data-duration="8.65" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="sula" data-composition-id="sula" data-composition-src="compositions/sula.html" data-start="19.8" data-duration="4.8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="patamar" data-composition-id="patamar" data-composition-src="compositions/patamar.html" data-start="28.88" data-duration="6.32" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html" data-start="36.95" data-duration="4.85" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+
+      <!-- Ganchos de uma palavra sobre o apresentador -->
+      <div id="ganchos" data-composition-id="ganchos" data-composition-src="compositions/ganchos.html" data-start="0" data-duration="41.8" data-track-index="9" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:12"></div>
+
+      <!-- Grão de filme bem leve (ajuste 1: 80% menos) -->
+      <div id="grain" class="clip" data-start="0" data-duration="41.8" data-track-index="11" style="position:absolute;inset:0;overflow:hidden;z-index:26;pointer-events:none"><img id="grain-img" src="assets/img/grain.png" alt="" style="position:absolute;left:-180px;top:-320px;width:1440px;height:2560px;opacity:.014;mix-blend-mode:overlay" /></div>
+
+      <!-- Legendas palavra a palavra -->
+      <div id="legendas" data-composition-id="legendas" data-composition-src="compositions/legendas.html" data-start="0" data-duration="41.8" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:30"></div>
+
+      <!-- Marca d'água: Canal GOAT + Unifor -->
+      <img id="logo" data-layout-ignore class="clip" src="assets/img/logo-goat-unifor-150.png" data-start="0" data-duration="41.8" data-track-index="3" alt="Canal GOAT · Unifor" style="position:absolute;top:150px;right:56px;width:150px;z-index:40;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))" />
+
+      <!-- Trilha: "Inspired" — Kevin MacLeod (incompetech.com), CC BY 4.0 -->
+      <audio id="music" class="clip" src="assets/music/trilha.mp3" data-start="0" data-duration="41.8" data-media-start="0" data-track-index="10" data-volume="0.06" data-fade-in="0.8" data-fade-out="1.6"></audio>
+
+      <!-- Efeitos sonoros (pré-cortados com fade, sem pop) -->
+      <audio id="sfx-historia" class="clip" src="assets/sfx-limpo/impact-bass-2.wav" data-start="0.0" data-duration="1.8" data-track-index="20" data-volume="0.5"></audio>
+      <audio id="sfx-reestrut" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="2.88" data-duration="0.57" data-track-index="21" data-volume="0.4"></audio>
+      <audio id="sfx-tarja1" class="clip" src="assets/sfx-limpo/whoosh-short.wav" data-start="3.15" data-duration="0.57" data-track-index="20" data-volume="0.3"></audio>
+      <audio id="sfx-decada" class="clip" src="assets/sfx-limpo/whoosh-short.wav" data-start="4.1" data-duration="0.57" data-track-index="22" data-volume="0.25"></audio>
+      <audio id="sfx-subida" class="clip" src="assets/sfx-limpo/riser.wav" data-start="3.65" data-duration="2.55" data-track-index="23" data-volume="0.3"></audio>
+      <audio id="sfx-inedito" class="clip" src="assets/sfx-limpo/impact-bass-1-curto.wav" data-start="6.18" data-duration="1.6" data-track-index="21" data-volume="0.45"></audio>
+      <audio id="sfx-protag" class="clip" src="assets/sfx-limpo/impact-bass-1.wav" data-start="7.6" data-duration="1.8" data-track-index="20" data-volume="0.55"></audio>
+      <audio id="sfx-liberta-in" class="clip" src="assets/sfx-limpo/whoosh-cinematic.wav" data-start="9.68" data-duration="1.6" data-track-index="21" data-volume="0.4"></audio>
+      <audio id="sfx-2022" class="clip" src="assets/sfx-limpo/impact-bass-1-curto.wav" data-start="11.3" data-duration="1.6" data-track-index="20" data-volume="0.45"></audio>
+      <audio id="sfx-primeira" class="clip" src="assets/sfx-limpo/whoosh-short.wav" data-start="12.58" data-duration="0.57" data-track-index="22" data-volume="0.3"></audio>
+      <audio id="sfx-cor" class="clip" src="assets/sfx-limpo/sparkle.wav" data-start="15.62" data-duration="1.2" data-track-index="20" data-volume="0.35"></audio>
+      <audio id="sfx-oitavas" class="clip" src="assets/sfx-limpo/whoosh-short.wav" data-start="17.1" data-duration="0.57" data-track-index="21" data-volume="0.35"></audio>
+      <audio id="sfx-forca" class="clip" src="assets/sfx-limpo/impact-bass-2.wav" data-start="18.8" data-duration="1.8" data-track-index="22" data-volume="0.55"></audio>
+      <audio id="sfx-sula-in" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="19.78" data-duration="0.57" data-track-index="20" data-volume="0.4"></audio>
+      <audio id="sfx-2023" class="clip" src="assets/sfx-limpo/impact-bass-1-curto.wav" data-start="21.3" data-duration="1.6" data-track-index="21" data-volume="0.5"></audio>
+      <audio id="sfx-apice" class="clip" src="assets/sfx-limpo/whoosh-cinematic.wav" data-start="22.15" data-duration="1.6" data-track-index="20" data-volume="0.4"></audio>
+      <audio id="sfx-final-tarja" class="clip" src="assets/sfx-limpo/whoosh-short.wav" data-start="22.78" data-duration="0.57" data-track-index="22" data-volume="0.3"></audio>
+      <audio id="sfx-volta" class="clip" src="assets/sfx-limpo/whoosh-short.wav" data-start="24.58" data-duration="0.57" data-track-index="21" data-volume="0.3"></audio>
+      <audio id="sfx-final" class="clip" src="assets/sfx-limpo/impact-bass-1.wav" data-start="27.9" data-duration="1.8" data-track-index="20" data-volume="0.55"></audio>
+      <audio id="sfx-patamar-in" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="28.86" data-duration="0.57" data-track-index="22" data-volume="0.4"></audio>
+      <audio id="sfx-risco" class="clip" src="assets/sfx-limpo/whoosh-short.wav" data-start="30.4" data-duration="0.57" data-track-index="21" data-volume="0.35"></audio>
+      <audio id="sfx-degrau1" class="clip" src="assets/sfx-limpo/impact-bass-1-curto.wav" data-start="31.3" data-duration="1.6" data-track-index="20" data-volume="0.35"></audio>
+      <audio id="sfx-degrau2" class="clip" src="assets/sfx-limpo/impact-bass-1-curto.wav" data-start="32.3" data-duration="1.6" data-track-index="22" data-volume="0.4"></audio>
+      <audio id="sfx-selo1" class="clip" src="assets/sfx-limpo/whoosh-short.wav" data-start="32.82" data-duration="0.57" data-track-index="21" data-volume="0.3"></audio>
+      <audio id="sfx-selo2" class="clip" src="assets/sfx-limpo/whoosh-short.wav" data-start="33.92" data-duration="0.57" data-track-index="20" data-volume="0.3"></audio>
+      <audio id="sfx-rugiu" class="clip" src="assets/sfx-limpo/impact-bass-2.wav" data-start="35.62" data-duration="1.8" data-track-index="21" data-volume="0.6"></audio>
+      <audio id="sfx-cta" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="37.0" data-duration="0.57" data-track-index="20" data-volume="0.35"></audio>
+      <audio id="sfx-opcoes" class="clip" src="assets/sfx-limpo/whoosh-short.wav" data-start="38.3" data-duration="0.57" data-track-index="22" data-volume="0.3"></audio>
+      <audio id="sfx-marcante" class="clip" src="assets/sfx-limpo/impact-bass-1-curto.wav" data-start="40.16" data-duration="1.6" data-track-index="21" data-volume="0.45"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const f = (s) => ({ scale: s, y: -(s - 1) * 1920 });
+      const T = ["#cam", "#cam-cut"];
+      const cut = (t, s) => tl.set(T, f(s), t);
+      const punch = (t, a, b, d = 0.5) => tl.fromTo(T, f(a), { ...f(b), duration: d, ease: "expo.out" }, t);
+      const push = (t, a, b, d) => tl.fromTo(T, f(a), { ...f(b), duration: d, ease: "power1.inOut" }, t);
+      cut(0, 1.0);                     // HISTÓRIA
+      cut(7.55, 1.0);                  // PROTAGONISTA
+      cut(18.35, 1.0);                 // FORÇA
+      push(24.6, 1.08, 1.2, 3.2);      // "mobilizou o Estado inteiro"
+      cut(27.85, 1.0);                 // FINAL
+      cut(35.2, 1.0);                  // RUGIU
+      cut(36.95, 1.0);                 // CTA (cartão acima da cabeça)
+      tl.fromTo("#grain-img", { x: 0, y: 0 }, { keyframes: { x: [0, -90, 60, -140, 110, -30, 80, -120, 20, 0], y: [0, 70, -110, 40, -60, 130, -20, 90, -140, 0] }, duration: 0.42, ease: "steps(10)", repeat: 99 }, 0);
+      const shake = (t) => tl.to(T, { keyframes: { x: [0, -16, 12, -7, 3, 0], rotation: [0, -0.4, 0.3, -0.15, 0, 0] }, duration: 0.32, ease: "none" }, t);
+      [0.02, 7.62, 18.8, 27.92, 35.64].forEach(shake);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

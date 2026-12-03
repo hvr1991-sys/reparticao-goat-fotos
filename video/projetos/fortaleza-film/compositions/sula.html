@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #su-ground { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, #1a1a1a 0%, #0b0b0b 70%); }
+    #su-k { position: absolute; left: 0; top: 520px; width: 1080px; text-align: center; font-family: "Liberation Serif", serif; font-style: italic; font-size: 80px; color: rgba(255,255,255,.9); }
+    #su-year { position: absolute; left: 0; top: 640px; width: 1080px; display: flex; justify-content: center; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 320px; color: #fff; }
+    .su-col { height: 320px; overflow: hidden; line-height: 320px; }
+    #su-last { display: flex; flex-direction: column; color: #ffd318; }
+    #su-photo { position: absolute; inset: 0; clip-path: circle(0% at 50% 40%); }
+    #su-bgimg { position: absolute; left: -200px; top: -200px; width: 1480px; height: 2320px; object-fit: cover; filter: blur(40px) brightness(.4); }
+    #su-frame { position: absolute; left: 40px; top: 335px; width: 1000px; height: 667px; overflow: hidden; border: 8px solid #fff; box-shadow: 0 30px 80px rgba(0,0,0,.6); transform: rotate(1.2deg); }
+    #su-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    .su-tarja { position: absolute; left: 50%; white-space: nowrap; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; text-transform: uppercase; line-height: 1; padding: 10px 30px 14px; }
+    #su-t1 { top: 880px; font-size: 110px; background: #0b0b0b; color: #ffd318; border: 4px solid #ffd318; transform: translateX(-50%) rotate(-3deg); }
+    #su-t2 { top: 1060px; font-size: 80px; background: #ffd318; color: #0b0b0b; transform: translateX(-50%) rotate(3deg); }
+    
+  </style>
+  <div id="root" data-composition-id="sula" data-width="1080" data-height="1920">
+    <div id="su-scene" class="clip" data-start="0" data-duration="4.8" data-track-index="0">
+      <div id="su-ground"></div>
+      <div id="su-k">no ano seguinte</div>
+      <div id="su-year" data-layout-ignore>
+        <div class="su-col">2</div><div class="su-col">0</div><div class="su-col">2</div>
+        <div class="su-col"><div id="su-last"><span>2</span><span>3</span></div></div>
+      </div>
+      <div id="su-photo">
+        <img id="su-bgimg" src="assets/img/sula.jpg" alt="" />
+        <div id="su-frame"><img id="su-img" src="assets/img/sula.jpg" alt="Fortaleza na final da Sul-Americana 2023" /></div>
+      </div>
+      <div id="su-t1" class="su-tarja">O ápice</div>
+      <div id="su-t2" class="su-tarja">Final da Sul-Americana</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // "no ano seguinte" (20,00 → 0,20)
+    tl.fromTo("#su-k", { opacity: 0, y: 14, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 0.1);
+    tl.fromTo("#su-year", { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out" }, 0.15);
+    // "2023" (21,02 → 1,22): o último dígito rola de 2 para 3
+    tl.fromTo("#su-last", { y: 0 }, { y: -320, duration: 0.4, ease: "back.out(1.6)" }, 1.42);
+    tl.fromTo("#su-year", { x: 0 }, { keyframes: { x: [0, -12, 9, -4, 0] }, duration: 0.24, ease: "none", immediateRender: false }, 1.6);
+    // "o ápice" (21,94 → 2,14): íris abre a foto da final
+    tl.to("#su-photo", { clipPath: "circle(120% at 50% 40%)", duration: 0.5, ease: "power3.inOut" }, 2.12);
+    tl.set(["#su-k", "#su-year"], { autoAlpha: 0 }, 2.62);
+    tl.fromTo("#su-img", { scale: 1.15 }, { scale: 1.02, duration: 2.7, ease: "power1.out" }, 2.12);
+    tl.fromTo("#su-t1", { opacity: 0, scale: 1.6, xPercent: -50, rotation: -3 }, { opacity: 1, scale: 1, xPercent: -50, rotation: -3, duration: 0.28, ease: "expo.out" }, 2.38);
+    // "final da Copa Sul-Americana" (22,78 → 2,98)
+    tl.fromTo("#su-t2", { opacity: 0, xPercent: 30, rotation: 3 }, { opacity: 1, xPercent: -50, rotation: 3, duration: 0.3, ease: "expo.out" }, 2.98);
+    window.__timelines["sula"] = tl;
+  </script>
+</template>
