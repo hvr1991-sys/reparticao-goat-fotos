@@ -22,8 +22,10 @@ Todas as chamadas: `POST $api` com cabeçalhos `apikey: sb_publishable_sNG09hFDv
    Cada referência tem `notas` com o projeto modelo em `video/projetos/<nome>-film/`.
 3. Produzir seguindo o `CLAUDE.md` (HyperFrames, regras do canal, −14 LUFS), num projeto novo
    `video/projetos/<slug>-film/`.
-4. Entregar cada versão (com/sem legenda): o limite do bucket é 50 MB por arquivo; se passar, reencodar
-   (`-crf 23`, depois 720×1280 se preciso). `w_upload` `{nome:"<slug>-com-legenda.mp4"}` → `signedUrl`;
+4. Entregar cada versão (com/sem legenda) em até 45 MB (limite do bucket: 50 MB). Padrão aprovado: H.264 em
+   duas passadas com a taxa calculada pela duração (`V = 45*8*1024*1024/dur/1000 - 192` kbps; `-preset slow`,
+   `-maxrate 9M -bufsize 12M`, AAC 192k, `+faststart`). Teste no Ceará 94 (85 s): 303 MB → 45 MB sem diferença
+   visível no celular. Vídeo acima de ~2 min: avisar nas notas que a qualidade cai. `w_upload` `{nome:"<slug>-com-legenda.mp4"}` → `signedUrl`;
    `curl -X PUT "$signedUrl" -H "Content-Type: video/mp4" --data-binary @arquivo.mp4`;
    depois `w_entregue` `{path, nome}`.
 5. `w_status` `{status:"pronto", notas:"<resumo curto, créditos de música para a descrição do post>"}`.
