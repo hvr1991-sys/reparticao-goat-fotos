@@ -17,8 +17,8 @@
 ## Bibliotecas (`video/package.json`)
 Remotion, GSAP, Motion, Lottie, three.js, HyperFrames CLI. Instalar: `cd video && npm install`.
 
-## Efeitos sonoros do dono (fora do git)
-`python3 video/tools/sfx_drive.py` baixa os 581 efeitos do pacote EditorPro (pasta do Drive do dono) em `video/kits/sfx/`; catálogo em `video/sfx-catalogo.tsv`. Uso só nos vídeos, sem redistribuir.
+## Efeitos sonoros do dono
+`video/sfx/`: 581 efeitos do pacote EditorPro (licença liberada), por categoria; catálogo com duração em `video/sfx-catalogo.tsv`.
 
 ## Kits completos (fora do git)
 `bash video/setup-kits.sh` baixa em `video/kits/`:

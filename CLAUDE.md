@@ -13,7 +13,7 @@ Regras do canal para toda edição de vídeo:
 - **Legendas**: palavra a palavra, posicionadas logo abaixo do queixo; o destaque amarelo segue exatamente a palavra que está sendo dita (transcrever com `--modelo medium` para tempos precisos).
 - **Transições limpas**: nada de fade mostrando o vídeo bruto por baixo; usar corte seco, cortina ou íris com borda definida.
 - **Som**: trilha leve sob a voz e efeito sonoro em todo movimento com causa na tela; normalizar o final em −14 LUFS.
-- **Efeitos sonoros**: usar primeiro o banco do dono em `video/kits/sfx/` (catálogo `video/sfx-catalogo.tsv`; baixar com `python3 video/tools/sfx_drive.py`). Os arquivos nunca vão para o git.
+- **Efeitos sonoros**: usar primeiro o banco do dono em `video/sfx/` (581 efeitos, licença liberada; catálogo `video/sfx-catalogo.tsv`).
 - **Efeito sonoro nunca é cortado no meio**: preparar cada um já no tamanho usado, com fade de entrada e saída (WAV em `assets/sfx-limpo/`); corte seco no fim do som estala. Não usar "pop" (soa como estouro de alto-falante no celular).
 - **Música** só com licença segura; Kevin MacLeod (CC BY 4.0) exige o crédito na descrição do post.
 - Vídeo de iPhone vem em HDR (HLG): converter para SDR BT.709 antes de editar.

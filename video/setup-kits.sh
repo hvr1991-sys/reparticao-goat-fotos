@@ -8,5 +8,3 @@ clone() { [ -d "kits/$2" ] || git clone --depth 1 "https://github.com/$1.git" "k
 clone nateherkai/herk-edit-kit herk-edit-kit
 clone OpenMontageInc/OpenMontage openmontage
 (cd kits/herk-edit-kit && npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip)
-# banco de efeitos sonoros do dono (pacote EditorPro no Drive; fora do git)
-(cd .. && python3 video/tools/sfx_drive.py) || echo "aviso: efeitos do Drive não baixados (rode python3 video/tools/sfx_drive.py)"
