@@ -36,6 +36,8 @@ Ao terminar um vídeo, acrescente aqui o que o dono aprovou, reprovou ou pediu p
 Comece copiando a pasta do projeto-modelo mais próximo (`cp -r`), apague as cenas e troque o conteúdo:
 fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já estão prontos.
 
+| Lista com emojis ("jogadora ideal") | `biamenezes-film/` | entrevista inteira; em cada categoria bate bolinha preta com emoji + foto em "?"; no nome a foto entra com "acerto" (✓, anel, plim) e voa para um placar de 8 espaços |
+
 ## Receitas técnicas que funcionam
 - **HyperFrames CLI**: `HF="node $(ls -d /root/.claude/plugins/cache/hyperframes/hyperframes/*/ | tail -1)skills/hyperframes/scripts/plugin-cli.mjs"`;
   `$HF check --json` (erros em `.hyperframes/artifacts/checks/*.json`), `$HF snapshot --at 1.2,3.4`
@@ -61,3 +63,12 @@ fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já est
 2. Nenhum texto sobre outro texto, sobre o logo ou cortado na borda; nada cobrindo o rosto.
 3. Som: todo movimento com efeito; nenhum efeito cortado no meio; −14 LUFS no final.
 4. Créditos de música e fotos em `CREDITOS.md` e nas notas da entrega (Kevin MacLeod exige crédito no post).
+
+## Lições por vídeo
+- **Jogadora ideal da Bia Menezes** (dez/2026): bruto de entrevista em evento começa com ~3,5 s de silêncio:
+  cortar com `data-media-start` no vídeo e deslocar todos os tempos. Plugin HyperFrames pode não estar instalado:
+  usar `video/node_modules/.bin/hyperframes` (o `recorte_ganchos.py` já cai nele). Emoji colorido: renderizar
+  PNG com Playwright usando a fonte local Noto Color Emoji (CDN de emoji é bloqueado). Em `fromTo` com
+  `opacity` só no "from" o elemento aparece antes da hora: usar `tl.set(opacity:1)` no instante certo.
+  Áudio de evento barulhento: Whisper erra os tempos depois de pausas longas; conferir com o envelope de volume.
+  Elementos de baixo (placar) acima de y≈1620 para não ficar sob a legenda do Reels.
