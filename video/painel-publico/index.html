@@ -110,7 +110,7 @@ details.newref{border-top:1px solid var(--hl)}details.newref summary{cursor:poin
 .pan{display:none}.estudio[data-tab=video] [data-pan=video],.estudio[data-tab=tarja] [data-pan=tarja],.estudio[data-tab=textos] [data-pan=textos],.estudio[data-tab=mosca] [data-pan=mosca],.estudio[data-tab=legenda] [data-pan=legenda],.estudio[data-tab=quadro] [data-pan=quadro]{display:block}
 .tns,.tracks .z{grid-auto-rows:24px}.lane.qd{background:var(--p2)}.lane.qd b{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;transform:rotate(45deg);background:var(--y);border-radius:2px;cursor:pointer}
 .lane.qd b.c{background:#fff}.lane.qd b.on{outline:2px solid #fff;outline-offset:2px}.lane.qd b.auto{width:8px;height:8px;margin:-4px 0 0 -4px;opacity:.8}
-.estudio[data-tab=quadro] #prev{cursor:ew-resize;touch-action:pan-y}.qdModo{width:100%}.qdModo label{flex:1;justify-content:center}.qdBts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.estudio[data-tab=quadro] #prev{cursor:ew-resize;touch-action:pan-y}.qdModo{width:100%}.qdModo label{flex:1;justify-content:center}#qdGravar{display:none}.estudio[data-tab=quadro] #qdGravar{display:inline-flex}#qdGravar.rec{background:#e5484d;color:#fff;border-color:#e5484d}.qdBts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .insp .pe{border-top:1px solid var(--hl);padding:14px 16px}
 .insp #ordem{background:none;padding:0}.insp #ordem dl,.insp #ordem h3{display:none}
 .campo{width:100%;background:var(--p2);border:1px solid transparent;border-radius:10px;padding:9px 12px;color:var(--ink);font:inherit;font-size:16px;outline:none}
@@ -193,10 +193,12 @@ body[data-v=rapida] #topInfo{display:block}
   body.teclado .insp{padding-bottom:16px}
   .insp .rol{overflow:visible;padding:0 16px 12px}.insp .pe{padding:0;border:0}
   .insp .tabs{position:sticky;top:8px;z-index:2;margin:8px 0 12px;box-shadow:0 0 0 8px #000}
+  .insp .tabs button{flex:1 1 auto;min-width:0;padding:5px 2px;font-size:13px;letter-spacing:-.01em}
   .tracks{grid-template-columns:minmax(0,1fr);padding:8px 0 10px 16px}.tns{display:none}.rolo{padding-right:16px}.zoom input{width:90px}
   .tb{border:0;padding:4px 10px;flex-wrap:nowrap;gap:2px}.tb .rotulo,#tlInfo,#tlTc{display:none}.tb .bt{font-size:14px;padding:0 8px;min-height:38px}
   .zoom{font-size:0}.zoom input{width:84px}.l2:has(#tlLeg){display:none}.lane:not(.l2){height:52px}.tracks{padding-top:4px}
   .estudio[data-tab=video] .stage{flex-basis:30%}
+  .estudio[data-tab=quadro] .stage{flex-basis:36%}.estudio[data-tab=quadro] .lane:not(.l2){height:34px}.estudio[data-tab=quadro] .tracks .z{grid-template-rows:14px 34px}.estudio[data-tab=quadro] .l2:has(#tlTarja),.estudio[data-tab=quadro] :is(#tlDiv,#tlDel,#tlUndo){display:none}
   .pedv{padding:24px 16px 60px}
 }
 @media(prefers-reduced-motion:no-preference){.go:not(:disabled):active,.bt:not(:disabled):active{transform:scale(.97)}}
@@ -319,8 +321,10 @@ body[data-v=rapida] #topInfo{display:block}
         <div class="seg qdModo" role="radiogroup" aria-label="O que seguir"><label><input type="radio" name="qdModo" value="ambos" checked> Rostos e bola</label><label><input type="radio" name="qdModo" value="rostos"> Rostos</label><label><input type="radio" name="qdModo" value="bola"> Bola</label></div>
         <button type="button" class="bt" id="qdAuto" style="margin-top:10px">Enquadrar sozinho</button><p class="msg" id="qdMsg" role="status"></p>
         <p class="nota">"Rostos e bola" segue o rosto nos closes e a bola na câmera aberta, trocando a cada cena. Depois dá para corrigir qualquer ponto à mão.</p>
-        <span class="lbl">Manual</span>
-        <p class="nota" style="margin-top:0">Pare a agulha e arraste a prévia para os lados. Cada ajuste vira um ponto ◆ na linha do tempo; entre dois pontos a câmera desliza.</p>
+        <span class="lbl">Gravar movimento</span>
+        <p class="nota" style="margin-top:0">Aperte <b>● Gravar movimento</b> (ao lado do play): o vídeo toca e você arrasta a prévia para os lados acompanhando a jogada: o caminho fica gravado. Grave de novo por cima de um trecho para refazer só ele.</p>
+        <span class="lbl">Ajuste fino</span>
+        <p class="nota" style="margin-top:0">Com o vídeo parado, arraste a prévia para criar ou mexer num ponto ◆; entre dois pontos a câmera desliza.</p>
         <div class="row qdBts"><button type="button" class="bt" id="qdCorte">Corte seco neste ponto</button><button type="button" class="bt" id="qdApagar">Apagar ponto</button><button type="button" class="lnk" id="qdLimpar">Apagar todos</button></div>
       </div>
       <div class="pan" data-pan="mosca"><span class="lbl">Logo</span><div class="grp" data-slot="pMosca"></div><div class="sls" id="slMosca"></div></div>
@@ -335,7 +339,7 @@ body[data-v=rapida] #topInfo{display:block}
       <button type="button" class="bt" id="tlDiv"><svg viewBox="0 0 16 16"><circle cx="4" cy="4" r="2"/><circle cx="4" cy="12" r="2"/><path d="M6 5l8 8M6 11l8-8"/></svg>Dividir</button>
       <button type="button" class="bt" id="tlDel"><svg viewBox="0 0 16 16"><path d="M3 4h10M6 4V2.5h4V4M4.5 4l.7 9.5h5.6l.7-9.5"/></svg><span id="tlDelT">Apagar trecho</span></button>
       <button type="button" class="bt" id="tlUndo" aria-label="Desfazer"><svg viewBox="0 0 16 16"><path d="M5 7H11a3 3 0 010 6H8M5 7l3-3M5 7l3 3"/></svg><span class="rotulo">Desfazer</span></button>
-      <span class="flex"></span><span class="tc" id="tlInfo"></span>
+      <button type="button" class="bt" id="qdGravar">● Gravar movimento</button><span class="flex"></span><span class="tc" id="tlInfo"></span>
       <label class="zoom tc">Zoom<input type="range" id="tlZoom" min="1" max="12" step="0.1" value="1" aria-label="Zoom da linha do tempo"></label>
     </div>
     <div class="tracks">

@@ -76,6 +76,8 @@ fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já est
 - **Wikimedia** limita muitas requisições (429): baixar poucas imagens por vez, com pausa.
 - **Imagens anexadas no chat** que não estão no disco: estão em base64 no transcript JSONL da sessão.
 
+- **Vídeo deitado (16:9) no Reel**: o painel grava o enquadramento em `tarja.quadro` (o dono arrasta a prévia com o vídeo tocando, ou usa "Enquadrar sozinho" rostos/bola com MediaPipe no navegador); `rapido.py` aplica com `sendcmd` + `crop`. Bola em câmera aberta é pouco confiável: o dono corrige gravando por cima.
+
 ## Checklist antes de entregar
 0. Capa 9:16 entregue junto (`<slug>-capa.jpg`), legível também cortada em 4:5 no feed.
 1. `$HF check --json` sem erros; snapshots dos momentos de texto (abertura, cada gancho, final).

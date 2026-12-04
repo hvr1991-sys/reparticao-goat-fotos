@@ -4,7 +4,7 @@
 const QD = (() => {
   const v = $("#pvVid"), prev = $("#prev"), lane = $("#tlQuadro");
   let kf = []; // [[t, x, modo]]: x = centro da janela (0–1 da largura); modo de chegar ao ponto: "s" suave, "l" linear, "c" corte seco
-  let sel = -1, arrasto = null, arrastou = false, guardado = null;
+  let sel = -1, arrasto = null, arrastou = false, guardado = null, grav = null;
 
   const horizontal = () => v.videoWidth > v.videoHeight;
   const ativo = () => !!TL.dur() && horizontal();
@@ -22,8 +22,8 @@ const QD = (() => {
   const janela = () => { const b = $("#pvTop").getBoundingClientRect(); return Math.min(1, (v.videoHeight * b.width) / (b.height || 1) / (v.videoWidth || 1)); };
   const limita = (x) => { const j = janela() / 2; return Math.min(1 - j, Math.max(j, x)); };
 
-  function aplicar(x = arrasto ? arrasto.x : xEm(v.currentTime)) {
-    if (!ativo() || !kf.length && !arrasto) { v.style.objectPosition = ""; return; }
+  function aplicar(x = grav ? grav.x : arrasto ? arrasto.x : xEm(v.currentTime)) {
+    if (!ativo() || !kf.length && !arrasto && !grav) { v.style.objectPosition = ""; return; }
     const j = janela();
     v.style.objectPosition = j >= 1 ? "" : `${(Math.min(1, Math.max(0, (x - j / 2) / (1 - j))) * 100).toFixed(2)}% 50%`;
   }
@@ -53,6 +53,7 @@ const QD = (() => {
   const naAba = () => $("#vRapida").dataset.tab === "quadro";
   prev.addEventListener("pointerdown", (e) => {
     if (!naAba() || !ativo() || e.target.closest(".vazioV")) return;
+    if (grav) { arrasto = { id: e.pointerId, x0: e.clientX, base: grav.x, x: grav.x, grav: true }; arrastou = true; prev.setPointerCapture(e.pointerId); return; }
     v.pause(); arrastou = false;
     arrasto = { id: e.pointerId, x0: e.clientX, x: limita(xEm(v.currentTime)), base: limita(xEm(v.currentTime)) };
     prev.setPointerCapture(e.pointerId);
@@ -62,14 +63,56 @@ const QD = (() => {
     const dx = e.clientX - arrasto.x0; if (Math.abs(dx) > 3) arrastou = true;
     // arrastar a imagem para a direita mostra mais da esquerda
     arrasto.x = limita(arrasto.base - (dx / prev.clientWidth) * janela());
+    if (arrasto.grav) { if (grav) grav.x = arrasto.x; return; } // gravando: o laço de gravação aplica e anota
     aplicar();
   });
-  const solta = (e) => { if (!arrasto || e.pointerId !== arrasto.id) return; const a = arrasto; arrasto = null; if (arrastou) marcar(+a.x.toFixed(4)); else aplicar(); };
+  const solta = (e) => { if (!arrasto || e.pointerId !== arrasto.id) return; const a = arrasto; arrasto = null; if (a.grav) return; if (arrastou) marcar(+a.x.toFixed(4)); else aplicar(); };
   prev.addEventListener("pointerup", solta); prev.addEventListener("pointercancel", solta);
   lane.addEventListener("click", (e) => { const b = e.target.closest("b[data-i]"); if (!b) return; sel = +b.dataset.i; TL.ir(kf[sel][0]); mudou(); });
   $("#qdApagar").onclick = () => { if (kf[sel]) { kf.splice(sel, 1); if (kf[0]?.[2] === "c") kf[0][2] = "s"; mudou(); } };
   $("#qdCorte").onclick = () => { const p = kf[sel]; if (p && sel > 0) { p[2] = p[2] === "c" ? "s" : "c"; mudou(); } };
+  // ---------- gravar: o vídeo toca e o movimento do dedo/mouse vira o caminho da câmera ----------
+  const bGrav = $("#qdGravar");
+  function gravar() {
+    if (grav) return parar();
+    if (!ativo()) return;
+    const t0 = TL.dur() && v.currentTime >= TL.dur() - 0.3 ? 0 : v.currentTime;
+    if (t0 !== v.currentTime) TL.ir(t0);
+    grav = { x: limita(xEm(t0)), pts: [] };
+    bGrav.textContent = "■ Parar gravação"; bGrav.classList.add("rec"); $("#qdMsg").className = "msg"; $("#qdMsg").textContent = "Gravando: arraste o vídeo para os lados enquanto ele toca.";
+    v.play().catch(() => parar());
+    const passo = () => { if (!grav) return; if (!v.paused) { grav.pts.push([v.currentTime, grav.x]); aplicar(); } requestAnimationFrame(passo); };
+    requestAnimationFrame(passo);
+  }
+  function parar() {
+    const g = grav; grav = null; v.pause();
+    bGrav.textContent = "● Gravar movimento"; bGrav.classList.remove("rec");
+    const B = g.pts.filter((p, i, l) => i === l.length - 1 || l[i + 1][0] > p[0] + 0.001); // um valor por quadro
+    // média de ±0,15 s: tira o tremido da mão sem atrasar o movimento
+    const P = B.map(([t], i) => { const viz = B.filter(([u]) => Math.abs(u - t) <= 0.15); return [t, viz.reduce((s, q) => s + q[1], 0) / viz.length]; });
+    if (P.length < 2) { $("#qdMsg").textContent = ""; mudou(); return; }
+    const a = P[0][0], b = P[P.length - 1][0], novos = [];
+    // trecho cortado pulado no meio da gravação: corte seco em vez de deslizar
+    let ini = 0;
+    const fecha = (fim) => { const S = P.slice(ini, fim + 1), fica = simplifica(S, 0.012); S.forEach((p, i) => { if (fica[i]) novos.push([+p[0].toFixed(2), +p[1].toFixed(4), i === 0 ? (novos.length ? "c" : "s") : "l"]); }); };
+    for (let i = 1; i < P.length; i++) if (P[i][0] - P[i - 1][0] > 0.35) { fecha(i - 1); ini = i; }
+    fecha(P.length - 1);
+    kf = [...kf.filter(([t]) => t < a - 0.05 || t > b + 0.05), ...novos].sort((p, q) => p[0] - q[0]); sel = -1;
+    $("#qdMsg").className = "msg ok"; $("#qdMsg").textContent = `Gravado de ${TL.tc(a)} a ${TL.tc(b)}. Dê play para conferir; grave de novo por cima para refazer um trecho.`;
+    mudou();
+  }
+  bGrav.onclick = gravar;
+  v.addEventListener("pause", () => { if (grav) parar(); });
+
   $("#qdLimpar").onclick = () => { if (confirm("Apagar todos os pontos de enquadramento? O vídeo volta a ficar centralizado.")) { kf = []; sel = -1; mudou(); } };
+
+  // Douglas-Peucker: marca os pontos [t, x] que precisam ficar para o caminho não desviar mais que tol
+  function simplifica(P, tol) {
+    const fica = new Array(P.length).fill(false); fica[0] = fica[P.length - 1] = true;
+    const dp = (i, j) => { let m = -1, d = tol; for (let k = i + 1; k < j; k++) { const u = (P[k][0] - P[i][0]) / (P[j][0] - P[i][0] || 1), e = Math.abs(P[k][1] - (P[i][1] + (P[j][1] - P[i][1]) * u)); if (e > d) { d = e; m = k; } } if (m > 0) { fica[m] = true; dp(i, m); dp(m, j); } };
+    if (P.length > 2) dp(0, P.length - 1);
+    return fica;
+  }
 
   // ---------- automático ----------
   const MP = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.3.0";
@@ -105,10 +148,11 @@ const QD = (() => {
     for (let n = 0; n < tempos.length; n++) {
       const t = tempos[n]; await quadroEm(x, t); ctx.drawImage(x, 0, 0, W, H);
       pc.drawImage(c, 0, 0, 32, 18); const px = pc.getImageData(0, 0, 32, 18).data;
-      const cinza = Array.from({ length: 576 }, (_, i) => (px[i * 4] + px[i * 4 + 1] + px[i * 4 + 2]) / 3);
-      if (antes && cinza.reduce((s, g, i) => s + Math.abs(g - antes[i]), 0) / 576 > 28) cena++; // mudou de cena (corte da transmissão)
+      // histograma de cor: muda pouco quando a câmera só gira, muda muito no corte da transmissão
+      const hist = new Array(48).fill(0); for (let i = 0; i < 576; i++) for (let k = 0; k < 3; k++) hist[k * 16 + (px[i * 4 + k] >> 4)]++;
+      if (antes && hist.reduce((s, h, i) => s + Math.abs(h - antes[i]), 0) / (576 * 3) > 0.5) cena++;
       if (n && t - tempos[n - 1] > 0.6) cena++; // trecho apagado no meio
-      antes = cinza;
+      antes = hist;
       const faces = modo === "bola" ? [] : face.detect(c).detections.map((d) => ({ x: (d.boundingBox.originX + d.boundingBox.width / 2) / W, h: d.boundingBox.height / H }));
       const achados = [];
       const roda = (sx, sy, sw, sh) => { tile.width = sw; tile.height = sh; tc.drawImage(c, sx, sy, sw, sh, 0, 0, sw, sh);
@@ -121,8 +165,9 @@ const QD = (() => {
         pessoas: achados.filter((a) => a.cat === "person" && a.s > 0.3).map((a) => ({ x: a.x, h: a.h })) });
       progresso((n + 1) / tempos.length);
     }
+    const janela = Math.min(1, (x.videoHeight * 9) / 16 / x.videoWidth); // antes de soltar o vídeo (depois vira 0/0)
     x.removeAttribute("src"); x.load();
-    return { amostras: out, janela: Math.min(1, (x.videoHeight * 9) / 16 / x.videoWidth) };
+    return { amostras: out, janela };
   }
 
   // amostras → pontos: rosto nos closes, bola na câmera aberta (com o "centro da jogada" quando ela some), suavizado por cena
@@ -171,10 +216,7 @@ const QD = (() => {
       for (let i = f.length - 2; i >= 0; i--) f[i] = f[i + 1] + a1 * (f[i] - f[i + 1]);
       const lim = (x) => Math.min(1 - jan / 2, Math.max(jan / 2, x));
       // poucos pontos: só onde o caminho muda de direção (Douglas-Peucker, tolerância de 2,5% da largura)
-      const P = A.map((a, i) => [a.t, lim(f[i])]), fica = new Array(P.length).fill(false);
-      fica[0] = fica[P.length - 1] = true;
-      const dp = (i, j) => { let m = -1, d = 0.025; for (let k = i + 1; k < j; k++) { const u = (P[k][0] - P[i][0]) / (P[j][0] - P[i][0]), e = Math.abs(P[k][1] - (P[i][1] + (P[j][1] - P[i][1]) * u)); if (e > d) { d = e; m = k; } } if (m > 0) { fica[m] = true; dp(i, m); dp(m, j); } };
-      if (P.length > 2) dp(0, P.length - 1);
+      const P = A.map((a, i) => [a.t, lim(f[i])]), fica = simplifica(P, 0.025);
       P.forEach((p, i) => { if (fica[i]) pontos.push([+(i === 0 && pontos.length ? A[0].t - 0.25 : p[0]).toFixed(2), +p[1].toFixed(4), i === 0 ? (pontos.length ? "c" : "s") : "l"]); });
     }
     return pontos;
@@ -211,6 +253,6 @@ const QD = (() => {
     estado: () => (ativo() && kf.length ? kf.map(([t, x, m]) => [+t.toFixed(2), +x.toFixed(4), m]) : null),
     carregar: (l) => { guardado = Array.isArray(l) && l.length ? l : null; },
     resumo: () => (ativo() && kf.length ? `enquadramento com ${kf.length} ponto${kf.length > 1 ? "s" : ""}` : ""),
-    planejar, xEm: (t) => xEm(t), _pontos: (l) => { kf = l; mudou(); },
+    planejar, amostrar, xEm: (t) => xEm(t), _pontos: (l) => { kf = l; mudou(); },
   };
 })();
