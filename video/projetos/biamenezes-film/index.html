@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("assets/fonts/BarlowCondensed-Bold.woff2") format("woff2"); }
+      @font-face { font-family: "Barlow Semi Condensed"; font-weight: 800; src: url("assets/fonts/BarlowSemiCondensed-800.woff2") format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0b; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Barlow Condensed", sans-serif; }
+      #cam, #cam-cut { position: absolute; inset: 0; transform-origin: 50% 18%; }
+      #cam-cut { z-index: 20; }
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #flash { position: absolute; inset: 0; z-index: 28; background: #fff; opacity: 0; pointer-events: none; }
+
+      /* Ganchos: uma palavra por vez, acima das cabeças (camada atrás do recorte) */
+      .gw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 12; opacity: 0; pointer-events: none; }
+      .gw .scrim { position: absolute; left: 0; top: 0; width: 1080px; height: 900px; background: linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.42) 55%, rgba(0,0,0,0) 100%); }
+      .gw span { position: absolute; left: 0; top: 470px; width: 1080px; text-align: center; white-space: nowrap; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 190px; line-height: 1; text-transform: uppercase; color: #ffd318; text-shadow: 0 10px 40px rgba(0,0,0,.5), 0 2px 6px rgba(0,0,0,.45); }
+      /* dois andares: a linha de baixo passa um pouco por trás das cabeças (recorte na frente) */
+      .gw span.l1 { top: 318px; font-size: 176px; }
+      .gw span.l2 { top: 474px; font-size: 190px; }
+      .gw span.nome { top: 478px; font-size: 172px; }
+      /* nesses momentos as cabeças ficam mais altas e no meio: sobe um pouco para a palavra continuar legível */
+      #g-jogadora span.l1 { top: 290px; } #g-jogadora span.l2 { top: 440px; } #g-ideal2 span { top: 420px; }
+
+      /* Cartão de cada citação: bolinha com emoji + foto da atleta */
+      .card { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 22; transform-origin: 720px 1170px; opacity: 0; pointer-events: none; }
+      .bub { position: absolute; left: 210px; top: 1060px; width: 220px; height: 220px; border-radius: 50%; background: #0b0b0b; border: 10px solid #ffd318; box-shadow: 0 16px 40px rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; }
+      .bub img { width: 140px; height: 140px; }
+      .bub img.esq { transform: scaleX(-1); }
+      .cat { position: absolute; left: 95px; top: 1300px; width: 450px; text-align: center; }
+      .cat b { display: inline-block; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 54px; line-height: 1; padding: 10px 18px 8px; text-transform: uppercase; color: #0b0b0b; background: #ffd318; transform: rotate(-3deg); }
+      .ph { position: absolute; left: 560px; top: 1010px; width: 320px; height: 320px; border-radius: 50%; overflow: hidden; background: #141414; border: 12px solid #ffd318; box-shadow: 0 18px 50px rgba(0,0,0,.6); }
+      .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+      .ph .q { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 200px; color: #ffd318; }
+      .ok { position: absolute; left: 812px; top: 996px; width: 84px; height: 84px; border-radius: 50%; background: #ffd318; border: 6px solid #0b0b0b; display: flex; align-items: center; justify-content: center; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 54px; color: #0b0b0b; opacity: 0; }
+      .ring { position: absolute; left: 560px; top: 1010px; width: 320px; height: 320px; border-radius: 50%; border: 10px solid #ffd318; opacity: 0; }
+      .nm { position: absolute; left: 470px; top: 1346px; width: 500px; text-align: center; opacity: 0; }
+      .nm b { display: inline-block; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 54px; line-height: 1; padding: 10px 18px 8px; text-transform: uppercase; color: #ffd318; background: #0b0b0b; border: 4px solid #ffd318; }
+
+      /* Placar da "jogadora ideal": cada acerto ocupa um espaço */
+      #board { position: absolute; left: 60px; top: 1440px; width: 960px; height: 176px; z-index: 22; border-radius: 30px; background: rgba(11,11,11,.86); border: 4px solid #ffd318; opacity: 0; }
+      #board h3 { position: absolute; left: 0; top: 12px; width: 952px; text-align: center; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 36px; line-height: 1; letter-spacing: .06em; color: #ffd318; }
+      .slot { position: absolute; top: 60px; width: 96px; height: 96px; border-radius: 50%; border: 4px dashed rgba(255,211,24,.45); }
+      .slot .sp { position: absolute; inset: -4px; border-radius: 50%; overflow: hidden; border: 5px solid #ffd318; opacity: 0; }
+      .slot .sp img { width: 100%; height: 100%; object-fit: cover; }
+      .slot .se { position: absolute; left: 58px; top: 56px; width: 46px; height: 46px; border-radius: 50%; background: #0b0b0b; border: 3px solid #ffd318; opacity: 0; display: flex; align-items: center; justify-content: center; }
+      .slot .se img { width: 32px; height: 32px; }
+      .slot .se img.esq { transform: scaleX(-1); }
+      #board-sweep { position: absolute; inset: 0; border-radius: 26px; background: linear-gradient(100deg, rgba(255,211,24,0) 30%, rgba(255,211,24,.35) 50%, rgba(255,211,24,0) 70%); opacity: 0; }
+
+      #cta { position: absolute; left: 0; top: 1300px; width: 1080px; text-align: center; z-index: 23; opacity: 0; }
+      #cta b { display: inline-block; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 76px; line-height: 1; padding: 12px 26px 10px; text-transform: uppercase; color: #0b0b0b; background: #ffd318; transform: rotate(-2deg); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="52.2" data-width="1080" data-height="1920" data-motion-blur="on">
+      <!-- Entrevista no Prêmio Brasil (começa direto no "Estamos aqui", sem os 3,5 s de silêncio do bruto; termina no "comenta aqui", sem o agradecimento) -->
+      <div id="cam">
+        <video id="presenter" class="clip full" src="assets/presenter.mp4" data-start="0" data-media-start="3.55" data-duration="52.2" data-track-index="0" data-has-audio="true" playsinline></video>
+      </div>
+
+      <!-- Ganchos (atrás do recorte) -->
+      <div id="g-bia" class="gw" data-layout-allow-overlap data-layout-allow-occlusion><div class="scrim"></div><span class="nome">Bia Menezes</span></div>
+      <div id="g-campea" class="gw" data-layout-allow-overlap data-layout-allow-occlusion><div class="scrim"></div><span class="l1">Campeã</span><span class="l2">Brasileira</span></div>
+      <div id="g-jogadora" class="gw" data-layout-allow-overlap data-layout-allow-occlusion><div class="scrim"></div><span class="l1">Jogadora</span><span class="l2">Ideal</span></div>
+      <div id="g-ideal2" class="gw" data-layout-allow-overlap data-layout-allow-occlusion><div class="scrim"></div><span>Ideal</span></div>
+
+      <!-- Recorte das duas pessoas: só nas janelas de gancho -->
+      <div id="cam-cut">
+        <video id="cut-00" class="clip full" src="assets/cut/gancho-00.webm" data-start="0" data-media-start="0" data-duration="4.25" data-track-index="6" data-layout-allow-occlusion muted playsinline></video>
+        <video id="cut-01" class="clip full" src="assets/cut/gancho-01.webm" data-start="6.35" data-media-start="0" data-duration="1.9" data-track-index="7" data-layout-allow-occlusion muted playsinline></video>
+        <video id="cut-02" class="clip full" src="assets/cut/gancho-02.webm" data-start="49.15" data-media-start="0" data-duration="1.7" data-track-index="8" data-layout-allow-occlusion muted playsinline></video>
+      </div>
+
+      <div id="cards"></div>
+
+      <div id="board" data-layout-allow-overlap>
+        <h3>JOGADORA IDEAL DA BIA</h3>
+        <div id="slots"></div>
+        <div id="board-sweep"></div>
+      </div>
+
+      <div id="cta" data-layout-allow-overlap><b>Comenta aqui a sua 👇</b></div>
+
+      <div id="flash"></div>
+
+      <!-- Legendas palavra a palavra -->
+      <div id="legendas" data-composition-id="legendas" data-composition-src="compositions/legendas.html" data-start="0" data-duration="52.2" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:30"></div>
+
+      <img id="logo" data-layout-ignore class="clip" src="assets/img/mosca-goat.png" data-start="0" data-duration="52.2" data-track-index="3" alt="Canal GOAT" style="position:absolute;top:150px;right:56px;width:150px;z-index:40;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))" />
+
+      <!-- Trilha: "Movement Proposition" — Kevin MacLeod (incompetech.com), CC BY 4.0 -->
+      <audio id="music" class="clip" src="assets/music/trilha.mp3" data-start="0" data-duration="52.2" data-media-start="0" data-track-index="10" data-volume="0.1" data-fade-in="0.3" data-fade-out="1.0"></audio>
+      <div id="sfx">
+      <audio id="sfx-00" class="clip" src="assets/sfx-limpo/impact-bass-1-curto.wav" data-start="0.000" data-duration="1.6" data-track-index="20" data-volume="0.5"></audio>
+      <audio id="sfx-01" class="clip" src="assets/sfx-limpo/impact-bass-2.wav" data-start="2.570" data-duration="1.8" data-track-index="21" data-volume="0.5"></audio>
+      <audio id="sfx-02" class="clip" src="assets/sfx-limpo/impact-bass-1-curto.wav" data-start="6.430" data-duration="1.6" data-track-index="22" data-volume="0.5"></audio>
+      <audio id="sfx-03" class="clip" src="assets/sfx-limpo/impact-bass-2.wav" data-start="6.810" data-duration="1.8" data-track-index="23" data-volume="0.5"></audio>
+      <audio id="sfx-04" class="clip" src="assets/sfx-limpo/whoosh-short.wav" data-start="16.280" data-duration="0.57" data-track-index="20" data-volume="0.35"></audio>
+      <audio id="sfx-05" class="clip" src="assets/sfx-limpo/whoosh-short.wav" data-start="16.760" data-duration="0.57" data-track-index="21" data-volume="0.3"></audio>
+      <audio id="sfx-06" class="clip" src="assets/sfx-limpo/acerto.wav" data-start="17.590" data-duration="0.75" data-track-index="22" data-volume="0.55"></audio>
+      <audio id="sfx-07" class="clip" src="assets/sfx-limpo/whoosh-short.wav" data-start="18.860" data-duration="0.57" data-track-index="23" data-volume="0.3"></audio>
+      <audio id="sfx-08" class="clip" src="assets/sfx-limpo/blip.wav" data-start="18.890" data-duration="0.25" data-track-index="20" data-volume="0.4"></audio>
+      <audio id="sfx-09" class="clip" src="assets/sfx-limpo/acerto.wav" data-start="19.770" data-duration="0.75" data-track-index="21" data-volume="0.55"></audio>
+      <audio id="sfx-10" class="clip" src="assets/sfx-limpo/whoosh-short.wav" data-start="21.540" data-duration="0.57" data-track-index="22" data-volume="0.3"></audio>
+      <audio id="sfx-11" class="clip" src="assets/sfx-limpo/blip.wav" data-start="21.550" data-duration="0.25" data-track-index="23" data-volume="0.4"></audio>
+      <audio id="sfx-12" class="clip" src="assets/sfx-limpo/acerto.wav" data-start="22.670" data-duration="0.75" data-track-index="20" data-volume="0.55"></audio>
+      <audio id="sfx-13" class="clip" src="assets/sfx-limpo/blip.wav" data-start="24.450" data-duration="0.25" data-track-index="21" data-volume="0.4"></audio>
+      <audio id="sfx-14" class="clip" src="assets/sfx-limpo/whoosh-short.wav" data-start="24.500" data-duration="0.57" data-track-index="22" data-volume="0.3"></audio>
+      <audio id="sfx-15" class="clip" src="assets/sfx-limpo/acerto.wav" data-start="25.430" data-duration="0.75" data-track-index="23" data-volume="0.55"></audio>
+      <audio id="sfx-16" class="clip" src="assets/sfx-limpo/blip.wav" data-start="27.210" data-duration="0.25" data-track-index="20" data-volume="0.4"></audio>
+      <audio id="sfx-17" class="clip" src="assets/sfx-limpo/whoosh-short.wav" data-start="27.400" data-duration="0.57" data-track-index="21" data-volume="0.3"></audio>
+      <audio id="sfx-18" class="clip" src="assets/sfx-limpo/acerto.wav" data-start="33.950" data-duration="0.75" data-track-index="22" data-volume="0.55"></audio>
+      <audio id="sfx-19" class="clip" src="assets/sfx-limpo/whoosh-short.wav" data-start="35.000" data-duration="0.57" data-track-index="23" data-volume="0.3"></audio>
+      <audio id="sfx-20" class="clip" src="assets/sfx-limpo/blip.wav" data-start="35.030" data-duration="0.25" data-track-index="20" data-volume="0.4"></audio>
+      <audio id="sfx-21" class="clip" src="assets/sfx-limpo/acerto.wav" data-start="39.350" data-duration="0.75" data-track-index="21" data-volume="0.55"></audio>
+      <audio id="sfx-22" class="clip" src="assets/sfx-limpo/whoosh-short.wav" data-start="40.700" data-duration="0.57" data-track-index="22" data-volume="0.3"></audio>
+      <audio id="sfx-23" class="clip" src="assets/sfx-limpo/blip.wav" data-start="40.730" data-duration="0.25" data-track-index="23" data-volume="0.4"></audio>
+      <audio id="sfx-24" class="clip" src="assets/sfx-limpo/acerto.wav" data-start="44.200" data-duration="0.75" data-track-index="20" data-volume="0.55"></audio>
+      <audio id="sfx-25" class="clip" src="assets/sfx-limpo/whoosh-short.wav" data-start="45.900" data-duration="0.57" data-track-index="21" data-volume="0.3"></audio>
+      <audio id="sfx-26" class="clip" src="assets/sfx-limpo/blip.wav" data-start="45.930" data-duration="0.25" data-track-index="22" data-volume="0.4"></audio>
+      <audio id="sfx-27" class="clip" src="assets/sfx-limpo/acerto.wav" data-start="46.990" data-duration="0.75" data-track-index="23" data-volume="0.55"></audio>
+      <audio id="sfx-28" class="clip" src="assets/sfx-limpo/blip.wav" data-start="48.770" data-duration="0.25" data-track-index="20" data-volume="0.4"></audio>
+      <audio id="sfx-29" class="clip" src="assets/sfx-limpo/impact-bass-2.wav" data-start="49.750" data-duration="1.8" data-track-index="21" data-volume="0.5"></audio>
+      <audio id="sfx-30" class="clip" src="assets/sfx-limpo/sparkle.wav" data-start="49.800" data-duration="1.2" data-track-index="22" data-volume="0.3"></audio>
+      <audio id="sfx-31" class="clip" src="assets/sfx-limpo/whoosh-short.wav" data-start="50.760" data-duration="0.57" data-track-index="23" data-volume="0.3"></audio>
+      </div>
+    </div>
+    <script>
+      // Citações: tempo da categoria e do nome (s no vídeo final), emoji, foto
+      const C = [
+        { cat: "Pé direito", em: "pe", t: 16.81, n: 17.59, nome: "Bruna Calderan", foto: "bruna" },
+        { cat: "Pé esquerdo", em: "pe", esq: 1, t: 18.91, n: 19.77, nome: "Bia Menezes", foto: "bia" },
+        { cat: "Inteligência", em: "cerebro", t: 21.59, n: 22.67, nome: "Aline Milene", foto: "aline" },
+        { cat: "Velocidade", em: "raio", t: 24.55, n: 25.43, nome: "Isinha", foto: "isinha" },
+        { cat: "Passe", em: "alvo", t: 27.45, n: 33.95, nome: "Bia Menezes", foto: "bia" },
+        { cat: "Drible", em: "drible", t: 35.05, n: 39.35, nome: "Isinha", foto: "isinha" },
+        { cat: "Inteligência", em: "cerebro", t: 40.75, n: 44.2, nome: "Duda Sampaio", foto: "duda" },
+        { cat: "Finalização", em: "bola", t: 45.95, n: 46.99, nome: "Crivelari", foto: "crivelari" },
+      ];
+      const cards = document.getElementById("cards"), slots = document.getElementById("slots"), sfx = document.getElementById("sfx");
+      const slotX = (i) => 476 + (i - 3.5) * 112 - 48;
+      C.forEach((c, i) => {
+        const e = `<img class="${c.esq ? "esq" : ""}" src="assets/img/emoji-${c.em}.png" alt="">`;
+        cards.insertAdjacentHTML("beforeend", `<div id="c${i}" class="card" data-layout-allow-overlap>
+          <div class="bub">${e}</div><div class="cat"><b>${c.cat}</b></div>
+          <div class="ph"><div class="q">?</div><img src="assets/img/${c.foto}.jpg" alt="${c.nome}"></div>
+          <div class="ring"></div><div class="ok">✓</div><div class="nm"><b>${c.nome}</b></div></div>`);
+        slots.insertAdjacentHTML("beforeend", `<div id="s${i}" class="slot" style="left:${slotX(i)}px"><div class="sp"><img src="assets/img/${c.foto}.jpg" alt=""></div><div class="se">${e}</div></div>`);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const cams = ["#cam", "#cam-cut"];
+      const shake = (t, a = 1) => tl.to(cams, { keyframes: { x: [0, -16 * a, 12 * a, -7 * a, 3 * a, 0], rotation: [0, -0.4 * a, 0.3 * a, -0.15 * a, 0, 0] }, duration: 0.32, ease: "none" }, t);
+      const flash = (t, o = 0.42) => tl.fromTo("#flash", { opacity: o }, { opacity: 0, duration: 0.2, ease: "power2.out", immediateRender: false }, t);
+      tl.set("#flash", { opacity: 0 }, 0);
+
+      // Recorte visível só nos ganchos
+      tl.set("#cam-cut", { autoAlpha: 1 }, 0).set("#cam-cut", { autoAlpha: 0 }, 4.25).set("#cam-cut", { autoAlpha: 1 }, 6.35).set("#cam-cut", { autoAlpha: 0 }, 8.25).set("#cam-cut", { autoAlpha: 1 }, 49.15).set("#cam-cut", { autoAlpha: 0 }, 50.85);
+
+      // Ganchos: bate grande e desfocado, assenta; clarão + tremor + impacto
+      const hook = (id, t, end, first) => {
+        tl.set(id, { opacity: 1 }, t);
+        tl.fromTo(`${id} span`, { opacity: first ? 1 : 0, scale: first ? 1.2 : 2.3, filter: first ? "blur(0px)" : "blur(20px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.26, ease: "expo.out" }, t);
+        if (!first) flash(t + 0.02);
+        shake(t + 0.02);
+        tl.to(`${id} span`, { opacity: 0, filter: "blur(12px)", scale: 0.96, duration: 0.14, ease: "power2.in" }, end - 0.15);
+        tl.set(id, { opacity: 0 }, end);
+      };
+      hook("#g-bia", 0, 2.55, true);   // abertura: "Bia Menezes"
+      hook("#g-campea", 2.57, 4.25);   // "campeã brasileira"
+      // "montar a JOGADORA IDEAL": cada linha bate na sua palavra
+      tl.set("#g-jogadora", { opacity: 1 }, 6.43);
+      tl.set("#g-jogadora .l2", { opacity: 0 }, 0);
+      tl.fromTo("#g-jogadora .l1", { opacity: 0, scale: 2.3, filter: "blur(20px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.26, ease: "expo.out" }, 6.43);
+      flash(6.45); shake(6.45);
+      tl.fromTo("#g-jogadora .l2", { opacity: 0, scale: 2.3, filter: "blur(20px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.26, ease: "expo.out", immediateRender: false }, 6.81);
+      flash(6.83, 0.3); shake(6.83);
+      tl.to("#g-jogadora span", { opacity: 0, filter: "blur(12px)", scale: 0.96, duration: 0.14, ease: "power2.in" }, 8.1);
+      tl.set("#g-jogadora", { opacity: 0 }, 8.25);
+      hook("#g-ideal2", 49.75, 50.85); // "jogadora ideal da Bia Menezes"
+
+      // Placar entra no "vamos lá"
+      tl.fromTo("#board", { opacity: 0, y: 260 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 16.3);
+
+      C.forEach((c, i) => {
+        const id = `#c${i}`, next = C[i + 1] ? C[i + 1].t : 49.0;
+        const out = Math.min(next - 0.3, c.n + 1.5);
+        // categoria: bolinha com emoji bate, foto em "?" esperando
+        tl.set(id, { opacity: 1 }, c.t);
+        tl.fromTo(`${id} .bub`, { scale: 0, rotation: -25 }, { scale: 1, rotation: 0, duration: 0.42, ease: "back.out(2.2)" }, c.t);
+        tl.fromTo(`${id} .cat`, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, c.t + 0.1);
+        tl.fromTo(`${id} .ph`, { scale: 0 }, { scale: 1, duration: 0.38, ease: "back.out(1.8)" }, c.t + 0.08);
+        if (c.n - c.t > 2) // espera longa: o "?" pulsa enquanto ela pensa
+          tl.fromTo(`${id} .q`, { scale: 1 }, { scale: 1.12, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: Math.floor((c.n - c.t - 0.6) / 0.45) - 1 }, c.t + 0.5);
+        // nome: foto entra com acerto (anel, ✓, nome)
+        tl.set(`${id} .q`, { opacity: 0 }, c.n);
+        tl.set(`${id} .ph img`, { opacity: 1 }, c.n);
+        tl.fromTo(`${id} .ph img`, { scale: 1.5 }, { scale: 1, duration: 0.35, ease: "expo.out", immediateRender: false }, c.n);
+        tl.fromTo(`${id} .ph`, { scale: 1.12 }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, c.n);
+        tl.set(`${id} .ring`, { opacity: 1, scale: 1 }, c.n);
+        tl.to(`${id} .ring`, { opacity: 0, scale: 1.55, duration: 0.5, ease: "power2.out" }, c.n + 0.01);
+        tl.set(`${id} .ok`, { opacity: 1, scale: 0 }, c.n + 0.08);
+        tl.to(`${id} .ok`, { scale: 1, duration: 0.35, ease: "back.out(3)" }, c.n + 0.09);
+        tl.fromTo(`${id} .nm`, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, c.n + 0.05);
+        flash(c.n, 0.22);
+        shake(c.n, 0.45);
+        // sai encolhendo para o espaço dela no placar
+        const dx = 540 + (i - 3.5) * 112 - 720, dy = 1552 - 1170;
+        tl.to(`${id}`, { x: dx, y: dy, scale: 0.22, opacity: 0, duration: 0.32, ease: "power3.in" }, out);
+        tl.fromTo(`#s${i} .sp`, { opacity: 1, scale: 1.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)", immediateRender: false }, out + 0.28);
+        tl.fromTo(`#s${i} .se`, { opacity: 1, scale: 0 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(3)", immediateRender: false }, out + 0.36);
+      });
+
+      // Final: placar completo brilha no "jogadora ideal"; chamada para comentar
+      tl.fromTo("#board", { scale: 1 }, { scale: 1.04, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 49.75);
+      tl.fromTo("#board-sweep", { opacity: 1, x: -1040 }, { opacity: 1, x: 1040, duration: 0.9, ease: "power2.inOut" }, 49.8);
+      tl.set("#board-sweep", { opacity: 0 }, 50.75);
+      tl.fromTo("#cta", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 50.81);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
