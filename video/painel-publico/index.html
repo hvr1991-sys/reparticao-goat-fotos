@@ -49,7 +49,7 @@ body[data-v=pedidos] .top .seg>label{background:none;color:var(--mute);box-shado
 .grp>:first-child,.grp>:first-child>.cell:first-child,ul.items:empty+.cell{border-top:0}
 .cell>.k{width:140px;color:var(--mute);flex:none}.cell>.k i{font-style:normal;opacity:.7}
 .cell.col{flex-direction:column;align-items:stretch;gap:4px}
-.cell input[type=text],.cell input[type=email],.cell input[type=url],.cell input[type=password],.cell textarea{flex:1;width:100%;background:transparent;border:0;color:var(--ink);font:inherit;font-size:16px;padding:2px 0;outline:none}
+.cell input[type=text],.cell input[type=email],.cell input[type=url],.cell input[type=password],.cell textarea,.cell select{flex:1;width:100%;background:transparent;border:0;color:var(--ink);font:inherit;font-size:16px;padding:2px 0;outline:none}
 .cell textarea{min-height:72px;resize:vertical;line-height:1.5}
 .cell:focus-within{box-shadow:inset 3px 0 0 var(--y)}
 .acao{color:var(--y);font-weight:500;cursor:pointer;background:none;border:0;padding:6px 0;white-space:nowrap}
@@ -239,6 +239,10 @@ body[data-v=rapida] #topInfo{display:block}
       <div data-slot="pTitulo"></div>
       <label class="cell col"><span class="k">Briefing</span><textarea id="briefing" placeholder="O que o vídeo precisa comunicar, tom, duração, o que não pode faltar, o que evitar."></textarea></label>
       <label class="cell col"><span class="k">Roteiro <i>· opcional</i></span><textarea id="roteiro" placeholder="Cole aqui o texto que o apresentador fala."></textarea></label>
+      <label class="cell"><span class="k">Trilha</span><select id="trilha" style="text-align:right;text-align-last:right">
+        <option value="">O editor escolhe</option><option>Épica / cinematográfica</option><option>Tensa / suspense</option><option>Emocionante / inspiradora</option>
+        <option>Animada / energética</option><option>Hip-hop / trap</option><option>Eletrônica</option><option>Leve / descontraída</option><option>Triste / emotiva</option><option>Sem trilha</option></select></label>
+      <label class="cell"><input type="text" id="trilhaObs" maxlength="200" placeholder="Detalhe da trilha (opcional): ex. batida forte no gol" aria-label="Detalhe da trilha"></label>
     </div>
     <span class="lbl">Vídeo bruto</span>
     <div class="grp" data-slot="pBruto"></div>

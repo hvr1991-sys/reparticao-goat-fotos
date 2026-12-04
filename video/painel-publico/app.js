@@ -374,7 +374,9 @@ $("#go").onclick = async () => {
   if (S.bruto.concat(S.apoio).some((i) => i.enviando)) { msg.textContent = "Espere os arquivos terminarem de enviar."; return; }
   $("#go").disabled = true; msg.className = "msg"; msg.textContent = "Enviando o pedido…";
   try {
-    const r = await api("criarPedido", { titulo, briefing, roteiro, bruto: S.bruto, apoio: S.apoio, referencias: [...S.sel], formato: fmt(), mosca: moscaSel(), moscaArquivo: S.mosca, comLegenda: $("#comLeg").checked, semLegenda: $("#semLeg").checked, tarja: rapida() ? await ED.exportar() : null });
+    const r = await api("criarPedido", { titulo, roteiro,
+      // estilo de trilha vai junto do briefing: a sessão do Claude já lê o briefing inteiro
+      briefing: [briefing, !rapida() && ($("#trilha").value || $("#trilhaObs").value.trim()) ? `Trilha: ${$("#trilha").value || "o editor escolhe"}${$("#trilhaObs").value.trim() ? " — " + $("#trilhaObs").value.trim() : ""}` : ""].filter(Boolean).join("\n\n"), bruto: S.bruto, apoio: S.apoio, referencias: [...S.sel], formato: fmt(), mosca: moscaSel(), moscaArquivo: S.mosca, comLegenda: $("#comLeg").checked, semLegenda: $("#semLeg").checked, tarja: rapida() ? await ED.exportar() : null });
     msg.className = r.disparado ? "msg ok" : "msg err";
     msg.textContent = r.disparado ? "Pedido enviado. O Claude já começou: acompanhe em Pedidos." : `Pedido salvo, mas ${r.motivo}`;
     if (r.disparado) { const tipo = rapida() ? "rapida" : "completa"; $("#f").reset(); document.querySelector(`input[name=tipo][value=${tipo}]`).checked = true; S.bruto = []; S.apoio = []; S.sel.clear(); S.mosca = null; $("#moscaDrop").hidden = true; $("#moscaMsg").textContent = "PNG com fundo transparente"; mostrarTipo(); ED.limpar(); renderList("bruto"); renderList("apoio"); }

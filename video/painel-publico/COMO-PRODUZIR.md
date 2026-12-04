@@ -23,6 +23,8 @@ pasta (`git checkout origin/<branch> -- <pasta>`), corrigir, conferir com snapsh
 sufixo de versão (`<slug>-com-legenda-v2.mp4`, v3…). Marcar `producao` no início e `pronto` no fim, com notas
 dizendo o que mudou e `projeto` apontando para o branch desta sessão (onde fica a versão nova). Registrar a lição com `w_licao` (ver **Aprendizados**).
 
+**Trilha pedida** (edição completa): o painel acrescenta ao fim do briefing uma linha `Trilha: <estilo> — <detalhe>`. Escolha a música por esse estilo (só com licença segura); "Sem trilha" = só voz e efeitos; sem a linha, o editor escolhe.
+
 **Edição rápida** (pedido com `tarja` preenchido): não é HyperFrames nem criação; o dono montou tudo no editor do
 painel e o vídeo só aplica o que ele viu na prévia. `tarja.camada.url` (tarja + textos) e `tarja.fixo.url` (mosca) são PNGs
 1080×1920 transparentes; `tarja.foto.url` é a foto de baixo da tela dividida. Passos: `producao` → baixar o bruto
