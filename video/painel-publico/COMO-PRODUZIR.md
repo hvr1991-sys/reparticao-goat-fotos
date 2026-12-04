@@ -21,7 +21,7 @@ Todas as chamadas: `POST $api` com cabeçalhos `apikey: sb_publishable_sNG09hFDv
 (arquivo enviado: link assinado por 6 h; link do Drive: `gdown --fuzzy`) e são material para usar no ajuste: `git fetch origin <branch>` e trazer a
 pasta (`git checkout origin/<branch> -- <pasta>`), corrigir, conferir com snapshots, renderizar e entregar com
 sufixo de versão (`<slug>-com-legenda-v2.mp4`, v3…). Marcar `producao` no início e `pronto` no fim, com notas
-dizendo o que mudou e `projeto` apontando para o branch desta sessão (onde fica a versão nova). Registrar a lição no `video/MEMORIA.md`.
+dizendo o que mudou e `projeto` apontando para o branch desta sessão (onde fica a versão nova). Registrar a lição com `w_licao` (ver **Aprendizados**).
 
 **Edição rápida** (pedido com `tarja` preenchido): não é HyperFrames nem criação; o dono montou tudo no editor do
 painel e o vídeo só aplica o que ele viu na prévia. `tarja.camada.url` (tarja + textos) e `tarja.fixo.url` (mosca) são PNGs
@@ -41,6 +41,15 @@ contam no vídeo cortado. **Cópia leve** (só quando o bruto veio por link do D
 Reedição (`ajuste=N` com texto "Tarjas e textos reeditados no painel."): a `tarja` (com os cortes) já vem nova; renderizar de novo
 com sufixo `-v2`, `-v3`… (`--nome <slug>-com-legenda-v2.mp4`). Sem commit nem projeto: não há `projeto` a mandar.
 Não mexer em posição, cor ou texto por conta própria: o dono controla tudo pelo editor.
+
+**Aprendizados** (pedido do dono: todo ajuste vira aprendizado). `w_pedido` devolve `licoes` (texto, título do
+pedido de origem, data): são regras do dono, valem junto com o `video/MEMORIA.md` e, se conflitarem, vale a mais nova.
+Leia antes de começar e siga em todo vídeo. Ao terminar **qualquer ajuste** (inclusive reedição de tarjas que mostre
+uma preferência, ex.: sempre o mesmo tempo ou a mesma posição), mande `w_licao` `{texto}` com 1 ou 2 frases que valham
+para os próximos vídeos, no imperativo e genéricas ("Tarja aparece sem animação de entrada; só sai deslizando
+quando tem duração"), não a correção pontual ("aos 12 s subir o letreiro"). Uma lição por assunto; não repetir
+uma que já está na lista. Não escrever lição no `MEMORIA.md` pela sessão do painel: o branch da sessão não chega
+aos próximos pedidos; a lista do banco chega.
 
 **Mosca** (campo `mosca`): `unifor` → `kit/artes-goat/img/mosca-goat-unifor.png`; `goat` →
 `kit/artes-goat/img/mosca-goat.png`; `amarelo` → `kit/artes-goat/img/logo-amarelo.png`; `propria` → baixar `mosca_arquivo.url`. Sempre no canto superior direito

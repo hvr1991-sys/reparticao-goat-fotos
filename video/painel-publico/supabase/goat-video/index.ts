@@ -127,7 +127,15 @@ Deno.serve(async (req) => {
         const { worker_token: _t, ...pub } = p;
         const mosca_arquivo = p.mosca_arquivo?.path ? { ...p.mosca_arquivo, url: await assinar(p.mosca_arquivo.path, 6 * 3600) } : null;
         const tarja = p.tarja ? { ...p.tarja, ...Object.fromEntries(await Promise.all(["camada", "fixo", "foto"].filter((k) => p.tarja[k]?.path).map(async (k) => [k, { ...p.tarja[k], url: await assinar(p.tarja[k].path, 6 * 3600) }]))) } : null;
-        return json({ pedido: { ...pub, tarja, bruto: await comUrl(p.bruto), apoio: await comUrl(p.apoio), mosca_arquivo, ajustes: await Promise.all(p.ajustes.map(async (x: any) => ({ ...x, anexos: await comUrl(x.anexos ?? []) }))) }, referencias: refs ?? [] });
+        const { data: licoes } = await sb.from("goat_licoes").select("texto,titulo,criado_em").order("criado_em");
+        return json({ pedido: { ...pub, tarja, bruto: await comUrl(p.bruto), apoio: await comUrl(p.apoio), mosca_arquivo, ajustes: await Promise.all(p.ajustes.map(async (x: any) => ({ ...x, anexos: await comUrl(x.anexos ?? []) }))) }, referencias: refs ?? [], licoes: licoes ?? [] });
+      }
+      if (acao === "w_licao") { // aprendizado tirado de um ajuste do dono: vale para todos os próximos pedidos
+        const texto = txt(b.texto, 600);
+        if (texto.length < 3) return fail("Escreva a lição.");
+        const { error } = await sb.from("goat_licoes").insert({ texto, pedido: p.id, titulo: p.titulo });
+        if (error) return fail("Não deu para salvar a lição.", 500);
+        return json({ ok: true });
       }
       if (acao === "w_status") {
         const status = ["producao", "pronto", "erro"].includes(b.status) ? b.status : null;
@@ -184,8 +192,15 @@ Deno.serve(async (req) => {
           mosca: mosca_arquivo?.path ? await assinar(mosca_arquivo.path, 12 * 3600) : null,
         } : undefined,
       })));
-      const [{ data: uso }, { data: vp }] = await Promise.all([sb.rpc("goat_uso"), sb.from("rg_secrets").select("value").eq("name", "vapid_public").maybeSingle()]);
-      return json({ referencias: refs ?? [], pedidos, uso: Number(uso ?? 0), limite: 1024 ** 3, vapid: vp?.value ?? null });
+      const [{ data: uso }, { data: vp }, { data: licoes }] = await Promise.all([sb.rpc("goat_uso"), sb.from("rg_secrets").select("value").eq("name", "vapid_public").maybeSingle(), sb.from("goat_licoes").select("id,texto,titulo,criado_em").order("criado_em", { ascending: false })]);
+      return json({ referencias: refs ?? [], pedidos, licoes: licoes ?? [], uso: Number(uso ?? 0), limite: 1024 ** 3, vapid: vp?.value ?? null });
+    }
+
+    if (acao === "apagarLicao") {
+      const id = String(b.id ?? "");
+      if (!/^[0-9a-f-]{36}$/.test(id)) return fail("Lição inválida.");
+      await sb.from("goat_licoes").delete().eq("id", id);
+      return json({ ok: true });
     }
 
     if (acao === "salvarRef") {

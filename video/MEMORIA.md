@@ -2,6 +2,8 @@
 
 O que já foi aprendido com o dono do canal em edições anteriores. Vale junto com as regras do `CLAUDE.md`.
 Ao terminar um vídeo, acrescente aqui o que o dono aprovou, reprovou ou pediu para mudar.
+Os ajustes pedidos pelo painel viram lições no banco (`goat_licoes`, chegam em `w_pedido` → `licoes` e aparecem
+no painel em Pedidos → "O que o Claude já aprendeu"): valem tanto quanto esta página.
 
 ## Gosto do dono (aprovado / reprovado)
 - **Impacto logo no primeiro segundo.** Abertura que mostra só fundo (ex.: tela VHS vazia) "parece erro":
