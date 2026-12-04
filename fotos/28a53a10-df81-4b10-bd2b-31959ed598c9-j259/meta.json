@@ -1,0 +1,27 @@
+{
+  "id": "28a53a10-df81-4b10-bd2b-31959ed598c9-j259",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 500,
+      "altura": 500,
+      "url_imagem": "https://assets.dfb.de/uploads/000/321/766/original_SV_Elversberg.jpg?1750937583",
+      "pagina": "https://assets.dfb.de/uploads/000/321/766/original_SV_Elversberg.jpg?1750937583",
+      "credito": "DFB Datencenter",
+      "rotulo": "Escudo Elversberg (DFB)",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 500,
+      "altura": 500,
+      "url_imagem": "https://assets.dfb.de/uploads/000/027/692/original_vfb.jpg?1493068594",
+      "pagina": "https://assets.dfb.de/uploads/000/027/692/original_vfb.jpg?1493068594",
+      "credito": "DFB Datencenter",
+      "rotulo": "Escudo Stuttgart (DFB)",
+      "baixa_resolucao": true
+    }
+  ]
+}
