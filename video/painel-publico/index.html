@@ -49,7 +49,7 @@ body[data-v=pedidos] .top .seg>label{background:none;color:var(--mute);box-shado
 .grp>:first-child,.grp>:first-child>.cell:first-child,ul.items:empty+.cell{border-top:0}
 .cell>.k{width:140px;color:var(--mute);flex:none}.cell>.k i{font-style:normal;opacity:.7}
 .cell.col{flex-direction:column;align-items:stretch;gap:4px}
-.cell input[type=text],.cell input[type=url],.cell input[type=password],.cell textarea{flex:1;width:100%;background:transparent;border:0;color:var(--ink);font:inherit;font-size:16px;padding:2px 0;outline:none}
+.cell input[type=text],.cell input[type=email],.cell input[type=url],.cell input[type=password],.cell textarea{flex:1;width:100%;background:transparent;border:0;color:var(--ink);font:inherit;font-size:16px;padding:2px 0;outline:none}
 .cell textarea{min-height:72px;resize:vertical;line-height:1.5}
 .cell:focus-within{box-shadow:inset 3px 0 0 var(--y)}
 .acao{color:var(--y);font-weight:500;cursor:pointer;background:none;border:0;padding:6px 0;white-space:nowrap}
@@ -191,9 +191,16 @@ body[data-v=rapida] #topInfo{display:block}
 </head>
 <body data-v="completa">
 <div id="login"><form id="lf" class="card"><h1 style="font-size:28px">Produção GOAT</h1><p class="sub" style="margin-bottom:18px">Entre para pedir edições.</p>
-  <div class="grp" style="background:var(--p2)"><label class="cell"><span class="k" style="width:auto">Login</span><input type="text" id="login1" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label class="cell"><span class="k" style="width:auto">Senha</span><input type="password" id="senha" autocomplete="current-password" required></label>
+  <div class="grp" style="background:var(--p2)"><label class="cell"><span class="k" style="width:auto">E-mail</span><input type="email" id="login1" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label class="cell"><span class="k" style="width:auto">Senha</span><input type="password" id="senha" autocomplete="current-password" required></label>
   <label class="cell">Lembrar neste aparelho<input type="checkbox" class="sw" id="lembrar" checked></label></div>
-  <button class="go" style="margin-top:16px">Entrar</button><p class="msg err" id="lmsg" role="status" style="margin-top:10px"></p></form></div>
+  <button class="go" style="margin-top:16px">Entrar</button><p class="msg err" id="lmsg" role="status" style="margin-top:10px"></p>
+  <button type="button" class="lnk" id="cadAbrir" style="margin-top:6px">Não tem acesso? Criar meu acesso</button></form>
+<form id="cf" class="card" hidden><h1 style="font-size:28px">Criar acesso</h1><p class="sub" style="margin-bottom:18px">O administrador libera o seu acesso antes do primeiro uso.</p>
+  <div class="grp" style="background:var(--p2)"><label class="cell"><span class="k" style="width:auto">Nome</span><input type="text" id="cNome" autocomplete="name" required></label>
+  <label class="cell"><span class="k" style="width:auto">E-mail</span><input type="email" id="cEmail" autocomplete="email" autocapitalize="none" spellcheck="false" required></label>
+  <label class="cell"><span class="k" style="width:auto">Senha</span><input type="password" id="cSenha" autocomplete="new-password" minlength="8" placeholder="mínimo 8 caracteres" required></label></div>
+  <button class="go" style="margin-top:16px">Pedir acesso</button><p class="msg" id="cmsg" role="status" style="margin-top:10px"></p>
+  <button type="button" class="lnk" id="cadVoltar" style="margin-top:6px">Voltar para entrar</button></form></div>
 
 <div id="app" hidden>
 <header class="top">
@@ -334,7 +341,7 @@ body[data-v=rapida] #topInfo{display:block}
     <span class="lbl" style="margin-top:40px">Pessoas com acesso</span>
     <div class="grp"><ul class="items" id="usuarios"></ul></div>
     <div class="grp" style="margin-top:12px"><label class="cell"><span class="k">Nome</span><input type="text" id="uNome" placeholder="Ex.: Ana Souza"></label>
-      <label class="cell"><span class="k">Login</span><input type="text" id="uLogin" placeholder="ex.: ana" autocapitalize="none" spellcheck="false"></label>
+      <label class="cell"><span class="k">E-mail</span><input type="email" id="uLogin" placeholder="ana@canalgoat.com.br" autocapitalize="none" spellcheck="false"></label>
       <label class="cell"><span class="k">Senha inicial</span><input type="text" id="uSenha" placeholder="mínimo 8 caracteres" autocomplete="off"></label></div>
     <button type="button" class="bt" id="uCriar" style="margin-top:12px">Criar acesso</button><p class="msg" id="uMsg" role="status"></p>
     <p class="nota" style="margin:8px 16px 0">Cada pessoa vê, baixa e arquiva só os pedidos que ela mesma fez. Você vê todos.</p>

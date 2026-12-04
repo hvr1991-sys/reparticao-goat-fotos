@@ -20,10 +20,10 @@ const safeName = (n: unknown) => (txt(n, 120).normalize("NFD").replace(/[^\w.\-]
 type Quem = { id: string; nome: string; admin: boolean };
 async function entrar(login: unknown, senha: unknown): Promise<Quem | null> {
   const { data, error } = await sb.rpc("goat_login", { p_login: typeof login === "string" ? login : "", p_senha: typeof senha === "string" ? senha : "" });
-  if (error) throw new Error(error.message.includes("Muitas tentativas") ? error.message : "Falha ao conferir a senha.");
+  if (error) throw new Error(/Muitas tentativas|aguardando/.test(error.message) ? error.message : "Falha ao conferir a senha.");
   return data?.[0] ?? null;
 }
-const erroSql = (e: any) => fail(String(e?.message ?? "").match(/^(A senha|Login:|Esse login)[^\n]*/)?.[0] ?? "Não deu para salvar.");
+const erroSql = (e: any) => fail(String(e?.message ?? "").match(/^(A senha|E-mail|Esse e-mail|Escreva o nome|Muitos cadastros)[^\n]*/)?.[0] ?? "Não deu para salvar.");
 
 // itens de bruto/apoio: {url,nome} ou {path,nome,tipo} (path só dentro de uploads/)
 function itens(v: unknown) {
@@ -203,6 +203,15 @@ Deno.serve(async (req) => {
       return fail("Ação desconhecida.");
     }
 
+    // ---------- cadastro feito pela própria pessoa: entra só depois que o administrador liberar ----------
+    if (acao === "cadastrar") {
+      const nome = txt(b.nome, 80);
+      const { error } = await sb.rpc("goat_criar_usuario", { p_login: txt(b.email, 120), p_nome: nome, p_senha: typeof b.nova === "string" ? b.nova : "", p_aprovado: false });
+      if (error) return erroSql(error);
+      await avisar({ title: "Novo cadastro no painel", body: `${nome} pediu acesso. Libere em Pedidos → Pessoas.`, tag: "goat-cadastro" }, []).catch(() => 0);
+      return json({ ok: true });
+    }
+
     // ---------- ações do painel (login e senha de cada pessoa) ----------
     const quem = await entrar(b.login, b.senha);
     if (!quem) return fail("Login ou senha incorretos.", 401);
@@ -341,20 +350,24 @@ Deno.serve(async (req) => {
     }
 
     // ---------- acessos (só administrador) ----------
-    if (["usuarios", "criarUsuario", "senhaUsuario", "removerUsuario"].includes(acao) && !quem.admin) return fail("Só o administrador cuida dos acessos.", 403);
+    if (["usuarios", "criarUsuario", "senhaUsuario", "removerUsuario", "liberarUsuario"].includes(acao) && !quem.admin) return fail("Só o administrador cuida dos acessos.", 403);
     if (acao === "usuarios") {
-      const { data } = await sb.from("goat_usuarios").select("id,login,nome,admin,criado_em").order("criado_em");
+      const { data } = await sb.from("goat_usuarios").select("id,login,nome,admin,aprovado,criado_em").order("criado_em");
       return json({ usuarios: data ?? [] });
     }
     if (acao === "criarUsuario") {
       const nome = txt(b.nome, 80);
       if (!nome) return fail("Escreva o nome da pessoa.");
-      const { error } = await sb.rpc("goat_criar_usuario", { p_login: txt(b.novoLogin, 40), p_nome: nome, p_senha: typeof b.nova === "string" ? b.nova : "" });
+      const { error } = await sb.rpc("goat_criar_usuario", { p_login: txt(b.email, 120), p_nome: nome, p_senha: typeof b.nova === "string" ? b.nova : "", p_aprovado: true });
       return error ? erroSql(error) : json({ ok: true });
     }
     if (acao === "senhaUsuario") {
       const { error } = await sb.rpc("goat_definir_senha", { p_id: String(b.id ?? ""), p_nova: typeof b.nova === "string" ? b.nova : "" });
       return error ? erroSql(error) : json({ ok: true });
+    }
+    if (acao === "liberarUsuario") {
+      await sb.from("goat_usuarios").update({ aprovado: true }).eq("id", String(b.id ?? ""));
+      return json({ ok: true });
     }
     if (acao === "removerUsuario") {
       const id = String(b.id ?? "");

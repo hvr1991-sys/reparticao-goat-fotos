@@ -26,6 +26,15 @@ $("#lf").onsubmit = async (e) => {
   $("#senha").value = ""; abrir();
 };
 $("#sair").onclick = sair;
+// cadastro pela própria pessoa (fica esperando o administrador liberar)
+const telaCad = (v) => { $("#lf").hidden = v; $("#cf").hidden = !v; };
+$("#cadAbrir").onclick = () => telaCad(true);
+$("#cadVoltar").onclick = () => telaCad(false);
+$("#cf").onsubmit = async (e) => {
+  e.preventDefault(); const m = $("#cmsg");
+  try { await api("cadastrar", { nome: $("#cNome").value, email: $("#cEmail").value.trim().toLowerCase(), nova: $("#cSenha").value }); m.className = "msg ok"; m.textContent = "Pedido enviado. Você consegue entrar assim que o administrador liberar o acesso."; $("#cf").reset(); }
+  catch (err) { m.className = "msg err"; m.textContent = err.message; }
+};
 $("#trocar").onclick = async () => {
   const nova = prompt("Nova senha (mínimo 8 caracteres):");
   if (!nova) return;
@@ -214,16 +223,17 @@ function renderLicoes(l) {
 // ---------- pessoas com acesso (só administrador) ----------
 async function renderPessoas() {
   const { usuarios } = await api("usuarios");
-  $("#usuarios").innerHTML = usuarios.map((u) => `<li><span class="it"><b>${esc(u.nome)}</b><small>${esc(u.login)}${u.admin ? " · administrador" : ""}</small></span><button type="button" class="lnk" data-usenha="${esc(u.id)}">Nova senha</button>${u.admin ? "" : `<button type="button" class="x2" data-urem="${esc(u.id)}" data-nome="${esc(u.nome)}" aria-label="Remover acesso de ${esc(u.nome)}">×</button>`}</li>`).join("");
+  $("#usuarios").innerHTML = usuarios.map((u) => `<li><span class="it"><b>${esc(u.nome)}</b><small>${esc(u.login)}${u.admin ? " · administrador" : ""}${u.aprovado ? "" : " · aguardando liberação"}</small></span>${u.aprovado ? "" : `<button type="button" class="bt" data-ulib="${esc(u.id)}">Liberar</button>`}<button type="button" class="lnk" data-usenha="${esc(u.id)}">Nova senha</button>${u.admin ? "" : `<button type="button" class="x2" data-urem="${esc(u.id)}" data-nome="${esc(u.nome)}" aria-label="Remover acesso de ${esc(u.nome)}">×</button>`}</li>`).join("");
 }
 $("#uCriar").onclick = async () => {
   const m = $("#uMsg"), login = $("#uLogin").value.trim().toLowerCase();
-  try { await api("criarUsuario", { nome: $("#uNome").value, novoLogin: login, nova: $("#uSenha").value }); m.className = "msg ok"; m.textContent = `Acesso criado: login "${login}". Passe a senha para a pessoa por um canal privado.`; $("#uNome").value = $("#uLogin").value = $("#uSenha").value = ""; renderPessoas(); }
+  try { await api("criarUsuario", { nome: $("#uNome").value, email: login, nova: $("#uSenha").value }); m.className = "msg ok"; m.textContent = `Acesso criado para ${login}. Passe a senha para a pessoa por um canal privado.`; $("#uNome").value = $("#uLogin").value = $("#uSenha").value = ""; renderPessoas(); }
   catch (err) { m.className = "msg err"; m.textContent = err.message; }
 };
 $("#usuarios").addEventListener("click", async (e) => {
-  const s = e.target.closest("[data-usenha]"), r = e.target.closest("[data-urem]");
+  const s = e.target.closest("[data-usenha]"), r = e.target.closest("[data-urem]"), l = e.target.closest("[data-ulib]");
   try {
+    if (l) { await api("liberarUsuario", { id: l.dataset.ulib }); renderPessoas(); }
     if (s) { const nova = prompt("Nova senha para essa pessoa (mínimo 8 caracteres):"); if (nova) { await api("senhaUsuario", { id: s.dataset.usenha, nova }); alert("Senha trocada."); } }
     if (r && confirm(`Remover o acesso de ${r.dataset.nome}? Os pedidos dela continuam visíveis para você.`)) { await api("removerUsuario", { id: r.dataset.urem }); renderPessoas(); }
   } catch (err) { alert(err.message); }
