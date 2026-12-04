@@ -50,7 +50,15 @@ function addLink(key) {
   if (!okUrl(u)) { inp.setCustomValidity("Use um link que comece com https://"); inp.reportValidity(); inp.focus(); return; }
   inp.setCustomValidity(""); S[key].push({ url: u, nome: u }); inp.value = ""; renderList(key);
 }
-$("#brutoAdd").onclick = () => addLink("bruto");
+$("#brutoAdd").onclick = () => { addLink("bruto"); driveVer(); };
+// edição rápida só com link do Drive: a função repassa o vídeo para a prévia e a linha do tempo
+async function driveVer() {
+  const l = S.bruto.find((i) => /drive\.google\.com/.test(i.url || ""));
+  if (!rapida() || !l || S.pvVideo || S.reedita) return;
+  const msg = $("#goMsg"); msg.className = "msg"; msg.textContent = "Abrindo o vídeo do Drive…";
+  try { const r = await api("driveVer", { url: l.url }); if (S.pvVideo) return; S.pvVideo = r.src; TL.carregar(r.src); ED.desenhar(); msg.textContent = ""; }
+  catch (e) { msg.className = "msg err"; msg.textContent = e.message; }
+}
 $("#apoioAdd").onclick = () => addLink("apoio");
 async function upload(files, key, lista = S[key], render = () => renderList(key)) {
   const msg = $("#goMsg");
@@ -145,7 +153,7 @@ function vista(v) {
   renderSum(); if (v === "rapida") ED.desenhar();
 }
 const mostrarTipo = () => vista();
-document.querySelectorAll("input[name=tipo]").forEach((r) => r.addEventListener("change", () => vista()));
+document.querySelectorAll("input[name=tipo]").forEach((r) => r.addEventListener("change", () => { vista(); driveVer(); }));
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-vista]"); if (b) vista(b.dataset.vista); });
 
 // ---------- resumo e pedidos ----------

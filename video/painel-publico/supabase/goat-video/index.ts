@@ -8,8 +8,8 @@ const BUCKET = "goat-video";
 const FN_URL = `${Deno.env.get("SUPABASE_URL")}/functions/v1/goat-video`;
 const CORS = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info, range",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
 };
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
 const fail = (m: string, s = 400) => json({ erro: m }, s);
@@ -70,6 +70,32 @@ function tarjaCfg(t: any) {
 }
 const arquivosTarja = (t: any) => (t ? [t.camada, t.fixo, t.foto, t.proxy].filter((i: any) => i?.path) : []);
 
+// Vídeo do Drive para a prévia/linha do tempo do painel: o navegador não lê o Drive direto (CORS), então a função
+// repassa os bytes (com Range, para o player pular para qualquer ponto). Só com assinatura curta, nunca proxy aberto.
+const enc = new TextEncoder();
+async function hmac(msg: string) {
+  const k = await crypto.subtle.importKey("raw", enc.encode(Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return [...new Uint8Array(await crypto.subtle.sign("HMAC", k, enc.encode(msg)))].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+const driveId = (u: unknown) => (typeof u === "string" ? (u.match(/\/file\/d\/([\w-]{10,})|[?&]id=([\w-]{10,})/) ?? []).slice(1).find(Boolean) ?? null : null);
+async function driveSrc(url: unknown) {
+  const id = driveId(url); if (!id) return null;
+  const exp = Math.floor(Date.now() / 1000) + 12 * 3600;
+  return `${FN_URL}?drive=${id}&exp=${exp}&sig=${await hmac(`${id}.${exp}`)}`;
+}
+async function driveVideo(req: Request) {
+  const q = new URL(req.url).searchParams, id = q.get("drive") ?? "", exp = Number(q.get("exp"));
+  if (!/^[\w-]{10,}$/.test(id) || !(exp > Date.now() / 1000) || q.get("sig") !== (await hmac(`${id}.${exp}`))) return fail("Link da prévia expirado: recarregue o painel.", 403);
+  const range = req.headers.get("range");
+  const r = await fetch(`https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`, { headers: range ? { Range: range } : {} });
+  const tipo = r.headers.get("content-type") ?? "";
+  if (!r.ok || tipo.startsWith("text/html")) { await r.body?.cancel(); return fail("O Drive não liberou o vídeo: deixe o link como \"qualquer pessoa com o link\".", 502); }
+  const h = new Headers({ ...CORS, "Access-Control-Expose-Headers": "Content-Length, Content-Range, Accept-Ranges", "Accept-Ranges": "bytes", "Cache-Control": "private, max-age=3600",
+    "Content-Type": /^video\/(mp4|webm)/.test(tipo) ? tipo : "video/mp4" }); // .mov do iPhone: o Chrome toca como mp4
+  for (const k of ["content-length", "content-range"]) { const v = r.headers.get(k); if (v) h.set(k, v); }
+  return new Response(r.body, { status: r.status, headers: h });
+}
+
 async function assinar(path: string, segundos: number) {
   const { data } = await sb.storage.from(BUCKET).createSignedUrl(path, segundos);
   return data?.signedUrl ?? null;
@@ -111,6 +137,7 @@ async function dispararClaude(id: string, token: string, titulo: string, extra =
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
+  if (req.method === "GET" && new URL(req.url).searchParams.has("drive")) return driveVideo(req).catch(() => fail("Não deu para abrir o vídeo do Drive.", 502));
   if (req.method !== "POST") return fail("Use POST.", 405);
   let b: any;
   try { b = await req.json(); } catch { return fail("JSON inválido."); }
@@ -187,13 +214,20 @@ Deno.serve(async (req) => {
         // edição rápida: links para a prévia do editor quando o dono reabre as tarjas
         midia: p.tarja && !p.arquivado ? {
           fundo: p.tarja.proxy?.path ? await assinar(p.tarja.proxy.path, 12 * 3600)
-            : bruto.find((i: any) => i.path && /^video\//.test(i.tipo)) ? await assinar(bruto.find((i: any) => i.path && /^video\//.test(i.tipo)).path, 12 * 3600) : null,
+            : bruto.find((i: any) => i.path && /^video\//.test(i.tipo)) ? await assinar(bruto.find((i: any) => i.path && /^video\//.test(i.tipo)).path, 12 * 3600)
+            : await driveSrc(bruto.find((i: any) => driveId(i.url))?.url),
           foto: p.tarja.foto?.path ? await assinar(p.tarja.foto.path, 12 * 3600) : null,
           mosca: mosca_arquivo?.path ? await assinar(mosca_arquivo.path, 12 * 3600) : null,
         } : undefined,
       })));
       const [{ data: uso }, { data: vp }, { data: licoes }] = await Promise.all([sb.rpc("goat_uso"), sb.from("rg_secrets").select("value").eq("name", "vapid_public").maybeSingle(), sb.from("goat_licoes").select("id,texto,titulo,criado_em").order("criado_em", { ascending: false })]);
       return json({ referencias: refs ?? [], pedidos, licoes: licoes ?? [], uso: Number(uso ?? 0), limite: 1024 ** 3, vapid: vp?.value ?? null });
+    }
+
+    if (acao === "driveVer") { // prévia do vídeo do Drive no painel (edição rápida)
+      const src = await driveSrc(b.url);
+      if (!src) return fail("Esse não parece um link de arquivo do Google Drive.");
+      return json({ src });
     }
 
     if (acao === "apagarLicao") {
