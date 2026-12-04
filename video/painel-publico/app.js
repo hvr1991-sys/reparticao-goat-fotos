@@ -198,8 +198,8 @@ function renderPeds(list, forcar = false) {
   $("#peds").innerHTML = list.map((p) => {
     const st = p.arquivado ? "arquivado" : STAT[p.status] ? p.status : "enviado";
     const capas = (p.entregas || []).filter((e) => okUrl(e.url) && ehImg(e.nome)).reverse();
-    const capa = capas.length ? `<div class="capa"><img src="${esc(capas[0].url)}" alt="Capa"><a href="${esc(capas[0].url)}" download>Baixar capa</a></div>` : "";
-    const ent = capa + (p.entregas || []).filter((e) => okUrl(e.url) && !ehImg(e.nome)).reverse().map((e, i) => i > 0 ? `<a href="${esc(e.url)}" download>Versão anterior: ${esc(e.nome)}</a>` : /\.(mp4|mov|webm)$/i.test(e.nome) ? `<video controls playsinline preload="metadata" src="${esc(e.url)}"></video><a href="${esc(e.url)}" download>Baixar ${esc(e.nome)}</a>` : `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.nome)}</a>`).join("");
+    const capa = capas.length ? `<div class="capa"><img src="${esc(capas[0].url)}" alt="Capa"><a href="${esc(capas[0].url)}" download data-baixar="${esc(capas[0].nome)}">Baixar capa</a></div>` : "";
+    const ent = capa + (p.entregas || []).filter((e) => okUrl(e.url) && !ehImg(e.nome)).reverse().map((e, i) => i > 0 ? `<a href="${esc(e.url)}" download data-baixar="${esc(e.nome)}">Versão anterior: ${esc(e.nome)}</a>` : /\.(mp4|mov|webm)$/i.test(e.nome) ? `<video controls playsinline preload="metadata" src="${esc(e.url)}"></video><a href="${esc(e.url)}" download data-baixar="${esc(e.nome)}">Baixar ${esc(e.nome)}</a>` : `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.nome)}</a>`).join("");
     return `<article class="ped${p.arquivado ? " arq" : ""}" id="ped-${esc(p.id)}"><div><h3>${esc(p.titulo)}</h3><small>${esc(new Date(p.criado_em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }))}${p.por ? " · por " + esc(p.por) : ""}</small></div><span class="chip ${st}">${STAT[st]}</span>${p.notas ? `<p class="notes">${esc(p.notas)}</p>` : ""}${ent}${(p.ajustes || []).length ? `<ol class="hist">${p.ajustes.map((a) => `<li>Ajuste pedido: ${esc(a.texto)}${(a.anexos || []).length ? ` (${a.anexos.length} anexo${a.anexos.length > 1 ? "s" : ""})` : ""}</li>`).join("")}</ol>` : ""}${["pronto", "erro"].includes(st) ? `<div class="ajform"><label for="aj-${esc(p.id)}">Pedir ajuste</label><textarea id="aj-${esc(p.id)}" data-aj="${esc(p.id)}" placeholder="Ex.: aos 12 s o letreiro encosta no logo; descer o letreiro e não cobrir a mosca.">${esc(S.rascunhos[p.id] || "")}</textarea><div class="row"><input type="url" data-ajlink="${esc(p.id)}" placeholder="Link (Drive, Instagram, imagem…)" aria-label="Link para o ajuste"><button type="button" class="bt" data-ajlinkbtn="${esc(p.id)}">Adicionar link</button></div><label class="drop">Anexar foto ou vídeo (até 50 MB cada)<input type="file" multiple accept="image/*,video/*,audio/*,application/pdf" data-ajfile="${esc(p.id)}"></label><ul class="items" id="ajl-${esc(p.id)}">${anexosHtml(p.id)}</ul><button type="button" class="bt" data-ajbtn="${esc(p.id)}">Enviar ajuste</button><p class="msg" role="status" id="ajm-${esc(p.id)}"></p></div><div class="acts">${p.tarja ? `<button type="button" class="bt" data-reed="${esc(p.id)}">Editar tarjas e textos</button>` : ""}<button type="button" class="lnk" data-arq="${esc(p.id)}">Arquivar (apagar os arquivos)</button></div>` : ""}</article>`;
   }).join("");
 }
@@ -220,6 +220,43 @@ $("#miniPeds").addEventListener("click", (e) => { const b = e.target.closest("[d
 function renderLicoes(l) {
   $("#licoes").innerHTML = l.map((x) => `<li><span class="it"><b>${esc(x.texto)}</b><small>${esc(x.titulo || "")}${x.titulo ? " · " : ""}${quando(x.criado_em)}</small></span><button type="button" class="x2" data-licao="${esc(x.id)}" aria-label="Apagar esta lição">×</button></li>`).join("") || '<li class="empty">Ainda nenhuma: aparecem aqui depois do primeiro ajuste.</li>';
 }
+// ---------- baixar entregas ----------
+// No celular o link "download" de outro domínio só abre o vídeo em tela cheia (iPhone ignora o atributo).
+// Então no iPhone/iPad o painel baixa o arquivo e abre a folha de compartilhar, que tem "Salvar vídeo" (vai para Fotos).
+// No Android e no computador, salva direto (no Android o vídeo baixado aparece na Galeria).
+S.arqs = {};
+const iphone = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+document.addEventListener("click", async (ev) => {
+  const a = ev.target.closest("a[data-baixar]"); if (!a) return;
+  ev.preventDefault();
+  if (a.dataset.ocupado) return;
+  const nome = a.dataset.baixar, rotulo = a.dataset.rotulo ||= a.textContent;
+  try {
+    let f = S.arqs[a.href];
+    if (!f) {
+      a.dataset.ocupado = 1; S.baixando = (S.baixando || 0) + 1;
+      const r = await fetch(a.href); if (!r.ok) throw new Error("download " + r.status);
+      const total = +r.headers.get("content-length") || 0, partes = [], leitor = r.body.getReader(); let n = 0;
+      for (;;) { const { done, value } = await leitor.read(); if (done) break; partes.push(value); n += value.length; a.textContent = total ? `Preparando… ${Math.round((n / total) * 100)}%` : "Preparando…"; }
+      const tipo = /\.mp4$/i.test(nome) ? "video/mp4" : /\.mov$/i.test(nome) ? "video/quicktime" : /\.png$/i.test(nome) ? "image/png" : /\.jpe?g$/i.test(nome) ? "image/jpeg" : r.headers.get("content-type") || "application/octet-stream";
+      f = S.arqs[a.href] = new File(partes, nome, { type: tipo });
+      delete a.dataset.ocupado; S.baixando--;
+    }
+    if (iphone() && navigator.canShare?.({ files: [f] })) {
+      try { await navigator.share({ files: [f] }); a.textContent = rotulo; }
+      catch (e) { a.textContent = e.name === "AbortError" ? rotulo : "Pronto: toque para salvar"; } // o celular exige um toque novo quando o download demora
+      return;
+    }
+    const u = URL.createObjectURL(f), l = Object.assign(document.createElement("a"), { href: u, download: nome });
+    document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+    a.textContent = rotulo;
+  } catch {
+    if (a.dataset.ocupado) { delete a.dataset.ocupado; S.baixando--; }
+    a.textContent = rotulo;
+    location.href = a.href; // último recurso: abre o arquivo (no iPhone, Compartilhar → Salvar vídeo)
+  }
+});
+
 // ---------- pessoas com acesso (só administrador) ----------
 async function renderPessoas() {
   const { usuarios } = await api("usuarios");
@@ -352,6 +389,6 @@ async function abrir() {
   vista();
   try { await carregar(true); } catch (err) { $("#refs").innerHTML = `<div class="empty">${esc(err.message)}</div>`; }
   clearInterval(timer);
-  timer = setInterval(() => { if (!document.hidden && S.senha && !document.activeElement?.closest?.(".ajform") && !Object.values(S.ajAnexos).flat().some((i) => i.enviando)) carregar().catch(() => {}); }, 20000);
+  timer = setInterval(() => { if (!document.hidden && S.senha && !S.baixando && !document.activeElement?.closest?.(".ajform") && !Object.values(S.ajAnexos).flat().some((i) => i.enviando)) carregar().catch(() => {}); }, 20000);
 }
 if (S.senha && S.login) abrir();
