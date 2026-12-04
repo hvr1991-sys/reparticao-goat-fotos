@@ -102,7 +102,10 @@ def legendas_ass(palavras, caminho, y, tam, cor):
         for i, p in enumerate(g):
             fim = g[i + 1]["start"] if i + 1 < len(g) else p["end"] + 0.25
             linha = " ".join(f"{{\\c{dest}}}{t}{{\\c{base}}}" if j == i else t for j, t in enumerate(txt))
-            ev.append(f"Dialogue: 0,{ass_tempo(p['start'])},{ass_tempo(fim)},L,,0,0,0,,{{\\an5\\pos({W // 2},{y})\\c{base}}}{linha}")
+            ev.append([p["start"], fim, linha])
+    for e, prox in zip(ev, ev[1:]):  # nunca duas legendas na tela: cada uma some quando a próxima entra
+        e[1] = min(e[1], prox[0])
+    ev = [f"Dialogue: 0,{ass_tempo(a)},{ass_tempo(b)},L,,0,0,0,,{{\\an5\\pos({W // 2},{y})\\c{base}}}{linha}" for a, b, linha in ev if b > a]
     with open(caminho, "w", encoding="utf-8") as f:
         f.write(f"""[Script Info]
 ScriptType: v4.00+
