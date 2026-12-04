@@ -1,0 +1,20 @@
+{
+  "id": "99212b73-acfb-4e4e-8cb6-a591cae268ff-j257",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://www.bundesliga.com/de/bundesliga/spieler/harry-kane",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x7dbd4b29a610>"
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.bundesliga.com/de/bundesliga/news/fc-bayern-muenchen-harry-kane-alleskoenner-im-klassiker-34490",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x7dbd4a9bbce0>"
+    },
+    {
+      "ok": false,
+      "pagina": "https://amp.bundesliga.com/en/bundesliga/news/harry-kane-on-verge-of-further-greatness-bayern-munich-goals-records-35140",
+      "erro": "robô simples: <urlopen error [Errno -2] Name or service not known> · navegador: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://amp.bundesliga.com/en/bundesliga/news/harry-kane-on-verge-of-further-greatness-bayern-munich-goals-records-35140\nCall log:\n  - navigating to \"https://amp.bundesliga.com/en"
+    }
+  ]
+}
