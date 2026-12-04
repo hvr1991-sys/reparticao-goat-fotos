@@ -1,5 +1,5 @@
 """Edição rápida GOAT: vídeo bruto + camada da tarja (feita no editor do painel) + mosca + legenda palavra a palavra.
-Uso: python3 rapido.py bruto.mp4 --slug nome --cfg tarja.json [--camada camada.png] [--fixo fixo.png]
+Uso: python3 rapido.py bruto.mp4 --slug nome --cfg tarja.json [--camada camada.png] [--fixo fixo.png] [--trocar CHRIS=CRIS,...]
      [--foto foto.jpg] [--sem-legenda] [--nome arquivo.mp4] [--saida pasta]
      python3 rapido.py bruto.mp4 --proxy proxy.mp4   (cópia leve 540p do original, para o painel reeditar os cortes)
 tarja.json é o campo `tarja` do pedido (inicio, duracao, corte, legY, legTam, legCor, cortes, durFonte).
@@ -115,7 +115,15 @@ def longe_da_tarja(y, tam, faixa):
     return acima if acima - m >= 0 and (abaixo + m > H or y - acima <= abaixo - y) else abaixo
 
 
-def legendas_ass(palavras, caminho, y, tam, cor):
+def trocar_palavras(texto, trocas):
+    """Correção de grafia pedida pelo dono (ex.: CHRIS=CRIS): troca só a palavra inteira, mantendo a pontuação."""
+    import re
+    for de, para in trocas:
+        texto = re.sub(rf"(?<![\wÀ-ÿ]){re.escape(de.upper())}(?![\wÀ-ÿ])", para.upper(), texto)
+    return texto
+
+
+def legendas_ass(palavras, caminho, y, tam, cor, trocas=()):
     """Grupos de até 3 palavras numa linha só; a palavra dita fica na outra cor (karaokê exato pelo tempo do Whisper)."""
     from PIL import ImageFont
     f = ImageFont.truetype(os.path.join(FONTES, "BarlowCondensed-Bold.ttf"), tam)
@@ -131,7 +139,7 @@ def legendas_ass(palavras, caminho, y, tam, cor):
         grupos.append(g)
     ev = []
     for g in grupos:
-        txt = [p["w"].upper().replace("{", "").replace("}", "") for p in g]
+        txt = [trocar_palavras(p["w"].upper().replace("{", "").replace("}", ""), trocas) for p in g]
         for i, p in enumerate(g):
             fim = g[i + 1]["start"] if i + 1 < len(g) else p["end"] + 0.25
             linha = " ".join(f"{{\\c{dest}}}{t}{{\\c{base}}}" if j == i else t for j, t in enumerate(txt))
@@ -211,7 +219,8 @@ def main():
         sh("python3", os.path.join(AQUI, "transcrever.py"), bruto, "fala.srt", "--modelo", opt("--modelo", "medium"))
         legendas_ass(json.load(open("fala.words.json", encoding="utf-8")), "fala.ass",
                      longe_da_tarja(int(cfg.get("legY", 1090)), int(cfg.get("legTam", 64)), cfg.get("faixa") if camada else None),
-                     int(cfg.get("legTam", 64)), cfg.get("legCor", "branco"))
+                     int(cfg.get("legTam", 64)), cfg.get("legCor", "branco"),
+                     [t.split("=", 1) for t in (opt("--trocar") or "").split(",") if "=" in t])
         fc += f";[{ult}]subtitles=fala.ass:fontsdir={FONTES}[bl]"
         ult = "bl"
     if fixo:  # mosca: o vídeo todo, acima de tudo
@@ -255,4 +264,5 @@ if __name__ == "__main__":
     assert filtro_cortes([[0, 1.5], [3, 4]]).endswith("[v0][a0][v1][a1]concat=n=2:v=1:a=1[cv][ca]") and "afade=t=out:st=0.980" in filtro_cortes([[3, 4]])
     assert quadro_x([[0, .2, "s"], [2, .8, "l"], [4, .5, "c"]], 1) == .5 and quadro_x([[0, .2, "s"], [2, .8, "l"], [4, .5, "c"]], 3.9) == .8 and para_fonte(2, [[1, 2], [5, 9]]) == 6
     assert longe_da_tarja(1250, 64, [1189, 1505]) == 1149 and longe_da_tarja(1480, 64, [1189, 1505]) == 1545 and longe_da_tarja(800, 64, [1189, 1505]) == 800
+    assert trocar_palavras("CHRIS, CHRISTIANO", [["chris", "cris"]]) == "CRIS, CHRISTIANO"
     main()
