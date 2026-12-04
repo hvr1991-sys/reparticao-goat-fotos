@@ -30,7 +30,15 @@ painel e o vídeo só aplica o que ele viu na prévia. `tarja.camada.url` (tarja
 (`com_legenda`, `sem_legenda`):
 `python3 video/tools/rapido.py bruto.mp4 --slug <slug> --cfg tarja.json --camada camada.png --fixo fixo.png [--foto foto.jpg] [--sem-legenda] [--nome <arquivo>.mp4]`
 (sai em até 45 MB, −14 LUFS, com a capa `<slug>-capa.jpg`) → `w_upload`/`w_entregue` do vídeo e da capa → `pronto`.
-Reedição (`ajuste=N` com texto "Tarjas e textos reeditados no painel."): a `tarja` já vem nova; renderizar de novo
+**Cortes** (`tarja.cortes`, trechos que ficam em segundos do original, feitos na linha do tempo do painel): o
+`rapido.py` aplica sozinho antes da legenda e confere `tarja.durFonte` com o vídeo baixado (diferença > 0,5 s =
+arquivo errado: `erro` pedindo o link do mesmo vídeo que o dono abriu no painel). `inicio`/`duracao` da tarja já
+contam no vídeo cortado. **Cópia leve** (só quando o bruto veio por link do Drive e `tarja.proxy` ainda não existe):
+`python3 video/tools/rapido.py bruto.mp4 --proxy proxy.mp4` → `w_upload {nome:"proxy.mp4"}` → PUT → `w_entregue
+{path, nome:"proxy.mp4"}` (não vira entrega: é o que o painel mostra para o dono reeditar os cortes).
+**Tarja sem animação de entrada** (pedido do dono): aparece seca no `inicio`; só sai deslizando, com whoosh, quando há
+`duracao`; "até o fim" (`duracao` 0) fica parada até o último quadro. O `rapido.py` já faz assim.
+Reedição (`ajuste=N` com texto "Tarjas e textos reeditados no painel."): a `tarja` (com os cortes) já vem nova; renderizar de novo
 com sufixo `-v2`, `-v3`… (`--nome <slug>-com-legenda-v2.mp4`). Sem commit nem projeto: não há `projeto` a mandar.
 Não mexer em posição, cor ou texto por conta própria: o dono controla tudo pelo editor.
 

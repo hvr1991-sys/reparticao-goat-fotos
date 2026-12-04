@@ -1,10 +1,13 @@
 """Edição rápida GOAT: vídeo bruto + camada da tarja (feita no editor do painel) + mosca + legenda palavra a palavra.
 Uso: python3 rapido.py bruto.mp4 --slug nome --cfg tarja.json [--camada camada.png] [--fixo fixo.png]
      [--foto foto.jpg] [--sem-legenda] [--nome arquivo.mp4] [--saida pasta]
-tarja.json é o campo `tarja` do pedido (inicio, duracao, corte, legY, legTam, legCor).
+     python3 rapido.py bruto.mp4 --proxy proxy.mp4   (cópia leve 540p do original, para o painel reeditar os cortes)
+tarja.json é o campo `tarja` do pedido (inicio, duracao, corte, legY, legTam, legCor, cortes, durFonte).
+cortes = trechos que ficam, em segundos do original ([[a,b],…], feitos na linha do tempo do painel): são aplicados
+primeiro; inicio/duracao da tarja e a legenda já contam no vídeo cortado.
 camada.png e fixo.png são quadros 1080×1920 transparentes desenhados pelo painel (o que o dono viu na prévia).
 Gera <slug>-com-legenda.mp4 (ou <slug>.mp4), ≤45 MB, −14 LUFS, e a capa .jpg."""
-import json, os, subprocess, sys
+import hashlib, json, os, subprocess, sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
@@ -28,6 +31,44 @@ def sh(*cmd, saida=False):
 def ass_tempo(s):
     cs = round(s * 100)
     return f"{cs // 360000}:{cs // 6000 % 60:02}:{cs // 100 % 60:02}.{cs % 100:02}"
+
+
+def sonda(caminho):
+    info = json.loads(sh("ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", caminho, saida=True))
+    v = next(s for s in info["streams"] if s["codec_type"] == "video")
+    hdr = ("zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,"
+           "zscale=t=bt709:m=bt709:r=tv,format=yuv420p," if v.get("color_transfer") in ("arib-std-b67", "smpte2084") else "")
+    fps = v.get("avg_frame_rate", "30/1") if v.get("avg_frame_rate", "0/0") != "0/0" else "30/1"
+    return float(info["format"]["duration"]), hdr, fps
+
+
+def filtro_cortes(cortes, fade=0.02):
+    """Trechos que ficam → trim/atrim + concat, com fade curtinho no áudio de cada emenda (sem estalo)."""
+    p = [f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS[v{i}];[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,"
+         f"afade=t=in:d={fade},afade=t=out:st={max(0.0, b - a - fade):.3f}:d={fade}[a{i}]" for i, (a, b) in enumerate(cortes)]
+    return ";".join(p) + ";" + "".join(f"[v{i}][a{i}]" for i in range(len(cortes))) + f"concat=n={len(cortes)}:v=1:a=1[cv][ca]"
+
+
+def cortar(bruto, cortes, dur_fonte, dur, hdr):
+    """Aplica os cortes do painel no original (já em SDR) e devolve o arquivo cortado; o mesmo corte é reaproveitado."""
+    if dur_fonte and abs(dur_fonte - dur) > 0.5:
+        sys.exit(f"O vídeo baixado tem {dur:.1f} s, mas o cortado no painel tinha {dur_fonte:.1f} s: não é o mesmo arquivo. "
+                 "Peça ao dono o link do Drive do mesmo vídeo que ele abriu no painel.")
+    nome = "cortado-" + hashlib.md5(json.dumps(cortes).encode()).hexdigest()[:10] + ".mkv"
+    if not os.path.exists(nome):
+        sh("ffmpeg", "-y", "-i", bruto, "-filter_complex", filtro_cortes(cortes) + f";[cv]{hdr}setsar=1[cvo]",
+           "-map", "[cvo]", "-map", "[ca]", "-c:v", "libx264", "-crf", "14", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+           "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-c:a", "pcm_s16le", nome)
+    return os.path.abspath(nome)
+
+
+def proxy(bruto, destino):
+    """Cópia leve do original inteiro (menor lado 540, ≤1 Mb/s): o painel mostra ela na reedição dos cortes."""
+    _, hdr, _ = sonda(bruto)
+    sh("ffmpeg", "-y", "-i", bruto, "-vf", f"{hdr}scale=540:540:force_original_aspect_ratio=increase:force_divisible_by=2",
+       "-c:v", "libx264", "-preset", "veryfast", "-crf", "30", "-maxrate", "1M", "-bufsize", "2M", "-pix_fmt", "yuv420p",
+       "-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart", destino)
+    print(destino, f"({os.path.getsize(destino) / 2**20:.1f} MB)")
 
 
 def longe_da_tarja(y, tam, faixa):
@@ -82,6 +123,8 @@ def main():
     args = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith("--") and not sys.argv[i - 1].startswith("--")]
     ab = lambda v: v and os.path.abspath(v)
     bruto, slug = ab(args[0]), opt("--slug", "rapido")
+    if opt("--proxy"):
+        return proxy(bruto, ab(opt("--proxy")))
     cfg = json.load(open(opt("--cfg"), encoding="utf-8"))
     camada, fixo, foto = ab(opt("--camada")), ab(opt("--fixo")), ab(opt("--foto"))
     legenda = "--sem-legenda" not in sys.argv
@@ -90,12 +133,10 @@ def main():
     os.makedirs(tmp, exist_ok=True)
     os.chdir(tmp)  # caminhos relativos no filtro subtitles evitam escapes
 
-    info = json.loads(sh("ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", bruto, saida=True))
-    dur = float(info["format"]["duration"])
-    v = next(s for s in info["streams"] if s["codec_type"] == "video")
-    hdr = ("zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,"
-           "zscale=t=bt709:m=bt709:r=tv,format=yuv420p," if v.get("color_transfer") in ("arib-std-b67", "smpte2084") else "")
-    fps = v.get("avg_frame_rate", "30/1") if v.get("avg_frame_rate", "0/0") != "0/0" else "30/1"
+    dur, hdr, fps = sonda(bruto)
+    if cfg.get("cortes"):  # cortes primeiro: a legenda e o tempo da tarja contam no vídeo já cortado
+        bruto = cortar(bruto, cfg["cortes"], float(cfg.get("durFonte") or 0), dur, hdr)
+        dur, hdr, fps = sonda(bruto)
     cobrir = lambda h: f"scale={W}:{h}:force_original_aspect_ratio=increase,crop={W}:{h},setsar=1,format=yuv420p"
 
     # entradas na ordem: 0 bruto, [foto], [camada], [fixo]
@@ -108,15 +149,16 @@ def main():
         fc = f"[0:v]{hdr}{cobrir(H)}[b0]"
     ult, k = "b0", 1 + bool(foto)
 
-    # camada da tarja: entra deslizando em 0,35 s no início pedido; sai deslizando ao fim da duração (0 = até o fim)
-    t0 = max(0.0, float(cfg.get("inicio", 0.3)))
+    # camada da tarja: aparece seca no início pedido (sem animação de entrada, pedido do dono);
+    # sai deslizando ao fim da duração só quando há duração (0 = fica até o fim, parada)
+    t0 = max(0.0, float(cfg.get("inicio", 0)))
     d = float(cfg.get("duracao", 0))
     t1 = min(t0 + d, dur - 0.3) if d > 0 else dur + 1
     if foto:  # tela dividida: a tarja esconde a emenda, então fica parada do primeiro ao último quadro
         t0, d, t1 = 0.0, 0, dur + 1
     if camada:
         entradas += ["-loop", "1", "-i", camada]
-        x = "0" if foto else f"'if(lt(t,{t0 + .35}),-w+w*(t-{t0})/.35,if(gt(t,{t1}),-w*(t-{t1})/.3,0))'"
+        x = "0" if foto or d <= 0 else f"'if(gt(t,{t1}),-w*(t-{t1})/.3,0)'"
         fc += f";[{k}:v]format=rgba[c];[{ult}][c]overlay=x={x}:y=0:enable='between(t,{t0},{t1 + .3})':shortest=1[b1]"
         ult, k = "b1", k + 1
     if legenda:
@@ -132,8 +174,8 @@ def main():
         ult, k = "bm", k + 1
     fc += f";[{ult}]fps={fps},format=yuv420p[v]"  # quadros fixos: mesma taxa e base de tempo nas duas passadas
 
-    # som: voz + whoosh na entrada/saída da tarja, normalizado em −14 LUFS (duas passadas)
-    sfx = [t for t in [t0 - 0.1] + ([t1 - 0.1] if d > 0 else []) if camada and t >= 0 and os.path.exists(WHOOSH)]
+    # som: voz + whoosh na saída da tarja (único movimento dela), normalizado em −14 LUFS (duas passadas)
+    sfx = [t1 - 0.1] if camada and d > 0 and not foto and t1 - 0.1 >= 0 and os.path.exists(WHOOSH) else []
     af, ain = "[0:a]aformat=sample_rates=48000:channel_layouts=stereo[voz]", ["-i", bruto]
     for j, t in enumerate(sfx, 1):
         ain += ["-i", WHOOSH]
@@ -164,5 +206,6 @@ def main():
 
 
 if __name__ == "__main__":
+    assert filtro_cortes([[0, 1.5], [3, 4]]).endswith("[v0][a0][v1][a1]concat=n=2:v=1:a=1[cv][ca]") and "afade=t=out:st=0.980" in filtro_cortes([[3, 4]])
     assert longe_da_tarja(1250, 64, [1189, 1505]) == 1149 and longe_da_tarja(1480, 64, [1189, 1505]) == 1545 and longe_da_tarja(800, 64, [1189, 1505]) == 800
     main()

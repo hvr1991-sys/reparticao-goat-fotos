@@ -37,6 +37,17 @@ function itens(v: unknown) {
 // configuração da tarja da edição rápida (editor do painel): números limitados, arquivos só de uploads/
 const num = (v: unknown, a: number, z: number, d: number) => { const n = Number(v); return Number.isFinite(n) ? Math.min(z, Math.max(a, n)) : d; };
 const arq = (v: unknown) => (itens([v]) as any[])[0]?.path ? (itens([v]) as any[])[0] : null;
+// cortes da linha do tempo: trechos que ficam, em segundos do original, em ordem e sem sobrepor
+function cortesCfg(v: unknown) {
+  if (!Array.isArray(v) || !v.length || v.length > 300) return null;
+  const out: number[][] = [];
+  for (const c of v) {
+    const a = num((c as any)?.[0], 0, 36000, NaN), b = num((c as any)?.[1], 0, 36000, NaN);
+    if (!(b - a >= 0.1) || (out.length && a < out[out.length - 1][1])) return null;
+    out.push([a, b]);
+  }
+  return out;
+}
 function tarjaCfg(t: any) {
   if (!t || typeof t !== "object") return null;
   const modelo = ["aspas", "simples", "dividida", "dividida-sem"].includes(t.modelo) ? t.modelo : "simples";
@@ -45,16 +56,19 @@ function tarjaCfg(t: any) {
   }));
   const camada = arq(t.camada);
   if (!camada) return null;
+  const cortes = t.cortes == null ? null : cortesCfg(t.cortes);
+  if (t.cortes != null && !cortes) return null;
   return {
     modelo, textos, tx: num(t.tx, -2000, 2000, 0), ty: num(t.ty, -2000, 2500, 0), ts: num(t.ts, 10, 300, 100),
     mx: num(t.mx, -500, 1600, 874), my: num(t.my, -500, 2400, 150), mw: num(t.mw, 10, 1080, 150),
     legY: num(t.legY, 0, 1920, 1250), legTam: num(t.legTam, 16, 200, 64), legCor: t.legCor === "amarelo" ? "amarelo" : "branco",
-    inicio: num(t.inicio, 0, 3600, 0.3), duracao: num(t.duracao, 0, 3600, 6), corte: num(t.corte, 200, 1720, 960),
+    inicio: num(t.inicio, 0, 3600, 0), duracao: num(t.duracao, 0, 3600, 6), corte: num(t.corte, 200, 1720, 960),
     faixa: Array.isArray(t.faixa) ? [num(t.faixa[0], -2000, 3000, 0), num(t.faixa[1], -2000, 3000, 0)] : null,
     camada, fixo: arq(t.fixo), foto: modelo.startsWith("dividida") ? arq(t.foto) : null,
+    cortes, durFonte: cortes ? num(t.durFonte, 0, 36000, 0) : null,
   };
 }
-const arquivosTarja = (t: any) => (t ? [t.camada, t.fixo, t.foto].filter((i: any) => i?.path) : []);
+const arquivosTarja = (t: any) => (t ? [t.camada, t.fixo, t.foto, t.proxy].filter((i: any) => i?.path) : []);
 
 async function assinar(path: string, segundos: number) {
   const { data } = await sb.storage.from(BUCKET).createSignedUrl(path, segundos);
@@ -138,6 +152,11 @@ Deno.serve(async (req) => {
       if (acao === "w_entregue") {
         const path = String(b.path ?? "");
         if (!path.startsWith(`entregas/${p.id}/`)) return fail("Caminho inválido.");
+        if (txt(b.nome, 200) === "proxy.mp4") { // cópia leve do original para o painel reeditar os cortes (não é entrega)
+          if (!p.tarja) return fail("Só pedidos de edição rápida têm cópia leve.");
+          await sb.from("goat_pedidos").update({ tarja: { ...p.tarja, proxy: { path, nome: "proxy.mp4" } } }).eq("id", p.id);
+          return json({ ok: true });
+        }
         const entregas = [...p.entregas.filter((e: any) => e.path !== path), { path, nome: txt(b.nome, 200) || path.split("/").pop() }];
         await sb.from("goat_pedidos").update({ entregas, atualizado_em: new Date().toISOString() }).eq("id", p.id);
         return json({ ok: true });
@@ -156,10 +175,11 @@ Deno.serve(async (req) => {
         sb.from("goat_pedidos").select("id,titulo,status,notas,entregas,ajustes,mosca,arquivado,criado_em,atualizado_em,tarja,bruto,mosca_arquivo").order("criado_em", { ascending: false }).limit(30),
       ]);
       const pedidos = await Promise.all((peds ?? []).map(async ({ bruto, mosca_arquivo, ...p }) => ({
-        ...p, entregas: await Promise.all(p.entregas.map(async (e: any) => ({ nome: e.nome, url: await assinar(e.path, 24 * 3600) }))),
+        ...p, entregas: await Promise.all(p.entregas.filter((e: any) => e.path !== p.tarja?.proxy?.path).map(async (e: any) => ({ nome: e.nome, url: await assinar(e.path, 24 * 3600) }))),
         // edição rápida: links para a prévia do editor quando o dono reabre as tarjas
         midia: p.tarja && !p.arquivado ? {
-          fundo: bruto.find((i: any) => i.path && /^video\//.test(i.tipo)) ? await assinar(bruto.find((i: any) => i.path && /^video\//.test(i.tipo)).path, 12 * 3600) : null,
+          fundo: p.tarja.proxy?.path ? await assinar(p.tarja.proxy.path, 12 * 3600)
+            : bruto.find((i: any) => i.path && /^video\//.test(i.tipo)) ? await assinar(bruto.find((i: any) => i.path && /^video\//.test(i.tipo)).path, 12 * 3600) : null,
           foto: p.tarja.foto?.path ? await assinar(p.tarja.foto.path, 12 * 3600) : null,
           mosca: mosca_arquivo?.path ? await assinar(mosca_arquivo.path, 12 * 3600) : null,
         } : undefined,
@@ -211,7 +231,7 @@ Deno.serve(async (req) => {
     if (acao === "pedirAjuste") {
       const texto = txt(b.texto, 4000);
       if (texto.length < 3) return fail("Descreva o ajuste.");
-      const novaTarja = b.tarja ? tarjaCfg(b.tarja) : null; // reedição de tarjas/textos da edição rápida
+      const novaTarja: any = b.tarja ? tarjaCfg(b.tarja) : null; // reedição de tarjas/textos/cortes da edição rápida
       if (b.tarja && !novaTarja) return fail("A tarja não foi enviada: tente de novo.");
       const { data: p } = await sb.from("goat_pedidos").select("id,titulo,status,worker_token,ajustes,arquivado,tarja").eq("id", String(b.pedido ?? "")).maybeSingle();
       if (!p) return fail("Pedido não encontrado.", 404);
@@ -220,6 +240,7 @@ Deno.serve(async (req) => {
       const ajustes = [...p.ajustes, { texto, anexos: itens(b.anexos), em: new Date().toISOString() }];
       // só um ajuste por vez: a troca de status é condicional (dois cliques não disparam duas sessões)
       if (novaTarja && !p.tarja) return fail("Este pedido não é de edição rápida.");
+      if (novaTarja && p.tarja.proxy) novaTarja.proxy = p.tarja.proxy; // a cópia leve continua valendo
       const { data: ok } = await sb.from("goat_pedidos").update({ ...(novaTarja ? { tarja: novaTarja } : {}), status: "ajuste", ajustes, notas: "Ajuste pedido: " + texto.slice(0, 300), atualizado_em: new Date().toISOString() })
         .eq("id", p.id).in("status", ["pronto", "erro"]).select("id");
       if (!ok?.length) return fail("Este pedido já está em ajuste.");

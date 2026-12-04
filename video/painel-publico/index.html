@@ -6,253 +6,350 @@
 <title>Produção GOAT</title>
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0b0b0b">
+<meta name="theme-color" content="#000000">
 <link rel="apple-touch-icon" href="icone-192.png">
 <style>
-/* VOICE ferramenta de trabalho de um produtor: direta, rápida, segura
-   PICTURE vidro (Liquid Glass da Apple) sobre um fundo escuro com luzes suaves; o amarelo GOAT só na ação
-   TYPE fonte do sistema (SF no iPhone/Mac); Barlow Condensed só dentro da prévia da tarja (identidade do vídeo) */
+/* VOICE ferramenta de trabalho de um produtor: direta, rápida, sem enfeite
+   PICTURE grafite da Apple (Ajustes no celular, editor de vídeo no computador); amarelo GOAT só na ação e no corte
+   TYPE fonte do sistema (SF); tempos em monoespaçada; Barlow Condensed só dentro da prévia (identidade do vídeo) */
 @font-face{font-family:"GOAT Barlow";font-weight:700;src:url(fonts/BarlowCondensed-Bold.woff2) format("woff2")}
-:root{color-scheme:dark;--ink:#f5f5f7;--mute:rgba(235,235,245,.62);--line:rgba(255,255,255,.14);--glass:rgba(255,255,255,.07);--glass2:rgba(255,255,255,.12);--field:rgba(0,0,0,.28);--y:#ffd318;--ok:#30d158;--err:#ff6961;--blur:blur(28px) saturate(180%);--r:22px}
+:root{color-scheme:dark;--p1:#1c1c1e;--p2:#2c2c2e;--p3:#3a3a3c;--hl:rgba(255,255,255,.08);--ink:#f5f5f7;--mute:#8e8e93;--y:#ffd318;--ok:#30d158;--err:#ff453a;--or:#ff9f0a;--mono:"SF Mono",ui-monospace,Menlo,monospace}
 *{box-sizing:border-box;min-width:0}
-html{background:#0b0b0b}
-body{margin:0;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh;
-  background:radial-gradient(60vw 50vw at 8% -5%,rgba(255,211,24,.22),transparent 60%),radial-gradient(50vw 45vw at 100% 25%,rgba(120,120,140,.28),transparent 60%),radial-gradient(60vw 50vw at 30% 110%,rgba(255,170,40,.14),transparent 60%),#0b0b0b;background-attachment:fixed}
+html{background:#000}
+body{margin:0;color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif;letter-spacing:-.022em;margin:0}
-h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:700}
-h2{font-size:22px;line-height:1.2;font-weight:600;margin-bottom:4px}
-h3{font-size:19px;font-weight:600}
+h1{font-size:34px;line-height:1.1;font-weight:700}h3{font-size:17px;font-weight:600}
 p{margin:0}a{color:var(--y)}
-section.blk,.sum,.ped,#login form,.bar-top{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04),0 10px 40px rgba(0,0,0,.35)}
-.bar-top{position:sticky;top:0;z-index:20;border-width:0 0 1px;border-radius:0;padding:10px max(4vw,16px);padding-top:max(10px,env(safe-area-inset-top))}
-.bar-top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.marca{font-weight:700;letter-spacing:-.01em;font-size:17px;display:flex;align-items:center;gap:8px}.marca i{width:10px;height:10px;border-radius:50%;background:var(--y);box-shadow:0 0 12px var(--y)}
-.seg{display:inline-flex;padding:3px;border-radius:999px;background:rgba(118,118,128,.24);border:1px solid var(--line);gap:2px}
-.seg label{margin:0;position:relative;padding:8px 18px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;color:var(--mute);min-height:38px;display:flex;align-items:center;transition:background .25s,color .25s}
+[hidden]{display:none!important}
+svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,label:has(input:focus-visible),.lane:focus-visible,.ref:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.tc{font:500 12px/1 var(--mono);color:var(--mute);font-variant-numeric:tabular-nums}.tc b{color:var(--ink);font-weight:500}
+.sub{color:var(--mute);font-size:15px;margin-top:6px}
+.msg{font-size:14px;min-height:1.4em}.msg.ok{color:var(--ok)}.msg.err{color:var(--err)}
+/* ---------- barra de cima ---------- */
+.top{position:sticky;top:0;z-index:30;height:52px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:0 16px;padding-top:env(safe-area-inset-top);box-sizing:content-box;background:rgba(22,22,24,.85);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--hl)}
+.marca{font-weight:600;font-size:15px;white-space:nowrap}
+.top .dir{justify-self:end;display:flex;gap:14px;align-items:center}
+.seg{display:inline-flex;background:var(--p2);border-radius:9px;padding:2px;gap:2px;flex-wrap:wrap}
+.seg>label,.seg>button{margin:0;border:0;background:none;padding:5px 14px;border-radius:7px;color:var(--mute);font-weight:500;font-size:14px;cursor:pointer;min-height:30px;display:flex;align-items:center;gap:6px;white-space:nowrap}
 .seg input{position:absolute;opacity:0;pointer-events:none}
-.seg label:has(input:checked){background:rgba(255,255,255,.9);color:#0b0b0b;box-shadow:0 2px 10px rgba(0,0,0,.3)}
-.seg label:has(input:focus-visible){outline:3px solid var(--y);outline-offset:2px}
-.band{padding:clamp(22px,4vw,44px) max(4vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.hero p{color:var(--mute);max-width:58ch;margin-top:10px;font-size:17px}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:28px;align-items:start}
-section.blk{border-radius:var(--r);padding:22px;margin-bottom:16px}
-.hint{color:var(--mute);font-size:14px;margin-bottom:12px}
-label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
-input[type=text],input[type=url],input[type=password],input[type=number],textarea,select{width:100%;font-size:16px;line-height:1.4;font-family:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:14px;padding:11px 14px;min-height:46px;transition:border-color .2s,box-shadow .2s}
-input:focus,textarea:focus,select:focus{outline:none;border-color:rgba(255,211,24,.7);box-shadow:0 0 0 4px rgba(255,211,24,.18)}
-textarea{min-height:110px;resize:vertical}
-button:focus-visible,.ref:focus-visible,.drop:focus-within{outline:3px solid var(--y);outline-offset:2px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.row>input{flex:1 1 240px}
-.btn{font-size:15px;font-weight:600;line-height:1;font-family:inherit;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:10px 20px;cursor:pointer;background:var(--glass2);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);transition:background .2s,transform .15s}
-.btn:hover{background:rgba(255,255,255,.2)}
-.btn.go{background:var(--y);color:#0b0b0b;border-color:transparent;font-size:18px;font-weight:700;width:100%;min-height:56px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 28px rgba(255,211,24,.3)}
-.btn.go:hover{background:#ffe066}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.drop{display:block;border:1.5px dashed rgba(255,255,255,.25);border-radius:16px;padding:16px;text-align:center;color:var(--mute);cursor:pointer;background:rgba(255,255,255,.03);font-weight:500;font-size:15px}
-.drop.on{border-color:var(--y);color:var(--ink)}
-.drop input{display:none}
-ul.items{list-style:none;padding:0;margin:10px 0 0}
-ul.items li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 12px;border:1px solid var(--line);border-radius:12px;margin-top:6px;font-size:15px;background:rgba(0,0,0,.18)}
-ul.items li span{overflow-wrap:anywhere}
-.x,.x2{background:none;border:0;color:var(--mute);font-size:22px;cursor:pointer;min-width:44px;min-height:36px}
-.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
-.ref{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(0,0,0,.25);cursor:pointer;text-align:left;color:var(--ink);padding:0;font:inherit}
-.ref img,.ref .ph{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:rgba(255,255,255,.05)}
-.ref .ph{display:grid;place-items:center;color:var(--mute);font-size:17px}
-.ref .t{padding:10px 12px 12px}.ref .t b{display:block;font-size:15px;line-height:1.2}.ref .t small{display:block;color:var(--mute);font-size:12px;margin-top:4px}
-.ref[aria-pressed=true]{border-color:var(--y);box-shadow:0 0 0 2px var(--y)}
-.ref[aria-pressed=true]::after{content:"✓";position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:var(--y);color:#0b0b0b;display:grid;place-items:center;font-weight:800}
-.ref.add{display:grid;place-items:center;min-height:200px;border-style:dashed;color:var(--mute);font-size:16px;text-align:center}
-details.newref{margin-top:14px}details.newref summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.opt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-height:48px;font-weight:500;margin:0;background:rgba(0,0,0,.18);cursor:pointer;transition:background .2s,border-color .2s}
-.opt:has(input:checked){border-color:rgba(255,211,24,.75);background:rgba(255,211,24,.1)}
-.opt input{width:20px;height:20px;accent-color:var(--y);flex:none}
-input[type=range]{accent-color:var(--y);width:100%}
-aside{position:sticky;top:76px}
-.sum{border-radius:var(--r);padding:22px}
-.sum dl{margin:12px 0 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:14px}
-.sum dt{color:var(--mute)}.sum dd{margin:0;overflow-wrap:anywhere}
-.msg{margin-top:12px;font-size:15px;min-height:1.5em}.msg.ok{color:var(--ok)}.msg.err{color:var(--err)}
-.peds{display:grid;gap:12px}
-.ped{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;border-radius:var(--r);padding:16px 18px}
-.ped small{color:var(--mute)}
-.ped .notes{grid-column:1/-1;font-size:15px;white-space:pre-wrap;color:rgba(245,245,247,.9)}
-.ped video{grid-column:1/-1;width:100%;max-width:320px;border-radius:16px;background:#000}
-.chip{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--glass2);border:1px solid var(--line);white-space:nowrap}
-.chip.producao{background:var(--y);color:#0b0b0b}.chip.pronto{background:var(--ok);color:#0b0b0b}.chip.erro{background:var(--err);color:#0b0b0b}.chip.ajuste{background:#ff9f0a;color:#0b0b0b}.chip.arquivado{background:transparent;color:var(--mute)}
-#login{max-width:420px;margin:14vh auto;padding:0 16px}#login form{border-radius:28px;padding:28px}
-.lnk{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit;min-height:44px}
-.ajform{grid-column:1/-1;display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}.ajform textarea{min-height:80px}.ajform label{margin:0}
-.hist{grid-column:1/-1;color:var(--mute);font-size:14px;margin:0;padding-left:18px}
-[hidden],#f.reed>.blk:not(#tarjaBlk):not(#moscaBlk){display:none!important}
-.capa{grid-column:1/-1;display:flex;gap:12px;align-items:end;flex-wrap:wrap}.capa img{width:120px;aspect-ratio:9/16;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
-.ped .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}.ped.arq{opacity:.6}
-.uso{display:grid;gap:6px;margin:0 0 16px;max-width:420px}.uso .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}.uso .bar i{display:block;height:100%;background:var(--y)}.uso.alto .bar i{background:var(--err)}
-.empty{color:var(--mute);padding:14px;border:1px dashed var(--line);border-radius:16px}
-/* editor de tarjas */
-.ed{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:20px;margin-top:16px;align-items:start}
-.prevWrap{position:sticky;top:76px;z-index:5}.prev{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#1a1a1a repeating-linear-gradient(45deg,#161616 0 12px,#1d1d1d 12px 24px);box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.seg>label:has(input:checked),.seg>button.on{background:var(--p3);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.4)}
+body[data-v=pedidos] .top .seg>label{background:none;color:var(--mute);box-shadow:none}
+.segPed{display:none!important}
+.bt{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--ink);font-weight:500;cursor:pointer;white-space:nowrap}
+.bt:hover:not(:disabled),.bt.on{background:var(--p2)}.bt:disabled{opacity:.4;cursor:default}
+.chip{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--p3);white-space:nowrap}
+.chip.producao,.chip.enviado,.chip.y{background:var(--y);color:#000}.chip.pronto{background:var(--ok);color:#000}.chip.erro{background:var(--err);color:#000}.chip.ajuste{background:var(--or);color:#000}.chip.arquivado{background:none;color:var(--mute);border:1px solid var(--p3)}
+#topInfo{display:none}
+/* ---------- listas agrupadas (como os Ajustes do iPhone) ---------- */
+.lbl{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:28px 16px 8px}
+.grp{background:var(--p1);border-radius:14px;overflow:hidden}
+.cell{display:flex;align-items:center;gap:16px;padding:11px 16px;min-height:48px;border-top:1px solid var(--hl);margin:0;font-weight:400}
+.grp>:first-child,.grp>:first-child>.cell:first-child,ul.items:empty+.cell{border-top:0}
+.cell>.k{width:140px;color:var(--mute);flex:none}.cell>.k i{font-style:normal;opacity:.7}
+.cell.col{flex-direction:column;align-items:stretch;gap:4px}
+.cell input[type=text],.cell input[type=url],.cell input[type=password],.cell textarea{flex:1;width:100%;background:transparent;border:0;color:var(--ink);font:inherit;font-size:16px;padding:2px 0;outline:none}
+.cell textarea{min-height:72px;resize:vertical;line-height:1.5}
+.cell:focus-within{box-shadow:inset 3px 0 0 var(--y)}
+.acao{color:var(--y);font-weight:500;cursor:pointer;background:none;border:0;padding:6px 0;white-space:nowrap}
+.addf{position:relative;cursor:pointer;overflow:hidden}.addf input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.drop.on{box-shadow:inset 0 0 0 2px var(--y)}
+ul.items{list-style:none;margin:0;padding:0}
+ul.items li{display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--hl)}
+ul.items li:first-child{border-top:0}
+.ic{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--p3);flex:none}.ic.drive{background:#1a73e8}
+.it{flex:1;display:grid}.it b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.it small{font:12px/1.3 var(--mono);color:var(--mute)}
+.x,.x2{background:none;border:0;color:var(--mute);font-size:22px;cursor:pointer;min-width:36px;min-height:36px}
+input.sw{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:99px;background:var(--p3);position:relative;cursor:pointer;transition:background .2s;flex:none;margin:0 0 0 auto}
+input.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:transform .2s}
+input.sw:checked{background:var(--ok)}input.sw:checked::after{transform:translateX(20px)}
+input.sw:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:16px}
+.ref{position:relative;border:0;background:none;cursor:pointer;text-align:left;color:var(--ink);padding:0;font:inherit}
+.ref img,.ref .ph{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:var(--p2);border:2px solid transparent}
+.ref .ph{display:grid;place-items:center;color:var(--mute);padding:8px;text-align:center}
+.ref .t{display:block;padding:8px 2px 0}.ref .t b{display:block;font-weight:600;line-height:1.2}.ref .t small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.ref[aria-pressed=true] img,.ref[aria-pressed=true] .ph{border-color:var(--y)}
+.ref[aria-pressed=true]::after{content:"✓";position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--y);color:#000;display:grid;place-items:center;font-weight:800;font-size:13px}
+.ref.add .ph{border:1.5px dashed var(--p3);background:none}
+details.newref{border-top:1px solid var(--hl)}details.newref summary{cursor:pointer;padding:12px 16px;color:var(--y);font-weight:500}
+.go{background:var(--y);color:#000;border:0;border-radius:999px;font-weight:600;font-size:17px;min-height:50px;width:100%;cursor:pointer}
+.go:hover:not(:disabled){background:#ffe066}.go:disabled{opacity:.5;cursor:default}
+.lnk{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit;min-height:40px;padding:0}
+.lnkY{background:none;border:0;color:var(--y);cursor:pointer;font-weight:500;padding:4px 0}
+.card{background:var(--p1);border-radius:16px;padding:18px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px}
+/* ---------- edição completa ---------- */
+.cols{max-width:1180px;margin:0 auto;padding:40px 24px 80px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
+.lado{position:sticky;top:76px;display:grid;gap:20px}
+#ordem dl{margin:14px 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px}
+#ordem dt{color:var(--mute)}#ordem dd{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ordem .msg{margin-top:10px}#sumLinha{display:none}
+.mini{display:grid}.mini button{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border:0;border-top:1px solid var(--hl);background:none;text-align:left;cursor:pointer}
+.mini button:first-child{border-top:0}.mini img,.mini .th{width:40px;height:56px;border-radius:6px;object-fit:cover;background:var(--p2)}
+.mini b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mini small{color:var(--mute);font-size:13px}
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mods label{position:relative;margin:0;background:var(--p2);border-radius:10px;padding:8px;border:1.5px solid transparent;cursor:pointer;font-size:13px;display:grid;gap:6px}
+.mods label:has(input:checked){border-color:var(--y)}.mods input{position:absolute;opacity:0}
+.mods span{height:44px;border-radius:5px;background:#0b0b0b center/86% auto no-repeat}
+/* ---------- edição rápida: estúdio ---------- */
+.estudio{grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:minmax(0,1fr) auto;height:calc(100dvh - 53px - env(safe-area-inset-top))}
+.stage{grid-area:1/1;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:10px;padding:20px;background:#0a0a0a;min-height:0}
+.prev{position:relative;height:100%;aspect-ratio:9/16;max-width:100%;border-radius:10px;overflow:hidden;background:#111 repeating-linear-gradient(45deg,#141414 0 12px,#191919 12px 24px)}
 .pv{position:absolute;left:0;width:100%;overflow:hidden}.pv video,.pv img{width:100%;height:100%;object-fit:cover;display:block}
-#pvCv{position:absolute;inset:0;width:100%;height:100%}
-.slg{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
-.slg h4{margin:0 0 6px;font-size:15px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.slg h4 select{width:auto;min-height:34px;padding:4px 10px;font-size:14px;border-radius:999px}
-.sl{display:grid;grid-template-columns:78px 1fr 46px;gap:10px;align-items:center;margin:2px 0}.sl label{margin:0;font-size:14px;font-weight:500;color:var(--mute)}.sl output{font-size:13px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
-.mini{display:grid;gap:4px;font-size:14px;margin:0}.mini input{width:120px}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}aside{position:static}}
-@media(max-width:640px){.ed{grid-template-columns:1fr}.prevWrap{top:58px;margin:0 -23px;padding:10px 0;background:rgba(14,14,14,.92);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-bottom:1px solid var(--line)}.prev{width:min(160px,42vw);margin:0 auto}.ed>div:last-child{padding-bottom:calc(min(160px,42vw)*16/9 + 30px)}.seg label{padding:8px 12px;font-size:14px}.marca{font-size:0}.bar-top .wrap{flex-wrap:nowrap}}
-@media(prefers-reduced-motion:no-preference){.btn:not(:disabled):active{transform:scale(.97)}}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:rgba(30,30,32,.92)}}
+#pvCv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vazioV{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:20px;color:var(--mute);background:rgba(0,0,0,.55)}
+.vazioV .go{width:auto;padding:0 22px;min-height:40px;font-size:15px;display:inline-grid;place-items:center}
+.insp{grid-area:1/2;background:var(--p1);border-left:1px solid var(--hl);display:flex;flex-direction:column;min-height:0}
+.insp .rol{flex:1;overflow:auto;padding:14px 16px 20px}
+.insp .tabs{width:100%}.insp .tabs button{flex:1;justify-content:center;padding:5px 4px}
+.insp .lbl{margin:20px 0 8px}
+.insp .grp{background:var(--p2)}.insp .grp .cell,.insp ul.items li{border-color:rgba(255,255,255,.06)}
+.insp .cell>.k{width:auto;min-width:56px}
+.pan{display:none}.estudio[data-tab=video] [data-pan=video],.estudio[data-tab=tarja] [data-pan=tarja],.estudio[data-tab=textos] [data-pan=textos],.estudio[data-tab=mosca] [data-pan=mosca],.estudio[data-tab=legenda] [data-pan=legenda]{display:block}
+.insp .pe{border-top:1px solid var(--hl);padding:14px 16px}
+.insp #ordem{background:none;padding:0}.insp #ordem dl,.insp #ordem h3{display:none}
+.campo{width:100%;background:var(--p2);border:1px solid transparent;border-radius:10px;padding:9px 12px;color:var(--ink);font:inherit;font-size:16px;outline:none}
+.campo:focus{border-color:var(--y)}textarea.campo{min-height:70px;resize:vertical;font-weight:600}
+.slg h4{margin:18px 0 4px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.slg h4 select{width:auto;min-height:28px;padding:2px 8px;font-size:13px;border-radius:7px;background:var(--p2);color:var(--ink);border:0;text-transform:none;letter-spacing:0}
+.slg h4 small{text-transform:none;letter-spacing:0;font-weight:400}
+.sl{display:grid;grid-template-columns:88px 1fr 44px;gap:10px;align-items:center;min-height:32px}.sl label{margin:0;font-size:14px}.sl output{font:12px var(--mono);color:var(--mute);text-align:right}
+input[type=range]{accent-color:#f5f5f7;width:100%;margin:0}
+.tempo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tempo label{display:grid;gap:4px;font-size:12px;color:var(--mute);margin:0}
+.tempo input{font:500 14px var(--mono)}.tempo input:disabled{opacity:.45}
+.opt{display:flex;gap:10px;align-items:center;margin:10px 0 0;font-size:14px;cursor:pointer}.opt input{accent-color:var(--y);width:18px;height:18px}
+.nota{color:var(--mute);font-size:13px;margin-top:10px}
+/* linha do tempo */
+.tl{grid-area:2/1/3/3;background:var(--p1);border-top:1px solid var(--hl);user-select:none;-webkit-user-select:none}
+.tb{display:flex;align-items:center;gap:4px;padding:6px 12px;border-bottom:1px solid var(--hl);flex-wrap:wrap}
+.tb .tc{margin:0 10px 0 4px}.tb .flex{flex:1}
+.tracks{display:grid;grid-template-columns:64px 1fr;row-gap:8px;padding:8px 20px 14px 0;align-content:start}
+.tn{color:var(--mute);font-size:11px;font-weight:600;display:flex;align-items:center;padding-left:14px}
+.ruler{position:relative;height:14px}.ruler span{position:absolute;transform:translateX(-50%);font:500 10px/1 var(--mono);color:var(--mute)}.ruler span:first-child{transform:none}
+.lane{position:relative;height:60px;border-radius:6px;background:var(--p2);touch-action:none;cursor:pointer;outline:none}
+#tlFilm{position:absolute;inset:0;width:100%;height:100%;border-radius:6px}
+#tlSegs i{position:absolute;top:0;bottom:0;font-style:normal}
+.fora{background:rgba(0,0,0,.65)}
+.apag{background:repeating-linear-gradient(-45deg,rgba(0,0,0,.78) 0 5px,rgba(0,0,0,.5) 5px 10px);display:grid;place-items:center;font-size:11px;font-weight:600;overflow:hidden}
+.apag::after{content:"Apagado";background:rgba(0,0,0,.6);padding:2px 6px;border-radius:4px}
+#tlSegs i.div{width:2px;margin-left:-1px;background:#000}
+.trim{position:absolute;top:0;bottom:0;border:3px solid var(--y);border-left-width:14px;border-right-width:14px;border-radius:6px;pointer-events:none}
+.trim::before,.trim::after{content:"";position:absolute;top:50%;width:3px;height:18px;border-radius:2px;background:#000;transform:translateY(-50%)}.trim::before{left:-9px}.trim::after{right:-9px}
+.agulha{position:absolute;top:-6px;bottom:-4px;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.4);pointer-events:none}.agulha::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:3px;background:#fff;transform:translateX(-50%)}
+.l2{height:24px;background:none;cursor:default}.l2 .clip{position:absolute;top:0;bottom:0;border-radius:5px;display:flex;align-items:center;padding:0 8px;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;background:var(--y);color:#000}.l2 .clip.leg{background:var(--p2);color:var(--mute)}
+.tl.vazio .tracks,.tl.vazio .tb button{opacity:.35;pointer-events:none}
+/* ---------- pedidos ---------- */
+.pedv{max-width:860px;margin:0 auto;padding:40px 24px 80px}
+.peds{display:grid;gap:12px;margin-top:20px}
+.ped{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;background:var(--p1);border-radius:16px;padding:16px 18px;scroll-margin-top:80px}
+.ped small{color:var(--mute)}.ped .notes{grid-column:1/-1;white-space:pre-wrap;color:rgba(245,245,247,.88)}
+.ped video{grid-column:1/-1;width:100%;max-width:300px;border-radius:12px;background:#000}
+.ped .ajform{grid-column:1/-1;display:grid;gap:8px;border-top:1px solid var(--hl);padding-top:12px;margin-top:4px}
+.ped .ajform label{font-weight:600;font-size:14px}.ped .ajform .row{display:flex;gap:8px;flex-wrap:wrap}.ped .ajform .row input{flex:1 1 200px}
+.ped .ajform textarea,.ped .ajform input[type=url]{width:100%;background:var(--p2);border:1px solid transparent;border-radius:10px;padding:9px 12px;color:var(--ink);font:inherit;font-size:16px}
+.ped .ajform textarea{min-height:76px}
+.ped .drop{display:block;border:1.5px dashed var(--p3);border-radius:10px;padding:10px;text-align:center;color:var(--mute);cursor:pointer;font-size:14px}.ped .drop input{display:none}
+.ped ul.items{background:var(--p2);border-radius:10px}.ped ul.items:empty{display:none}
+.hist{grid-column:1/-1;color:var(--mute);font-size:14px;margin:0;padding-left:18px}
+.capa{grid-column:1/-1;display:flex;gap:12px;align-items:end;flex-wrap:wrap}.capa img{width:110px;aspect-ratio:9/16;object-fit:cover;border-radius:10px}
+.ped .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}.ped.arq{opacity:.6}
+.ped .acts .bt,.ped .ajform .bt{background:var(--p2)}.ped .ajform>.bt{justify-self:start;padding:0 16px}
+.uso{display:grid;gap:6px;margin-top:16px;max-width:420px}.uso small{color:var(--mute)}.uso .bar{height:6px;border-radius:99px;background:var(--p2);overflow:hidden}.uso .bar i{display:block;height:100%;background:var(--y)}.uso.alto .bar i{background:var(--err)}
+.empty{color:var(--mute);padding:14px}
+.pedv footer{display:flex;gap:20px;margin-top:40px}
+#login{max-width:400px;margin:14vh auto;padding:0 16px}
+.view{display:none}body[data-v=completa] #vCompleta,body[data-v=pedidos] #vPedidos{display:block}body[data-v=rapida] #vRapida{display:grid}
+body[data-v=rapida] #topInfo{display:block}
+#f.reed .soNovo{display:none!important}
+/* ---------- celular ---------- */
+@media(max-width:820px){
+  .top{grid-template-columns:1fr;justify-items:center}.marca,.top .dir{display:none}
+  .segPed{display:flex!important}body[data-v=pedidos] .segPed{background:var(--p3);color:var(--ink)}
+  .cols{grid-template-columns:minmax(0,1fr);padding:24px 16px 150px;gap:0}.lado{position:static}.lado>.card{display:none}
+  .cell>.k{width:96px}
+  #ordem,.insp #ordem{position:fixed;left:0;right:0;bottom:0;z-index:25;border-radius:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(22,22,24,.92);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid var(--hl);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+  #ordem h3{font-size:14px;display:block!important}#ordem dl{display:none}#ordem .go{width:auto;padding:0 26px;min-height:44px;grid-row:1/3;grid-column:2}
+  #sumLinha{display:block;color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #ordem .msg{grid-column:1/-1;margin:4px 0 0}#ordem .msg:empty{display:none}#ordem .lnk{grid-column:1/-1;min-height:30px}
+  body[data-v=pedidos] #ordem{display:none}
+  body[data-v=rapida] #vRapida{display:block;height:auto;padding-bottom:120px}
+  .stage{position:sticky;top:calc(53px + env(safe-area-inset-top));z-index:20;height:44dvh;padding:10px;border-bottom:1px solid var(--hl)}
+  .insp{border:0;background:#000}.insp .rol{overflow:visible;padding:12px 16px}.insp .pe{padding:0;border:0}
+  .tl{display:none;border:0;background:#000}.estudio[data-tab=video] .tl{display:block}
+  .tracks{grid-template-columns:0 1fr;padding:8px 16px 14px}.tn{visibility:hidden;padding:0}
+  .tb{border:0;padding:6px 10px}.tb .rotulo,#tlInfo{display:none}
+  .pedv{padding:24px 16px 60px}
+}
+@media(prefers-reduced-motion:no-preference){.go:not(:disabled):active,.bt:not(:disabled):active{transform:scale(.97)}}
 </style>
 </head>
-<body>
-<div id="login"><form id="lf"><h1 style="font-size:34px;margin-bottom:6px">Produção GOAT</h1><p class="hint">Entre para pedir edições.</p><label for="senha">Senha de acesso</label><input type="password" id="senha" autocomplete="current-password" required><label class="opt" style="margin-top:12px"><input type="checkbox" id="lembrar" checked> Lembrar neste aparelho</label><button class="btn go" style="margin-top:16px">Entrar</button><p class="msg err" id="lmsg" role="status"></p></form></div>
+<body data-v="completa">
+<div id="login"><form id="lf" class="card"><h1 style="font-size:28px">Produção GOAT</h1><p class="sub" style="margin-bottom:18px">Entre para pedir edições.</p>
+  <div class="grp" style="background:var(--p2)"><label class="cell"><span class="k" style="width:auto">Senha</span><input type="password" id="senha" autocomplete="current-password" required></label>
+  <label class="cell">Lembrar neste aparelho<input type="checkbox" class="sw" id="lembrar" checked></label></div>
+  <button class="go" style="margin-top:16px">Entrar</button><p class="msg err" id="lmsg" role="status" style="margin-top:10px"></p></form></div>
+
 <div id="app" hidden>
-
-<header class="bar-top"><div class="wrap">
-  <span class="marca"><i></i>Produção GOAT</span>
+<header class="top">
+  <span class="marca">Produção GOAT</span>
   <div class="seg" role="radiogroup" aria-label="Tipo de edição">
-    <label><input type="radio" name="tipo" value="completa" checked> Edição completa</label>
-    <label><input type="radio" name="tipo" value="rapida"> Edição rápida (tarjas)</label>
+    <label><input type="radio" name="tipo" value="completa" checked> Completa</label>
+    <label><input type="radio" name="tipo" value="rapida"> Rápida</label>
+    <button type="button" class="segPed" data-vista="pedidos">Pedidos</button>
   </div>
-</div></header>
+  <div class="dir"><span class="tc" id="topInfo"></span><button type="button" class="bt" data-vista="pedidos"><svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5 6h6M5 9h6"/></svg>Pedidos<span class="chip y" id="emProd" hidden></span></button></div>
+</header>
 
-<div class="band hero"><div class="wrap">
-  <h1 id="heroT">Edição completa</h1>
-  <p id="heroP">Envie o material, escreva o briefing, escolha a referência e aperte Produzir. O Claude começa na hora e entrega o vídeo aqui, na lista de pedidos.</p>
+<form id="f" novalidate>
+<!-- ======================= EDIÇÃO COMPLETA ======================= -->
+<div class="view" id="vCompleta"><div class="cols">
+  <div>
+    <h1>Edição completa</h1>
+    <p class="sub">O Claude edita do zero seguindo o briefing e a referência. Leva de 20 a 40 minutos.</p>
+    <span class="lbl">Pedido</span>
+    <div class="grp">
+      <div data-slot="pTitulo"></div>
+      <label class="cell col"><span class="k">Briefing</span><textarea id="briefing" placeholder="O que o vídeo precisa comunicar, tom, duração, o que não pode faltar, o que evitar."></textarea></label>
+      <label class="cell col"><span class="k">Roteiro <i>· opcional</i></span><textarea id="roteiro" placeholder="Cole aqui o texto que o apresentador fala."></textarea></label>
+    </div>
+    <span class="lbl">Vídeo bruto</span>
+    <div class="grp" data-slot="pBruto"></div>
+    <span class="lbl">Material de apoio</span>
+    <div class="grp drop" id="apoioDrop">
+      <ul class="items" id="apoioList"></ul>
+      <div class="cell"><input type="url" id="apoioLink" placeholder="Colar link (fotos, recortes, logos, vídeos)" aria-label="Link de material de apoio"><button type="button" class="acao" id="apoioAdd">Adicionar</button><label class="acao addf">+ Arquivo<input type="file" id="apoioFile" multiple accept="image/*,video/*,audio/*,application/pdf"></label></div>
+    </div>
+    <span class="lbl">Referência de estilo</span>
+    <div class="grp">
+      <div class="refs" id="refs"><div class="empty">Carregando o cardápio…</div></div>
+      <details class="newref" id="newref">
+        <summary>Adicionar referência ao cardápio</summary>
+        <label class="cell"><span class="k">Nome</span><input type="text" id="rNome" placeholder="Pôster animado com letreiro gigante"></label>
+        <label class="cell"><span class="k">Link</span><input type="url" id="rLink" placeholder="Pinterest, Instagram, TikTok, YouTube…"></label>
+        <label class="cell col"><span class="k">O que copiar dela</span><textarea id="rNotas" placeholder="Luz, cor, tipo de letra, movimento de câmera, transições, som…"></textarea></label>
+        <label class="cell"><span class="k">Etiquetas</span><input type="text" id="rTags" placeholder="pôster, atleta, letreiro"></label>
+        <div class="cell"><span class="k">Capa</span><label class="acao addf">Escolher imagem<input type="file" id="rFile" accept="image/*"></label><span style="flex:1"></span><button type="button" class="acao" id="rSave">Salvar referência</button></div>
+        <p class="msg" id="rMsg" role="status" style="padding:0 16px 10px"></p>
+      </details>
+    </div>
+    <span class="lbl">Entrega</span>
+    <div class="grp">
+      <div data-slot="pMosca"></div>
+      <div class="cell"><span class="k">Formato</span><div class="seg" role="radiogroup" aria-label="Formato">
+        <label><input type="radio" name="fmt" value="9:16" checked> 9:16</label><label><input type="radio" name="fmt" value="4:5"> 4:5</label><label><input type="radio" name="fmt" value="1:1"> 1:1</label></div></div>
+      <div data-slot="pVers"></div>
+    </div>
+  </div>
+  <aside class="lado"><div data-slot="ordem"></div>
+    <div class="card"><div class="hd"><h3>Pedidos</h3><button type="button" class="lnkY" data-vista="pedidos">Ver todos</button></div><div class="mini" id="miniPeds"></div></div>
+  </aside>
 </div></div>
 
-<main class="band" style="padding-top:0"><div class="wrap grid">
-<form id="f" novalidate>
-  <section class="blk">
-    <h2>Título</h2>
-    <label for="titulo">Título do vídeo</label>
-    <input type="text" id="titulo" placeholder="Ex.: Ceará 1994, a final da Copa do Brasil" required>
-    <div class="so-completa">
-      <label for="briefing">Briefing</label>
-      <textarea id="briefing" placeholder="O que o vídeo precisa comunicar, tom, duração, o que não pode faltar, o que evitar."></textarea>
-      <label for="roteiro">Roteiro (opcional)</label>
-      <textarea id="roteiro" placeholder="Cole aqui o texto que o apresentador fala."></textarea>
-    </div>
-  </section>
-
-  <section class="blk">
-    <h2>Vídeo bruto</h2>
-    <p class="hint">Arquivos de até 50 MB vão direto (e aparecem na prévia da tarja). Maiores: cole o link do Google Drive (compartilhado como "qualquer pessoa com o link").</p>
-    <div class="row"><input type="url" id="brutoLink" placeholder="https://drive.google.com/…"><button type="button" class="btn" id="brutoAdd">Adicionar link</button></div>
-    <label class="drop" id="brutoDrop" style="margin-top:10px">Arraste ou toque para enviar arquivos (até 50 MB cada)<input type="file" id="brutoFile" multiple accept="video/*,image/*,audio/*"></label>
-    <ul class="items" id="brutoList"></ul>
-  </section>
-
-  <section class="blk so-rapida" id="tarjaBlk" hidden>
-    <h2>Editor de tarjas</h2>
-    <p class="hint">O que aparece na prévia é exatamente o que vai para o vídeo. Depois de pronto, é só tocar em "Editar tarjas e textos" no pedido para mexer de novo.</p>
-    <p class="msg ok" id="reBanner" hidden></p>
-    <div class="opts">
-      <label class="opt"><input type="radio" name="tModelo" value="aspas" checked> Aspas</label>
-      <label class="opt"><input type="radio" name="tModelo" value="simples"> Simples</label>
-      <label class="opt"><input type="radio" name="tModelo" value="dividida"> Aspas, tela dividida</label>
-      <label class="opt"><input type="radio" name="tModelo" value="dividida-sem"> Tela dividida sem aspas</label>
-    </div>
-    <label class="drop" id="fotoDrop" style="margin-top:10px" hidden>Foto da parte de baixo (tela dividida)<input type="file" id="fotoFile" accept="image/jpeg,image/png,image/webp"></label>
-    <p class="msg" id="fotoMsg" role="status"></p>
-    <div class="ed">
-      <div class="prevWrap"><div class="prev" id="prev"><div id="pvTop" class="pv"></div><div id="pvBot" class="pv"></div><canvas id="pvCv" width="1080" height="1920" role="img" aria-label="Prévia da tarja"></canvas></div></div>
-      <div>
-        <label for="tx0" style="margin-top:0">Texto principal (Enter quebra a linha)</label>
-        <textarea id="tx0" rows="2" style="min-height:76px" placeholder="QUERO CONTINUAR AQUI EM 2027!"></textarea>
-        <label for="tx1">Crédito / segunda linha</label>
-        <input type="text" id="tx1" placeholder="CORINTHIANS SOBRE A SÉRIE A DE 2027">
-        <div id="sl"></div>
-        <div class="slg"><h4>Tempo da tarja</h4>
-          <div class="row"><label class="mini">Entra aos (s)<input type="number" id="tIni" min="0" step="0.1" value="0.3"></label><label class="mini">Dura (s)<input type="number" id="tDur" min="0.5" step="0.5" value="6"></label></div>
-          <label class="opt" style="margin-top:10px"><input type="checkbox" id="tTodo"> Até o fim do vídeo</label>
-        </div>
-        <div class="row" style="margin-top:14px"><button type="button" class="lnk" id="tReset">Voltar às posições padrão</button></div>
+<!-- ======================= EDIÇÃO RÁPIDA (estúdio) ======================= -->
+<div class="view estudio" id="vRapida" data-tab="video">
+  <div class="stage">
+    <div class="prev" id="prev"><div id="pvTop" class="pv"><video id="pvVid" playsinline preload="auto"></video></div><div id="pvBot" class="pv" hidden></div><canvas id="pvCv" width="1080" height="1920" role="img" aria-label="Prévia da tarja"></canvas>
+      <div class="vazioV" id="vazioV"><span>Escolha o vídeo bruto para cortar e montar a tarja.</span><label class="go addf">Escolher vídeo<input type="file" id="stageFile" accept="video/*"></label></div></div>
+    <span class="tc" id="stageTc"></span>
+  </div>
+  <aside class="insp">
+    <div class="rol">
+      <p class="msg ok" id="reBanner" hidden></p>
+      <div class="seg tabs" role="tablist" aria-label="Partes da edição">
+        <button type="button" data-tab="video" class="on">Vídeo</button><button type="button" data-tab="tarja">Tarja</button><button type="button" data-tab="textos">Textos</button><button type="button" data-tab="mosca">Mosca</button><button type="button" data-tab="legenda">Legenda</button>
       </div>
+      <div class="pan" data-pan="video">
+        <span class="lbl soNovo">Pedido</span><div class="grp soNovo" data-slot="pTitulo"></div>
+        <span class="lbl soNovo">Vídeo bruto</span><div class="grp soNovo" data-slot="pBruto"></div>
+        <p class="nota soNovo">Escolha o arquivo do aparelho: a prévia e o corte usam ele direto, sem esperar subir. Até 50 MB ele sobe sozinho; maior que isso, cole também o link do Drive do mesmo vídeo.</p>
+        <p class="nota">Arraste as pontas amarelas para tirar o começo e o fim. Para tirar um trecho do meio, pare a agulha no ponto, toque em Dividir e depois em Apagar trecho. A legenda é feita depois dos cortes.</p>
+      </div>
+      <div class="pan" data-pan="tarja">
+        <span class="lbl">Modelo</span>
+        <div class="mods" role="radiogroup" aria-label="Modelo da tarja">
+          <label><input type="radio" name="tModelo" value="aspas" checked><span style="background-image:url(tarjas/aspas.png)"></span>Aspas</label>
+          <label><input type="radio" name="tModelo" value="simples"><span style="background-image:url(tarjas/simples.png)"></span>Simples</label>
+          <label><input type="radio" name="tModelo" value="dividida"><span style="background-image:url(tarjas/dividida.png);background-size:100% auto"></span>Tela dividida</label>
+          <label><input type="radio" name="tModelo" value="dividida-sem"><span style="background-image:url(tarjas/dividida-sem.png);background-size:100% auto"></span>Dividida sem aspas</label>
+        </div>
+        <div class="grp" id="fotoDrop" hidden style="margin-top:10px"><div class="cell"><span class="k">Foto de baixo</span><span style="flex:1"></span><label class="acao addf">Escolher foto<input type="file" id="fotoFile" accept="image/jpeg,image/png,image/webp"></label></div></div>
+        <p class="msg" id="fotoMsg" role="status"></p>
+        <div class="sls" id="slTarja"></div>
+        <div class="slg"><h4>Tempo <small>no vídeo já cortado</small></h4>
+          <div class="tempo"><label>Entra aos (s)<input class="campo" type="number" id="tIni" min="0" step="0.1" value="0.3"></label><label>Dura (s)<input class="campo" type="number" id="tDur" min="0.5" step="0.5" value="6"></label></div>
+          <label class="opt"><input type="checkbox" id="tTodo"> Até o fim do vídeo</label>
+          <button type="button" class="lnkY" id="tAqui" style="margin-top:6px">Entrar no ponto da agulha</button>
+        </div>
+        <button type="button" class="lnk" id="tReset" style="margin-top:10px">Voltar às posições padrão</button>
+      </div>
+      <div class="pan" data-pan="textos">
+        <span class="lbl">Texto principal</span><textarea class="campo" id="tx0" rows="2" placeholder="QUERO CONTINUAR AQUI EM 2027!" aria-label="Texto principal (Enter quebra a linha)"></textarea>
+        <div class="sls" id="slTx0"></div>
+        <span class="lbl">Crédito / segunda linha</span><input class="campo" type="text" id="tx1" placeholder="CORINTHIANS SOBRE A SÉRIE A DE 2027" aria-label="Crédito / segunda linha">
+        <div class="sls" id="slTx1"></div>
+      </div>
+      <div class="pan" data-pan="mosca"><span class="lbl">Logo</span><div class="grp" data-slot="pMosca"></div><div class="sls" id="slMosca"></div></div>
+      <div class="pan" data-pan="legenda"><span class="lbl soNovo">Versões</span><div class="grp soNovo" data-slot="pVers"></div><div class="sls" id="slLeg"></div><p class="nota">Palavra a palavra, com a palavra dita destacada. Nunca encosta na tarja.</p></div>
+    </div>
+    <div class="pe" data-slot="ordem"></div>
+  </aside>
+  <section class="tl vazio" id="tl" aria-label="Linha do tempo de corte">
+    <div class="tb">
+      <button type="button" class="bt" id="tlPlay" aria-label="Tocar só o que fica"><svg viewBox="0 0 16 16"><path id="icPlay" d="M5 3l8 5-8 5z" fill="currentColor"/></svg></button>
+      <span class="tc" id="tlTc"><b>00:00,00</b> / 00:00,00</span>
+      <button type="button" class="bt" id="tlDiv"><svg viewBox="0 0 16 16"><circle cx="4" cy="4" r="2"/><circle cx="4" cy="12" r="2"/><path d="M6 5l8 8M6 11l8-8"/></svg>Dividir</button>
+      <button type="button" class="bt" id="tlDel"><svg viewBox="0 0 16 16"><path d="M3 4h10M6 4V2.5h4V4M4.5 4l.7 9.5h5.6l.7-9.5"/></svg><span id="tlDelT">Apagar trecho</span></button>
+      <button type="button" class="bt" id="tlUndo" aria-label="Desfazer"><svg viewBox="0 0 16 16"><path d="M5 7H11a3 3 0 010 6H8M5 7l3-3M5 7l3 3"/></svg><span class="rotulo">Desfazer</span></button>
+      <span class="flex"></span><span class="tc" id="tlInfo"></span>
+    </div>
+    <div class="tracks">
+      <span></span><div class="ruler" id="tlRuler"></div>
+      <span class="tn">Vídeo</span>
+      <div class="lane" id="tlLane" tabindex="0" role="slider" aria-label="Agulha da linha do tempo (as setas movem)" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><canvas id="tlFilm" width="1" height="1"></canvas><div id="tlSegs"></div><div class="trim" id="tlTrim"></div><div class="agulha" id="tlPh"></div></div>
+      <span class="tn">Tarja</span><div class="lane l2"><div class="clip" id="tlTarja"></div></div>
+      <span class="tn">Legenda</span><div class="lane l2"><div class="clip leg" id="tlLeg"></div></div>
     </div>
   </section>
-
-  <section class="blk so-completa">
-    <h2>Materiais de apoio</h2>
-    <p class="hint">Fotos, recortes, logos, prints, links de imagens ou vídeos de cobertura.</p>
-    <div class="row"><input type="url" id="apoioLink" placeholder="https://…"><button type="button" class="btn" id="apoioAdd">Adicionar link</button></div>
-    <label class="drop" id="apoioDrop" style="margin-top:10px">Arraste ou toque para enviar arquivos (até 50 MB cada)<input type="file" id="apoioFile" multiple accept="image/*,video/*,audio/*,application/pdf"></label>
-    <ul class="items" id="apoioList"></ul>
-  </section>
-
-  <section class="blk so-completa">
-    <h2>Referência</h2>
-    <p class="hint">Toque para escolher uma ou mais. Para uma nova, use "Adicionar referência".</p>
-    <div class="refs" id="refs"><div class="empty">Carregando o cardápio…</div></div>
-    <details class="newref" id="newref">
-      <summary>Adicionar referência ao cardápio</summary>
-      <label for="rNome">Nome</label>
-      <input type="text" id="rNome" placeholder="Ex.: Pôster animado com letreiro gigante">
-      <label for="rLink">Link (Pinterest, Instagram, TikTok, YouTube…)</label>
-      <input type="url" id="rLink" placeholder="https://…">
-      <label for="rNotas">O que copiar dela</label>
-      <textarea id="rNotas" placeholder="Luz, cor, tipo de letra, movimento de câmera, transições, som…" style="min-height:90px"></textarea>
-      <label for="rTags">Etiquetas (separe por vírgula)</label>
-      <input type="text" id="rTags" placeholder="pôster, atleta, letreiro">
-      <label class="drop" id="rDrop" style="margin-top:12px">Imagem de capa (print da referência)<input type="file" id="rFile" accept="image/*"></label>
-      <div class="row" style="margin-top:12px"><button type="button" class="btn" id="rSave">Salvar referência</button></div>
-      <p class="msg" id="rMsg" role="status"></p>
-    </details>
-  </section>
-
-  <section class="blk" id="moscaBlk">
-    <h2>Mosca</h2>
-    <p class="hint">Logo fixo durante todo o vídeo. Na edição rápida, a posição e o tamanho se ajustam no editor de tarjas.</p>
-    <div class="opts">
-      <label class="opt"><input type="radio" name="mosca" value="unifor"> GOAT + Unifor</label>
-      <label class="opt"><input type="radio" name="mosca" value="goat" checked> Apenas GOAT</label>
-      <label class="opt"><input type="radio" name="mosca" value="amarelo"> GOAT amarelo</label>
-      <label class="opt"><input type="radio" name="mosca" value="propria"> Adicionar mosca</label>
-    </div>
-    <label class="drop" id="moscaDrop" style="margin-top:10px" hidden>Envie a mosca (PNG com fundo transparente, até 50 MB)<input type="file" id="moscaFile" accept="image/png,image/webp"></label>
-    <p class="msg" id="moscaMsg" role="status"></p>
-  </section>
-
-  <section class="blk">
-    <h2>Versões</h2>
-    <div class="opts so-completa" style="margin-bottom:8px">
-      <label class="opt"><input type="radio" name="fmt" value="9:16" checked> 9:16 Reels/TikTok</label>
-      <label class="opt"><input type="radio" name="fmt" value="4:5"> 4:5 Feed</label>
-      <label class="opt"><input type="radio" name="fmt" value="1:1"> 1:1 Quadrado</label>
-    </div>
-    <div class="opts">
-      <label class="opt"><input type="checkbox" id="comLeg" checked> Com legenda</label>
-      <label class="opt"><input type="checkbox" id="semLeg"> Sem legenda</label>
-    </div>
-  </section>
+</div>
 </form>
 
-<aside>
-  <div class="sum">
-    <h3>Ordem de produção</h3>
-    <dl id="sum"></dl>
-    <button type="button" class="btn go" id="go">Produzir com Claude</button>
-    <button type="button" class="lnk" id="reCancel" hidden>Cancelar a reedição</button>
-    <p class="msg" id="goMsg" role="status"></p>
-  </div>
-</aside>
-</div></main>
-
-<section class="band" style="padding-top:0" id="pedidos"><div class="wrap">
-  <div class="row" style="justify-content:space-between;align-items:end"><h2 style="font-size:28px">Pedidos</h2><button type="button" class="btn" id="avisos" hidden>Ativar avisos neste aparelho</button></div>
-  <p class="hint">O status muda sozinho enquanto o Claude trabalha.</p>
+<!-- ======================= PEDIDOS ======================= -->
+<section class="view pedv" id="vPedidos">
+  <div class="hd"><h1>Pedidos</h1><button type="button" class="bt" id="avisos" hidden>Ativar avisos neste aparelho</button></div>
+  <p class="sub">O status muda sozinho enquanto o Claude trabalha.</p>
   <p class="msg" id="avMsg" role="status"></p>
   <div class="uso" id="uso" hidden><small id="usoTxt"></small><div class="bar"><i id="usoBar"></i></div></div>
   <div class="peds" id="peds"><div class="empty">Nenhum pedido ainda.</div></div>
-</div></section>
+  <footer><button type="button" class="lnk" id="trocar">Trocar a senha</button><button type="button" class="lnk" id="sair">Sair</button></footer>
+</section>
 
-<footer class="band" style="padding-top:0"><div class="wrap row"><button type="button" class="lnk" id="trocar">Trocar a senha</button><button type="button" class="lnk" id="sair">Sair</button></div></footer>
+<!-- peças que mudam de lugar entre a edição completa e a rápida (vista() em app.js) -->
+<div hidden>
+  <label class="cell" id="pTitulo"><span class="k">Título</span><input type="text" id="titulo" placeholder="Ceará 1994, a final da Copa do Brasil" required form="f"></label>
+  <div id="pBruto" class="drop"><ul class="items" id="brutoList"></ul>
+    <div class="cell"><input type="url" id="brutoLink" placeholder="Colar link do Google Drive" aria-label="Link do Google Drive do vídeo bruto" form="f"><button type="button" class="acao" id="brutoAdd">Adicionar</button><label class="acao addf">+ Arquivo<input type="file" id="brutoFile" multiple accept="video/*,image/*,audio/*" form="f"></label></div></div>
+  <div id="pMosca">
+    <div class="cell" style="flex-wrap:wrap"><span class="k">Mosca</span><div class="seg" role="radiogroup" aria-label="Mosca">
+      <label><input type="radio" name="mosca" value="unifor" form="f"> GOAT + Unifor</label><label><input type="radio" name="mosca" value="goat" checked form="f"> GOAT</label><label><input type="radio" name="mosca" value="amarelo" form="f"> GOAT amarelo</label><label><input type="radio" name="mosca" value="propria" form="f"> Própria</label></div></div>
+    <div class="cell" id="moscaDrop" hidden><span class="k">Arquivo</span><span class="msg" id="moscaMsg" role="status" style="flex:1">PNG com fundo transparente</span><label class="acao addf">Escolher<input type="file" id="moscaFile" accept="image/png,image/webp" form="f"></label></div>
+  </div>
+  <div id="pVers">
+    <label class="cell">Versão com legenda<input type="checkbox" class="sw" id="comLeg" checked form="f"></label>
+    <label class="cell">Versão sem legenda<input type="checkbox" class="sw" id="semLeg" form="f"></label>
+  </div>
+  <div class="card" id="ordem">
+    <h3>Ordem de produção</h3><span id="sumLinha"></span>
+    <dl id="sum"></dl>
+    <button type="button" class="go" id="go">Produzir</button>
+    <button type="button" class="lnk" id="reCancel" hidden>Cancelar a reedição</button>
+    <p class="msg" id="goMsg" role="status"></p>
+  </div>
+</div>
 </div>
 <script src="app.js"></script>
+<script src="linha.js"></script>
 <script src="editor.js"></script>
 </body>
 </html>

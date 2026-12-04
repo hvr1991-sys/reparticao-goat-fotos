@@ -31,6 +31,12 @@ Ao terminar um vídeo, acrescente aqui o que o dono aprovou, reprovou ou pediu p
   Na edição rápida, posição/tamanho/cor de tudo é do dono (editor do painel): não "corrigir" por conta própria.
 - **Legenda nunca sobre a tarja** (pedido do dono): o editor e o `rapido.py` empurram a legenda para fora da faixa
   da tarja (para o lado mais perto) e quebram grupos largos para a legenda caber numa linha só.
+- **Tarja sem animação de entrada** (pedido do dono): aparece seca; só sai deslizando (com whoosh) quando tem tempo de
+  duração. "Até o fim" fica parada.
+- **Corte manual antes da legenda**: o dono corta na linha do tempo do painel (estilo app Fotos); a legenda é sempre
+  transcrita do vídeo já cortado, com fade curto no áudio de cada emenda.
+- **Painel no visual grafite da Apple** (aprovado: estúdio de vídeo no computador, jeito do app Fotos no celular,
+  listas agrupadas como os Ajustes na edição completa, Pedidos numa área só deles). Amarelo só na ação e no corte.
 
 ## Estilos já aprovados (projetos-modelo em `video/projetos/`)
 | Estilo | Projeto | Ideia |

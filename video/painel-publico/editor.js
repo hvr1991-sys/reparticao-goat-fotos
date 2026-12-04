@@ -19,7 +19,7 @@ const ED = (() => {
     textos: MOD[m].t.map(([dx, dy, tam], i) => ({ t: velho?.textos?.[i]?.t ?? "", dx, dy, tam, cor: velho?.textos?.[i]?.cor ?? (i ? "amarelo" : "branco") })),
     mx: velho?.mx ?? 874, my: velho?.my ?? 150, mw: velho?.mw ?? 150,
     legY: MOD[m].div ? 780 : velho?.legY ?? 1090, legTam: velho?.legTam ?? 64, legCor: MOD[m].div ? "amarelo" : velho?.legCor ?? "branco",
-    inicio: MOD[m].div ? 0 : velho?.inicio || 0.3, duracao: MOD[m].div ? 0 : velho?.duracao || 6, camada: velho?.camada, fixo: velho?.fixo, foto: velho?.foto,
+    inicio: MOD[m].div ? 0 : velho?.inicio ?? 0, duracao: MOD[m].div ? 0 : velho?.duracao || 6, camada: velho?.camada, fixo: velho?.fixo, foto: velho?.foto,
   });
   const div = () => !!MOD[C.modelo].div;
   const moscaSrc = () => (moscaSel() === "propria" ? S.moscaPrev : MOSCA[moscaSel()]);
@@ -80,15 +80,11 @@ const ED = (() => {
     ctx.restore();
   }
 
-  // fundo da prévia: o vídeo bruto (e a foto de baixo na tela dividida)
+  // fundo da prévia: o vídeo bruto (linha.js cuida dele) e a foto de baixo na tela dividida
   function fundo() {
     const c = corte() / H * 100, top = $("#pvTop"), bot = $("#pvBot");
     top.style.top = "0"; top.style.height = div() ? c + "%" : "100%";
     bot.hidden = !div(); bot.style.top = c + "%"; bot.style.height = 100 - c + "%";
-    if (top.dataset.src !== (S.pvVideo || "")) {
-      top.dataset.src = S.pvVideo || "";
-      top.innerHTML = S.pvVideo ? `<video muted playsinline autoplay loop src="${esc(S.pvVideo)}"></video>` : "";
-    }
     if (bot.dataset.src !== (S.pvFoto || "")) { bot.dataset.src = S.pvFoto || ""; bot.innerHTML = S.pvFoto ? `<img alt="" src="${esc(S.pvFoto)}">` : ""; }
   }
 
@@ -103,22 +99,23 @@ const ED = (() => {
     fundo();
     if ($("#comLeg").checked) legendaExemplo(ctx);
     tarja(ctx, true); mosca(ctx);
+    TL.render(); renderSum();
   }
 
   // ---------- controles ----------
-  const GRUPOS = [
-    ["Tarja", null, [["tx", "X", -540, 1080], ["ty", "Y", 0, 1900], ["ts", "Tamanho %", 40, 180]]],
-    ["Texto principal", "0.cor", [["0.dx", "X", -300, 1300], ["0.dy", "Y", -700, 900], ["0.tam", "Tamanho", 20, 240]]],
-    ["Crédito / 2ª linha", "1.cor", [["1.dx", "X", -300, 1300], ["1.dy", "Y", -700, 900], ["1.tam", "Tamanho", 14, 200]]],
-    ["Mosca", null, [["mx", "X", 0, 1060], ["my", "Y", 0, 1880], ["mw", "Tamanho", 40, 500]]],
-    ["Legenda (exemplo; nunca encosta na tarja)", "legCor", [["legY", "Y", 150, 1800], ["legTam", "Tamanho", 30, 140]]],
+  const GRUPOS = [ // [lugar, título, seletor de cor, sliders]
+    ["slTarja", "Posição", null, [["tx", "X", -540, 1080], ["ty", "Y", 0, 1900], ["ts", "Tamanho %", 40, 180]]],
+    ["slTx0", "Posição", "0.cor", [["0.dx", "X", -300, 1300], ["0.dy", "Y", -700, 900], ["0.tam", "Tamanho", 20, 240]]],
+    ["slTx1", "Posição", "1.cor", [["1.dx", "X", -300, 1300], ["1.dy", "Y", -700, 900], ["1.tam", "Tamanho", 14, 200]]],
+    ["slMosca", "Posição", null, [["mx", "X", 0, 1060], ["my", "Y", 0, 1880], ["mw", "Tamanho", 40, 500]]],
+    ["slLeg", "Posição", "legCor", [["legY", "Y", 150, 1800], ["legTam", "Tamanho", 30, 140]]],
   ];
   const ler = (k) => (k.includes(".") ? C.textos[k[0]][k.slice(2)] : C[k]);
   const gravar = (k, v) => { if (k.includes(".")) C.textos[k[0]][k.slice(2)] = v; else C[k] = v; };
-  $("#sl").innerHTML = GRUPOS.map(([nome, cor, sl]) => `<div class="slg"><h4>${nome}${cor ? `<select data-k="${cor}" aria-label="Cor: ${nome}"><option value="branco">Branco</option><option value="amarelo">Amarelo</option></select>` : ""}</h4>${sl.map(([k, r, a, z]) => `<div class="sl"><label for="sl-${k}">${r}</label><input type="range" id="sl-${k}" data-k="${k}" min="${a}" max="${z}" step="1"><output id="o-${k}"></output></div>`).join("")}</div>`).join("");
+  for (const [lugar, nome, cor, sl] of GRUPOS) $("#" + lugar).innerHTML = `<div class="slg"><h4>${nome}${cor ? `<select data-k="${cor}" aria-label="Cor"><option value="branco">Branco</option><option value="amarelo">Amarelo</option></select>` : ""}</h4>${sl.map(([k, r, a, z]) => `<div class="sl"><label for="sl-${k}">${r}</label><input type="range" id="sl-${k}" data-k="${k}" min="${a}" max="${z}" step="1"><output id="o-${k}"></output></div>`).join("")}</div>`;
 
   function sincronizar() {
-    document.querySelectorAll("#sl [data-k]").forEach((el) => { el.value = ler(el.dataset.k); const o = document.getElementById("o-" + el.dataset.k); if (o) o.textContent = Math.round(el.value); });
+    document.querySelectorAll(".sls [data-k]").forEach((el) => { el.value = ler(el.dataset.k); const o = document.getElementById("o-" + el.dataset.k); if (o) o.textContent = Math.round(el.value); });
     $("#tx0").value = C.textos[0].t; $("#tx1").value = C.textos[1].t;
     document.querySelector(`input[name=tModelo][value="${C.modelo}"]`).checked = true;
     $("#fotoDrop").hidden = !div();
@@ -128,8 +125,8 @@ const ED = (() => {
     $("#tDur").value = C.duracao || 6; $("#tDur").disabled = $("#tTodo").checked;
     desenhar();
   }
-  $("#sl").addEventListener("input", (e) => {
-    const k = e.target.dataset.k; if (!k) return;
+  $("#vRapida").addEventListener("input", (e) => {
+    const k = e.target.closest(".sls") && e.target.dataset.k; if (!k) return;
     gravar(k, e.target.type === "range" ? +e.target.value : e.target.value);
     const o = document.getElementById("o-" + k); if (o) o.textContent = e.target.value;
     desenhar();
@@ -138,17 +135,19 @@ const ED = (() => {
   $("#tx1").addEventListener("input", (e) => { C.textos[1].t = e.target.value; desenhar(); });
   document.querySelectorAll("input[name=tModelo]").forEach((r) => r.addEventListener("change", () => { C = padrao(r.value); sincronizar(); }));
   $("#tReset").onclick = () => { C = padrao(C.modelo); sincronizar(); };
-  $("#tIni").oninput = () => { C.inicio = Math.max(0, +$("#tIni").value || 0); };
-  $("#tDur").oninput = () => { C.duracao = Math.max(0.5, +$("#tDur").value || 6); };
-  $("#tTodo").onchange = () => { C.duracao = $("#tTodo").checked ? 0 : Math.max(0.5, +$("#tDur").value || 6); $("#tDur").disabled = $("#tTodo").checked; };
+  $("#tIni").oninput = () => { C.inicio = Math.max(0, +$("#tIni").value || 0); TL.render(); };
+  $("#tDur").oninput = () => { C.duracao = Math.max(0.5, +$("#tDur").value || 6); TL.render(); };
+  $("#tTodo").onchange = () => { C.duracao = $("#tTodo").checked ? 0 : Math.max(0.5, +$("#tDur").value || 6); $("#tDur").disabled = $("#tTodo").checked; TL.render(); };
+  $("#tAqui").onclick = () => { if (div()) return; C.inicio = +TL.agora().toFixed(1); $("#tIni").value = C.inicio; TL.render(); };
+  // abas do estúdio (no celular viram a barra de ferramentas debaixo da prévia)
+  const aba = (t) => { $("#vRapida").dataset.tab = t; document.querySelectorAll(".tabs [data-tab]").forEach((b) => b.classList.toggle("on", b.dataset.tab === t)); };
+  document.querySelector(".tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (b) aba(b.dataset.tab); });
   document.querySelectorAll("input[name=mosca]").forEach((r) => r.addEventListener("change", desenhar));
   $("#comLeg").addEventListener("change", desenhar);
 
-  // prévias locais: o arquivo escolhido aparece na hora, antes de terminar de subir
-  const primeiro = (fs, tipo) => [...(fs || [])].find((f) => f.type.startsWith(tipo));
-  const verBruto = (fs) => { const f = primeiro(fs, "video/"); if (f) { S.pvVideo = URL.createObjectURL(f); desenhar(); } };
-  $("#brutoDrop").addEventListener("change", (e) => verBruto(e.target.files), true);
-  $("#brutoDrop").addEventListener("drop", (e) => verBruto(e.dataTransfer?.files), true);
+  // prévias locais: o arquivo escolhido abre na hora na prévia e na linha do tempo, sem esperar subir
+  const primeiro = (fs, tipo) => [...(fs || [])].find((f) => (f.type || (/\.(mov|mp4|m4v|webm)$/i.test(f.name) ? "video/" : "")).startsWith(tipo));
+  const local = (fs) => { const f = primeiro(fs, "video/"); if (f) { if (S.pvVideo?.startsWith("blob:")) URL.revokeObjectURL(S.pvVideo); S.pvVideo = URL.createObjectURL(f); TL.carregar(S.pvVideo); desenhar(); } };
   $("#moscaDrop").addEventListener("change", (e) => { const f = primeiro(e.target.files, "image/"); if (f) { S.moscaPrev = URL.createObjectURL(f); desenhar(); } }, true);
   $("#fotoFile").onchange = async () => {
     const f = $("#fotoFile").files[0], m = $("#fotoMsg"); $("#fotoFile").value = "";
@@ -173,12 +172,12 @@ const ED = (() => {
     await prontas(); afastaLegenda();
     const camada = await subir(await png((x) => tarja(x)), "camada.png");
     const fixo = IM[moscaSrc()] ? await subir(await png(mosca), "fixo.png") : C.fixo ?? null; // mosca própria sem arquivo à mão: mantém a anterior
-    return { ...C, corte: corte(), faixa: faixa(), camada, fixo, foto: div() ? (S.foto?.path ? S.foto : C.foto ?? null) : null };
+    return { ...C, ...TL.estado(), corte: corte(), faixa: faixa(), camada, fixo, foto: div() ? (S.foto?.path ? S.foto : C.foto ?? null) : null };
   }
 
   function sairReedicao() {
     S.reedita = null; $("#f").classList.remove("reed"); $("#reBanner").hidden = true; $("#reCancel").hidden = true;
-    $("#go").textContent = "Produzir com Claude";
+    $("#go").textContent = "Produzir";
   }
   async function reenviar() {
     const msg = $("#goMsg"); $("#go").disabled = true; msg.className = "msg"; msg.textContent = "Gerando a tarja nova…";
@@ -186,7 +185,7 @@ const ED = (() => {
       const r = await api("pedirAjuste", { pedido: S.reedita, texto: "Tarjas e textos reeditados no painel.", tarja: await exportar() });
       msg.className = r.disparado ? "msg ok" : "msg err";
       msg.textContent = r.disparado ? "Reedição enviada: a versão nova aparece no pedido em alguns minutos." : r.motivo;
-      if (r.disparado) { sairReedicao(); limpar(); await carregar(true); $("#pedidos").scrollIntoView({ behavior: "smooth" }); }
+      if (r.disparado) { sairReedicao(); limpar(); await carregar(true); vista("pedidos"); }
     } catch (err) { msg.className = "msg err"; msg.textContent = err.message; }
     $("#go").disabled = false;
   }
@@ -195,13 +194,13 @@ const ED = (() => {
     document.querySelector("input[name=tipo][value=rapida]").checked = true;
     const mr = document.querySelector(`input[name=mosca][value="${p.mosca}"]`); if (mr) mr.checked = true;
     S.reedita = p.id; S.foto = null; S.pvVideo = md.fundo || null; S.pvFoto = md.foto || null; S.moscaPrev = md.mosca || null;
+    TL.carregar(S.pvVideo, p.tarja.cortes || null, p.tarja.durFonte || 0);
     C = { ...padrao(p.tarja.modelo, p.tarja), ...p.tarja, textos: p.tarja.textos.map((t) => ({ ...t })) };
     while (C.textos.length < 2) C.textos.push({ ...padrao(C.modelo).textos[C.textos.length] });
     $("#f").classList.add("reed"); $("#reBanner").hidden = false;
-    $("#reBanner").textContent = `Reeditando "${p.titulo}". Mexa à vontade e aperte "Renderizar de novo".`;
+    $("#reBanner").textContent = `Reeditando "${p.titulo}". Mexa à vontade (cortes, tarja, textos) e aperte "Renderizar de novo".` + (S.pvVideo ? "" : " Este pedido não tem cópia leve do vídeo: os cortes anteriores ficam como estão.");
     $("#go").textContent = "Renderizar de novo"; $("#reCancel").hidden = false;
-    mostrarTipo(); sincronizar();
-    $("#tarjaBlk").scrollIntoView({ behavior: "smooth" });
+    vista(); sincronizar(); aba("tarja");
   }
   $("#reCancel").onclick = () => { sairReedicao(); limpar(); $("#goMsg").textContent = ""; };
   $("#peds").addEventListener("click", (e) => {
@@ -211,9 +210,14 @@ const ED = (() => {
 
   function limpar() {
     C = undefined; C = padrao("aspas"); S.foto = null; S.pvVideo = null; S.pvFoto = null; $("#fotoMsg").textContent = "";
+    TL.carregar(null);
     sincronizar();
   }
   C = padrao("aspas");
   sincronizar();
-  return { exportar, reenviar, limpar, desenhar, dividida: div, temFoto: () => !!(S.foto?.path || C.foto) };
+  const NOME = { aspas: "Aspas", simples: "Simples", dividida: "Tela dividida", "dividida-sem": "Dividida sem aspas" };
+  // tarja na linha do tempo, em segundos do vídeo já cortado (b = null: até o fim)
+  const tempoTarja = () => C && { a: div() ? 0 : C.inicio, b: div() || !C.duracao ? null : C.inicio + C.duracao, rotulo: `${NOME[C.modelo]}${C.textos[0].t ? ` · “${C.textos[0].t.replace(/\n/g, " ").slice(0, 40)}”` : ""}` };
+  Object.assign(TL.G, { tarja: tempoTarja, cortou: renderSum });
+  return { exportar, reenviar, limpar, desenhar, local, dividida: div, temFoto: () => !!(S.foto?.path || C.foto) };
 })();
