@@ -59,6 +59,10 @@ fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já est
   Entrega (≤45 MB): duas passadas com `V = 45*8*1024*1024/dur/1000 − 192` kbps, `-maxrate 9M -bufsize 12M`.
 - **Legendas**: `python3 video/tools/transcrever.py video.mp4 --modelo medium`; posição logo abaixo do queixo;
   conferir com snapshot que não colidem com letreiros (no Ceará a legenda bateu num letreiro nos "minutos finais").
+- **Drive no ambiente da nuvem**: o `gdown` novo não tem `--fuzzy` e o proxy bloqueia `*.googleusercontent.com`.
+  Funciona: `curl -sSL -o bruto.mp4 "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t"`.
+- **Pillow quebrado** (`cannot import name '_imaging'`, legenda do `rapido.py` falha depois de transcrever):
+  `python3 -m pip install --ignore-installed --break-system-packages pillow` (o `pip` solto é de outro Python).
 - **Wikimedia** limita muitas requisições (429): baixar poucas imagens por vez, com pausa.
 - **Imagens anexadas no chat** que não estão no disco: estão em base64 no transcript JSONL da sessão.
 
