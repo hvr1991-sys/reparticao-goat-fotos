@@ -23,8 +23,19 @@ pasta (`git checkout origin/<branch> -- <pasta>`), corrigir, conferir com snapsh
 sufixo de versão (`<slug>-com-legenda-v2.mp4`, v3…). Marcar `producao` no início e `pronto` no fim, com notas
 dizendo o que mudou e `projeto` apontando para o branch desta sessão (onde fica a versão nova). Registrar a lição no `video/MEMORIA.md`.
 
+**Edição rápida** (pedido com `tarja` preenchido): não é HyperFrames nem criação; o dono montou tudo no editor do
+painel e o vídeo só aplica o que ele viu na prévia. `tarja.camada.url` (tarja + textos) e `tarja.fixo.url` (mosca) são PNGs
+1080×1920 transparentes; `tarja.foto.url` é a foto de baixo da tela dividida. Passos: `producao` → baixar o bruto
+(`bruto[0]`), `camada`, `fixo` e `foto` → salvar `tarja` em `tarja.json` → para cada versão pedida
+(`com_legenda`, `sem_legenda`):
+`python3 video/tools/rapido.py bruto.mp4 --slug <slug> --cfg tarja.json --camada camada.png --fixo fixo.png [--foto foto.jpg] [--sem-legenda] [--nome <arquivo>.mp4]`
+(sai em até 45 MB, −14 LUFS, com a capa `<slug>-capa.jpg`) → `w_upload`/`w_entregue` do vídeo e da capa → `pronto`.
+Reedição (`ajuste=N` com texto "Tarjas e textos reeditados no painel."): a `tarja` já vem nova; renderizar de novo
+com sufixo `-v2`, `-v3`… (`--nome <slug>-com-legenda-v2.mp4`). Sem commit nem projeto: não há `projeto` a mandar.
+Não mexer em posição, cor ou texto por conta própria: o dono controla tudo pelo editor.
+
 **Mosca** (campo `mosca`): `unifor` → `kit/artes-goat/img/mosca-goat-unifor.png`; `goat` →
-`kit/artes-goat/img/mosca-goat.png`; `propria` → baixar `mosca_arquivo.url`. Sempre no canto superior direito
+`kit/artes-goat/img/mosca-goat.png`; `amarelo` → `kit/artes-goat/img/logo-amarelo.png`; `propria` → baixar `mosca_arquivo.url`. Sempre no canto superior direito
 (top 150, right 56, largura 150, z-index acima de tudo) e **nenhum letreiro, legenda ou foto pode encostar nela**.
 
 1. `w_status` `{status:"producao", notas:"Começando: …"}` logo no início.

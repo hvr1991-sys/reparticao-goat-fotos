@@ -34,6 +34,27 @@ function itens(v: unknown) {
   }).filter(Boolean);
 }
 
+// configuração da tarja da edição rápida (editor do painel): números limitados, arquivos só de uploads/
+const num = (v: unknown, a: number, z: number, d: number) => { const n = Number(v); return Number.isFinite(n) ? Math.min(z, Math.max(a, n)) : d; };
+const arq = (v: unknown) => (itens([v]) as any[])[0]?.path ? (itens([v]) as any[])[0] : null;
+function tarjaCfg(t: any) {
+  if (!t || typeof t !== "object") return null;
+  const modelo = ["aspas", "simples", "dividida", "dividida-sem"].includes(t.modelo) ? t.modelo : "simples";
+  const textos = (Array.isArray(t.textos) ? t.textos : []).slice(0, 2).map((x: any) => ({
+    t: txt(x?.t, 300), dx: num(x?.dx, -2000, 3000, 0), dy: num(x?.dy, -2000, 3000, 0), tam: num(x?.tam, 8, 400, 80), cor: x?.cor === "amarelo" ? "amarelo" : "branco",
+  }));
+  const camada = arq(t.camada);
+  if (!camada) return null;
+  return {
+    modelo, textos, tx: num(t.tx, -2000, 2000, 0), ty: num(t.ty, -2000, 2500, 0), ts: num(t.ts, 10, 300, 100),
+    mx: num(t.mx, -500, 1600, 874), my: num(t.my, -500, 2400, 150), mw: num(t.mw, 10, 1080, 150),
+    legY: num(t.legY, 0, 1920, 1250), legTam: num(t.legTam, 16, 200, 64), legCor: t.legCor === "amarelo" ? "amarelo" : "branco",
+    inicio: num(t.inicio, 0, 3600, 0.3), duracao: num(t.duracao, 0, 3600, 6), corte: num(t.corte, 200, 1720, 960),
+    camada, fixo: arq(t.fixo), foto: modelo.startsWith("dividida") ? arq(t.foto) : null,
+  };
+}
+const arquivosTarja = (t: any) => (t ? [t.camada, t.fixo, t.foto].filter((i: any) => i?.path) : []);
+
 async function assinar(path: string, segundos: number) {
   const { data } = await sb.storage.from(BUCKET).createSignedUrl(path, segundos);
   return data?.signedUrl ?? null;
@@ -90,7 +111,8 @@ Deno.serve(async (req) => {
         const comUrl = async (l: any[]) => Promise.all(l.map(async (i) => (i.path ? { ...i, url: await assinar(i.path, 6 * 3600) } : i)));
         const { worker_token: _t, ...pub } = p;
         const mosca_arquivo = p.mosca_arquivo?.path ? { ...p.mosca_arquivo, url: await assinar(p.mosca_arquivo.path, 6 * 3600) } : null;
-        return json({ pedido: { ...pub, bruto: await comUrl(p.bruto), apoio: await comUrl(p.apoio), mosca_arquivo, ajustes: await Promise.all(p.ajustes.map(async (x: any) => ({ ...x, anexos: await comUrl(x.anexos ?? []) }))) }, referencias: refs ?? [] });
+        const tarja = p.tarja ? { ...p.tarja, ...Object.fromEntries(await Promise.all(["camada", "fixo", "foto"].filter((k) => p.tarja[k]?.path).map(async (k) => [k, { ...p.tarja[k], url: await assinar(p.tarja[k].path, 6 * 3600) }]))) } : null;
+        return json({ pedido: { ...pub, tarja, bruto: await comUrl(p.bruto), apoio: await comUrl(p.apoio), mosca_arquivo, ajustes: await Promise.all(p.ajustes.map(async (x: any) => ({ ...x, anexos: await comUrl(x.anexos ?? []) }))) }, referencias: refs ?? [] });
       }
       if (acao === "w_status") {
         const status = ["producao", "pronto", "erro"].includes(b.status) ? b.status : null;
@@ -130,10 +152,16 @@ Deno.serve(async (req) => {
     if (acao === "listar") {
       const [{ data: refs }, { data: peds }] = await Promise.all([
         sb.from("goat_referencias").select("id,nome,link,notas,tags,capa").order("criado_em"),
-        sb.from("goat_pedidos").select("id,titulo,status,notas,entregas,ajustes,mosca,arquivado,criado_em,atualizado_em").order("criado_em", { ascending: false }).limit(30),
+        sb.from("goat_pedidos").select("id,titulo,status,notas,entregas,ajustes,mosca,arquivado,criado_em,atualizado_em,tarja,bruto,mosca_arquivo").order("criado_em", { ascending: false }).limit(30),
       ]);
-      const pedidos = await Promise.all((peds ?? []).map(async (p) => ({
+      const pedidos = await Promise.all((peds ?? []).map(async ({ bruto, mosca_arquivo, ...p }) => ({
         ...p, entregas: await Promise.all(p.entregas.map(async (e: any) => ({ nome: e.nome, url: await assinar(e.path, 24 * 3600) }))),
+        // edição rápida: links para a prévia do editor quando o dono reabre as tarjas
+        midia: p.tarja && !p.arquivado ? {
+          fundo: bruto.find((i: any) => i.path && /^video\//.test(i.tipo)) ? await assinar(bruto.find((i: any) => i.path && /^video\//.test(i.tipo)).path, 12 * 3600) : null,
+          foto: p.tarja.foto?.path ? await assinar(p.tarja.foto.path, 12 * 3600) : null,
+          mosca: mosca_arquivo?.path ? await assinar(mosca_arquivo.path, 12 * 3600) : null,
+        } : undefined,
       })));
       const [{ data: uso }, { data: vp }] = await Promise.all([sb.rpc("goat_uso"), sb.from("rg_secrets").select("value").eq("name", "vapid_public").maybeSingle()]);
       return json({ referencias: refs ?? [], pedidos, uso: Number(uso ?? 0), limite: 1024 ** 3, vapid: vp?.value ?? null });
@@ -160,14 +188,18 @@ Deno.serve(async (req) => {
       const titulo = txt(b.titulo, 200);
       if (!titulo) return fail("Dê um título ao vídeo.");
       const briefing = txt(b.briefing, 8000), roteiro = txt(b.roteiro, 20000);
-      if (!briefing && !roteiro) return fail("Escreva o briefing ou cole o roteiro.");
+      const tarja = b.tarja ? tarjaCfg(b.tarja) : null;
+      if (b.tarja && !tarja) return fail("A tarja não foi enviada: tente de novo.");
+      if (tarja?.modelo.startsWith("dividida") && !tarja.foto) return fail("Envie a foto da parte de baixo (tela dividida).");
+      if (tarja && !itens(b.bruto).length) return fail("Envie o vídeo bruto.");
+      if (!tarja && !briefing && !roteiro) return fail("Escreva o briefing ou cole o roteiro.");
       const refs = Array.isArray(b.referencias) ? b.referencias.filter((r: unknown) => typeof r === "string" && /^[0-9a-f-]{36}$/.test(r)).slice(0, 10) : [];
       const { data: p, error } = await sb.from("goat_pedidos").insert({
         titulo, briefing, roteiro, bruto: itens(b.bruto), apoio: itens(b.apoio), referencias: refs,
-        formato: ["9:16", "4:5", "1:1"].includes(b.formato) ? b.formato : "9:16",
         com_legenda: b.comLegenda !== false, sem_legenda: b.semLegenda === true,
-        mosca: ["unifor", "goat", "propria"].includes(b.mosca) ? b.mosca : "goat",
+        mosca: ["unifor", "goat", "amarelo", "propria"].includes(b.mosca) ? b.mosca : "goat",
         mosca_arquivo: b.mosca === "propria" ? (itens([b.moscaArquivo]) as any[])[0] ?? null : null,
+        tarja, formato: tarja ? "9:16" : (["9:16", "4:5", "1:1"].includes(b.formato) ? b.formato : "9:16"),
       }).select("id,worker_token").single();
       if (error) return fail("Não deu para salvar o pedido.", 500);
       const r = await dispararClaude(p.id, p.worker_token, titulo);
@@ -178,15 +210,23 @@ Deno.serve(async (req) => {
     if (acao === "pedirAjuste") {
       const texto = txt(b.texto, 4000);
       if (texto.length < 3) return fail("Descreva o ajuste.");
-      const { data: p } = await sb.from("goat_pedidos").select("id,titulo,status,worker_token,ajustes,arquivado").eq("id", String(b.pedido ?? "")).maybeSingle();
+      const novaTarja = b.tarja ? tarjaCfg(b.tarja) : null; // reedição de tarjas/textos da edição rápida
+      if (b.tarja && !novaTarja) return fail("A tarja não foi enviada: tente de novo.");
+      const { data: p } = await sb.from("goat_pedidos").select("id,titulo,status,worker_token,ajustes,arquivado,tarja").eq("id", String(b.pedido ?? "")).maybeSingle();
       if (!p) return fail("Pedido não encontrado.", 404);
       if (p.arquivado) return fail("Este pedido foi arquivado (os arquivos foram apagados): faça um pedido novo.");
       if (!["pronto", "erro"].includes(p.status)) return fail("Espere o pedido atual terminar para pedir outro ajuste.");
       const ajustes = [...p.ajustes, { texto, anexos: itens(b.anexos), em: new Date().toISOString() }];
       // só um ajuste por vez: a troca de status é condicional (dois cliques não disparam duas sessões)
-      const { data: ok } = await sb.from("goat_pedidos").update({ status: "ajuste", ajustes, notas: "Ajuste pedido: " + texto.slice(0, 300), atualizado_em: new Date().toISOString() })
+      if (novaTarja && !p.tarja) return fail("Este pedido não é de edição rápida.");
+      const { data: ok } = await sb.from("goat_pedidos").update({ ...(novaTarja ? { tarja: novaTarja } : {}), status: "ajuste", ajustes, notas: "Ajuste pedido: " + texto.slice(0, 300), atualizado_em: new Date().toISOString() })
         .eq("id", p.id).in("status", ["pronto", "erro"]).select("id");
       if (!ok?.length) return fail("Este pedido já está em ajuste.");
+      if (novaTarja) { // camadas antigas que saíram da tarja: apaga para não ocupar espaço
+        const novos = new Set(arquivosTarja(novaTarja).map((i: any) => i.path));
+        const velhos = arquivosTarja(p.tarja).map((i: any) => i.path).filter((x: string) => !novos.has(x));
+        if (velhos.length) await sb.storage.from(BUCKET).remove(velhos);
+      }
       const r = await dispararClaude(p.id, p.worker_token, p.titulo, `\najuste=${ajustes.length}`);
       if (!r.ok) await sb.from("goat_pedidos").update({ status: "erro", notas: r.motivo }).eq("id", p.id);
       return json({ disparado: r.ok, motivo: r.ok ? null : r.motivo });
@@ -207,7 +247,7 @@ Deno.serve(async (req) => {
       const { data: ents } = await sb.storage.from(BUCKET).list(`entregas/${p.id}`, { limit: 1000 });
       const paths = [
         ...(ents ?? []).map((o) => `entregas/${p.id}/${o.name}`),
-        ...[...p.bruto, ...p.apoio, ...p.ajustes.flatMap((a: any) => a.anexos ?? []), p.mosca_arquivo].filter((i: any) => i?.path).map((i: any) => i.path),
+        ...[...p.bruto, ...p.apoio, ...p.ajustes.flatMap((a: any) => a.anexos ?? []), p.mosca_arquivo, ...arquivosTarja(p.tarja)].filter((i: any) => i?.path).map((i: any) => i.path),
       ];
       if (paths.length) {
         const { error } = await sb.storage.from(BUCKET).remove(paths);

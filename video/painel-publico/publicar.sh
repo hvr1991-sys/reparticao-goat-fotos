@@ -1,12 +1,12 @@
 #!/bin/bash
-# Publica index.html + app.js na Vercel e aponta producao-goat.vercel.app para a versão nova.
+# Publica a página (html, js, fontes e tarjas) na Vercel e aponta producao-goat.vercel.app para a versão nova.
 # O token da Vercel é injetado pelo proxy do ambiente (segredo de rede de api.vercel.com).
 set -e
 cd "$(dirname "$0")"
 T=team_nyqSFo42Go3Eu3QrYnVAhgCC; H="Authorization: Bearer proxy-injected"; API=https://api.vercel.com
 id=$(python3 -c '
-import json,base64
-f=[{"file":n,"data":base64.b64encode(open(n,"rb").read()).decode(),"encoding":"base64"} for n in ["index.html","app.js","sw.js","manifest.webmanifest","icone-192.png","icone-512.png"]]
+import json,base64,glob
+f=[{"file":n,"data":base64.b64encode(open(n,"rb").read()).decode(),"encoding":"base64"} for n in ["index.html","app.js","editor.js","sw.js","manifest.webmanifest","icone-192.png","icone-512.png"]+sorted(glob.glob("fonts/*")+glob.glob("tarjas/*"))]
 print(json.dumps({"name":"producao-goat","project":"producao-goat","target":"production","files":f,"projectSettings":{"framework":None}}))' \
   | curl -sf -X POST "$API/v13/deployments?teamId=$T" -H "$H" -H "Content-Type: application/json" -d @- \
   | python3 -c 'import json,sys;print(json.load(sys.stdin)["id"])')
