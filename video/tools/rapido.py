@@ -62,6 +62,39 @@ def cortar(bruto, cortes, dur_fonte, dur, hdr):
     return os.path.abspath(nome)
 
 
+def quadro_x(kf, t):
+    """Centro horizontal (0–1 da largura do original) no tempo t do original. kf = [[t, x, modo]] em ordem;
+    o modo diz como se chega ao ponto: "s" suave, "l" linear (pontos do automático), "c" corte seco."""
+    if t <= kf[0][0]:
+        return kf[0][1]
+    for (ta, xa, _), (tb, xb, modo) in zip(kf, kf[1:]):
+        if t < tb:
+            if modo == "c":
+                return xa
+            u = (t - ta) / max(tb - ta, 1e-6)
+            return xa + (xb - xa) * (u if modo == "l" else u * u * (3 - 2 * u))
+    return kf[-1][1]
+
+
+def para_fonte(te, cortes):
+    """Tempo do vídeo cortado → tempo do original."""
+    for a, b in cortes or []:
+        if te <= b - a:
+            return a + te
+        te -= b - a
+    return (cortes[-1][1] if cortes else 0) + te
+
+
+def quadro_cmd(kf, cortes, dur, fps, iw, ow, caminho):
+    """Comandos do sendcmd que movem o recorte vertical de um vídeo horizontal quadro a quadro."""
+    passo, linhas, t = 1 / float(eval(fps)), [], 0.0
+    while t < dur + 0.1:
+        x = min(max(quadro_x(kf, para_fonte(t, cortes)) * iw - ow / 2, 0), iw - ow)
+        linhas.append(f"{t:.4f} crop x {int(x)};")
+        t += passo
+    open(caminho, "w").write("\n".join(linhas) + "\n")
+
+
 def proxy(bruto, destino):
     """Cópia leve do original inteiro (menor lado 540, ≤1 Mb/s): o painel mostra ela na reedição dos cortes."""
     _, hdr, _ = sonda(bruto)
@@ -141,6 +174,16 @@ def main():
         bruto = cortar(bruto, cfg["cortes"], float(cfg.get("durFonte") or 0), dur, hdr)
         dur, hdr, fps = sonda(bruto)
     cobrir = lambda h: f"scale={W}:{h}:force_original_aspect_ratio=increase,crop={W}:{h},setsar=1,format=yuv420p"
+    v0 = json.loads(sh("ffprobe", "-v", "error", "-select_streams", "v:0", "-show_streams", "-of", "json", bruto, saida=True))["streams"][0]
+    iw, ih = v0["width"], v0["height"]
+    if any(abs(int(d.get("rotation", 0))) == 90 for d in v0.get("side_data_list", [])):  # celular em pé gravado "deitado"
+        iw, ih = ih, iw
+    kf = cfg.get("quadro")
+    if kf and iw > ih:  # vídeo horizontal com enquadramento: o recorte vertical anda pelos pontos marcados no painel
+        def cobrir(h, _c=cobrir):
+            ow = int(ih * W / h) // 2 * 2
+            quadro_cmd(kf, cfg.get("cortes"), dur, fps, iw, ow, f"quadro-{h}.cmd")
+            return f"sendcmd=f=quadro-{h}.cmd,crop={ow}:{ih}:0:0,scale={W}:{h},setsar=1,format=yuv420p"
 
     # entradas na ordem: 0 bruto, [foto], [camada], [fixo]
     entradas = ["-i", bruto]
@@ -210,5 +253,6 @@ def main():
 
 if __name__ == "__main__":
     assert filtro_cortes([[0, 1.5], [3, 4]]).endswith("[v0][a0][v1][a1]concat=n=2:v=1:a=1[cv][ca]") and "afade=t=out:st=0.980" in filtro_cortes([[3, 4]])
+    assert quadro_x([[0, .2, "s"], [2, .8, "l"], [4, .5, "c"]], 1) == .5 and quadro_x([[0, .2, "s"], [2, .8, "l"], [4, .5, "c"]], 3.9) == .8 and para_fonte(2, [[1, 2], [5, 9]]) == 6
     assert longe_da_tarja(1250, 64, [1189, 1505]) == 1149 and longe_da_tarja(1480, 64, [1189, 1505]) == 1545 and longe_da_tarja(800, 64, [1189, 1505]) == 800
     main()

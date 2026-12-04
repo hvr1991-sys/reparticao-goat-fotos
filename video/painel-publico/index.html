@@ -107,7 +107,10 @@ details.newref{border-top:1px solid var(--hl)}details.newref summary{cursor:poin
 .insp .lbl{margin:20px 0 8px}
 .insp .grp{background:var(--p2)}.insp .grp .cell,.insp ul.items li{border-color:rgba(255,255,255,.06)}
 .insp .cell>.k{width:auto;min-width:56px}
-.pan{display:none}.estudio[data-tab=video] [data-pan=video],.estudio[data-tab=tarja] [data-pan=tarja],.estudio[data-tab=textos] [data-pan=textos],.estudio[data-tab=mosca] [data-pan=mosca],.estudio[data-tab=legenda] [data-pan=legenda]{display:block}
+.pan{display:none}.estudio[data-tab=video] [data-pan=video],.estudio[data-tab=tarja] [data-pan=tarja],.estudio[data-tab=textos] [data-pan=textos],.estudio[data-tab=mosca] [data-pan=mosca],.estudio[data-tab=legenda] [data-pan=legenda],.estudio[data-tab=quadro] [data-pan=quadro]{display:block}
+.tns,.tracks .z{grid-auto-rows:24px}.lane.qd{background:var(--p2)}.lane.qd b{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;transform:rotate(45deg);background:var(--y);border-radius:2px;cursor:pointer}
+.lane.qd b.c{background:#fff}.lane.qd b.on{outline:2px solid #fff;outline-offset:2px}.lane.qd b.auto{width:8px;height:8px;margin:-4px 0 0 -4px;opacity:.8}
+.estudio[data-tab=quadro] #prev{cursor:ew-resize;touch-action:pan-y}.qdModo{width:100%}.qdModo label{flex:1;justify-content:center}.qdBts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .insp .pe{border-top:1px solid var(--hl);padding:14px 16px}
 .insp #ordem{background:none;padding:0}.insp #ordem dl,.insp #ordem h3{display:none}
 .campo{width:100%;background:var(--p2);border:1px solid transparent;border-radius:10px;padding:9px 12px;color:var(--ink);font:inherit;font-size:16px;outline:none}
@@ -185,7 +188,7 @@ body[data-v=rapida] #topInfo{display:block}
     --topo:calc(53px + env(safe-area-inset-top));top:calc(var(--vvTop,0px) + var(--topo));height:calc(var(--vvH,100dvh) - var(--topo))}
   body.teclado .top,body.teclado #ordem{display:none}body.teclado #vRapida{--topo:0px}
   .stage{order:0;flex:0 0 42%;height:auto;padding:8px;border-bottom:1px solid var(--hl)}body.teclado .stage{flex-basis:44%}
-  .tl{order:1;flex:none;display:none;border:0;background:#000}.estudio[data-tab=video] .tl{display:block}
+  .tl{order:1;flex:none;display:none;border:0;background:#000}.estudio[data-tab=video] .tl,.estudio[data-tab=quadro] .tl{display:block}
   .insp{order:2;flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border:0;background:#000;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   body.teclado .insp{padding-bottom:16px}
   .insp .rol{overflow:visible;padding:0 16px 12px}.insp .pe{padding:0;border:0}
@@ -279,7 +282,7 @@ body[data-v=rapida] #topInfo{display:block}
     <div class="rol">
       <p class="msg ok" id="reBanner" hidden></p>
       <div class="seg tabs" role="tablist" aria-label="Partes da edição">
-        <button type="button" data-tab="video" class="on">Vídeo</button><button type="button" data-tab="tarja">Tarja</button><button type="button" data-tab="textos">Textos</button><button type="button" data-tab="mosca">Mosca</button><button type="button" data-tab="legenda">Legenda</button>
+        <button type="button" data-tab="video" class="on">Vídeo</button><button type="button" data-tab="tarja">Tarja</button><button type="button" data-tab="textos">Textos</button><button type="button" data-tab="mosca">Mosca</button><button type="button" data-tab="legenda">Legenda</button><button type="button" data-tab="quadro" id="abaQuadro" hidden>Enquadrar</button>
       </div>
       <div class="pan" data-pan="video">
         <span class="lbl soNovo">Pedido</span><div class="grp soNovo" data-slot="pTitulo"></div>
@@ -311,6 +314,15 @@ body[data-v=rapida] #topInfo{display:block}
         <span class="lbl">Crédito / segunda linha</span><input class="campo" type="text" id="tx1" placeholder="CORINTHIANS SOBRE A SÉRIE A DE 2027" aria-label="Crédito / segunda linha">
         <div class="sls" id="slTx1"></div>
       </div>
+      <div class="pan" data-pan="quadro">
+        <span class="lbl">Automático</span>
+        <div class="seg qdModo" role="radiogroup" aria-label="O que seguir"><label><input type="radio" name="qdModo" value="ambos" checked> Rostos e bola</label><label><input type="radio" name="qdModo" value="rostos"> Rostos</label><label><input type="radio" name="qdModo" value="bola"> Bola</label></div>
+        <button type="button" class="bt" id="qdAuto" style="margin-top:10px">Enquadrar sozinho</button><p class="msg" id="qdMsg" role="status"></p>
+        <p class="nota">"Rostos e bola" segue o rosto nos closes e a bola na câmera aberta, trocando a cada cena. Depois dá para corrigir qualquer ponto à mão.</p>
+        <span class="lbl">Manual</span>
+        <p class="nota" style="margin-top:0">Pare a agulha e arraste a prévia para os lados. Cada ajuste vira um ponto ◆ na linha do tempo; entre dois pontos a câmera desliza.</p>
+        <div class="row qdBts"><button type="button" class="bt" id="qdCorte">Corte seco neste ponto</button><button type="button" class="bt" id="qdApagar">Apagar ponto</button><button type="button" class="lnk" id="qdLimpar">Apagar todos</button></div>
+      </div>
       <div class="pan" data-pan="mosca"><span class="lbl">Logo</span><div class="grp" data-slot="pMosca"></div><div class="sls" id="slMosca"></div></div>
       <div class="pan" data-pan="legenda"><span class="lbl soNovo">Versões</span><div class="grp soNovo" data-slot="pVers"></div><div class="sls" id="slLeg"></div><p class="nota">Palavra a palavra, com a palavra dita destacada. Nunca encosta na tarja.</p></div>
     </div>
@@ -327,11 +339,12 @@ body[data-v=rapida] #topInfo{display:block}
       <label class="zoom tc">Zoom<input type="range" id="tlZoom" min="1" max="12" step="0.1" value="1" aria-label="Zoom da linha do tempo"></label>
     </div>
     <div class="tracks">
-      <div class="tns"><span></span><span class="tn">Vídeo</span><span class="tn">Tarja</span><span class="tn">Legenda</span></div>
+      <div class="tns"><span></span><span class="tn">Vídeo</span><span class="tn">Tarja</span><span class="tn">Legenda</span><span class="tn" id="tnQuadro" hidden>Enquadr.</span></div>
       <div class="rolo" id="tlRolo"><div class="z" id="tlZ"><div class="ruler" id="tlRuler"></div>
       <div class="lane" id="tlLane" tabindex="0" role="slider" aria-label="Agulha da linha do tempo (as setas movem)" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><canvas id="tlFilm" width="1" height="1"></canvas><div id="tlSegs"></div><div class="trim" id="tlTrim"></div><div class="agulha" id="tlPh"></div></div>
       <div class="lane l2"><div class="clip" id="tlTarja"></div></div>
-      <div class="lane l2"><div class="clip leg" id="tlLeg"></div></div></div></div>
+      <div class="lane l2"><div class="clip leg" id="tlLeg"></div></div>
+      <div class="lane l2 qd" id="tlQuadro" hidden></div></div></div>
     </div>
   </section>
 </div>
@@ -384,6 +397,6 @@ body[data-v=rapida] #topInfo{display:block}
 </div>
 <script src="app.js"></script>
 <script src="linha.js"></script>
-<script src="editor.js"></script>
+<script src="quadro.js"></script><script src="editor.js"></script>
 </body>
 </html>

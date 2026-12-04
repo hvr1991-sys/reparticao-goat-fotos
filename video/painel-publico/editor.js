@@ -172,7 +172,7 @@ const ED = (() => {
     await prontas(); afastaLegenda();
     const camada = await subir(await png((x) => tarja(x)), "camada.png");
     const fixo = IM[moscaSrc()] ? await subir(await png(mosca), "fixo.png") : C.fixo ?? null; // mosca própria sem arquivo à mão: mantém a anterior
-    return { ...C, ...TL.estado(), corte: corte(), faixa: faixa(), camada, fixo, foto: div() ? (S.foto?.path ? S.foto : C.foto ?? null) : null };
+    return { ...C, ...TL.estado(), quadro: window.QD?.estado() || null, corte: corte(), faixa: faixa(), camada, fixo, foto: div() ? (S.foto?.path ? S.foto : C.foto ?? null) : null };
   }
 
   function sairReedicao() {
@@ -194,6 +194,7 @@ const ED = (() => {
     document.querySelector("input[name=tipo][value=rapida]").checked = true;
     const mr = document.querySelector(`input[name=mosca][value="${p.mosca}"]`); if (mr) mr.checked = true;
     S.reedita = p.id; S.foto = null; S.pvVideo = md.fundo || null; S.pvFoto = md.foto || null; S.moscaPrev = md.mosca || null;
+    window.QD?.carregar(p.tarja.quadro || null);
     TL.carregar(S.pvVideo, p.tarja.cortes || null, p.tarja.durFonte || 0);
     C = { ...padrao(p.tarja.modelo, p.tarja), ...p.tarja, textos: p.tarja.textos.map((t) => ({ ...t })) };
     while (C.textos.length < 2) C.textos.push({ ...padrao(C.modelo).textos[C.textos.length] });
@@ -210,7 +211,7 @@ const ED = (() => {
 
   function limpar() {
     C = undefined; C = padrao("aspas"); S.foto = null; S.pvVideo = null; S.pvFoto = null; $("#fotoMsg").textContent = "";
-    TL.carregar(null);
+    window.QD?.carregar(null); TL.carregar(null);
     sincronizar();
   }
   C = padrao("aspas");

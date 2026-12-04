@@ -32,6 +32,7 @@ const TL = (() => {
     lane.setAttribute("aria-valuenow", v.currentTime.toFixed(1)); lane.setAttribute("aria-valuetext", `${tc(e)} de ${tc(T)}`);
     const i = aqui(); $("#tlDelT").textContent = i >= 0 && segs[i].off ? "Restaurar trecho" : "Apagar trecho";
     $("#icPlay").setAttribute("d", v.paused ? "M5 3l8 5-8 5z" : "M4 3h3v10H4zM9 3h3v10H9z");
+    G.quadro?.();
   }
   function trilhas() { // tarja e legenda desenhadas no tempo do vídeo original, como o resto da linha
     const t = G.tarja?.();
@@ -43,6 +44,7 @@ const TL = (() => {
     const leg = $("#comLeg").checked;
     $("#tlLeg").hidden = !dur;
     if (dur) { Object.assign($("#tlLeg").style, { left: pct(ini()), width: pct(fim() - ini()) }); $("#tlLeg").textContent = leg ? "Automática, palavra a palavra · feita depois dos cortes" : "Sem legenda"; }
+    G.trilhaQuadro?.();
   }
   function render() {
     $("#tl").classList.toggle("vazio", !dur);
@@ -93,14 +95,14 @@ const TL = (() => {
     v.pause(); src = url || ""; dur = 0; segs = []; hist = []; guardado = cortes ? { cortes, durFonte } : null; geracao++;
     zoom = 1; $("#tlZ").style.setProperty("--z", 1); $("#tlZoom").value = 1; rolo.scrollLeft = 0;
     film.getContext("2d").clearRect(0, 0, film.width, film.height);
-    if (!url) { v.removeAttribute("src"); v.load(); render(); G.cortou?.(); return; }
+    if (!url) { v.removeAttribute("src"); v.load(); render(); G.cortou?.(); G.abriu?.(); return; }
     if (/^https?:/.test(url)) v.crossOrigin = "anonymous"; else v.removeAttribute("crossorigin");
     v.preload = /[?&]drive=/.test(url) ? "metadata" : "auto"; // Drive: só baixa o que for tocado
     v.src = url;
     v.onloadedmetadata = () => {
       if (!isFinite(v.duration) || src !== url) return;
       dur = v.duration; segs = cortes ? deLista(cortes) : [{ a: 0, b: dur, off: false }];
-      v.currentTime = ini() + 0.01; mudou(); tiras(url);
+      v.currentTime = ini() + 0.01; mudou(); tiras(url); G.abriu?.();
     };
     v.onerror = () => { if (src === url) { $("#goMsg").className = "msg err"; $("#goMsg").textContent = /[?&]drive=/.test(url) ? "Não deu para abrir o vídeo do Drive: deixe o link como \"qualquer pessoa com o link\" ou escolha o arquivo do aparelho (o pedido segue com o vídeo inteiro)." : "Este navegador não abre esse vídeo para a prévia (tente o Safari ou o Chrome atualizado). O corte fica indisponível, mas o pedido segue com o vídeo inteiro."; } };
     render();
@@ -145,7 +147,7 @@ const TL = (() => {
     v.muted = false; v.play().then(() => requestAnimationFrame(passo)).catch(() => {});
   }
   $("#tlPlay").onclick = tocar;
-  $("#prev").addEventListener("click", (e) => { if (!e.target.closest(".vazioV")) tocar(); });
+  $("#prev").addEventListener("click", (e) => { if (!e.target.closest(".vazioV") && !G.arrastou?.()) tocar(); });
   v.addEventListener("pause", agulha);
   v.addEventListener("seeked", () => { if (v.paused) agulha(); });
 
@@ -201,7 +203,8 @@ const TL = (() => {
   // tempo da agulha no vídeo já cortado (para "Entrar no ponto da agulha")
   const agora = () => (dur ? paraEditado(v.currentTime) : 0);
   render();
-  return { G, carregar, estado, total, agora, tc, render: () => dur && trilhas() };
+  const ir = (t) => { v.pause(); v.currentTime = Math.min(dur, Math.max(0, t)); agulha(); };
+  return { G, carregar, estado, total, agora, tc, pct, ir, dur: () => dur, src: () => src, trechos: () => (dur ? kept() : []), render: () => dur && trilhas() };
 })();
 
 // conferência rápida da conta de tempo (roda no carregamento; erro aparece no console)

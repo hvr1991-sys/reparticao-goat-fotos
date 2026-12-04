@@ -36,6 +36,9 @@ arquivo errado: `erro` pedindo o link do mesmo vídeo que o dono abriu no painel
 contam no vídeo cortado. **Cópia leve** (só quando o bruto veio por link do Drive e `tarja.proxy` ainda não existe):
 `python3 video/tools/rapido.py bruto.mp4 --proxy proxy.mp4` → `w_upload {nome:"proxy.mp4"}` → PUT → `w_entregue
 {path, nome:"proxy.mp4"}` (não vira entrega: é o que o painel mostra para o dono reeditar os cortes).
+**Enquadramento** (`tarja.quadro`, só em vídeo deitado: `[[segundo do original, centro 0–1, modo]]` marcados no
+painel à mão ou pelo "Enquadrar sozinho" com rostos/bola): o `rapido.py` aplica sozinho, movendo o recorte 9:16 ao
+longo do vídeo (modo `s` suave, `l` linear, `c` corte seco). Sem `quadro`, o recorte fica no centro, como antes.
 **Tarja sem animação de entrada** (pedido do dono): aparece seca no `inicio`; só sai deslizando, com whoosh, quando há
 `duracao`; "até o fim" (`duracao` 0) fica parada até o último quadro. O `rapido.py` já faz assim.
 Reedição (`ajuste=N` com texto "Tarjas e textos reeditados no painel."): a `tarja` (com os cortes) já vem nova; renderizar de novo

@@ -67,8 +67,15 @@ function tarjaCfg(t: any) {
     inicio: num(t.inicio, 0, 3600, 0), duracao: num(t.duracao, 0, 3600, 6), corte: num(t.corte, 200, 1720, 960),
     faixa: Array.isArray(t.faixa) ? [num(t.faixa[0], -2000, 3000, 0), num(t.faixa[1], -2000, 3000, 0)] : null,
     camada, fixo: arq(t.fixo), foto: modelo.startsWith("dividida") ? arq(t.foto) : null,
-    cortes, durFonte: cortes ? num(t.durFonte, 0, 36000, 0) : null,
+    cortes, durFonte: cortes ? num(t.durFonte, 0, 36000, 0) : null, quadro: quadroCfg(t.quadro),
   };
+}
+// enquadramento 9:16 de vídeo deitado: [[segundo da fonte, centro 0–1, modo s|l|c]], em ordem
+function quadroCfg(q: any) {
+  if (!Array.isArray(q) || !q.length) return null;
+  const l = q.slice(0, 600).filter((k: any) => Array.isArray(k)).map((k: any) => [num(k[0], 0, 36000, 0), num(k[1], 0, 1, 0.5), ["s", "l", "c"].includes(k[2]) ? k[2] : "s"]);
+  l.sort((a: any, b: any) => a[0] - b[0]);
+  return l.length ? l : null;
 }
 const arquivosTarja = (t: any) => (t ? [t.camada, t.fixo, t.foto, t.proxy].filter((i: any) => i?.path) : []);
 
