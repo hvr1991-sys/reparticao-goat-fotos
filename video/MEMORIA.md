@@ -52,6 +52,13 @@ Comece copiando a pasta do projeto-modelo mais próximo (`cp -r`), apague as cen
 fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já estão prontos.
 
 ## Receitas técnicas que funcionam
+- **Banco de efeitos do dono (preferir a qualquer outro)**: 581 efeitos do pacote EditorPro em `video/kits/sfx/`
+  (baixados por `python3 video/tools/sfx_drive.py`, que roda no `setup-kits`). Escolha pelo catálogo
+  `video/sfx-catalogo.tsv` (categoria, nome, segundos): Whoosh, Hits, Risers, Transitions, Interface, HUDs, Foley,
+  Diegetic, Emoção, Efeitos, Reverb, Retro, Tonalidade, Ambientes, Natureza. Ouça/meça antes (`ffmpeg -i x -af
+  ebur128`), recorte no tamanho usado com fade de entrada e saída e salve como WAV em `assets/sfx-limpo/`
+  (nunca no git: pacote pago, só uso nos vídeos, sem redistribuir; sem crédito na descrição).
+  Evite os "Pop-Up" (regra do canal: nada de pop).
 - **HyperFrames CLI**: `HF="node $(ls -d /root/.claude/plugins/cache/hyperframes/hyperframes/*/ | tail -1)skills/hyperframes/scripts/plugin-cli.mjs"`;
   `$HF check --json` (erros em `.hyperframes/artifacts/checks/*.json`), `$HF snapshot --at 1.2,3.4`
   (quadros em `.hyperframes/artifacts/snapshots/`), `$HF render --output out.mp4`.
