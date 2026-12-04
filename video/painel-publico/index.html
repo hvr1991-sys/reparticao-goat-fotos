@@ -178,12 +178,22 @@ body[data-v=rapida] #topInfo{display:block}
   #sumLinha{display:block;color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #ordem .msg{grid-column:1/-1;margin:4px 0 0}#ordem .msg:empty{display:none}#ordem .lnk{grid-column:1/-1;min-height:30px}
   body[data-v=pedidos] #ordem{display:none}
-  body[data-v=rapida] #vRapida{display:block;height:auto;padding-bottom:120px}
-  .stage{position:sticky;top:calc(53px + env(safe-area-inset-top));z-index:20;height:44dvh;padding:10px;border-bottom:1px solid var(--hl)}
-  .insp{border:0;background:#000}.insp .rol{overflow:visible;padding:12px 16px}.insp .pe{padding:0;border:0}
-  .tl{display:none;border:0;background:#000}.estudio[data-tab=video] .tl{display:block}
+  /* edição rápida no celular: tela de app. A prévia fica sempre no topo da área visível (também com o teclado
+     aberto, que encolhe a área: --vvH/--vvTop vêm do visualViewport em app.js) e só os controles rolam por baixo */
+  body[data-v=rapida]{overflow:hidden;overscroll-behavior:none}
+  body[data-v=rapida] #vRapida{display:flex;flex-direction:column;position:fixed;left:0;right:0;z-index:5;padding:0;
+    --topo:calc(53px + env(safe-area-inset-top));top:calc(var(--vvTop,0px) + var(--topo));height:calc(var(--vvH,100dvh) - var(--topo))}
+  body.teclado .top,body.teclado #ordem{display:none}body.teclado #vRapida{--topo:0px}
+  .stage{order:0;flex:0 0 42%;height:auto;padding:8px;border-bottom:1px solid var(--hl)}body.teclado .stage{flex-basis:44%}
+  .tl{order:1;flex:none;display:none;border:0;background:#000}.estudio[data-tab=video] .tl{display:block}
+  .insp{order:2;flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border:0;background:#000;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  body.teclado .insp{padding-bottom:16px}
+  .insp .rol{overflow:visible;padding:0 16px 12px}.insp .pe{padding:0;border:0}
+  .insp .tabs{position:sticky;top:8px;z-index:2;margin:8px 0 12px;box-shadow:0 0 0 8px #000}
   .tracks{grid-template-columns:minmax(0,1fr);padding:8px 0 10px 16px}.tns{display:none}.rolo{padding-right:16px}.zoom input{width:90px}
-  .tb{border:0;padding:6px 10px}.tb .rotulo,#tlInfo{display:none}
+  .tb{border:0;padding:4px 10px;flex-wrap:nowrap;gap:2px}.tb .rotulo,#tlInfo,#tlTc{display:none}.tb .bt{font-size:14px;padding:0 8px;min-height:38px}
+  .zoom{font-size:0}.zoom input{width:84px}.l2:has(#tlLeg){display:none}.lane:not(.l2){height:52px}.tracks{padding-top:4px}
+  .estudio[data-tab=video] .stage{flex-basis:30%}
   .pedv{padding:24px 16px 60px}
 }
 @media(prefers-reduced-motion:no-preference){.go:not(:disabled):active,.bt:not(:disabled):active{transform:scale(.97)}}

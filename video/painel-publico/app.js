@@ -187,7 +187,7 @@ const ehImg = (n) => /\.(jpe?g|png|webp)$/i.test(n);
 const urls = {};
 let assinatura = "";
 function renderPeds(list, forcar = false) {
-  for (const p of list) for (const e of p.entregas || []) e.url = urls[p.id + "/" + e.nome] ||= e.url;
+  for (const p of list) for (const e of p.entregas || []) { e.url = urls[p.id + "/" + e.nome] ||= e.url; if (e.previa) e.previa = urls[p.id + "/previa/" + e.nome] ||= e.previa; }
   const sig = JSON.stringify(list);
   if (sig === assinatura) return; // nada mudou: não mexe nos players
   // algum vídeo tocando ou formulário de ajuste em uso: espera a próxima atualização
@@ -199,7 +199,7 @@ function renderPeds(list, forcar = false) {
     const st = p.arquivado ? "arquivado" : STAT[p.status] ? p.status : "enviado";
     const capas = (p.entregas || []).filter((e) => okUrl(e.url) && ehImg(e.nome)).reverse();
     const capa = capas.length ? `<div class="capa"><img src="${esc(capas[0].url)}" alt="Capa"><a href="${esc(capas[0].url)}" download data-baixar="${esc(capas[0].nome)}">Baixar capa</a></div>` : "";
-    const ent = capa + (p.entregas || []).filter((e) => okUrl(e.url) && !ehImg(e.nome)).reverse().map((e, i) => i > 0 ? `<a href="${esc(e.url)}" download data-baixar="${esc(e.nome)}">Versão anterior: ${esc(e.nome)}</a>` : /\.(mp4|mov|webm)$/i.test(e.nome) ? `<video controls playsinline preload="metadata" src="${esc(e.url)}"></video><a href="${esc(e.url)}" download data-baixar="${esc(e.nome)}">Baixar ${esc(e.nome)}</a>` : `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.nome)}</a>`).join("");
+    const ent = capa + (p.entregas || []).filter((e) => okUrl(e.url) && !ehImg(e.nome)).reverse().map((e, i) => i > 0 ? `<a href="${esc(e.url)}" download data-baixar="${esc(e.nome)}">Versão anterior: ${esc(e.nome)}</a>` : /\.(mp4|mov|webm)$/i.test(e.nome) ? `<video controls playsinline preload="none"${capas.length ? ` poster="${esc(capas[0].url)}"` : ""} src="${esc(e.previa || e.url)}"></video><a href="${esc(e.url)}" download data-baixar="${esc(e.nome)}">Baixar ${esc(e.nome)}</a>` : `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.nome)}</a>`).join("");
     return `<article class="ped${p.arquivado ? " arq" : ""}" id="ped-${esc(p.id)}"><div><h3>${esc(p.titulo)}</h3><small>${esc(new Date(p.criado_em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }))}${p.por ? " · por " + esc(p.por) : ""}</small></div><span class="chip ${st}">${STAT[st]}</span>${p.notas ? `<p class="notes">${esc(p.notas)}</p>` : ""}${ent}${(p.ajustes || []).length ? `<ol class="hist">${p.ajustes.map((a) => `<li>Ajuste pedido: ${esc(a.texto)}${(a.anexos || []).length ? ` (${a.anexos.length} anexo${a.anexos.length > 1 ? "s" : ""})` : ""}</li>`).join("")}</ol>` : ""}${["pronto", "erro"].includes(st) ? `<div class="ajform"><label for="aj-${esc(p.id)}">Pedir ajuste</label><textarea id="aj-${esc(p.id)}" data-aj="${esc(p.id)}" placeholder="Ex.: aos 12 s o letreiro encosta no logo; descer o letreiro e não cobrir a mosca.">${esc(S.rascunhos[p.id] || "")}</textarea><div class="row"><input type="url" data-ajlink="${esc(p.id)}" placeholder="Link (Drive, Instagram, imagem…)" aria-label="Link para o ajuste"><button type="button" class="bt" data-ajlinkbtn="${esc(p.id)}">Adicionar link</button></div><label class="drop">Anexar foto ou vídeo (até 50 MB cada)<input type="file" multiple accept="image/*,video/*,audio/*,application/pdf" data-ajfile="${esc(p.id)}"></label><ul class="items" id="ajl-${esc(p.id)}">${anexosHtml(p.id)}</ul><button type="button" class="bt" data-ajbtn="${esc(p.id)}">Enviar ajuste</button><p class="msg" role="status" id="ajm-${esc(p.id)}"></p></div><div class="acts">${p.tarja ? `<button type="button" class="bt" data-reed="${esc(p.id)}">Editar tarjas e textos</button>` : ""}<button type="button" class="lnk" data-arq="${esc(p.id)}">Arquivar (apagar os arquivos)</button></div>` : ""}</article>`;
   }).join("");
 }
@@ -392,3 +392,28 @@ async function abrir() {
   timer = setInterval(() => { if (!document.hidden && S.senha && !S.baixando && !document.activeElement?.closest?.(".ajform") && !Object.values(S.ajAnexos).flat().some((i) => i.enviando)) carregar().catch(() => {}); }, 20000);
 }
 if (S.senha && S.login) abrir();
+
+// ---------- celular: prévia fixa no topo também com o teclado aberto ----------
+// O teclado do iPhone não encolhe a página, só a área visível (visualViewport): a tela da edição rápida
+// acompanha essa área, a prévia fica em cima e os controles rolam por baixo, sempre visíveis.
+if (window.visualViewport) {
+  const vv = visualViewport, raiz = document.documentElement.style, insp = $(".insp");
+  let base = 0;
+  const digitando = () => document.activeElement?.matches?.("input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select");
+  const ajustar = () => {
+    base = Math.max(base, vv.height);
+    raiz.setProperty("--vvH", vv.height + "px"); raiz.setProperty("--vvTop", vv.offsetTop + "px");
+    document.body.classList.toggle("teclado", !!digitando() && vv.height < base * 0.8);
+  };
+  const mostrarCampo = () => { // campo em foco visível entre a prévia e o teclado
+    const el = document.activeElement; if (!el || !insp.contains(el)) return;
+    const c = insp.getBoundingClientRect(), r = el.getBoundingClientRect();
+    if (r.bottom > c.bottom - 12) insp.scrollTop += r.bottom - c.bottom + 24; else if (r.top < c.top + 56) insp.scrollTop -= c.top + 56 - r.top;
+  };
+  vv.addEventListener("resize", () => { ajustar(); mostrarCampo(); });
+  vv.addEventListener("scroll", ajustar);
+  addEventListener("orientationchange", () => { base = 0; setTimeout(ajustar, 300); });
+  document.addEventListener("focusin", () => { ajustar(); setTimeout(() => { ajustar(); mostrarCampo(); }, 350); });
+  document.addEventListener("focusout", () => setTimeout(ajustar, 50));
+  ajustar();
+}

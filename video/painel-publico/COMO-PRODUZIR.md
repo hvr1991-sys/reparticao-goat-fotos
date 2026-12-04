@@ -29,7 +29,7 @@ painel e o vídeo só aplica o que ele viu na prévia. `tarja.camada.url` (tarja
 (`bruto[0]`), `camada`, `fixo` e `foto` → salvar `tarja` em `tarja.json` → para cada versão pedida
 (`com_legenda`, `sem_legenda`):
 `python3 video/tools/rapido.py bruto.mp4 --slug <slug> --cfg tarja.json --camada camada.png --fixo fixo.png [--foto foto.jpg] [--sem-legenda] [--nome <arquivo>.mp4]`
-(sai em até 45 MB, −14 LUFS, com a capa `<slug>-capa.jpg`) → `w_upload`/`w_entregue` do vídeo e da capa → `pronto`.
+(sai em até 45 MB, −14 LUFS, com a capa `<slug>-capa.jpg`) → `w_upload`/`w_entregue` do vídeo, da prévia leve (`previa-<nome>.mp4`, ver passo 4 abaixo) e da capa → `pronto`.
 **Cortes** (`tarja.cortes`, trechos que ficam em segundos do original, feitos na linha do tempo do painel): o
 `rapido.py` aplica sozinho antes da legenda e confere `tarja.durFonte` com o vídeo baixado (diferença > 0,5 s =
 arquivo errado: `erro` pedindo o link do mesmo vídeo que o dono abriu no painel). `inicio`/`duracao` da tarja já
@@ -67,6 +67,9 @@ aos próximos pedidos; a lista do banco chega.
    visível no celular. Vídeo acima de ~2 min: avisar nas notas que a qualidade cai. `w_upload` `{nome:"<slug>-com-legenda.mp4"}` → `signedUrl`;
    `curl -X PUT "$signedUrl" -H "Content-Type: video/mp4" --data-binary @arquivo.mp4`;
    depois `w_entregue` `{path, nome}`.
+   **Prévia leve** (sempre, para cada MP4 entregue, também na edição rápida): `python3 video/tools/rapido.py
+   <video>.mp4 --proxy previa-<video>.mp4` e enviar igual, com `nome:"previa-<video>.mp4"`. O painel toca essa
+   cópia (~5 MB) e só baixa o arquivo inteiro no "Baixar": poupa a cota de transferência do Supabase.
    **Capa do Reel** (sempre, também nos ajustes que mudem o visual): JPG 1080×1920, até 2 MB, nome
    `<slug>-capa.jpg` (ajuste: `<slug>-capa-v2.jpg`). Quadro forte do próprio vídeo (o gancho principal ou a foto
    mais marcante), com a palavra/título grande em Barlow Condensed amarelo `#FFD318` sobre preto, mosca do pedido

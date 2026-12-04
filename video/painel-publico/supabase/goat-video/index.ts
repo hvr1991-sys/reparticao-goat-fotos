@@ -225,7 +225,10 @@ Deno.serve(async (req) => {
         (() => { const q = sb.from("goat_pedidos").select("id,titulo,status,notas,entregas,ajustes,mosca,arquivado,criado_em,atualizado_em,tarja,bruto,mosca_arquivo,dono,goat_usuarios(nome)"); return quem.admin ? q : q.eq("dono", quem.id); })().order("criado_em", { ascending: false }).limit(30),
       ]);
       const pedidos = await Promise.all((peds ?? []).map(async ({ bruto, mosca_arquivo, goat_usuarios: u, ...p }: any) => ({
-        ...p, por: quem.admin && p.dono !== quem.id ? u?.nome ?? "(acesso removido)" : undefined, entregas: await Promise.all(p.entregas.filter((e: any) => e.path !== p.tarja?.proxy?.path).map(async (e: any) => ({ nome: e.nome, url: await assinar(e.path, 24 * 3600) }))),
+        ...p, por: quem.admin && p.dono !== quem.id ? u?.nome ?? "(acesso removido)" : undefined, entregas: await Promise.all(p.entregas.filter((e: any) => e.path !== p.tarja?.proxy?.path && !/^previa-/.test(e.nome)).map(async (e: any) => {
+          const pv = p.entregas.find((x: any) => x.nome === "previa-" + e.nome); // cópia leve para assistir no painel (gasta bem menos transferência)
+          return { nome: e.nome, url: await assinar(e.path, 24 * 3600), previa: pv ? await assinar(pv.path, 24 * 3600) : undefined };
+        })),
         // edição rápida: links para a prévia do editor quando o dono reabre as tarjas
         midia: p.tarja && !p.arquivado ? {
           fundo: p.tarja.proxy?.path ? await assinar(p.tarja.proxy.path, 12 * 3600)

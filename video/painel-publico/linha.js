@@ -63,11 +63,13 @@ const TL = (() => {
   // miniaturas: uma cópia leve feita no próprio navegador, quadro a quadro
   // (com zoom, refaz com mais quadros num canvas à parte e troca no fim, sem piscar)
   async function tiras(url, refazer = false) {
-    const g = ++geracao, n = Math.max(6, Math.min(60, Math.round(lane.clientWidth / 64) || 12)), cw = 72, ch = 128;
+    const remoto = /[?&]drive=/.test(url); // Drive passa pelo servidor e gasta a cota de transferência: poucas miniaturas
+    if (remoto && refazer) return;
+    const g = ++geracao, n = Math.max(6, Math.min(remoto ? 8 : 60, Math.round(lane.clientWidth / 64) || 12)), cw = 72, ch = 128;
     const alvo = refazer ? document.createElement("canvas") : film;
     alvo.width = n * cw; alvo.height = ch;
     const ctx = alvo.getContext("2d"), x = document.createElement("video");
-    x.muted = true; x.playsInline = true; x.preload = "auto";
+    x.muted = true; x.playsInline = true; x.preload = remoto ? "metadata" : "auto";
     if (/^https?:/.test(url)) x.crossOrigin = "anonymous";
     x.src = url;
     const espera = (ev) => new Promise((ok) => { x.addEventListener(ev, ok, { once: true }); x.addEventListener("error", ok, { once: true }); setTimeout(ok, 4000); });
@@ -93,6 +95,7 @@ const TL = (() => {
     film.getContext("2d").clearRect(0, 0, film.width, film.height);
     if (!url) { v.removeAttribute("src"); v.load(); render(); G.cortou?.(); return; }
     if (/^https?:/.test(url)) v.crossOrigin = "anonymous"; else v.removeAttribute("crossorigin");
+    v.preload = /[?&]drive=/.test(url) ? "metadata" : "auto"; // Drive: só baixa o que for tocado
     v.src = url;
     v.onloadedmetadata = () => {
       if (!isFinite(v.duration) || src !== url) return;
