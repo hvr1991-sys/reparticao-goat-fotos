@@ -4,7 +4,9 @@
 const TL = (() => {
   const v = $("#pvVid"), lane = $("#tlLane"), film = $("#tlFilm"), MIN = 0.2;
   const G = {}; // ganchos que o editor de tarjas preenche: tarja() → posição na trilha, cortou() → atualizar o resumo
-  let dur = 0, segs = [], hist = [], src = "", guardado = null, arrasto = null;
+  const rolo = $("#tlRolo");
+  let dur = 0, segs = [], hist = [], src = "", guardado = null, arrasto = null, zoom = 1, geracao = 0, tirasT = 0;
+  const dedos = new Map(); let pinca = null;
 
   const tc = (s) => { s = Math.max(0, s || 0); const m = Math.floor(s / 60); return `${String(m).padStart(2, "0")}:${(s - m * 60).toFixed(2).padStart(5, "0").replace(".", ",")}`; };
   // trechos que ficam, emendando os vizinhos
@@ -50,7 +52,7 @@ const TL = (() => {
     $("#tlSegs").innerHTML = `<i class="fora" style="left:0;width:${pct(ini())}"></i><i class="fora" style="left:${pct(fim())};right:0"></i>` +
       segs.map((s, i) => (s.off ? `<i class="apag" style="left:${pct(s.a)};width:${pct(s.b - s.a)}"></i>` : "") + (i ? `<i class="div" style="left:${pct(s.a)}"></i>` : "")).join("");
     Object.assign($("#tlTrim").style, { left: pct(ini()), width: pct(fim() - ini()) });
-    const passo = [1, 2, 5, 10, 15, 30, 60, 120, 300, 600].find((p) => dur / p <= 10) || 1200;
+    const passo = [0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600].find((p) => dur / p <= 10 * zoom) || 1200;
     $("#tlRuler").innerHTML = Array.from({ length: Math.floor(dur / passo) + 1 }, (_, i) => `<span style="left:${pct(i * passo)}">${i ? (passo >= 60 ? i * passo / 60 + "min" : i * passo) : "0s"}</span>`).join("");
     $("#tlInfo").textContent = `original ${tc(dur)} · fica ${tc(total())}`;
     lane.setAttribute("aria-valuemax", dur.toFixed(1));
@@ -59,10 +61,12 @@ const TL = (() => {
   const mudou = () => { render(); G.cortou?.(); };
 
   // miniaturas: uma cópia leve feita no próprio navegador, quadro a quadro
-  async function tiras(url) {
-    const n = Math.max(6, Math.min(24, Math.round(lane.clientWidth / 64) || 12)), cw = 72, ch = 128;
-    film.width = n * cw; film.height = ch;
-    const ctx = film.getContext("2d"), x = document.createElement("video");
+  // (com zoom, refaz com mais quadros num canvas à parte e troca no fim, sem piscar)
+  async function tiras(url, refazer = false) {
+    const g = ++geracao, n = Math.max(6, Math.min(60, Math.round(lane.clientWidth / 64) || 12)), cw = 72, ch = 128;
+    const alvo = refazer ? document.createElement("canvas") : film;
+    alvo.width = n * cw; alvo.height = ch;
+    const ctx = alvo.getContext("2d"), x = document.createElement("video");
     x.muted = true; x.playsInline = true; x.preload = "auto";
     if (/^https?:/.test(url)) x.crossOrigin = "anonymous";
     x.src = url;
@@ -70,12 +74,13 @@ const TL = (() => {
     await espera("loadeddata");
     await x.play().catch(() => {}); x.pause(); // Safari no iPhone só entrega quadros depois de um play
     try {
-      for (let i = 0; i < n && src === url && x.videoWidth; i++) {
+      for (let i = 0; i < n && src === url && g === geracao && x.videoWidth; i++) {
         x.currentTime = ((i + 0.5) * dur) / n; await espera("seeked");
         const s = Math.max(cw / x.videoWidth, ch / x.videoHeight), w = x.videoWidth * s, h = x.videoHeight * s;
         ctx.save(); ctx.beginPath(); ctx.rect(i * cw, 0, cw, ch); ctx.clip();
         ctx.drawImage(x, i * cw + (cw - w) / 2, (ch - h) / 2, w, h); ctx.restore();
       }
+      if (refazer && g === geracao && src === url) { film.width = alvo.width; film.height = ch; film.getContext("2d").drawImage(alvo, 0, 0); }
     } catch { /* vídeo de outro site sem permissão de leitura: a linha fica sem miniaturas, o corte funciona igual */ }
     x.removeAttribute("src"); x.load();
   }
@@ -83,7 +88,8 @@ const TL = (() => {
   // abre um vídeo (arquivo do aparelho ou cópia leve da reedição); cortes = trechos que ficaram na edição anterior
   function carregar(url, cortes = null, durFonte = 0) {
     if (url === src && !cortes) return;
-    v.pause(); src = url || ""; dur = 0; segs = []; hist = []; guardado = cortes ? { cortes, durFonte } : null;
+    v.pause(); src = url || ""; dur = 0; segs = []; hist = []; guardado = cortes ? { cortes, durFonte } : null; geracao++;
+    zoom = 1; $("#tlZ").style.setProperty("--z", 1); $("#tlZoom").value = 1; rolo.scrollLeft = 0;
     film.getContext("2d").clearRect(0, 0, film.width, film.height);
     if (!url) { v.removeAttribute("src"); v.load(); render(); G.cortou?.(); return; }
     if (/^https?:/.test(url)) v.crossOrigin = "anonymous"; else v.removeAttribute("crossorigin");
@@ -110,8 +116,25 @@ const TL = (() => {
     const t = v.currentTime, i = aqui();
     if (t >= fim() - 0.02 || t < ini() - 0.05) { v.pause(); v.currentTime = ini(); }
     else if (i >= 0 && segs[i].off) { const n = segs.slice(i).find((s) => !s.off); if (n) v.currentTime = n.a; else { v.pause(); v.currentTime = ini(); } }
-    agulha(); requestAnimationFrame(passo);
+    agulha(); seguir(); requestAnimationFrame(passo);
   }
+  // com zoom, a tela acompanha a agulha enquanto toca
+  function seguir() {
+    const x = (v.currentTime / dur) * lane.clientWidth;
+    if (zoom > 1 && (x < rolo.scrollLeft || x > rolo.scrollLeft + rolo.clientWidth - 30)) rolo.scrollLeft = x - rolo.clientWidth * 0.2;
+  }
+
+  // ---------- zoom: régua, gesto de pinca (celular/trackpad) e Ctrl + rodinha; o ponto da agulha fica parado na tela ----------
+  function zoomPara(z, xTela = null) {
+    z = Math.min(12, Math.max(1, z)); if (!dur || Math.abs(z - zoom) < 0.01) return;
+    if (xTela == null) { const x = (v.currentTime / dur) * lane.clientWidth - rolo.scrollLeft; xTela = x >= 0 && x <= rolo.clientWidth ? x : rolo.clientWidth / 2; }
+    const frac = (rolo.scrollLeft + xTela) / lane.clientWidth;
+    zoom = z; $("#tlZ").style.setProperty("--z", z); $("#tlZoom").value = z;
+    rolo.scrollLeft = frac * lane.clientWidth - xTela;
+    render(); clearTimeout(tirasT); tirasT = setTimeout(() => dur && tiras(src, true), 500);
+  }
+  $("#tlZoom").addEventListener("input", (e) => zoomPara(+e.target.value));
+  rolo.addEventListener("wheel", (e) => { if (!e.ctrlKey || !dur) return; e.preventDefault(); zoomPara(zoom * Math.exp(-e.deltaY * 0.01), e.clientX - rolo.getBoundingClientRect().left); }, { passive: false });
   function tocar() {
     if (!dur) return;
     if (!v.paused) { v.pause(); return; }
@@ -127,6 +150,11 @@ const TL = (() => {
   const tempoX = (x) => { const r = lane.getBoundingClientRect(); return Math.min(dur, Math.max(0, ((x - r.left) / r.width) * dur)); };
   lane.addEventListener("pointerdown", (e) => {
     if (!dur) return;
+    dedos.set(e.pointerId, e.clientX);
+    if (dedos.size === 2) { // dois dedos: pinca de zoom (desfaz o que o primeiro dedo começou a arrastar)
+      if (arrasto && arrasto !== "agulha") segs = JSON.parse(hist.pop());
+      const [a, b] = [...dedos.values()]; pinca = { d: Math.abs(a - b) || 1, z: zoom }; arrasto = null; render(); return;
+    }
     const r = lane.getBoundingClientRect(), px = (t) => r.left + (t / dur) * r.width;
     const dI = e.clientX - px(ini()), dF = px(fim()) - e.clientX; // as alças ficam por dentro da moldura
     arrasto = dI > -10 && dI < 24 && dI <= dF ? "ini" : dF > -10 && dF < 24 ? "fim" : "agulha";
@@ -134,14 +162,18 @@ const TL = (() => {
     v.pause(); lane.setPointerCapture(e.pointerId); mover(e);
   });
   function mover(e) {
+    if (dedos.has(e.pointerId)) dedos.set(e.pointerId, e.clientX);
+    if (pinca && dedos.size === 2) { const [a, b] = [...dedos.values()]; zoomPara(pinca.z * Math.abs(a - b) / pinca.d, (a + b) / 2 - rolo.getBoundingClientRect().left); return; }
     if (!arrasto) return;
+    const r = rolo.getBoundingClientRect(); // arrastando perto da borda, a linha anda junto
+    if (zoom > 1) rolo.scrollLeft += e.clientX > r.right - 30 ? 14 : e.clientX < r.left + 30 ? -14 : 0;
     const t = tempoX(e.clientX);
     if (arrasto === "ini") { segs[0].a = Math.min(Math.max(0, t), segs[0].b - MIN); v.currentTime = segs[0].a; render(); }
     else if (arrasto === "fim") { const l = segs[segs.length - 1]; l.b = Math.max(Math.min(dur, t), l.a + MIN); v.currentTime = Math.max(l.a, l.b - 0.04); render(); }
     else { v.currentTime = t; agulha(); }
   }
   lane.addEventListener("pointermove", mover);
-  const solta = () => { if (arrasto && arrasto !== "agulha") mudou(); arrasto = null; };
+  const solta = (e) => { dedos.delete(e.pointerId); if (dedos.size < 2) pinca = null; if (arrasto && arrasto !== "agulha") mudou(); arrasto = null; };
   lane.addEventListener("pointerup", solta); lane.addEventListener("pointercancel", solta);
   lane.addEventListener("keydown", (e) => {
     const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d || !dur) return;

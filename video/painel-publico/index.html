@@ -125,8 +125,12 @@ input[type=range]{accent-color:#f5f5f7;width:100%;margin:0}
 .tl{grid-area:2/1/3/3;background:var(--p1);border-top:1px solid var(--hl);user-select:none;-webkit-user-select:none}
 .tb{display:flex;align-items:center;gap:4px;padding:6px 12px;border-bottom:1px solid var(--hl);flex-wrap:wrap}
 .tb .tc{margin:0 10px 0 4px}.tb .flex{flex:1}
-.tracks{display:grid;grid-template-columns:64px 1fr;row-gap:8px;padding:8px 20px 14px 0;align-content:start}
+.tracks{display:grid;grid-template-columns:64px minmax(0,1fr);padding:8px 0 10px}
+.tns,.tracks .z{display:grid;grid-template-rows:14px 60px 24px 24px;row-gap:8px}
 .tn{color:var(--mute);font-size:11px;font-weight:600;display:flex;align-items:center;padding-left:14px}
+.rolo{overflow-x:auto;overflow-y:hidden;padding:0 20px 6px 0;scrollbar-width:thin}
+.tracks .z{width:calc(var(--z,1) * 100%);min-width:100%}
+.zoom{display:flex;align-items:center;gap:8px;margin-left:8px}.zoom input{width:120px}
 .ruler{position:relative;height:14px}.ruler span{position:absolute;transform:translateX(-50%);font:500 10px/1 var(--mono);color:var(--mute)}.ruler span:first-child{transform:none}
 .lane{position:relative;height:60px;border-radius:6px;background:var(--p2);touch-action:none;cursor:pointer;outline:none}
 #tlFilm{position:absolute;inset:0;width:100%;height:100%;border-radius:6px}
@@ -178,7 +182,7 @@ body[data-v=rapida] #topInfo{display:block}
   .stage{position:sticky;top:calc(53px + env(safe-area-inset-top));z-index:20;height:44dvh;padding:10px;border-bottom:1px solid var(--hl)}
   .insp{border:0;background:#000}.insp .rol{overflow:visible;padding:12px 16px}.insp .pe{padding:0;border:0}
   .tl{display:none;border:0;background:#000}.estudio[data-tab=video] .tl{display:block}
-  .tracks{grid-template-columns:0 1fr;padding:8px 16px 14px}.tn{visibility:hidden;padding:0}
+  .tracks{grid-template-columns:minmax(0,1fr);padding:8px 0 10px 16px}.tns{display:none}.rolo{padding-right:16px}.zoom input{width:90px}
   .tb{border:0;padding:6px 10px}.tb .rotulo,#tlInfo{display:none}
   .pedv{padding:24px 16px 60px}
 }
@@ -303,13 +307,14 @@ body[data-v=rapida] #topInfo{display:block}
       <button type="button" class="bt" id="tlDel"><svg viewBox="0 0 16 16"><path d="M3 4h10M6 4V2.5h4V4M4.5 4l.7 9.5h5.6l.7-9.5"/></svg><span id="tlDelT">Apagar trecho</span></button>
       <button type="button" class="bt" id="tlUndo" aria-label="Desfazer"><svg viewBox="0 0 16 16"><path d="M5 7H11a3 3 0 010 6H8M5 7l3-3M5 7l3 3"/></svg><span class="rotulo">Desfazer</span></button>
       <span class="flex"></span><span class="tc" id="tlInfo"></span>
+      <label class="zoom tc">Zoom<input type="range" id="tlZoom" min="1" max="12" step="0.1" value="1" aria-label="Zoom da linha do tempo"></label>
     </div>
     <div class="tracks">
-      <span></span><div class="ruler" id="tlRuler"></div>
-      <span class="tn">Vídeo</span>
+      <div class="tns"><span></span><span class="tn">Vídeo</span><span class="tn">Tarja</span><span class="tn">Legenda</span></div>
+      <div class="rolo" id="tlRolo"><div class="z" id="tlZ"><div class="ruler" id="tlRuler"></div>
       <div class="lane" id="tlLane" tabindex="0" role="slider" aria-label="Agulha da linha do tempo (as setas movem)" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><canvas id="tlFilm" width="1" height="1"></canvas><div id="tlSegs"></div><div class="trim" id="tlTrim"></div><div class="agulha" id="tlPh"></div></div>
-      <span class="tn">Tarja</span><div class="lane l2"><div class="clip" id="tlTarja"></div></div>
-      <span class="tn">Legenda</span><div class="lane l2"><div class="clip leg" id="tlLeg"></div></div>
+      <div class="lane l2"><div class="clip" id="tlTarja"></div></div>
+      <div class="lane l2"><div class="clip leg" id="tlLeg"></div></div></div></div>
     </div>
   </section>
 </div>
