@@ -59,7 +59,7 @@ ul.items{list-style:none;margin:0;padding:0}
 ul.items li{display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--hl)}
 ul.items li:first-child{border-top:0}
 .ic{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--p3);flex:none}.ic.drive{background:#1a73e8}
-.it{flex:1;display:grid}#licoes .it b{white-space:normal}.it b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.it small{font:12px/1.3 var(--mono);color:var(--mute)}
+body:not(.adm) [data-licao]{display:none}.it{flex:1;display:grid}#licoes .it b{white-space:normal}.it b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.it small{font:12px/1.3 var(--mono);color:var(--mute)}
 .x,.x2{background:none;border:0;color:var(--mute);font-size:22px;cursor:pointer;min-width:36px;min-height:36px}
 input.sw{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:99px;background:var(--p3);position:relative;cursor:pointer;transition:background .2s;flex:none;margin:0 0 0 auto}
 input.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:transform .2s}
@@ -191,7 +191,7 @@ body[data-v=rapida] #topInfo{display:block}
 </head>
 <body data-v="completa">
 <div id="login"><form id="lf" class="card"><h1 style="font-size:28px">Produção GOAT</h1><p class="sub" style="margin-bottom:18px">Entre para pedir edições.</p>
-  <div class="grp" style="background:var(--p2)"><label class="cell"><span class="k" style="width:auto">Senha</span><input type="password" id="senha" autocomplete="current-password" required></label>
+  <div class="grp" style="background:var(--p2)"><label class="cell"><span class="k" style="width:auto">Login</span><input type="text" id="login1" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label class="cell"><span class="k" style="width:auto">Senha</span><input type="password" id="senha" autocomplete="current-password" required></label>
   <label class="cell">Lembrar neste aparelho<input type="checkbox" class="sw" id="lembrar" checked></label></div>
   <button class="go" style="margin-top:16px">Entrar</button><p class="msg err" id="lmsg" role="status" style="margin-top:10px"></p></form></div>
 
@@ -330,7 +330,16 @@ body[data-v=rapida] #topInfo{display:block}
   <span class="lbl" style="margin-top:40px">O que o Claude já aprendeu</span>
   <div class="grp"><ul class="items" id="licoes"></ul></div>
   <p class="nota" style="margin:8px 16px 0">Cada ajuste que você pede vira uma regra para os próximos vídeos. Apague a que não valer mais.</p>
-  <footer><button type="button" class="lnk" id="trocar">Trocar a senha</button><button type="button" class="lnk" id="sair">Sair</button></footer>
+  <div id="pessoas" hidden>
+    <span class="lbl" style="margin-top:40px">Pessoas com acesso</span>
+    <div class="grp"><ul class="items" id="usuarios"></ul></div>
+    <div class="grp" style="margin-top:12px"><label class="cell"><span class="k">Nome</span><input type="text" id="uNome" placeholder="Ex.: Ana Souza"></label>
+      <label class="cell"><span class="k">Login</span><input type="text" id="uLogin" placeholder="ex.: ana" autocapitalize="none" spellcheck="false"></label>
+      <label class="cell"><span class="k">Senha inicial</span><input type="text" id="uSenha" placeholder="mínimo 8 caracteres" autocomplete="off"></label></div>
+    <button type="button" class="bt" id="uCriar" style="margin-top:12px">Criar acesso</button><p class="msg" id="uMsg" role="status"></p>
+    <p class="nota" style="margin:8px 16px 0">Cada pessoa vê, baixa e arquiva só os pedidos que ela mesma fez. Você vê todos.</p>
+  </div>
+  <footer><small id="quemSou" style="margin-right:auto;color:var(--mute)"></small><button type="button" class="lnk" id="trocar">Trocar a senha</button><button type="button" class="lnk" id="sair">Sair</button></footer>
 </section>
 
 <!-- peças que mudam de lugar entre a edição completa e a rápida (vista() em app.js) -->

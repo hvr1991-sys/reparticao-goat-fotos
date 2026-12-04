@@ -1,4 +1,4 @@
-// Painel público "Produção GOAT": toda ação passa pela função goat-video, que confere a senha no servidor.
+// Painel público "Produção GOAT": toda ação passa pela função goat-video, que confere login e senha de cada pessoa no servidor.
 const API = "https://llmigqclpddpzcvpeufi.supabase.co/functions/v1/goat-video";
 const KEY = "sb_publishable_sNG09hFDvW_IMm-IHakr2Q_bS3eQe9d"; // chave pública (não dá acesso sem a senha)
 const MAX = 50 * 1024 * 1024;
@@ -6,10 +6,10 @@ const MAX = 50 * 1024 * 1024;
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const okUrl = (u) => /^https:\/\//i.test(u || "");
-const S = { rascunhos: {}, ajAnexos: {}, mosca: null, senha: localStorage.getItem("goatSenha") || sessionStorage.getItem("goatSenha") || "", bruto: [], apoio: [], refs: [], sel: new Set(), rCapa: null };
+const S = { rascunhos: {}, ajAnexos: {}, mosca: null, senha: localStorage.getItem("goatSenha") || sessionStorage.getItem("goatSenha") || "", login: localStorage.getItem("goatLogin") || sessionStorage.getItem("goatLogin") || "", bruto: [], apoio: [], refs: [], sel: new Set(), rCapa: null };
 
 async function api(acao, dados = {}) {
-  const r = await fetch(API, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ acao, senha: S.senha, ...dados }) });
+  const r = await fetch(API, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ acao, login: S.login, senha: S.senha, ...dados }) });
   const b = await r.json().catch(() => ({ erro: "Resposta inválida do servidor." }));
   if (r.status === 401) { sair(); throw new Error(b.erro || "Senha incorreta."); }
   if (!r.ok) throw new Error(b.erro || "Falha na conexão.");
@@ -17,12 +17,12 @@ async function api(acao, dados = {}) {
 }
 
 // ---------- login ----------
-function sair() { S.senha = ""; localStorage.removeItem("goatSenha"); sessionStorage.removeItem("goatSenha"); $("#app").hidden = true; $("#login").hidden = false; }
+function sair() { S.senha = ""; S.quem = null; for (const st of [localStorage, sessionStorage]) { st.removeItem("goatSenha"); st.removeItem("goatLogin"); } $("#app").hidden = true; $("#login").hidden = false; }
 $("#lf").onsubmit = async (e) => {
   e.preventDefault();
-  S.senha = $("#senha").value; $("#lmsg").textContent = "";
+  S.senha = $("#senha").value; S.login = $("#login1").value.trim().toLowerCase(); $("#lmsg").textContent = "";
   try { await api("entrar"); } catch (err) { $("#lmsg").textContent = err.message; return; }
-  ($("#lembrar").checked ? localStorage : sessionStorage).setItem("goatSenha", S.senha);
+  const st = $("#lembrar").checked ? localStorage : sessionStorage; st.setItem("goatSenha", S.senha); st.setItem("goatLogin", S.login);
   $("#senha").value = ""; abrir();
 };
 $("#sair").onclick = sair;
@@ -191,7 +191,7 @@ function renderPeds(list, forcar = false) {
     const capas = (p.entregas || []).filter((e) => okUrl(e.url) && ehImg(e.nome)).reverse();
     const capa = capas.length ? `<div class="capa"><img src="${esc(capas[0].url)}" alt="Capa"><a href="${esc(capas[0].url)}" download>Baixar capa</a></div>` : "";
     const ent = capa + (p.entregas || []).filter((e) => okUrl(e.url) && !ehImg(e.nome)).reverse().map((e, i) => i > 0 ? `<a href="${esc(e.url)}" download>Versão anterior: ${esc(e.nome)}</a>` : /\.(mp4|mov|webm)$/i.test(e.nome) ? `<video controls playsinline preload="metadata" src="${esc(e.url)}"></video><a href="${esc(e.url)}" download>Baixar ${esc(e.nome)}</a>` : `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.nome)}</a>`).join("");
-    return `<article class="ped${p.arquivado ? " arq" : ""}" id="ped-${esc(p.id)}"><div><h3>${esc(p.titulo)}</h3><small>${esc(new Date(p.criado_em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }))}</small></div><span class="chip ${st}">${STAT[st]}</span>${p.notas ? `<p class="notes">${esc(p.notas)}</p>` : ""}${ent}${(p.ajustes || []).length ? `<ol class="hist">${p.ajustes.map((a) => `<li>Ajuste pedido: ${esc(a.texto)}${(a.anexos || []).length ? ` (${a.anexos.length} anexo${a.anexos.length > 1 ? "s" : ""})` : ""}</li>`).join("")}</ol>` : ""}${["pronto", "erro"].includes(st) ? `<div class="ajform"><label for="aj-${esc(p.id)}">Pedir ajuste</label><textarea id="aj-${esc(p.id)}" data-aj="${esc(p.id)}" placeholder="Ex.: aos 12 s o letreiro encosta no logo; descer o letreiro e não cobrir a mosca.">${esc(S.rascunhos[p.id] || "")}</textarea><div class="row"><input type="url" data-ajlink="${esc(p.id)}" placeholder="Link (Drive, Instagram, imagem…)" aria-label="Link para o ajuste"><button type="button" class="bt" data-ajlinkbtn="${esc(p.id)}">Adicionar link</button></div><label class="drop">Anexar foto ou vídeo (até 50 MB cada)<input type="file" multiple accept="image/*,video/*,audio/*,application/pdf" data-ajfile="${esc(p.id)}"></label><ul class="items" id="ajl-${esc(p.id)}">${anexosHtml(p.id)}</ul><button type="button" class="bt" data-ajbtn="${esc(p.id)}">Enviar ajuste</button><p class="msg" role="status" id="ajm-${esc(p.id)}"></p></div><div class="acts">${p.tarja ? `<button type="button" class="bt" data-reed="${esc(p.id)}">Editar tarjas e textos</button>` : ""}<button type="button" class="lnk" data-arq="${esc(p.id)}">Arquivar (apagar os arquivos)</button></div>` : ""}</article>`;
+    return `<article class="ped${p.arquivado ? " arq" : ""}" id="ped-${esc(p.id)}"><div><h3>${esc(p.titulo)}</h3><small>${esc(new Date(p.criado_em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }))}${p.por ? " · por " + esc(p.por) : ""}</small></div><span class="chip ${st}">${STAT[st]}</span>${p.notas ? `<p class="notes">${esc(p.notas)}</p>` : ""}${ent}${(p.ajustes || []).length ? `<ol class="hist">${p.ajustes.map((a) => `<li>Ajuste pedido: ${esc(a.texto)}${(a.anexos || []).length ? ` (${a.anexos.length} anexo${a.anexos.length > 1 ? "s" : ""})` : ""}</li>`).join("")}</ol>` : ""}${["pronto", "erro"].includes(st) ? `<div class="ajform"><label for="aj-${esc(p.id)}">Pedir ajuste</label><textarea id="aj-${esc(p.id)}" data-aj="${esc(p.id)}" placeholder="Ex.: aos 12 s o letreiro encosta no logo; descer o letreiro e não cobrir a mosca.">${esc(S.rascunhos[p.id] || "")}</textarea><div class="row"><input type="url" data-ajlink="${esc(p.id)}" placeholder="Link (Drive, Instagram, imagem…)" aria-label="Link para o ajuste"><button type="button" class="bt" data-ajlinkbtn="${esc(p.id)}">Adicionar link</button></div><label class="drop">Anexar foto ou vídeo (até 50 MB cada)<input type="file" multiple accept="image/*,video/*,audio/*,application/pdf" data-ajfile="${esc(p.id)}"></label><ul class="items" id="ajl-${esc(p.id)}">${anexosHtml(p.id)}</ul><button type="button" class="bt" data-ajbtn="${esc(p.id)}">Enviar ajuste</button><p class="msg" role="status" id="ajm-${esc(p.id)}"></p></div><div class="acts">${p.tarja ? `<button type="button" class="bt" data-reed="${esc(p.id)}">Editar tarjas e textos</button>` : ""}<button type="button" class="lnk" data-arq="${esc(p.id)}">Arquivar (apagar os arquivos)</button></div>` : ""}</article>`;
   }).join("");
 }
 
@@ -211,6 +211,24 @@ $("#miniPeds").addEventListener("click", (e) => { const b = e.target.closest("[d
 function renderLicoes(l) {
   $("#licoes").innerHTML = l.map((x) => `<li><span class="it"><b>${esc(x.texto)}</b><small>${esc(x.titulo || "")}${x.titulo ? " · " : ""}${quando(x.criado_em)}</small></span><button type="button" class="x2" data-licao="${esc(x.id)}" aria-label="Apagar esta lição">×</button></li>`).join("") || '<li class="empty">Ainda nenhuma: aparecem aqui depois do primeiro ajuste.</li>';
 }
+// ---------- pessoas com acesso (só administrador) ----------
+async function renderPessoas() {
+  const { usuarios } = await api("usuarios");
+  $("#usuarios").innerHTML = usuarios.map((u) => `<li><span class="it"><b>${esc(u.nome)}</b><small>${esc(u.login)}${u.admin ? " · administrador" : ""}</small></span><button type="button" class="lnk" data-usenha="${esc(u.id)}">Nova senha</button>${u.admin ? "" : `<button type="button" class="x2" data-urem="${esc(u.id)}" data-nome="${esc(u.nome)}" aria-label="Remover acesso de ${esc(u.nome)}">×</button>`}</li>`).join("");
+}
+$("#uCriar").onclick = async () => {
+  const m = $("#uMsg"), login = $("#uLogin").value.trim().toLowerCase();
+  try { await api("criarUsuario", { nome: $("#uNome").value, novoLogin: login, nova: $("#uSenha").value }); m.className = "msg ok"; m.textContent = `Acesso criado: login "${login}". Passe a senha para a pessoa por um canal privado.`; $("#uNome").value = $("#uLogin").value = $("#uSenha").value = ""; renderPessoas(); }
+  catch (err) { m.className = "msg err"; m.textContent = err.message; }
+};
+$("#usuarios").addEventListener("click", async (e) => {
+  const s = e.target.closest("[data-usenha]"), r = e.target.closest("[data-urem]");
+  try {
+    if (s) { const nova = prompt("Nova senha para essa pessoa (mínimo 8 caracteres):"); if (nova) { await api("senhaUsuario", { id: s.dataset.usenha, nova }); alert("Senha trocada."); } }
+    if (r && confirm(`Remover o acesso de ${r.dataset.nome}? Os pedidos dela continuam visíveis para você.`)) { await api("removerUsuario", { id: r.dataset.urem }); renderPessoas(); }
+  } catch (err) { alert(err.message); }
+});
+
 $("#licoes").addEventListener("click", async (e) => {
   const b = e.target.closest("[data-licao]"); if (!b || !confirm("Apagar esta lição? O Claude deixa de seguir ela nos próximos vídeos.")) return;
   try { await api("apagarLicao", { id: b.dataset.licao }); await carregar(true); } catch (err) { alert(err.message); }
@@ -284,6 +302,7 @@ async function carregar(forcar = false) {
   const d = await api("listar");
   S.midia ||= {};
   for (const p of d.pedidos) { if (p.midia) S.midia[p.id] ||= p.midia; delete p.midia; } // links assinados mudam a cada consulta
+  if (d.quem && S.quem?.id !== d.quem.id) { S.quem = d.quem; document.body.classList.toggle("adm", d.quem.admin); $("#pessoas").hidden = !d.quem.admin; $("#quemSou").textContent = "Entrou como " + d.quem.nome; if (d.quem.admin) renderPessoas().catch(() => {}); }
   renderLicoes(d.licoes || []);
   S.refs = d.referencias; renderRefs(); S.peds = d.pedidos; renderPeds(d.pedidos, forcar);
   if (d.limite) {
@@ -325,4 +344,4 @@ async function abrir() {
   clearInterval(timer);
   timer = setInterval(() => { if (!document.hidden && S.senha && !document.activeElement?.closest?.(".ajform") && !Object.values(S.ajAnexos).flat().some((i) => i.enviando)) carregar().catch(() => {}); }, 20000);
 }
-if (S.senha) abrir();
+if (S.senha && S.login) abrir();
