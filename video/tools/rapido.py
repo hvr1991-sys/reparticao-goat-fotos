@@ -30,12 +30,26 @@ def ass_tempo(s):
     return f"{cs // 360000}:{cs // 6000 % 60:02}:{cs // 100 % 60:02}.{cs % 100:02}"
 
 
+def longe_da_tarja(y, tam, faixa):
+    """Mesma regra do editor: se a legenda entra na faixa da tarja, pula para o lado mais perto (acima ou abaixo)."""
+    if not faixa:
+        return y
+    a, b, m = faixa[0], faixa[1], round(tam * 0.62)
+    if y + m <= a or y - m >= b:
+        return y
+    acima, abaixo = a - m, b + m
+    return acima if acima - m >= 0 and (abaixo + m > H or y - acima <= abaixo - y) else abaixo
+
+
 def legendas_ass(palavras, caminho, y, tam, cor):
-    """Grupos de até 3 palavras; a palavra dita fica na outra cor (karaokê exato pelo tempo do Whisper)."""
+    """Grupos de até 3 palavras numa linha só; a palavra dita fica na outra cor (karaokê exato pelo tempo do Whisper)."""
+    from PIL import ImageFont
+    f = ImageFont.truetype(os.path.join(FONTES, "BarlowCondensed-Bold.ttf"), tam)
+    largura = lambda ws: f.getlength(" ".join(w["w"].upper() for w in ws))
     base, dest = COR[cor], COR["branco" if cor == "amarelo" else "amarelo"]
     grupos, g = [], []
     for p in palavras:
-        if g and (len(g) == 3 or p["start"] - g[-1]["end"] > 0.6 or g[-1]["w"][-1:] in ".?!,;:"):
+        if g and (len(g) == 3 or largura(g + [p]) > W - 180 or p["start"] - g[-1]["end"] > 0.6 or g[-1]["w"][-1:] in ".?!,;:"):
             grupos.append(g)
             g = []
         g.append(p)
@@ -108,7 +122,8 @@ def main():
     if legenda:
         sh("python3", os.path.join(AQUI, "transcrever.py"), bruto, "fala.srt", "--modelo", opt("--modelo", "medium"))
         legendas_ass(json.load(open("fala.words.json", encoding="utf-8")), "fala.ass",
-                     int(cfg.get("legY", 1250)), int(cfg.get("legTam", 72)), cfg.get("legCor", "branco"))
+                     longe_da_tarja(int(cfg.get("legY", 1090)), int(cfg.get("legTam", 64)), cfg.get("faixa") if camada else None),
+                     int(cfg.get("legTam", 64)), cfg.get("legCor", "branco"))
         fc += f";[{ult}]subtitles=fala.ass:fontsdir={FONTES}[bl]"
         ult = "bl"
     if fixo:  # mosca: o vídeo todo, acima de tudo
@@ -149,4 +164,5 @@ def main():
 
 
 if __name__ == "__main__":
+    assert longe_da_tarja(1250, 64, [1189, 1505]) == 1149 and longe_da_tarja(1480, 64, [1189, 1505]) == 1545 and longe_da_tarja(800, 64, [1189, 1505]) == 800
     main()

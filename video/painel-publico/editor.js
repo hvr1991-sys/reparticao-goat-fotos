@@ -24,6 +24,17 @@ const ED = (() => {
   const div = () => !!MOD[C.modelo].div;
   const moscaSrc = () => (moscaSel() === "propria" ? S.moscaPrev : MOSCA[moscaSel()]);
   const altTarja = () => (IM[`tarjas/${C.modelo}.png`]?.height || 230) * C.ts / 100;
+  // faixa ocupada pela tarja (com as aspas) e meia altura da legenda (uma linha: rapido.py quebra grupos largos)
+  const faixa = () => [Math.round(C.ty) - 10, Math.round(C.ty + altTarja()) + 10];
+  const meiaLeg = () => Math.round(C.legTam * 0.62);
+  // a legenda nunca encosta na tarja: se entrar na faixa, pula para o lado mais perto (acima ou abaixo)
+  function afastaLegenda() {
+    const [a, b] = faixa(), m = meiaLeg();
+    if (C.legY + m <= a || C.legY - m >= b) return false;
+    const acima = a - m, abaixo = b + m, cabeAcima = acima - m >= 0, cabeAbaixo = abaixo + m <= H;
+    C.legY = cabeAcima && (!cabeAbaixo || C.legY - acima <= abaixo - C.legY) ? acima : abaixo;
+    return true;
+  }
   const corte = () => Math.round(C.ty + altTarja() / 2); // tela dividida: emenda escondida no meio da tarja
 
   function carregaImg(src) {
@@ -86,6 +97,7 @@ const ED = (() => {
     const n = ++pedido;
     await prontas();
     if (n !== pedido) return;
+    if (afastaLegenda()) { $("#sl-legY").value = C.legY; $("#o-legY").textContent = C.legY; }
     const ctx = $("#pvCv").getContext("2d");
     ctx.clearRect(0, 0, W, H);
     fundo();
@@ -99,7 +111,7 @@ const ED = (() => {
     ["Texto principal", "0.cor", [["0.dx", "X", -300, 1300], ["0.dy", "Y", -700, 900], ["0.tam", "Tamanho", 20, 240]]],
     ["Crédito / 2ª linha", "1.cor", [["1.dx", "X", -300, 1300], ["1.dy", "Y", -700, 900], ["1.tam", "Tamanho", 14, 200]]],
     ["Mosca", null, [["mx", "X", 0, 1060], ["my", "Y", 0, 1880], ["mw", "Tamanho", 40, 500]]],
-    ["Legenda (exemplo)", "legCor", [["legY", "Y", 150, 1800], ["legTam", "Tamanho", 30, 140]]],
+    ["Legenda (exemplo; nunca encosta na tarja)", "legCor", [["legY", "Y", 150, 1800], ["legTam", "Tamanho", 30, 140]]],
   ];
   const ler = (k) => (k.includes(".") ? C.textos[k[0]][k.slice(2)] : C[k]);
   const gravar = (k, v) => { if (k.includes(".")) C.textos[k[0]][k.slice(2)] = v; else C[k] = v; };
@@ -110,7 +122,9 @@ const ED = (() => {
     $("#tx0").value = C.textos[0].t; $("#tx1").value = C.textos[1].t;
     document.querySelector(`input[name=tModelo][value="${C.modelo}"]`).checked = true;
     $("#fotoDrop").hidden = !div();
-    $("#tIni").value = div() ? 0 : C.inicio; $("#tIni").disabled = div(); // tela dividida: a tarja esconde a emenda do 1º ao último quadro $("#tTodo").checked = div() || !C.duracao; $("#tTodo").disabled = div();
+    // tela dividida: a tarja esconde a emenda do 1º ao último quadro
+    $("#tIni").value = div() ? 0 : C.inicio; $("#tIni").disabled = div();
+    $("#tTodo").checked = div() || !C.duracao; $("#tTodo").disabled = div();
     $("#tDur").value = C.duracao || 6; $("#tDur").disabled = $("#tTodo").checked;
     desenhar();
   }
@@ -156,10 +170,10 @@ const ED = (() => {
   const png = (fn) => { const c = document.createElement("canvas"); c.width = W; c.height = H; fn(c.getContext("2d")); return new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error("Não deu para gerar a tarja."))), "image/png")); };
   async function exportar() {
     if (S.foto?.enviando) throw new Error("Espere a foto terminar de enviar.");
-    await prontas();
+    await prontas(); afastaLegenda();
     const camada = await subir(await png((x) => tarja(x)), "camada.png");
     const fixo = IM[moscaSrc()] ? await subir(await png(mosca), "fixo.png") : C.fixo ?? null; // mosca própria sem arquivo à mão: mantém a anterior
-    return { ...C, corte: corte(), camada, fixo, foto: div() ? (S.foto?.path ? S.foto : C.foto ?? null) : null };
+    return { ...C, corte: corte(), faixa: faixa(), camada, fixo, foto: div() ? (S.foto?.path ? S.foto : C.foto ?? null) : null };
   }
 
   function sairReedicao() {

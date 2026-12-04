@@ -29,6 +29,8 @@ Ao terminar um vídeo, acrescente aqui o que o dono aprovou, reprovou ou pediu p
   aspas tela dividida e tela dividida sem aspas. Texto em Barlow Condensed Bold, principal branco e crédito amarelo
   (`#FFD318`), centralizados na tarja. Tela dividida: vídeo em cima, foto embaixo, a tarja cobre a emenda o tempo todo.
   Na edição rápida, posição/tamanho/cor de tudo é do dono (editor do painel): não "corrigir" por conta própria.
+- **Legenda nunca sobre a tarja** (pedido do dono): o editor e o `rapido.py` empurram a legenda para fora da faixa
+  da tarja (para o lado mais perto) e quebram grupos largos para a legenda caber numa linha só.
 
 ## Estilos já aprovados (projetos-modelo em `video/projetos/`)
 | Estilo | Projeto | Ideia |
