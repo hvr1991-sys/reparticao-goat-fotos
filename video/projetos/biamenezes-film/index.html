@@ -57,10 +57,10 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="52.2" data-width="1080" data-height="1920" data-motion-blur="on">
-      <!-- Entrevista no Prêmio Brasil (começa direto no "Estamos aqui", sem os 3,5 s de silêncio do bruto; termina no "comenta aqui", sem o agradecimento) -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="47.55" data-width="1080" data-height="1920" data-motion-blur="on">
+      <!-- Entrevista no Prêmio Brasil (presenter.mp4 já cortado: começa no "Estamos aqui" (bruto 3,55 s), sem a 2ª pergunta de inteligência (bruto 43,85–48,50 s) e termina no "comenta aqui") -->
       <div id="cam">
-        <video id="presenter" class="clip full" src="assets/presenter.mp4" data-start="0" data-media-start="3.55" data-duration="52.2" data-track-index="0" data-has-audio="true" playsinline></video>
+        <video id="presenter" class="clip full" src="assets/presenter.mp4" data-start="0" data-media-start="0" data-duration="47.55" data-track-index="0" data-has-audio="true" playsinline></video>
       </div>
 
       <!-- Ganchos (atrás do recorte) -->
@@ -73,7 +73,7 @@
       <div id="cam-cut">
         <video id="cut-00" class="clip full" src="assets/cut/gancho-00.webm" data-start="0" data-media-start="0" data-duration="4.25" data-track-index="6" data-layout-allow-occlusion muted playsinline></video>
         <video id="cut-01" class="clip full" src="assets/cut/gancho-01.webm" data-start="6.35" data-media-start="0" data-duration="1.9" data-track-index="7" data-layout-allow-occlusion muted playsinline></video>
-        <video id="cut-02" class="clip full" src="assets/cut/gancho-02.webm" data-start="49.15" data-media-start="0" data-duration="1.7" data-track-index="8" data-layout-allow-occlusion muted playsinline></video>
+        <video id="cut-02" class="clip full" src="assets/cut/gancho-02.webm" data-start="44.5" data-media-start="0" data-duration="1.7" data-track-index="8" data-layout-allow-occlusion muted playsinline></video>
       </div>
 
       <div id="cards"></div>
@@ -89,12 +89,12 @@
       <div id="flash"></div>
 
       <!-- Legendas palavra a palavra -->
-      <div id="legendas" data-composition-id="legendas" data-composition-src="compositions/legendas.html" data-start="0" data-duration="52.2" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:30"></div>
+      <div id="legendas" data-composition-id="legendas" data-composition-src="compositions/legendas.html" data-start="0" data-duration="47.55" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:30"></div>
 
-      <img id="logo" data-layout-ignore class="clip" src="assets/img/mosca-goat.png" data-start="0" data-duration="52.2" data-track-index="3" alt="Canal GOAT" style="position:absolute;top:150px;right:56px;width:150px;z-index:40;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))" />
+      <img id="logo" data-layout-ignore class="clip" src="assets/img/mosca-goat.png" data-start="0" data-duration="47.55" data-track-index="3" alt="Canal GOAT" style="position:absolute;top:150px;right:56px;width:150px;z-index:40;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))" />
 
       <!-- Trilha: "Movement Proposition" — Kevin MacLeod (incompetech.com), CC BY 4.0 -->
-      <audio id="music" class="clip" src="assets/music/trilha.mp3" data-start="0" data-duration="52.2" data-media-start="0" data-track-index="10" data-volume="0.1" data-fade-in="0.3" data-fade-out="1.0"></audio>
+      <audio id="music" class="clip" src="assets/music/trilha.mp3" data-start="0" data-duration="47.55" data-media-start="0" data-track-index="10" data-volume="0.1" data-fade-in="0.3" data-fade-out="1.0"></audio>
       <div id="sfx">
       <audio id="sfx-00" class="clip" src="assets/sfx-limpo/impact-bass-1-curto.wav" data-start="0.000" data-duration="1.6" data-track-index="20" data-volume="0.5"></audio>
       <audio id="sfx-01" class="clip" src="assets/sfx-limpo/impact-bass-2.wav" data-start="2.570" data-duration="1.8" data-track-index="21" data-volume="0.5"></audio>
@@ -118,16 +118,13 @@
       <audio id="sfx-19" class="clip" src="assets/sfx-limpo/whoosh-short.wav" data-start="35.000" data-duration="0.57" data-track-index="23" data-volume="0.3"></audio>
       <audio id="sfx-20" class="clip" src="assets/sfx-limpo/blip.wav" data-start="35.030" data-duration="0.25" data-track-index="20" data-volume="0.4"></audio>
       <audio id="sfx-21" class="clip" src="assets/sfx-limpo/acerto.wav" data-start="39.350" data-duration="0.75" data-track-index="21" data-volume="0.55"></audio>
-      <audio id="sfx-22" class="clip" src="assets/sfx-limpo/whoosh-short.wav" data-start="40.700" data-duration="0.57" data-track-index="22" data-volume="0.3"></audio>
-      <audio id="sfx-23" class="clip" src="assets/sfx-limpo/blip.wav" data-start="40.730" data-duration="0.25" data-track-index="23" data-volume="0.4"></audio>
-      <audio id="sfx-24" class="clip" src="assets/sfx-limpo/acerto.wav" data-start="44.200" data-duration="0.75" data-track-index="20" data-volume="0.55"></audio>
-      <audio id="sfx-25" class="clip" src="assets/sfx-limpo/whoosh-short.wav" data-start="45.900" data-duration="0.57" data-track-index="21" data-volume="0.3"></audio>
-      <audio id="sfx-26" class="clip" src="assets/sfx-limpo/blip.wav" data-start="45.930" data-duration="0.25" data-track-index="22" data-volume="0.4"></audio>
-      <audio id="sfx-27" class="clip" src="assets/sfx-limpo/acerto.wav" data-start="46.990" data-duration="0.75" data-track-index="23" data-volume="0.55"></audio>
-      <audio id="sfx-28" class="clip" src="assets/sfx-limpo/blip.wav" data-start="48.770" data-duration="0.25" data-track-index="20" data-volume="0.4"></audio>
-      <audio id="sfx-29" class="clip" src="assets/sfx-limpo/impact-bass-2.wav" data-start="49.750" data-duration="1.8" data-track-index="21" data-volume="0.5"></audio>
-      <audio id="sfx-30" class="clip" src="assets/sfx-limpo/sparkle.wav" data-start="49.800" data-duration="1.2" data-track-index="22" data-volume="0.3"></audio>
-      <audio id="sfx-31" class="clip" src="assets/sfx-limpo/whoosh-short.wav" data-start="50.760" data-duration="0.57" data-track-index="23" data-volume="0.3"></audio>
+      <audio id="sfx-25" class="clip" src="assets/sfx-limpo/whoosh-short.wav" data-start="41.250" data-duration="0.57" data-track-index="21" data-volume="0.3"></audio>
+      <audio id="sfx-26" class="clip" src="assets/sfx-limpo/blip.wav" data-start="41.280" data-duration="0.25" data-track-index="22" data-volume="0.4"></audio>
+      <audio id="sfx-27" class="clip" src="assets/sfx-limpo/acerto.wav" data-start="42.340" data-duration="0.75" data-track-index="23" data-volume="0.55"></audio>
+      <audio id="sfx-28" class="clip" src="assets/sfx-limpo/blip.wav" data-start="44.120" data-duration="0.25" data-track-index="20" data-volume="0.4"></audio>
+      <audio id="sfx-29" class="clip" src="assets/sfx-limpo/impact-bass-2.wav" data-start="45.100" data-duration="1.8" data-track-index="21" data-volume="0.5"></audio>
+      <audio id="sfx-30" class="clip" src="assets/sfx-limpo/sparkle.wav" data-start="45.150" data-duration="1.2" data-track-index="22" data-volume="0.3"></audio>
+      <audio id="sfx-31" class="clip" src="assets/sfx-limpo/whoosh-short.wav" data-start="46.110" data-duration="0.57" data-track-index="23" data-volume="0.3"></audio>
       </div>
     </div>
     <script>
@@ -139,11 +136,11 @@
         { cat: "Velocidade", em: "raio", t: 24.55, n: 25.43, nome: "Isinha", foto: "isinha" },
         { cat: "Passe", em: "alvo", t: 27.45, n: 33.95, nome: "Bia Menezes", foto: "bia" },
         { cat: "Drible", em: "drible", t: 35.05, n: 39.35, nome: "Isinha", foto: "isinha" },
-        { cat: "Inteligência", em: "cerebro", t: 40.75, n: 44.2, nome: "Duda Sampaio", foto: "duda" },
-        { cat: "Finalização", em: "bola", t: 45.95, n: 46.99, nome: "Crivelari", foto: "crivelari" },
+        { cat: "Finalização", em: "bola", t: 41.30, n: 42.34, nome: "Crivelari", foto: "crivelari" },
       ];
       const cards = document.getElementById("cards"), slots = document.getElementById("slots"), sfx = document.getElementById("sfx");
-      const slotX = (i) => 476 + (i - 3.5) * 112 - 48;
+      const MID = (C.length - 1) / 2;
+      const slotX = (i) => 476 + (i - MID) * 112 - 48;
       C.forEach((c, i) => {
         const e = `<img class="${c.esq ? "esq" : ""}" src="assets/img/emoji-${c.em}.png" alt="">`;
         cards.insertAdjacentHTML("beforeend", `<div id="c${i}" class="card" data-layout-allow-overlap>
@@ -160,7 +157,7 @@
       tl.set("#flash", { opacity: 0 }, 0);
 
       // Recorte visível só nos ganchos
-      tl.set("#cam-cut", { autoAlpha: 1 }, 0).set("#cam-cut", { autoAlpha: 0 }, 4.25).set("#cam-cut", { autoAlpha: 1 }, 6.35).set("#cam-cut", { autoAlpha: 0 }, 8.25).set("#cam-cut", { autoAlpha: 1 }, 49.15).set("#cam-cut", { autoAlpha: 0 }, 50.85);
+      tl.set("#cam-cut", { autoAlpha: 1 }, 0).set("#cam-cut", { autoAlpha: 0 }, 4.25).set("#cam-cut", { autoAlpha: 1 }, 6.35).set("#cam-cut", { autoAlpha: 0 }, 8.25).set("#cam-cut", { autoAlpha: 1 }, 44.5).set("#cam-cut", { autoAlpha: 0 }, 46.2);
 
       // Ganchos: bate grande e desfocado, assenta; clarão + tremor + impacto
       const hook = (id, t, end, first) => {
@@ -182,13 +179,13 @@
       flash(6.83, 0.3); shake(6.83);
       tl.to("#g-jogadora span", { opacity: 0, filter: "blur(12px)", scale: 0.96, duration: 0.14, ease: "power2.in" }, 8.1);
       tl.set("#g-jogadora", { opacity: 0 }, 8.25);
-      hook("#g-ideal2", 49.75, 50.85); // "jogadora ideal da Bia Menezes"
+      hook("#g-ideal2", 45.1, 46.2); // "jogadora ideal da Bia Menezes"
 
       // Placar entra no "vamos lá"
       tl.fromTo("#board", { opacity: 0, y: 260 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 16.3);
 
       C.forEach((c, i) => {
-        const id = `#c${i}`, next = C[i + 1] ? C[i + 1].t : 49.0;
+        const id = `#c${i}`, next = C[i + 1] ? C[i + 1].t : 44.35;
         const out = Math.min(next - 0.3, c.n + 1.5);
         // categoria: bolinha com emoji bate, foto em "?" esperando
         tl.set(id, { opacity: 1 }, c.t);
@@ -210,17 +207,17 @@
         flash(c.n, 0.22);
         shake(c.n, 0.45);
         // sai encolhendo para o espaço dela no placar
-        const dx = 540 + (i - 3.5) * 112 - 720, dy = 1552 - 1170;
+        const dx = 540 + (i - MID) * 112 - 720, dy = 1552 - 1170;
         tl.to(`${id}`, { x: dx, y: dy, scale: 0.22, opacity: 0, duration: 0.32, ease: "power3.in" }, out);
         tl.fromTo(`#s${i} .sp`, { opacity: 1, scale: 1.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)", immediateRender: false }, out + 0.28);
         tl.fromTo(`#s${i} .se`, { opacity: 1, scale: 0 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(3)", immediateRender: false }, out + 0.36);
       });
 
       // Final: placar completo brilha no "jogadora ideal"; chamada para comentar
-      tl.fromTo("#board", { scale: 1 }, { scale: 1.04, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 49.75);
-      tl.fromTo("#board-sweep", { opacity: 1, x: -1040 }, { opacity: 1, x: 1040, duration: 0.9, ease: "power2.inOut" }, 49.8);
-      tl.set("#board-sweep", { opacity: 0 }, 50.75);
-      tl.fromTo("#cta", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 50.81);
+      tl.fromTo("#board", { scale: 1 }, { scale: 1.04, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 45.10);
+      tl.fromTo("#board-sweep", { opacity: 1, x: -1040 }, { opacity: 1, x: 1040, duration: 0.9, ease: "power2.inOut" }, 45.15);
+      tl.set("#board-sweep", { opacity: 0 }, 46.10);
+      tl.fromTo("#cta", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 46.16);
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
     </script>
