@@ -1,0 +1,38 @@
+{
+  "id": "5554d00f-8c3b-4103-bc25-ebec0dbef271-j261",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 750,
+      "altura": 485,
+      "url_imagem": "https://cdn.conmebol.com/wp-content/uploads/2016/07/copas2.jpg",
+      "pagina": "https://www.conmebol.com/noticias/unas-16000-personas-visitaron-y-se-sacaron-una-foto-con-el-trofeo-de-la-libertadores/",
+      "credito": "Foto: CONMEBOL",
+      "rotulo": "Taça 1",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 750,
+      "altura": 485,
+      "url_imagem": "https://cdn.conmebol.com/wp-content/uploads/2017/11/home2.jpg",
+      "pagina": "https://www.conmebol.com/noticias/la-conmebol-lleva-el-trofeo-de-la-libertadores-hasta-el-hincha/",
+      "credito": "Foto: CONMEBOL",
+      "rotulo": "Taça 2",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "3.jpg",
+      "largura": 750,
+      "altura": 485,
+      "url_imagem": "https://cdn.conmebol.com/wp-content/uploads/2014/07/libertadores-camusso-trofeo-750x485.jpg",
+      "pagina": "https://conmebol.com/es/content/alberto-de-gasperi-creador-del-diseno-que-perdura-en-el-tiempo",
+      "credito": "Foto: CONMEBOL",
+      "rotulo": "Taça 3",
+      "baixa_resolucao": true
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "21592ba9-85e6-439b-b9e0-0d386fcc8ca6-j263",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1280,
+      "altura": 854,
+      "url_imagem": "https://s7g10.scene7.com/is/image/BORUSSIADORTMUNDGMBHANDCOKGAA/S%C3%BCdtrib%C3%BChne-3",
+      "pagina": "https://www.bvb.de/de/de/signal-iduna-park/suedtribuene.html",
+      "credito": "Foto: Borussia Dortmund (bvb.de)",
+      "rotulo": "Estádio 1",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.bvb.de/de/de/aktuelles/news/news.html/News/Uebersicht/Schoenstes-Stadion-der-Welt-Der-Tempel-wird-50.html",
+      "erro": "robô simples: HTTP Error 404: Not Found · navegador: imagem respondeu HTTP 404"
+    },
+    {
+      "ok": true,
+      "arquivo": "3.jpg",
+      "largura": 1280,
+      "altura": 673,
+      "url_imagem": "https://s7g10.scene7.com/is/image/BORUSSIADORTMUNDGMBHANDCOKGAA/fallback-de",
+      "pagina": "https://www.bvb.de/de/de/signal-iduna-park.html",
+      "credito": "Foto: Borussia Dortmund (bvb.de)",
+      "rotulo": "Estádio 3",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "4.jpg",
+      "largura": 393,
+      "altura": 295,
+      "url_imagem": "https://s7g10.scene7.com/is/image/BORUSSIADORTMUNDGMBHANDCOKGAA/Westfalenstadion_bvbinfobild_regular",
+      "pagina": "https://www.bvb.de/de/de/der-bvb/die-bvb-historie/signal-iduna-park.html",
+      "credito": "Foto: Borussia Dortmund (bvb.de)",
+      "rotulo": "Estádio 4",
+      "baixa_resolucao": true
+    }
+  ]
+}

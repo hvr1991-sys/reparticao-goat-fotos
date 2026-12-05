@@ -1,0 +1,49 @@
+{
+  "id": "54bdc4f1-22f8-4a12-bd4e-224e512046b7-j262",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1024,
+      "altura": 512,
+      "url_imagem": "https://gol-cdn.conmebol.com/sites/default/files/styles/og_image_style_2_1/public/2026-11/000_D89W624.jpg?h=3c8a7dce&itok=47xcZL4f",
+      "pagina": "https://gol.conmebol.com/sudamericana/en/news/boca-juniors-beat-mineiro-become-conmebol-sudamericana-champions",
+      "credito": "Foto: CONMEBOL",
+      "rotulo": "Boca campeão 1",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1024,
+      "altura": 512,
+      "url_imagem": "https://gol-cdn.conmebol.com/sites/default/files/styles/og_image_style_2_1/public/2026-11/Boca%20campeon.jpg?h=8c1344d8&itok=sxENZ6Lf",
+      "pagina": "https://gol.conmebol.com/sudamericana/en/news/road-great-glory-bocas-journey-title",
+      "credito": "Foto: CONMEBOL",
+      "rotulo": "Boca campeão 2",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "3.jpg",
+      "largura": 1024,
+      "altura": 512,
+      "url_imagem": "https://gol-cdn.conmebol.com/sites/default/files/styles/og_image_style_2_1/public/2026-11/000_D7T899G.jpg?h=a141e9ea&itok=eSYLwL3z",
+      "pagina": "https://gol.conmebol.com/sudamericana/en/news/riquelme-continental-champion-boca-player-and-president",
+      "credito": "Foto: CONMEBOL",
+      "rotulo": "Boca campeão 3",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "4.jpg",
+      "largura": 1024,
+      "altura": 512,
+      "url_imagem": "https://gol-cdn.conmebol.com/sites/default/files/styles/og_image_style_2_1/public/2026-11/Formaci%C3%B3n%20Boca%20Juniors%20Final%20CONMEBOL%20Sudamericana%202026.jpg?h=e1b081ff&itok=yMV2uh4N",
+      "pagina": "https://gol.conmebol.com/sudamericana/en/news/conmebol-sudamericana-roll-honor-after-boca-juniors-title",
+      "credito": "Foto: CONMEBOL",
+      "rotulo": "Boca campeão 4",
+      "baixa_resolucao": true
+    }
+  ]
+}

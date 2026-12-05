@@ -1,0 +1,42 @@
+{
+  "id": "58982094-3d50-4a9e-9db3-8c11391c77e1-j260",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://www.botafogo.com.br/noticias/a-vez-dos-titulares",
+      "erro": "robô simples: HTTP Error 403: Forbidden · navegador: página sem imagem principal (título: Um momento…)"
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.botafogo.com.br/noticias/5902",
+      "erro": "robô simples: HTTP Error 403: Forbidden · navegador: página sem imagem principal (título: Um momento…)"
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.botafogo.com.br/noticias/jogo-treino",
+      "erro": "robô simples: HTTP Error 403: Forbidden · navegador: página sem imagem principal (título: Um momento…)"
+    },
+    {
+      "ok": true,
+      "arquivo": "4.jpg",
+      "largura": 6000,
+      "altura": 4000,
+      "url_imagem": "https://static.internacional.com.br/cms/assets/20260516interxvasco_RDUARTE_14482_jpg_98a0a4a0e8.jpg",
+      "pagina": "https://internacional.com.br/noticias/masculino/inter-goleia-o-vasco-no-beira-rio",
+      "credito": "Foto: Internacional (site oficial)",
+      "rotulo": "Inter 1",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "5.jpg",
+      "largura": 6000,
+      "altura": 4000,
+      "url_imagem": "https://static.internacional.com.br/cms/assets/20251019interxsport_RDUARTE_27602_4110b96d95.jpg",
+      "pagina": "https://internacional.com.br/noticias/masculino/inter-vence-o-sport-no-beira-rio",
+      "credito": "Foto: Internacional (site oficial)",
+      "rotulo": "Inter 2",
+      "baixa_resolucao": false
+    }
+  ]
+}
