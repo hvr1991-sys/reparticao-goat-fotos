@@ -1,0 +1,38 @@
+{
+  "id": "b0786f44-b06d-4ff9-922f-e9b6ccb91884-j278",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/elepq6j2sjea8oqu6etj",
+      "pagina": "https://www.spl.com.sa/en/news/toney-hits-record-hat-trick-to-snatch-lead-in-golden-boot-race",
+      "credito": "Saudi Pro League",
+      "rotulo": "Toney hat-trick recorde",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/twr8nftt4u88eixw1a3l",
+      "pagina": "https://www.spl.com.sa/en/news/quinones-toney-golden-boot-rivals-face-off-with-more-than-title-on-line",
+      "credito": "Saudi Pro League",
+      "rotulo": "Toney chuteira de ouro",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_q-good/prd/assets/site%20image/Slide_16_9_-_1_clou9h.jpg",
+      "pagina": "https://www.spl.com.sa/en/news/825821/incredible-toneys-hot-streak-continues-with-hat-trick-as-al-ahli-go-second",
+      "credito": "Saudi Pro League",
+      "rotulo": "Toney hat-trick Al Ahli",
+      "baixa_resolucao": false
+    }
+  ]
+}
