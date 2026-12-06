@@ -1,0 +1,27 @@
+{
+  "id": "c5845469-bea6-48e0-ba80-774390009e14-j275",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1920,
+      "altura": 1280,
+      "url_imagem": "https://www.cbf.com.br/_next/image?url=https%3A%2F%2Fstcbfsiteprdimgbrs.blob.core.windows.net%2Fimg-site%2Fcdn%2FWhats_App_Image_2026_12_05_at_20_38_30_f3a9893973.jpeg&w=1920&q=70",
+      "pagina": "https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/botafogo-x-cruzeiro-saf/831890",
+      "credito": "CBF",
+      "rotulo": "Botafogo x Cruzeiro 2026",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 1800,
+      "altura": 1200,
+      "url_imagem": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/Serie_A_Flamengo_x_Chapecoense_384002c85e.png",
+      "pagina": "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-a/a/brasileirao-2026-define-vagas-de-competicoes-conmebol-e-rebaixamento-nesta-quarta-feira",
+      "credito": "CBF",
+      "rotulo": "Última rodada Brasileirão 2026",
+      "baixa_resolucao": false
+    }
+  ]
+}
