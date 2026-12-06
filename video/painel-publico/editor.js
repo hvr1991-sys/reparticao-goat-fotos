@@ -142,6 +142,11 @@ const ED = (() => {
   // abas do estúdio (no celular viram a barra de ferramentas debaixo da prévia)
   const aba = (t) => { $("#vRapida").dataset.tab = t; document.querySelectorAll(".tabs [data-tab]").forEach((b) => b.classList.toggle("on", b.dataset.tab === t)); };
   document.querySelector(".tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (b) aba(b.dataset.tab); });
+  // barra de espaço toca/pausa a linha do tempo (fora de campos de texto)
+  document.addEventListener("keydown", (e) => {
+    if (e.code !== "Space" || e.repeat || document.body.dataset.v !== "rapida" || e.target.closest("input:not([type=range]),textarea,select,[contenteditable]")) return;
+    e.preventDefault(); $("#tlPlay").click();
+  });
   document.querySelectorAll("input[name=mosca]").forEach((r) => r.addEventListener("change", desenhar));
   $("#comLeg").addEventListener("change", desenhar);
 
