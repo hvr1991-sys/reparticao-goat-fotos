@@ -181,6 +181,7 @@ const ED = (() => {
   }
 
   function sairReedicao() {
+    if (S.ajusta) { S.ajusta = null; delete $("#vRapida").dataset.modo; $("#abaAjuste").hidden = true; $("#reCancel").textContent = "Cancelar a reedição"; aba("video"); }
     S.reedita = null; $("#f").classList.remove("reed"); $("#reBanner").hidden = true; $("#reCancel").hidden = true;
     $("#go").textContent = "Produzir";
   }
@@ -208,6 +209,54 @@ const ED = (() => {
     $("#go").textContent = "Renderizar de novo"; $("#reCancel").hidden = false;
     vista(); sincronizar(); aba("tarja");
   }
+  // ---------- ajuste na linha do tempo de um vídeo já entregue (edição completa) ----------
+  let notas = [];
+  const renderNotas = () => {
+    $("#ajNotas").innerHTML = notas.map((n, i) => `<li><button type="button" class="bt tc" data-ajir="${i}">${TL.tc(n.t)}</button><span>${esc(n.texto)}</span><button type="button" class="x2" data-ajx="${i}" aria-label="Apagar nota">×</button></li>`).join("");
+  };
+  $("#ajMarcar").onclick = () => {
+    const texto = $("#ajNota").value.trim(); if (!texto) return $("#ajNota").focus();
+    notas.push({ t: +$("#pvVid").currentTime.toFixed(2), texto }); notas.sort((a, b) => a.t - b.t); $("#ajNota").value = ""; renderNotas();
+  };
+  $("#ajNotas").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-ajir],[data-ajx]"); if (!b) return;
+    if (b.dataset.ajx) { notas.splice(+b.dataset.ajx, 1); renderNotas(); } else TL.ir(notas[+b.dataset.ajir].t);
+  });
+  $("#pvVid").addEventListener("timeupdate", () => { if (S.ajusta) $("#ajTc").textContent = TL.tc($("#pvVid").currentTime); });
+  $("#pvVid").addEventListener("seeked", () => { if (S.ajusta) $("#ajTc").textContent = TL.tc($("#pvVid").currentTime); });
+  function ajustar(p, e) {
+    if (TL.src() && !S.reedita && !S.ajusta && !confirm("Abrir o vídeo entregue na linha do tempo? A edição rápida que está aberta será descartada.")) return;
+    sairReedicao(); limpar(); notas = []; renderNotas(); $("#ajNota").value = ""; $("#ajGeral").value = "";
+    S.ajusta = p.id; S.ajustaDur = 0;
+    document.querySelector("input[name=tipo][value=rapida]").checked = true;
+    $("#vRapida").dataset.modo = "ajuste"; $("#abaAjuste").hidden = false;
+    $("#f").classList.add("reed"); $("#reBanner").hidden = false; $("#reBanner").textContent = `Ajustando "${p.titulo}" (${e.nome}).`;
+    $("#go").textContent = "Enviar ajuste"; $("#reCancel").textContent = "Cancelar o ajuste"; $("#reCancel").hidden = false; $("#goMsg").textContent = "";
+    TL.carregar(e.previa || e.url); vista(); aba("ajuste");
+  }
+  async function enviarAjuste() {
+    const msg = $("#goMsg"), { cortes } = TL.estado(), dur = TL.dur(), geral = $("#ajGeral").value.trim();
+    const pend = $("#ajNota").value.trim(); if (pend) $("#ajMarcar").click(); // nota escrita e não anotada: vale no ponto da agulha
+    const L = [];
+    if (cortes) L.push(`Cortes (tempos do vídeo entregue, que tem ${TL.tc(dur)}): manter só ${cortes.map(([a, b]) => TL.tc(a) + "–" + TL.tc(b)).join(", ")}; o resto sai.`);
+    for (const n of notas.slice(0, 30)) L.push(`Aos ${TL.tc(n.t)}: ${n.texto}`);
+    if (geral) L.push("Geral: " + geral);
+    msg.className = "msg err"; if (!L.length) { msg.textContent = "Corte algum trecho ou deixe uma nota."; return; }
+    const texto = ("Ajuste feito na linha do tempo do painel.\n" + L.join("\n")).slice(0, 3300) + "\nLINHA_TEMPO=" + JSON.stringify({ dur: +dur.toFixed(3), cortes, notas: notas.slice(0, 30).map((n) => [n.t, n.texto.slice(0, 80)]) }).slice(0, 590);
+    $("#go").disabled = true; msg.className = "msg"; msg.textContent = "Enviando o ajuste…";
+    try {
+      const r = await api("pedirAjuste", { pedido: S.ajusta, texto });
+      msg.className = r.disparado ? "msg ok" : "msg err"; msg.textContent = r.disparado ? "Ajuste enviado: a versão nova aparece no pedido quando o Claude terminar." : r.motivo;
+      if (r.disparado) { sairReedicao(); limpar(); await carregar(true); vista("pedidos"); }
+    } catch (err) { msg.className = "msg err"; msg.textContent = err.message; }
+    $("#go").disabled = false;
+  }
+  $("#peds").addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-ajtl]"); if (!b) return;
+    const p = (S.peds || []).find((x) => x.id === b.dataset.ajtl), vs = (p?.entregas || []).filter((x) => /\.(mp4|mov|webm)$/i.test(x.nome)), e = vs.filter((x) => !/sem-legenda/i.test(x.nome)).pop() || vs.pop(); // a mais nova, de preferência com legenda
+    if (p && e) ajustar(p, e);
+  });
+
   $("#reCancel").onclick = () => { sairReedicao(); limpar(); $("#goMsg").textContent = ""; };
   $("#peds").addEventListener("click", (e) => {
     const b = e.target.closest("[data-reed]"); if (!b) return;
@@ -225,5 +274,5 @@ const ED = (() => {
   // tarja na linha do tempo, em segundos do vídeo já cortado (b = null: até o fim)
   const tempoTarja = () => C && { a: div() ? 0 : C.inicio, b: div() || !C.duracao ? null : C.inicio + C.duracao, rotulo: `${NOME[C.modelo]}${C.textos[0].t ? ` · “${C.textos[0].t.replace(/\n/g, " ").slice(0, 40)}”` : ""}` };
   Object.assign(TL.G, { tarja: tempoTarja, cortou: renderSum });
-  return { exportar, reenviar, limpar, desenhar, local, dividida: div, temFoto: () => !!(S.foto?.path || C.foto) };
+  return { exportar, reenviar, enviarAjuste, limpar, desenhar, local, dividida: div, temFoto: () => !!(S.foto?.path || C.foto) };
 })();

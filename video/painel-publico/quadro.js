@@ -4,7 +4,7 @@
 const QD = (() => {
   const v = $("#pvVid"), prev = $("#prev"), lane = $("#tlQuadro");
   let kf = []; // [[t, x, modo]]: x = centro da janela (0–1 da largura); modo de chegar ao ponto: "s" suave, "l" linear, "c" corte seco
-  let sel = -1, arrasto = null, arrastou = false, guardado = null, grav = null;
+  let sel = -1, arrasto = null, arrastou = false, guardado = null, grav = null, mirando = false;
 
   const horizontal = () => v.videoWidth > v.videoHeight;
   const ativo = () => !!TL.dur() && horizontal();
@@ -53,6 +53,7 @@ const QD = (() => {
   const naAba = () => $("#vRapida").dataset.tab === "quadro";
   prev.addEventListener("pointerdown", (e) => {
     if (!naAba() || !ativo() || e.target.closest(".vazioV")) return;
+    if (mirando) return mirar(e);
     if (grav) { arrasto = { id: e.pointerId, x0: e.clientX, base: grav.x, x: grav.x, grav: true }; arrastou = true; prev.setPointerCapture(e.pointerId); return; }
     v.pause(); arrastou = false;
     arrasto = { id: e.pointerId, x0: e.clientX, x: limita(xEm(v.currentTime)), base: limita(xEm(v.currentTime)) };
@@ -159,10 +160,10 @@ const QD = (() => {
         for (const d of obj.detect(tile).detections) { const b = d.boundingBox; achados.push({ cat: d.categories[0].categoryName, s: d.categories[0].score, x: (b.originX + sx + b.width / 2) / W, y: (b.originY + sy + b.height / 2) / H, w: b.width / W, h: b.height / H }); } };
       roda(0, 0, W, H);
       const close = faces.some((f) => f.h > 0.12);
-      if (modo !== "rostos" && !close) // câmera aberta: a bola é pequena, procura de novo em 6 recortes ampliados
+      if (modo !== "rostos" && (!close || modo === "alvo")) // câmera aberta (ou alvo marcado): a bola é pequena, procura de novo em 6 recortes ampliados
         for (const sy of [0, H / 2 - H / 10]) for (let k = 0; k < 3; k++) roda(Math.round(k * (W / 3) - (k ? W / 16 : 0)), Math.round(sy), Math.round(W / 3 + W / 16), Math.round(H / 2 + H / 10));
       out.push({ t, cena, faces, close, bolas: achados.filter((a) => a.cat === "sports ball" && a.w < 0.08).map(({ x, y, s }) => ({ x, y, s })),
-        pessoas: achados.filter((a) => a.cat === "person" && a.s > 0.3).map((a) => ({ x: a.x, h: a.h })) });
+        pessoas: achados.filter((a) => a.cat === "person" && a.s > 0.3).map((a) => ({ x: a.x, y: a.y, h: a.h, s: a.s })) });
       progresso((n + 1) / tempos.length);
     }
     const janela = Math.min(1, (x.videoHeight * 9) / 16 / x.videoWidth); // antes de soltar o vídeo (depois vira 0/0)
@@ -171,7 +172,40 @@ const QD = (() => {
   }
 
   // amostras → pontos: rosto nos closes, bola na câmera aberta (com o "centro da jogada" quando ela some), suavizado por cena
-  function planejar(amostras, modo, jan) {
+  // segue um objeto amostra a amostra a partir de i0, pegando o candidato mais perto do último lugar conhecido;
+  // refaz: se sumir por 3 s, recomeça pelo candidato mais forte (bola); sem refaz, perdeu = acabou (alvo marcado)
+  function seguir(C, i0, ini, refaz) {
+    const r = new Array(C.length).fill(null); r[i0] = ini;
+    for (const dir of [1, -1]) {
+      let ult = ini, gap = 0;
+      for (let i = i0 + dir; i >= 0 && i < C.length; i += dir) {
+        gap++;
+        const perto = C[i].filter((b) => Math.hypot(b.x - ult.x, (b.y - ult.y) * 0.56) < 0.12 * gap + 0.04);
+        const c = perto.sort(refaz ? (p, q) => q.s - p.s : (p, q) => Math.hypot(p.x - ult.x, p.y - ult.y) - Math.hypot(q.x - ult.x, q.y - ult.y))[0];
+        if (c) { r[i] = c; ult = c; gap = 0; } else if (gap > 6) {
+          if (!refaz) break;
+          const n = C[i].filter((b) => b.s > 0.45).sort((p, q) => q.s - p.s)[0]; if (n) { r[i] = n; ult = n; gap = 0; }
+        }
+      }
+    }
+    // buracos curtos entre duas posições: liga em linha reta
+    for (let i = 0, j; i < r.length; i++) if (!r[i] && i > 0 && r[i - 1]) {
+      for (j = i; j < r.length && !r[j]; j++);
+      if (j < r.length && j - i <= 5) for (let k = i; k < j; k++) { const u = (k - i + 1) / (j - i + 1); r[k] = { x: r[i - 1].x + (r[j].x - r[i - 1].x) * u, y: r[i - 1].y + (r[j].y - r[i - 1].y) * u }; }
+    }
+    return r;
+  }
+
+  function planejar(amostras, modo, jan, marca = null) {
+    // o que foi tocado: o achado (bola ou jogador) mais perto do toque, na amostra mais perto do instante
+    let mk = null;
+    if (marca && modo === "alvo" && amostras.length) {
+      const am = amostras.reduce((m, a) => (Math.abs(a.t - marca.t) < Math.abs(m.t - marca.t) ? a : m));
+      const d = (b) => Math.hypot(b.x - marca.x, (b.y - marca.y) * 0.56);
+      const c = [...am.bolas.map((b) => ({ ...b, bola: true })), ...am.pessoas].filter((b) => d(b) < 0.08).sort((p, q) => d(p) - d(q))[0];
+      if (Math.abs(am.t - marca.t) < 0.6) mk = { amostra: am, bola: c ? !!c.bola : true, ini: c || { x: marca.x, y: marca.y, s: 1 } }; // nada no toque: objeto pequeno, trata como bola
+      marca.bola = mk?.bola ?? true;
+    }
     // o que aparece sempre no mesmo lugar (marca d'água, placar) não é bola
     const fixo = new Map(), chave = (b) => `${Math.round(b.x * 40)},${Math.round(b.y * 40)}`;
     for (const a of amostras) for (const k of new Set(a.bolas.map(chave))) fixo.set(k, (fixo.get(k) || 0) + 1);
@@ -183,28 +217,17 @@ const QD = (() => {
     for (const ce of cenas) {
       const A = amostras.filter((a) => a.cena === ce);
       // bola: parte do achado mais confiável da cena e segue para os dois lados pegando o candidato mais perto
-      const bola = new Array(A.length).fill(null);
-      let ancora = -1, melhor = 0.35;
-      A.forEach((a, i) => a.bolas.forEach((b) => { if (b.s > melhor) { melhor = b.s; ancora = i; bola[i] = b; } }));
-      if (ancora >= 0) for (const dir of [1, -1]) {
-        let ult = bola[ancora], gap = 0;
-        for (let i = ancora + dir; i >= 0 && i < A.length; i += dir) {
-          gap++;
-          const c = A[i].bolas.filter((b) => Math.hypot(b.x - ult.x, (b.y - ult.y) * 0.56) < 0.12 * gap + 0.04).sort((p, q) => q.s - p.s)[0];
-          if (c) { bola[i] = c; ult = c; gap = 0; } else if (gap > 6) { // sumiu: recomeça pelo candidato mais forte que aparecer
-            const r = A[i].bolas.filter((b) => b.s > 0.45).sort((p, q) => q.s - p.s)[0]; if (r) { bola[i] = r; ult = r; gap = 0; }
-          }
-        }
-      }
-      // buracos curtos entre duas posições da bola: liga em linha reta
-      for (let i = 0, j; i < A.length; i++) if (!bola[i] && i > 0 && bola[i - 1]) {
-        for (j = i; j < A.length && !bola[j]; j++);
-        if (j < A.length && j - i <= 5) for (let k = i; k < j; k++) { const u = (k - i + 1) / (j - i + 1); bola[k] = { x: bola[i - 1].x + (bola[j].x - bola[i - 1].x) * u }; }
-      }
+      let ancora = -1, melhor = 0.35, ini = null;
+      A.forEach((a, i) => a.bolas.forEach((b) => { if (b.s > melhor) { melhor = b.s; ancora = i; ini = b; } }));
+      const bola = ancora >= 0 ? seguir(A.map((a) => a.bolas), ancora, ini, true) : new Array(A.length).fill(null);
+      // alvo marcado: na cena dele, segue o objeto tocado; nas outras, se era a bola, segue a bola
+      const i0 = mk ? A.indexOf(mk.amostra) : -1;
+      const marcado = i0 >= 0 ? seguir(A.map((a) => (mk.bola ? a.bolas : a.pessoas)), i0, mk.ini, false) : null;
       const alvo = A.map((a, i) => {
         const rosto = a.faces.length ? a.faces.reduce((p, q) => (q.h > p.h ? q : p)) : null;
         const jogada = mediana(a.pessoas.map((p) => p.x));
         if (modo === "rostos") return rosto?.x ?? jogada;
+        if (modo === "alvo") return (marcado ? marcado[i]?.x : mk?.bola ? bola[i]?.x : null) ?? rosto?.x ?? jogada;
         if (modo === "bola") return bola[i]?.x ?? jogada;
         return (a.close && rosto ? rosto.x : null) ?? bola[i]?.x ?? (rosto && rosto.h > 0.06 ? rosto.x : null) ?? jogada;
       });
@@ -222,18 +245,37 @@ const QD = (() => {
     return pontos;
   }
 
-  $("#qdAuto").onclick = async () => {
-    const msg = $("#qdMsg"), bt = $("#qdAuto"), modo = document.querySelector("input[name=qdModo]:checked").value;
+  let alvo = null;
+  async function auto(modo) {
+    const msg = $("#qdMsg"), bt = $("#qdAuto");
     if (!ativo()) return;
     if (kf.some((k) => k[2] !== "l") && !confirm("Substituir os pontos atuais pelo enquadramento automático?")) return;
     bt.disabled = true; msg.className = "msg"; msg.textContent = "Carregando o detector…";
     try {
       const { amostras, janela: j } = await amostrar(modo, (f) => { msg.textContent = `Analisando o vídeo… ${Math.round(f * 100)}%`; });
-      kf = planejar(amostras, modo, j); sel = -1; mudou();
+      kf = planejar(amostras, modo, j, alvo); sel = -1; mudou();
       msg.className = "msg ok"; msg.textContent = `Pronto: ${kf.length} pontos. Toque no play para conferir e arraste a prévia onde quiser corrigir.`;
+      if (modo === "alvo") msg.textContent = `Pronto: seguindo ${alvo.bola ? "a bola" : "o jogador"} marcado (${kf.length} pontos). Onde ele some, o quadro vai para os rostos.`;
     } catch (e) { msg.className = "msg err"; msg.textContent = "Não deu para enquadrar sozinho: " + (e.message || e) + " Marque os pontos à mão."; }
     bt.disabled = false;
+  }
+  $("#qdAuto").onclick = () => auto(document.querySelector("input[name=qdModo]:checked").value);
+  // marcar alvo: toca no objeto (bola, jogador) na prévia; o automático passa a seguir ele
+  $("#qdAlvo").onclick = () => {
+    if (!ativo()) return;
+    mirando = !mirando; v.pause(); $("#qdAlvo").classList.toggle("on", mirando);
+    $("#qdMsg").className = "msg"; $("#qdMsg").textContent = mirando ? "Pare num quadro onde o alvo aparece e toque nele na prévia." : "";
   };
+  function mirar(e) {
+    mirando = false; arrastou = true; $("#qdAlvo").classList.remove("on"); // arrastou: o toque não dá play
+    const r = $("#pvTop").getBoundingClientRect(), j = janela();
+    const esq = kf.length ? Math.min(Math.max(limita(xEm(v.currentTime)) - j / 2, 0), 1 - j) : (1 - j) / 2; // pedaço do vídeo que aparece
+    alvo = { t: v.currentTime, x: esq + ((e.clientX - r.left) / r.width) * j, y: (e.clientY - r.top) / r.height };
+    const m = $("#qdMira"), pr = prev.getBoundingClientRect();
+    Object.assign(m.style, { left: e.clientX - pr.left + "px", top: e.clientY - pr.top + "px" }); m.hidden = false; setTimeout(() => (m.hidden = true), 2500);
+    if (kf.some((k) => k[2] !== "l")) kf = kf.filter((k) => k[2] === "l"); // o alvo manda: sem perguntar de novo
+    auto("alvo");
+  }
 
   // ---------- ligação com a linha do tempo e o pedido ----------
   Object.assign(TL.G, {

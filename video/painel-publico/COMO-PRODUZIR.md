@@ -23,6 +23,13 @@ pasta (`git checkout origin/<branch> -- <pasta>`), corrigir, conferir com snapsh
 sufixo de versão (`<slug>-com-legenda-v2.mp4`, v3…). Marcar `producao` no início e `pronto` no fim, com notas
 dizendo o que mudou e `projeto` apontando para o branch desta sessão (onde fica a versão nova). Registrar a lição com `w_licao` (ver **Aprendizados**).
 
+**Ajuste pela linha do tempo** (texto começa com "Ajuste feito na linha do tempo do painel." e termina com `LINHA_TEMPO={dur, cortes, notas}`):
+o cliente abriu o vídeo entregue no painel. Todos os tempos são **do vídeo entregue** (o mais novo, com legenda). `cortes` =
+trechos que ficam (`null` = sem corte): refazer no projeto tirando o mesmo conteúdo (mapear os tempos do entregue para a
+composição; legenda, efeitos sonoros e trilha acompanham, nenhum som cortado no meio). `notas` = `[t, texto]`: o ajuste vale
+naquele instante. Só sem projeto disponível, cortar o MP4 entregue (`video/tools/rapido.py` `filtro_cortes`, que já faz
+fade de 20 ms no áudio) e renormalizar em −14 LUFS.
+
 **Trilha pedida** (edição completa): o painel acrescenta ao fim do briefing uma linha `Trilha: <estilo> — <detalhe>`. Escolha a música por esse estilo (só com licença segura); "Sem trilha" = só voz e efeitos; sem a linha, o editor escolhe.
 
 **Edição rápida** (pedido com `tarja` preenchido): não é HyperFrames nem criação; o dono montou tudo no editor do

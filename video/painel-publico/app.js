@@ -200,7 +200,7 @@ function renderPeds(list, forcar = false) {
     const capas = (p.entregas || []).filter((e) => okUrl(e.url) && ehImg(e.nome)).reverse();
     const capa = capas.length ? `<div class="capa"><img src="${esc(capas[0].url)}" alt="Capa"><a href="${esc(capas[0].url)}" download data-baixar="${esc(capas[0].nome)}">Baixar capa</a></div>` : "";
     const ent = capa + (p.entregas || []).filter((e) => okUrl(e.url) && !ehImg(e.nome)).reverse().map((e, i) => i > 0 ? `<a href="${esc(e.url)}" download data-baixar="${esc(e.nome)}">Versão anterior: ${esc(e.nome)}</a>` : /\.(mp4|mov|webm)$/i.test(e.nome) ? `<video controls playsinline preload="none"${capas.length ? ` poster="${esc(capas[0].url)}"` : ""} src="${esc(e.previa || e.url)}"></video><a href="${esc(e.url)}" download data-baixar="${esc(e.nome)}">Baixar ${esc(e.nome)}</a>` : `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.nome)}</a>`).join("");
-    return `<article class="ped${p.arquivado ? " arq" : ""}" id="ped-${esc(p.id)}"><div><h3>${esc(p.titulo)}</h3><small>${esc(new Date(p.criado_em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }))}${p.por ? " · por " + esc(p.por) : ""}</small></div><span class="chip ${st}">${STAT[st]}</span>${p.notas ? `<p class="notes">${esc(p.notas)}</p>` : ""}${ent}${(p.ajustes || []).length ? `<ol class="hist">${p.ajustes.map((a) => `<li>Ajuste pedido: ${esc(a.texto)}${(a.anexos || []).length ? ` (${a.anexos.length} anexo${a.anexos.length > 1 ? "s" : ""})` : ""}</li>`).join("")}</ol>` : ""}${["pronto", "erro"].includes(st) ? `<div class="ajform"><label for="aj-${esc(p.id)}">Pedir ajuste</label><textarea id="aj-${esc(p.id)}" data-aj="${esc(p.id)}" placeholder="Ex.: aos 12 s o letreiro encosta no logo; descer o letreiro e não cobrir a mosca.">${esc(S.rascunhos[p.id] || "")}</textarea><div class="row"><input type="url" data-ajlink="${esc(p.id)}" placeholder="Link (Drive, Instagram, imagem…)" aria-label="Link para o ajuste"><button type="button" class="bt" data-ajlinkbtn="${esc(p.id)}">Adicionar link</button></div><label class="drop">Anexar foto ou vídeo (até 50 MB cada)<input type="file" multiple accept="image/*,video/*,audio/*,application/pdf" data-ajfile="${esc(p.id)}"></label><ul class="items" id="ajl-${esc(p.id)}">${anexosHtml(p.id)}</ul><button type="button" class="bt" data-ajbtn="${esc(p.id)}">Enviar ajuste</button><p class="msg" role="status" id="ajm-${esc(p.id)}"></p></div><div class="acts">${p.tarja ? `<button type="button" class="bt" data-reed="${esc(p.id)}">Editar tarjas e textos</button>` : ""}<button type="button" class="lnk" data-arq="${esc(p.id)}">Arquivar (apagar os arquivos)</button></div>` : ""}</article>`;
+    return `<article class="ped${p.arquivado ? " arq" : ""}" id="ped-${esc(p.id)}"><div><h3>${esc(p.titulo)}</h3><small>${esc(new Date(p.criado_em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }))}${p.por ? " · por " + esc(p.por) : ""}</small></div><span class="chip ${st}">${STAT[st]}</span>${p.notas ? `<p class="notes">${esc(p.notas)}</p>` : ""}${ent}${(p.ajustes || []).length ? `<ol class="hist">${p.ajustes.map((a) => `<li>Ajuste pedido: ${esc(a.texto)}${(a.anexos || []).length ? ` (${a.anexos.length} anexo${a.anexos.length > 1 ? "s" : ""})` : ""}</li>`).join("")}</ol>` : ""}${["pronto", "erro"].includes(st) ? `<div class="ajform"><label for="aj-${esc(p.id)}">Pedir ajuste</label><textarea id="aj-${esc(p.id)}" data-aj="${esc(p.id)}" placeholder="Ex.: aos 12 s o letreiro encosta no logo; descer o letreiro e não cobrir a mosca.">${esc(S.rascunhos[p.id] || "")}</textarea><div class="row"><input type="url" data-ajlink="${esc(p.id)}" placeholder="Link (Drive, Instagram, imagem…)" aria-label="Link para o ajuste"><button type="button" class="bt" data-ajlinkbtn="${esc(p.id)}">Adicionar link</button></div><label class="drop">Anexar foto ou vídeo (até 50 MB cada)<input type="file" multiple accept="image/*,video/*,audio/*,application/pdf" data-ajfile="${esc(p.id)}"></label><ul class="items" id="ajl-${esc(p.id)}">${anexosHtml(p.id)}</ul><button type="button" class="bt" data-ajbtn="${esc(p.id)}">Enviar ajuste</button><p class="msg" role="status" id="ajm-${esc(p.id)}"></p></div><div class="acts">${p.tarja ? `<button type="button" class="bt" data-reed="${esc(p.id)}">Editar tarjas e textos</button>` : (p.entregas || []).some((e) => okUrl(e.url) && /\.(mp4|mov|webm)$/i.test(e.nome)) ? `<button type="button" class="bt" data-ajtl="${esc(p.id)}">Ajustar na linha do tempo</button>` : ""}<button type="button" class="lnk" data-arq="${esc(p.id)}">Arquivar (apagar os arquivos)</button></div>` : ""}</article>`;
   }).join("");
 }
 
@@ -364,6 +364,7 @@ async function carregar(forcar = false) {
 $("#go").onclick = async () => {
   const msg = $("#goMsg"), titulo = $("#titulo").value.trim(), briefing = $("#briefing").value.trim(), roteiro = $("#roteiro").value.trim();
   if (S.reedita) return ED.reenviar();
+  if (S.ajusta) return ED.enviarAjuste();
   msg.className = "msg err";
   if (!titulo) { msg.textContent = "Dê um título ao vídeo."; $("#titulo").focus(); return; }
   if (rapida() && !$("#tx0").value.trim()) { msg.textContent = "Escreva o texto da tarja."; $("#tx0").focus(); return; }
@@ -419,3 +420,17 @@ if (window.visualViewport) {
   document.addEventListener("focusout", () => setTimeout(ajustar, 50));
   ajustar();
 }
+
+// altura da barra "Ordem de produção" no celular: as barras de ferramentas ficam logo acima dela
+new ResizeObserver(([e]) => document.body.style.setProperty("--ordemH", e.target.getBoundingClientRect().height + "px")).observe($("#ordem"));
+// edição completa: o trilho mostra em que parte do pedido você está
+{
+  const links = [...document.querySelectorAll(".navc a")], vis = new Map();
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) vis.set(e.target.id, e.isIntersecting);
+    const id = links.map((a) => a.hash.slice(1)).find((i) => vis.get(i));
+    if (id) links.forEach((a) => a.classList.toggle("on", a.hash === "#" + id));
+  }, { rootMargin: "-60px 0px -55% 0px" });
+  links.forEach((a) => io.observe($(a.hash)));
+}
+
