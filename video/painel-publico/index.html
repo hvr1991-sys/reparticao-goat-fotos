@@ -148,6 +148,8 @@ input[type=range]{accent-color:#f5f5f7;width:100%;margin:0}
 .trim::before,.trim::after{content:"";position:absolute;top:50%;width:3px;height:18px;border-radius:2px;background:#000;transform:translateY(-50%)}.trim::before{left:-9px}.trim::after{right:-9px}
 .agulha{position:absolute;top:-6px;bottom:-4px;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.4);pointer-events:none}.agulha::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:3px;background:#fff;transform:translateX(-50%)}
 .l2{height:24px;background:none;cursor:default}.l2 .clip{position:absolute;top:0;bottom:0;border-radius:5px;display:flex;align-items:center;padding:0 8px;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;background:var(--y);color:#000}.l2 .clip.leg{background:var(--p2);color:var(--mute)}
+.tlMsg{color:var(--or);font-size:12px;margin-left:8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}.tlMsg.ok{color:var(--mute)}.tb .bt:disabled{opacity:.35}
+.trim.sel{box-shadow:0 0 12px rgba(255,211,24,.6)}.trim.sel.off{border-color:var(--mute);box-shadow:none}#tlSegs i.div{width:4px;margin-left:-2px;background:#000}
 .tl.vazio .tracks,.tl.vazio .tb button{opacity:.35;pointer-events:none}
 /* ---------- pedidos ---------- */
 .pedv{max-width:860px;margin:0 auto;padding:40px 24px 80px}
@@ -199,7 +201,7 @@ body[data-v=rapida] #topInfo{display:block}
   body[data-v=rapida] #vRapida{padding-bottom:calc(92px + env(safe-area-inset-bottom))}body.teclado #vRapida{padding-bottom:0}body.teclado .estudio>.tabs{display:none}
   .tracks{grid-template-columns:minmax(0,1fr);padding:8px 0 10px 16px}.tns{display:none}.rolo{padding-right:16px}.zoom input{width:90px}
   .tb{border:0;padding:4px 10px;flex-wrap:nowrap;gap:2px}.tb .rotulo,#tlInfo,#tlTc{display:none}.tb .bt{font-size:14px;padding:0 8px;min-height:38px}
-  .zoom{font-size:0}.zoom input{width:84px}.l2:has(#tlLeg){display:none}.lane:not(.l2){height:52px}.tracks{padding-top:4px}
+  .zoom{display:none}.tlMsg{position:absolute;left:12px;right:12px;bottom:-2px;margin:0;font-size:11px;text-align:center;pointer-events:none}.tl{position:relative}.l2:has(#tlLeg){display:none}.lane:not(.l2){height:52px}.tracks{padding-top:4px}
   .estudio[data-tab=video] .stage{flex-basis:30%}
   .estudio:not([data-tab=quadro]) .l2.qd{display:none}.estudio:not([data-tab=quadro]) .tracks .z{grid-template-rows:14px 52px 24px}
   @media(max-width:400px){#tlDiv,#tlDel{font-size:0;gap:0}.estudio>.tabs button{flex:1 1 0;min-width:0;padding:6px 1px;font-size:10px}}
@@ -297,7 +299,7 @@ body[data-v=rapida] #topInfo{display:block}
         <span class="lbl soNovo">Pedido</span><div class="grp soNovo" data-slot="pTitulo"></div>
         <span class="lbl soNovo">Vídeo bruto</span><div class="grp soNovo" data-slot="pBruto"></div>
         <p class="nota soNovo">Cole o link do Drive (compartilhado como "qualquer pessoa com o link") ou escolha o arquivo do aparelho: os dois já abrem a prévia e o corte. Arquivo até 50 MB sobe sozinho; maior que isso, use o link do Drive.</p>
-        <p class="nota">Arraste as pontas amarelas para tirar o começo e o fim. Para tirar um trecho do meio, pare a agulha no ponto, toque em Dividir e depois em Apagar trecho. A legenda é feita depois dos cortes.</p>
+        <p class="nota">Como num editor: <b>Dividir</b> corta o vídeo na agulha e já seleciona o pedaço da direita; <b>Apagar</b> tira o pedaço selecionado (toque num pedaço para selecionar; num apagado, vira Restaurar). Arraste as alças amarelas do pedaço selecionado para aparar, ou use <b>Tirar antes / Tirar depois</b> para cortar até a agulha. No computador: espaço toca, S divide, Delete apaga, Q/W aparam, Ctrl+Z desfaz, ←/→ andam um quadro. A legenda é feita depois dos cortes.</p>
       </div>
       <div class="pan" data-pan="tarja">
         <span class="lbl">Modelo</span>
@@ -343,9 +345,13 @@ body[data-v=rapida] #topInfo{display:block}
     <div class="tb">
       <button type="button" class="bt" id="tlPlay" aria-label="Tocar só o que fica"><svg viewBox="0 0 16 16"><path id="icPlay" d="M5 3l8 5-8 5z" fill="currentColor"/></svg></button>
       <span class="tc" id="tlTc"><b>00:00,00</b> / 00:00,00</span>
-      <button type="button" class="bt" id="tlDiv"><svg viewBox="0 0 16 16"><circle cx="4" cy="4" r="2"/><circle cx="4" cy="12" r="2"/><path d="M6 5l8 8M6 11l8-8"/></svg>Dividir</button>
-      <button type="button" class="bt" id="tlDel"><svg viewBox="0 0 16 16"><path d="M3 4h10M6 4V2.5h4V4M4.5 4l.7 9.5h5.6l.7-9.5"/></svg><span id="tlDelT">Apagar trecho</span></button>
-      <button type="button" class="bt" id="tlUndo" aria-label="Desfazer"><svg viewBox="0 0 16 16"><path d="M5 7H11a3 3 0 010 6H8M5 7l3-3M5 7l3 3"/></svg><span class="rotulo">Desfazer</span></button>
+      <button type="button" class="bt" id="tlDiv" title="Dividir na agulha (S)"><svg viewBox="0 0 16 16"><circle cx="4" cy="4" r="2"/><circle cx="4" cy="12" r="2"/><path d="M6 5l8 8M6 11l8-8"/></svg>Dividir</button>
+      <button type="button" class="bt" id="tlDel" title="Apagar o pedaço selecionado (Delete)"><svg viewBox="0 0 16 16"><path d="M3 4h10M6 4V2.5h4V4M4.5 4l.7 9.5h5.6l.7-9.5"/></svg><span id="tlDelT">Apagar</span></button>
+      <button type="button" class="bt" id="tlIni" title="Tirar o começo do pedaço até a agulha (Q)" aria-label="Tirar o começo até a agulha"><svg viewBox="0 0 16 16"><path d="M8 2v12M3 5l3 3-3 3M10 4h4v8h-4"/></svg><span class="rotulo">Tirar antes</span></button>
+      <button type="button" class="bt" id="tlFim" title="Tirar o fim do pedaço a partir da agulha (W)" aria-label="Tirar o fim a partir da agulha"><svg viewBox="0 0 16 16"><path d="M8 2v12M13 5l-3 3 3 3M6 4H2v8h4"/></svg><span class="rotulo">Tirar depois</span></button>
+      <button type="button" class="bt" id="tlUndo" aria-label="Desfazer" title="Desfazer (Ctrl+Z)"><svg viewBox="0 0 16 16"><path d="M5 7H11a3 3 0 010 6H8M5 7l3-3M5 7l3 3"/></svg></button>
+      <button type="button" class="bt" id="tlRedo" aria-label="Refazer" title="Refazer (Ctrl+Shift+Z)"><svg viewBox="0 0 16 16"><path d="M11 7H5a3 3 0 000 6h3M11 7L8 4M11 7l-3 3"/></svg></button>
+      <span class="tlMsg" id="tlMsg" role="status"></span>
       <span class="flex"></span><span class="tc" id="tlInfo"></span>
       <label class="zoom tc">Zoom<input type="range" id="tlZoom" min="1" max="12" step="0.1" value="1" aria-label="Zoom da linha do tempo"></label>
     </div>
