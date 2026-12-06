@@ -1,0 +1,15 @@
+{
+  "id": "c5845469-bea6-48e0-ba80-774390009e14-j272",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://botafogo.com.br/noticias/campeao-da-libertadores",
+      "erro": "robô simples: HTTP Error 403: Forbidden · navegador: página sem imagem principal (título: Um momento…)"
+    },
+    {
+      "ok": false,
+      "pagina": "https://botafogo.com.br/noticias/botafogo-5-melhor-clube-do-mundo-em-2024",
+      "erro": "robô simples: HTTP Error 403: Forbidden · navegador: página sem imagem principal (título: Um momento…)"
+    }
+  ]
+}

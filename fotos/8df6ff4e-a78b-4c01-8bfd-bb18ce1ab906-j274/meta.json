@@ -1,0 +1,26 @@
+{
+  "id": "8df6ff4e-a78b-4c01-8bfd-bb18ce1ab906-j274",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1600,
+      "altura": 1066,
+      "url_imagem": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/Whats_App_Image_2026_11_29_at_12_32_37_ac43abe961.jpeg",
+      "pagina": "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-b/a/fortaleza-e-vila-nova-garantem-acesso-a-serie-a-de-2027",
+      "credito": "CBF",
+      "rotulo": "Vila Nova acesso 2027",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-b/2024/311122",
+      "erro": "robô simples: página sem imagem principal (og:image) · navegador: página sem imagem principal (título: Guilherme Augusto Alves Dellatorre | Confederação Brasileira de Futebol)"
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.vilanovafc.com.br/elenco-profissional",
+      "erro": "robô simples: HTTP Error 403: Forbidden · navegador: página sem imagem principal (título: Um momento…)"
+    }
+  ]
+}

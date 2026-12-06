@@ -1,0 +1,27 @@
+{
+  "id": "6007c413-c928-4aaa-8215-37faecfa9dc0-j273",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/v1796447114/prd/gmrzc3xvsmt1bdgs75on",
+      "pagina": "https://www.spl.com.sa/en/news/obsession-no-step-by-step-ronaldo-closes-on-1-000-as-al-nassr-land-major-title-blow",
+      "credito": "Saudi Pro League",
+      "rotulo": "Ronaldo gol 988 x Al Qadsiah",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/jojuwrcshg32ecasgant",
+      "pagina": "https://www.spl.com.sa/en/news/ronaldo-s-race-to-1-000-how-close-will-the-goat-get-before-2026-wraps-up",
+      "credito": "Saudi Pro League",
+      "rotulo": "Ronaldo rumo aos 1000",
+      "baixa_resolucao": false
+    }
+  ]
+}
