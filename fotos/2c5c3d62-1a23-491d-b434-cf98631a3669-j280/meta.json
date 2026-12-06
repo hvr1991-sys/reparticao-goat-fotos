@@ -1,0 +1,27 @@
+{
+  "id": "2c5c3d62-1a23-491d-b434-cf98631a3669-j280",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1600,
+      "altura": 1333,
+      "url_imagem": "https://static.corinthians.com.br/uploads/5fabd4e0/1796264392c3d96fbd5b1b45096ff04c04038fff5d.jpeg",
+      "pagina": "https://www.corinthians.com.br/noticias/timao-vence-o-remo-em-ultimo-jogo-pelo-brasileirao-2026-e-garante-vaga-na-conmebol-sudamericana",
+      "credito": "Corinthians",
+      "rotulo": "Corinthians x Remo vaga Sula",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 2881,
+      "altura": 3000,
+      "url_imagem": "https://static.corinthians.com.br/uploads/59649f11/1795993434e2f9247929b404b2fe98ba6f32301e3b.jpeg",
+      "pagina": "https://www.corinthians.com.br/noticias/timao-vence-o-gremio-em-casa-e-soma-tres-pontos-importantes-no-brasileirao",
+      "credito": "Corinthians",
+      "rotulo": "Corinthians x Grêmio",
+      "baixa_resolucao": false
+    }
+  ]
+}
