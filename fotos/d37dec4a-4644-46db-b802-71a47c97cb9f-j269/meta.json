@@ -1,0 +1,49 @@
+{
+  "id": "d37dec4a-4644-46db-b802-71a47c97cb9f-j269",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/bvx9cds981vpjeoordth",
+      "pagina": "https://www.spl.com.sa/en/news/history-maker-hamdallah-draws-level-with-al-somah-as-rsl-s-all-time-top-scorer",
+      "credito": "Foto: Saudi Pro League (spl.com.sa)",
+      "rotulo": "Hamdallah iguala recorde",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/wzvsdihmhcdjdmsc4o2z",
+      "pagina": "https://www.spl.com.sa/en/news/508979/hamdallah-faces-friendly-foe-al-raed-in-pursuit-of-all-time-rsl-record",
+      "credito": "Foto: Saudi Pro League (spl.com.sa)",
+      "rotulo": "Hamdallah x Al Raed",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/rfbjaqjon9fqyasafz7u",
+      "pagina": "https://www.spl.com.sa/en/news/ronaldo-s-raid-al-hilal-s-hunt-toney-on-top-neom-sc-entry-fray-the-season-so-far",
+      "credito": "Foto: Saudi Pro League (spl.com.sa)",
+      "rotulo": "Season so far",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "4.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/wfop8xsjn248qqvxhuj5",
+      "pagina": "https://www.spl.com.sa/en/news/disappointing-debut-aside-rasovic-looks-the-man-to-lead-al-taawoun-turnaround",
+      "credito": "Foto: Saudi Pro League (spl.com.sa)",
+      "rotulo": "Al Taawoun",
+      "baixa_resolucao": false
+    }
+  ]
+}
