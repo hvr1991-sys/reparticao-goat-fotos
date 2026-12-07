@@ -1,0 +1,38 @@
+{
+  "id": "c5845469-bea6-48e0-ba80-774390009e14-j285",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1920,
+      "altura": 1280,
+      "url_imagem": "https://www.cbf.com.br/_next/image?url=https%3A%2F%2Fstcbfsiteprdimgbrs.blob.core.windows.net%2Fimg-site%2Fcdn%2F06_DEZ_2026_PALMEIRASXGREMIOFINAL_15_75e011cb97.jpg&w=1920&q=70",
+      "pagina": "https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/santos-fc-x-botafogo/832648",
+      "credito": "CBF",
+      "rotulo": "Santos x Botafogo",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1920,
+      "altura": 1280,
+      "url_imagem": "https://www.cbf.com.br/_next/image?url=https%3A%2F%2Fstcbfsiteprdimgbrs.blob.core.windows.net%2Fimg-site%2Fcdn%2F06_DEZ_2026_PALMEIRASXGREMIOFINAL_15_75e011cb97.jpg&w=1920&q=70",
+      "pagina": "https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/botafogo-x-santos-fc/832071",
+      "credito": "CBF",
+      "rotulo": "Botafogo x Santos",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.jpg",
+      "largura": 1920,
+      "altura": 1280,
+      "url_imagem": "https://www.cbf.com.br/_next/image?url=https%3A%2F%2Fstcbfsiteprdimgbrs.blob.core.windows.net%2Fimg-site%2Fcdn%2F06_DEZ_2026_PALMEIRASXGREMIOFINAL_15_75e011cb97.jpg&w=1920&q=70",
+      "pagina": "https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/botafogo-x-sao-paulo/832242",
+      "credito": "CBF",
+      "rotulo": "Botafogo x São Paulo",
+      "baixa_resolucao": false
+    }
+  ]
+}

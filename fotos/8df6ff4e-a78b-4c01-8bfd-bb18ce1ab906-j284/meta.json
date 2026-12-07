@@ -1,0 +1,27 @@
+{
+  "id": "8df6ff4e-a78b-4c01-8bfd-bb18ce1ab906-j284",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1920,
+      "altura": 1280,
+      "url_imagem": "https://www.cbf.com.br/_next/image?url=https%3A%2F%2Fstcbfsiteprdimgbrs.blob.core.windows.net%2Fimg-site%2Fcdn%2F06_DEZ_2026_PALMEIRASXGREMIOFINAL_15_75e011cb97.jpg&w=1920&q=70",
+      "pagina": "https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2026/vila-nova-x-atletico-goianiense-saf/835479",
+      "credito": "CBF",
+      "rotulo": "Vila Nova x Atlético-GO acesso",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1920,
+      "altura": 1280,
+      "url_imagem": "https://www.cbf.com.br/_next/image?url=https%3A%2F%2Fstcbfsiteprdimgbrs.blob.core.windows.net%2Fimg-site%2Fcdn%2F06_DEZ_2026_PALMEIRASXGREMIOFINAL_15_75e011cb97.jpg&w=1920&q=70",
+      "pagina": "https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2026/vila-nova-x-atletico-goianiense-saf/832867",
+      "credito": "CBF",
+      "rotulo": "Vila Nova x Atlético-GO",
+      "baixa_resolucao": false
+    }
+  ]
+}
