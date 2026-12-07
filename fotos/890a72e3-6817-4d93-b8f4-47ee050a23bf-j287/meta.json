@@ -1,0 +1,21 @@
+{
+  "id": "890a72e3-6817-4d93-b8f4-47ee050a23bf-j287",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://assets.bundesliga.com/matchteaser/DFL-COM-000001/DFL-SEA-0001KA/DFL-MAT-J043JA_prematch_de.png?fit=1200,630",
+      "pagina": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/12/sv-elversberg-vs-vfb-stuttgart/stats",
+      "credito": "Bundesliga",
+      "rotulo": "Elversberg x Stuttgart",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.sv07.de",
+      "erro": "formato não suportado: MPO"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "74a57438-2010-4ec2-a499-8bac29ddc7c7-j286",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 345,
+      "altura": 195,
+      "url_imagem": "https://palmeiras.com.br/wp-content/uploads/2025/01/criancas-no-aquecimento-2025.jpg",
+      "pagina": "https://www.palmeiras.com.br/tag/copa-do-brasil-2026/",
+      "credito": "Palmeiras",
+      "rotulo": "Palmeiras penta Copa do Brasil (tag)",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 340,
+      "altura": 191,
+      "url_imagem": "https://www.palmeiras.com.br/wp-content/uploads/2026/08/NEWS_SEPxfor-340x191.jpg",
+      "pagina": "https://www.palmeiras.com.br/?p=288190",
+      "credito": "Palmeiras",
+      "rotulo": "Palmeiras comunicação 288190",
+      "baixa_resolucao": true
+    }
+  ]
+}

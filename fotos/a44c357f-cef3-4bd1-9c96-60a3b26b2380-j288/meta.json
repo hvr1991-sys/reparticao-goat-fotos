@@ -1,0 +1,27 @@
+{
+  "id": "a44c357f-cef3-4bd1-9c96-60a3b26b2380-j288",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1200,
+      "altura": 630,
+      "url_imagem": "https://www.gremio.net/assets/img/bg/og-default.jpg",
+      "pagina": "https://gremio.net/noticias",
+      "credito": "Grêmio",
+      "rotulo": "Grêmio notícias",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1920,
+      "altura": 1280,
+      "url_imagem": "https://www.cbf.com.br/_next/image?url=https%3A%2F%2Fstcbfsiteprdimgbrs.blob.core.windows.net%2Fimg-site%2Fcdn%2Fcopa_do_brasil_palmeiras_x_gremio_copa_do_brasil_2026_06122026_high_versao_mais_7154c8fbd8.jpeg&w=1920&q=70",
+      "pagina": "https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/botafogo-x-santos-fc/832071",
+      "credito": "CBF",
+      "rotulo": "Final Palmeiras x Grêmio (banner CBF)",
+      "baixa_resolucao": false
+    }
+  ]
+}
