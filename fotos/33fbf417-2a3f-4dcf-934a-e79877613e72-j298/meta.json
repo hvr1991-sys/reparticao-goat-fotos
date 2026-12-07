@@ -1,0 +1,15 @@
+{
+  "id": "33fbf417-2a3f-4dcf-934a-e79877613e72-j298",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-b/avai-vence-o-operario-pr-de-virada-e-conquista-o-acesso-a-serie-a",
+      "erro": "robô simples: página sem imagem principal (og:image) · navegador: página sem imagem principal (título: Notícias ㆍ Futebol Brasileiro ㆍ Série B ㆍ Avai Vence O Operario Pr De Virada E C)"
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.cbf.com.br/a-cbf/informes/index/presidente-da-cbf-acompanha-festa-do-titulo-da-serie-b-do-botafogo-no",
+      "erro": "robô simples: HTTP Error 404: Not Found · navegador: página sem imagem principal (título: CBF - Confederação Brasileira de Futebol)"
+    }
+  ]
+}
