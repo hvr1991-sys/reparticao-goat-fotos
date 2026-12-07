@@ -422,7 +422,7 @@ if (window.visualViewport) {
 }
 
 // altura da barra "Ordem de produção" no celular: as barras de ferramentas ficam logo acima dela
-new ResizeObserver(([e]) => document.body.style.setProperty("--ordemH", e.target.getBoundingClientRect().height + "px")).observe($("#ordem"));
+new ResizeObserver(([e]) => document.body.style.setProperty("--ordemH", e.target.getBoundingClientRect().height + "px")).observe($("#ordem"), { box: "border-box" }); // border-box: a margem do iPhone (safe area) também conta
 // edição completa: o trilho mostra em que parte do pedido você está
 {
   const links = [...document.querySelectorAll(".navc a")], vis = new Map();
