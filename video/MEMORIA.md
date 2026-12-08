@@ -74,6 +74,10 @@ fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já est
 - **Legendas**: `python3 video/tools/transcrever.py video.mp4 --modelo medium`; posição logo abaixo do queixo;
   conferir com snapshot que não colidem com letreiros (no Ceará a legenda bateu num letreiro nos "minutos finais").
 - **Wikimedia** limita muitas requisições (429): baixar poucas imagens por vez, com pausa.
+- **Tabela de campeonato rodada a rodada** (`projetos/serieb2026-film/`, gerado por `gerar.py` a partir de `dados.json`): a Wikipédia
+  tem a seção "Desempenho por rodada" com a posição de cada clube em cada rodada (ler com `pandas.read_html`; conferir que cada
+  rodada tem as posições 1–20 sem repetir, a de 2026 tinha erro na 32ª). O Wikimedia (pt.wikipedia e upload) pode dar 429 por até
+  uma hora: deixar um laço de nova tentativa em segundo plano (até 2 h) e seguir montando com foto provisória.
 - **Imagens anexadas no chat** que não estão no disco: estão em base64 no transcript JSONL da sessão.
 
 - **Vídeo deitado (16:9) no Reel**: o painel grava o enquadramento em `tarja.quadro` (o dono arrasta a prévia com o vídeo tocando, ou usa "Enquadrar sozinho" rostos/bola com MediaPipe no navegador); `rapido.py` aplica com `sendcmd` + `crop`. Bola em câmera aberta é pouco confiável: o dono corrige gravando por cima.
