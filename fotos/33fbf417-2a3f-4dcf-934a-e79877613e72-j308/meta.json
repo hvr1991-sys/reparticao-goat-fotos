@@ -1,0 +1,21 @@
+{
+  "id": "33fbf417-2a3f-4dcf-934a-e79877613e72-j308",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-b/botafogo-goleia-o-vasco-e-assume-a-lideranca-da-serie-b-do-brasileirao",
+      "erro": "robô simples: página sem imagem principal (og:image) · navegador: página sem imagem principal (título: Notícias ㆍ Futebol Brasileiro ㆍ Série B ㆍ Botafogo Goleia O Vasco E Assume A Lid)"
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 2560,
+      "altura": 1422,
+      "url_imagem": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/Joao_Cruz_BO_Tx_CAP_1600_scaled_e42eb340b9.jpg",
+      "pagina": "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-a/a/brasileirao-athletico-pr-derrota-botafogo-e-encosta-no-vice-lider-flamengo",
+      "credito": "CBF",
+      "rotulo": "Athletico x Botafogo",
+      "baixa_resolucao": false
+    }
+  ]
+}
