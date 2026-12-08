@@ -13,7 +13,7 @@
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0b; }
       #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Barlow Condensed", sans-serif; color: #fff; }
       #cam { position: absolute; inset: 0; }
-      #bg { position: absolute; inset: -40px; background: url("assets/img/torcida.jpg") 30% 14%/auto 150%; filter: blur(2px); transform-origin: 40% 25%; }
+      #bg { position: absolute; inset: -40px; background: url("assets/img/torcida.jpg") 50% 50%/cover; transform-origin: 50% 35%; }
       #dim { position: absolute; inset: 0; background: #0b0b0b; opacity: .45; }
       .big { font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; text-transform: uppercase; line-height: .9; }
       .scene { position: absolute; inset: 0; }
@@ -60,7 +60,6 @@
       #f3 { position: absolute; left: 0; width: 1080px; top: 1030px; text-align: center; font-weight: 600; font-size: 54px; letter-spacing: .2em; opacity: 0; }
       #cort { position: absolute; inset: 0; background: #FFD318; z-index: 30; }
       #flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 31; }
-      #cred { position: absolute; left: 0; width: 1080px; top: 1606px; text-align: center; font-weight: 500; font-size: 28px; color: rgba(255,255,255,.75); }
     </style>
   </head>
   <body>
@@ -132,7 +131,6 @@
           <div id="f2" class="big">SÉRIE A</div>
           <div id="f3">FORTALEZA · 2027</div>
         </div>
-        <div id="cred">Foto: A. M. B. Berwanger / Wikimedia (CC BY-SA 4.0)</div>
       </div>
       <div id="cort"></div><div id="flash"></div>
       <img id="logo" data-layout-ignore class="clip" src="assets/img/logo-branco.png" data-start="0" data-duration="44.86" data-track-index="3" alt="Canal GOAT" style="position:absolute;top:150px;right:56px;width:150px;z-index:40;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))" />
@@ -208,7 +206,7 @@
         tl.to("#cort", { xPercent: -100, duration: 0.32, ease: "power3.out" }, t + 0.32);
       };
       // Fundo: torcida com zoom lento contínuo
-      tl.fromTo("#bg", { scale: 1.0 }, { scale: 1.14, duration: DUR, ease: "none" }, 0);
+      tl.fromTo("#bg", { scale: 1.07 }, { scale: 1.2, duration: DUR, ease: "none" }, 0);
       // GANCHO: FORTALEZA bate em 0,2 s
       tl.fromTo("#h1", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power4.in" }, 0.02); flash(0.2); shake(0.2);
       tl.fromTo("#h2", { opacity: 0, x: -140 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, 0.95);

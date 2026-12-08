@@ -21,6 +21,8 @@ no painel em Pedidos → "O que o Claude já aprendeu"): valem tanto quanto esta
 - **Fundo preto de verdade com letras amarelas**; sem brilho/flare amarelo no fundo.
 - **Recortes de foto: usar os que o dono manda.** Recorte automático (remove-background) deixou halo e foi
   reprovado. Se precisar recortar, conferir a borda em zoom antes de mostrar.
+- **Créditos de foto vão na legenda do post, não dentro do vídeo** (pedido do dono, Série B 2026). Foto de fundo fraca
+  (pequena, pouca torcida) foi reprovada: preferir a foto que o dono manda; cortar marcas d'água de perfis fora do quadro.
 - **Fotos de atletas** quando o roteiro cita nomes (figurinhas/polaroids com a foto do rosto). Só fotos com
   licença livre (Wikimedia Commons, com crédito em `CREDITOS.md` do projeto) ou enviadas pelo dono.
 - **Fidelidade à referência**: quando o dono manda uma referência, copiar luz, textura, cor e animação,

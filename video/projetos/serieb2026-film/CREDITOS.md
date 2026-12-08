@@ -1,8 +1,7 @@
 # Créditos — Série B 2026 rodada a rodada (Fortaleza)
 
-- **Foto de fundo**: "Torcida do Fortaleza no Maracanã", de Alexandre M. B. Berwanger, Wikimedia Commons,
-  CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:Torcida_do_Fortaleza_no_Maracan%C3%A3.jpg).
-  Imagem escurecida e com zoom; o crédito aparece no vídeo e deve ir também na descrição do post.
+- **Foto de fundo**: enviada pelo dono (mosaico da torcida no Castelão, perfil oficial @FortalezaEC). O crédito fica só na
+  legenda do post, a pedido do dono; nada de crédito dentro do vídeo. A marca @FORTALEZAEC da borda direita fica fora do enquadramento.
 - **Música**: "Movement Proposition", de Kevin MacLeod (incompetech.com), CC BY 4.0. Crédito obrigatório na descrição do post.
 - **Efeitos sonoros**: banco do dono (`video/sfx/`, EditorPro), licença liberada, sem crédito.
 - **Dados**: Wikipédia, "Campeonato Brasileiro de Futebol de 2026 - Série B", seções "Desempenho por rodada",
@@ -11,4 +10,4 @@
 
 Texto para a descrição do post:
 
-> Foto: Alexandre M. B. Berwanger / Wikimedia Commons (CC BY-SA 4.0). Música: "Movement Proposition" — Kevin MacLeod (incompetech.com), licença CC BY 4.0. Dados: Wikipédia.
+> Foto: @FortalezaEC. Música: "Movement Proposition" — Kevin MacLeod (incompetech.com), licença CC BY 4.0. Dados: Wikipédia.
