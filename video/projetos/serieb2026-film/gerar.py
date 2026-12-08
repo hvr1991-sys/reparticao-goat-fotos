@@ -66,7 +66,7 @@ html = f"""<!doctype html>
       html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0b; }}
       #root {{ position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Barlow Condensed", sans-serif; color: #fff; }}
       #cam {{ position: absolute; inset: 0; }}
-      #bg {{ position: absolute; inset: -40px; background: url("assets/img/torcida.jpg") center/cover; transform-origin: 50% 40%; }}
+      #bg {{ position: absolute; inset: -40px; background: url("assets/img/torcida.jpg") 30% 14%/auto 150%; filter: blur(2px); transform-origin: 40% 25%; }}
       #dim {{ position: absolute; inset: 0; background: #0b0b0b; opacity: .45; }}
       .big {{ font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; text-transform: uppercase; line-height: .9; }}
       .scene {{ position: absolute; inset: 0; }}
@@ -203,7 +203,7 @@ html = f"""<!doctype html>
       tl.fromTo("#agg", {{ opacity: 0, scale: 1.5 }}, {{ opacity: 1, scale: 1, duration: 0.16, ease: "power4.in" }}, TP + 4.9 - 0.16); flash(TP + 4.9, 0.5); shake(TP + 4.9);
       // FINAL: SÉRIE A trava no centro até o fim
       cortina(TF, "#po", "#fim");
-      tl.to("#dim", {{ opacity: 0.4, duration: 0.01 }}, TF + 0.3);
+      tl.to("#dim", {{ opacity: 0.5, duration: 0.01 }}, TF + 0.3);
       tl.fromTo("#f1", {{ opacity: 0, y: 30 }}, {{ opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }}, TF + 0.4);
       tl.fromTo("#f2", {{ opacity: 0, scale: 2 }}, {{ opacity: 1, scale: 1, duration: 0.2, ease: "power4.in" }}, TF + 0.55); flash(TF + 0.75, 0.85); shake(TF + 0.75);
       tl.fromTo("#f3", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4 }}, TF + 1.3);
