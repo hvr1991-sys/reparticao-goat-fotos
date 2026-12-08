@@ -1,0 +1,49 @@
+{
+  "id": "aa58fe75-6b80-4dae-9bcf-f5520ae82819-j351",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 200,
+      "altura": 200,
+      "url_imagem": "https://www.cbf.com.br/_next/image?url=https%3A%2F%2Fconteudo.cbf.com.br%2Fclubes%2F21918%2Fescudo.jpg&w=256&q=70",
+      "pagina": "https://www.cbf.com.br/_next/image?url=https%3A%2F%2Fconteudo.cbf.com.br%2Fclubes%2F21918%2Fescudo.jpg&w=256&q=70",
+      "credito": "CBF",
+      "rotulo": "Escudo Maringa",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 200,
+      "altura": 200,
+      "url_imagem": "https://www.cbf.com.br/_next/image?url=https%3A%2F%2Fconteudo.cbf.com.br%2Fclubes%2F20038%2Fescudo.jpg&w=256&q=70",
+      "pagina": "https://www.cbf.com.br/_next/image?url=https%3A%2F%2Fconteudo.cbf.com.br%2Fclubes%2F20038%2Fescudo.jpg&w=256&q=70",
+      "credito": "CBF",
+      "rotulo": "Escudo Ferroviaria",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "3.png",
+      "largura": 70,
+      "altura": 70,
+      "url_imagem": "https://www.cbf.com.br/_next/image?url=https%3A%2F%2Fconteudo.cbf.com.br%2Fclubes%2F20039%2Fescudo.jpg&w=256&q=70",
+      "pagina": "https://www.cbf.com.br/_next/image?url=https%3A%2F%2Fconteudo.cbf.com.br%2Fclubes%2F20039%2Fescudo.jpg&w=256&q=70",
+      "credito": "CBF",
+      "rotulo": "Escudo Santa Cruz",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "4.png",
+      "largura": 70,
+      "altura": 70,
+      "url_imagem": "https://www.cbf.com.br/_next/image?url=https%3A%2F%2Fconteudo.cbf.com.br%2Fclubes%2F20107%2Fescudo.jpg&w=256&q=70",
+      "pagina": "https://www.cbf.com.br/_next/image?url=https%3A%2F%2Fconteudo.cbf.com.br%2Fclubes%2F20107%2Fescudo.jpg&w=256&q=70",
+      "credito": "CBF",
+      "rotulo": "Escudo Inter de Limeira",
+      "baixa_resolucao": true
+    }
+  ]
+}

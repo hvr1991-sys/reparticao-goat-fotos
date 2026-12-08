@@ -1,0 +1,71 @@
+{
+  "id": "1819201f-ad91-484f-8387-728b40c75dee-j350",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://img.fcbayern.com/image/upload/f_jpg/q_auto/w_1920/v1796420457/cms/public/images/fcbayern-com/homepage/Saison-26-27/Galerien/Spiele/fcb-paderborn/05-fcb-paderborn-251204-fcb.jpg",
+      "pagina": "https://img.fcbayern.com/image/upload/f_jpg/q_auto/w_1920/v1796420457/cms/public/images/fcbayern-com/homepage/Saison-26-27/Galerien/Spiele/fcb-paderborn/05-fcb-paderborn-251204-fcb.jpg",
+      "credito": "FC Bayern",
+      "rotulo": "Bayern x Paderborn 05",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://img.fcbayern.com/image/upload/f_jpg/q_auto/w_1920/v1796420457/cms/public/images/fcbayern-com/homepage/Saison-26-27/Galerien/Spiele/fcb-paderborn/06-fcb-paderborn-251204-fcb.jpg",
+      "pagina": "https://img.fcbayern.com/image/upload/f_jpg/q_auto/w_1920/v1796420457/cms/public/images/fcbayern-com/homepage/Saison-26-27/Galerien/Spiele/fcb-paderborn/06-fcb-paderborn-251204-fcb.jpg",
+      "credito": "FC Bayern",
+      "rotulo": "Bayern x Paderborn 06",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://img.fcbayern.com/image/upload/f_jpg/q_auto/w_1920/v1796420457/cms/public/images/fcbayern-com/homepage/Saison-26-27/Galerien/Spiele/fcb-paderborn/07-fcb-paderborn-251204-fcb.jpg",
+      "pagina": "https://img.fcbayern.com/image/upload/f_jpg/q_auto/w_1920/v1796420457/cms/public/images/fcbayern-com/homepage/Saison-26-27/Galerien/Spiele/fcb-paderborn/07-fcb-paderborn-251204-fcb.jpg",
+      "credito": "FC Bayern",
+      "rotulo": "Bayern x Paderborn 07",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "4.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://img.fcbayern.com/image/upload/f_jpg/q_auto/w_1920/v1796420457/cms/public/images/fcbayern-com/homepage/Saison-26-27/Galerien/Spiele/fcb-paderborn/08-fcb-paderborn-251204-fcb.jpg",
+      "pagina": "https://img.fcbayern.com/image/upload/f_jpg/q_auto/w_1920/v1796420457/cms/public/images/fcbayern-com/homepage/Saison-26-27/Galerien/Spiele/fcb-paderborn/08-fcb-paderborn-251204-fcb.jpg",
+      "credito": "FC Bayern",
+      "rotulo": "Bayern x Paderborn 08",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "5.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://img.fcbayern.com/image/upload/f_jpg/q_auto/w_1920/v1796420457/cms/public/images/fcbayern-com/homepage/Saison-26-27/Galerien/Spiele/fcb-paderborn/10-fcb-paderborn-251204-fcb.jpg",
+      "pagina": "https://img.fcbayern.com/image/upload/f_jpg/q_auto/w_1920/v1796420457/cms/public/images/fcbayern-com/homepage/Saison-26-27/Galerien/Spiele/fcb-paderborn/10-fcb-paderborn-251204-fcb.jpg",
+      "credito": "FC Bayern",
+      "rotulo": "Bayern x Paderborn 10",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "6.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://img.fcbayern.com/image/upload/f_jpg/q_auto/w_1920/v1796420457/cms/public/images/fcbayern-com/homepage/Saison-26-27/Galerien/Spiele/fcb-paderborn/11-fcb-paderborn-251204-fcb.jpg",
+      "pagina": "https://img.fcbayern.com/image/upload/f_jpg/q_auto/w_1920/v1796420457/cms/public/images/fcbayern-com/homepage/Saison-26-27/Galerien/Spiele/fcb-paderborn/11-fcb-paderborn-251204-fcb.jpg",
+      "credito": "FC Bayern",
+      "rotulo": "Bayern x Paderborn 11",
+      "baixa_resolucao": false
+    }
+  ]
+}
