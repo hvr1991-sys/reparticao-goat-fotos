@@ -1,0 +1,15 @@
+{
+  "id": "8df6ff4e-a78b-4c01-8bfd-bb18ce1ab906-j325",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://conteudo.cbf.com.br/clubes/20385/escudo.jpg",
+      "erro": "robô simples: <urlopen error timed out> · navegador: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://conteudo.cbf.com.br/clubes/20385/escudo.jpg\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "ok": false,
+      "pagina": "https://conteudo.cbf.com.br/clubes/61590/escudo.jpg",
+      "erro": "robô simples: <urlopen error timed out> · navegador: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://conteudo.cbf.com.br/clubes/61590/escudo.jpg\", waiting until \"domcontentloaded\"\n"
+    }
+  ]
+}
