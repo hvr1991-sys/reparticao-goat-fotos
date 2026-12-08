@@ -2,10 +2,11 @@
 Uso: python3 rapido.py bruto.mp4 --slug nome --cfg tarja.json [--camada camada.png] [--fixo fixo.png]
      [--foto foto.jpg] [--sem-legenda] [--nome arquivo.mp4] [--saida pasta] [--traducao traducao.json]
      python3 rapido.py bruto.mp4 --proxy proxy.mp4   (cópia leve 540p do original, para o painel reeditar os cortes)
-tarja.json é o campo `tarja` do pedido (inicio, duracao, corte, legY, legTam, legCor, cortes, durFonte).
+tarja.json é o campo `tarja` do pedido (formato, inicio, duracao, corte, legY, legTam, legCor, cortes, durFonte).
+formato "9:16" (Reel, 1080×1920, padrão) ou "16:9" (YouTube, 1920×1080; vídeo em pé ganha as laterais desfocadas).
 cortes = trechos que ficam, em segundos do original ([[a,b],…], feitos na linha do tempo do painel): são aplicados
 primeiro; inicio/duracao da tarja e a legenda já contam no vídeo cortado.
-camada.png e fixo.png são quadros 1080×1920 transparentes desenhados pelo painel (o que o dono viu na prévia).
+camada.png e fixo.png são quadros do tamanho do formato (1080×1920 ou 1920×1080), transparentes, desenhados pelo painel (o que o dono viu na prévia).
 Legenda sempre em português: o idioma da fala é identificado sozinho. Fala em outra língua → o script para com código 3
 e pede a tradução de fala.info.json (um texto em português por trecho, na mesma ordem) em traducao.json; rode de novo
 com --traducao traducao.json (a transcrição não é refeita) e as palavras traduzidas ganham o tempo do trecho falado.
@@ -16,7 +17,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 FONTES = os.path.join(AQUI, "fontes")
 WHOOSH = os.path.join(RAIZ, "video/projetos/ceara94-film/assets/sfx-limpo/whoosh-short.wav")
-W, H = 1080, 1920
+W, H = 1080, 1920  # trocado em main() pelo formato do pedido
 COR = {"branco": "&HFFFFFF&", "amarelo": "&H18D3FF&"}  # ASS usa BGR
 
 
@@ -184,6 +185,8 @@ def main():
     if opt("--proxy"):
         return proxy(bruto, ab(opt("--proxy")))
     cfg = json.load(open(opt("--cfg"), encoding="utf-8"))
+    global W, H
+    W, H = (1920, 1080) if cfg.get("formato") == "16:9" else (1080, 1920)
     camada, fixo, foto = ab(opt("--camada")), ab(opt("--fixo")), ab(opt("--foto"))
     legenda = "--sem-legenda" not in sys.argv
     saida, trad = ab(opt("--saida", ".")), ab(opt("--traducao"))
@@ -200,7 +203,11 @@ def main():
     iw, ih = v0["width"], v0["height"]
     if any(abs(int(d.get("rotation", 0))) == 90 for d in v0.get("side_data_list", [])):  # celular em pé gravado "deitado"
         iw, ih = ih, iw
-    kf = cfg.get("quadro")
+    kf = cfg.get("quadro") if H > W else None
+    if W > H and ih > iw:  # vídeo em pé no 16:9: inteiro no centro, sobre ele mesmo desfocado (no 9:16 continua o recorte)
+        def cobrir(h, _c=cobrir):
+            return (f"split[fa][fb];[fa]{_c(h)},boxblur=30:2,eq=brightness=-0.08[fd];"
+                    f"[fb]scale={W}:{h}:force_original_aspect_ratio=decrease,setsar=1,format=yuv420p[ff];[fd][ff]overlay=(W-w)/2:(H-h)/2")
     if kf and iw > ih:  # vídeo horizontal com enquadramento: o recorte vertical anda pelos pontos marcados no painel
         def cobrir(h, _c=cobrir):
             ow = int(ih * W / h) // 2 * 2

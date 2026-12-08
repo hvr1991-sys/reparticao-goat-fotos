@@ -99,6 +99,11 @@ details.newref{border-top:1px solid var(--hl)}details.newref summary{cursor:poin
 .prev{position:relative;height:100%;aspect-ratio:9/16;max-width:100%;border-radius:10px;overflow:hidden;background:#111 repeating-linear-gradient(45deg,#141414 0 12px,#191919 12px 24px)}
 .pv{position:absolute;left:0;width:100%;overflow:hidden}.pv video,.pv img{width:100%;height:100%;object-fit:cover;display:block}
 #pvCv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* 16:9 (YouTube): prévia deitada; vídeo em pé aparece inteiro (o rapido.py preenche as laterais com o próprio vídeo desfocado); sem tela dividida */
+#vRapida[data-fmt="16:9"] .prev{height:auto;width:100%;max-height:100%;aspect-ratio:16/9;align-self:center}
+#vRapida[data-fmt="16:9"] .pv video{object-fit:contain;background:#000}
+#vRapida[data-fmt="16:9"] .mods label:nth-child(n+3){display:none}
+body[data-v=rapida] .soCompleta{display:none}
 .vazioV{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:20px;color:var(--mute);background:rgba(0,0,0,.55)}
 .vazioV .go{width:auto;padding:0 22px;min-height:40px;font-size:15px;display:inline-grid;place-items:center}
 .insp{grid-area:1/2;background:var(--p1);border-right:1px solid var(--hl);display:flex;flex-direction:column;min-height:0}
@@ -285,8 +290,7 @@ body[data-v=rapida] #topInfo{display:block}
     <span class="lbl" id="cEntrega">Entrega</span>
     <div class="grp">
       <div data-slot="pMosca"></div>
-      <div class="cell"><span class="k">Formato</span><div class="seg" role="radiogroup" aria-label="Formato">
-        <label><input type="radio" name="fmt" value="9:16" checked> 9:16</label><label><input type="radio" name="fmt" value="4:5"> 4:5</label><label><input type="radio" name="fmt" value="1:1"> 1:1</label></div></div>
+      <div data-slot="pFmt"></div>
       <div data-slot="pVers"></div>
     </div>
   </div>
@@ -318,6 +322,7 @@ body[data-v=rapida] #topInfo{display:block}
       <div class="pan" data-pan="video">
         <span class="lbl soNovo">Pedido</span><div class="grp soNovo" data-slot="pTitulo"></div>
         <span class="lbl soNovo">Vídeo bruto</span><div class="grp soNovo" data-slot="pBruto"></div>
+        <span class="lbl soNovo">Formato</span><div class="grp soNovo" data-slot="pFmt"></div>
         <p class="nota soNovo">Cole o link do Drive (compartilhado como "qualquer pessoa com o link") ou escolha o arquivo do aparelho: os dois já abrem a prévia e o corte. Arquivo até 50 MB sobe sozinho; maior que isso, use o link do Drive.</p>
         <p class="nota">Como num editor: <b>Dividir</b> corta o vídeo na agulha e já seleciona o pedaço da direita; <b>Apagar</b> tira o pedaço selecionado (toque num pedaço para selecionar; num apagado, vira Restaurar). Arraste as alças amarelas do pedaço selecionado para aparar, ou use <b>Tirar antes / Tirar depois</b> para cortar até a agulha. No computador: espaço toca, S divide, Delete apaga, Q/W aparam, Ctrl+Z desfaz, ←/→ andam um quadro. A legenda é feita depois dos cortes.</p>
       </div>
@@ -416,9 +421,11 @@ body[data-v=rapida] #topInfo{display:block}
     <div class="cell"><input type="url" id="brutoLink" placeholder="Colar link do Google Drive" aria-label="Link do Google Drive do vídeo bruto" form="f"><button type="button" class="acao" id="brutoAdd">Adicionar</button><label class="acao addf">+ Arquivo<input type="file" id="brutoFile" multiple accept="video/*,image/*,audio/*" form="f"></label></div></div>
   <div id="pMosca">
     <div class="cell" style="flex-wrap:wrap"><span class="k">Mosca</span><div class="seg" role="radiogroup" aria-label="Mosca">
-      <label><input type="radio" name="mosca" value="unifor" form="f"> GOAT + Unifor</label><label><input type="radio" name="mosca" value="goat" checked form="f"> GOAT</label><label><input type="radio" name="mosca" value="amarelo" form="f"> GOAT amarelo</label><label><input type="radio" name="mosca" value="propria" form="f"> Própria</label></div></div>
+      <label><input type="radio" name="mosca" value="unifor" form="f"> GOAT + Unifor</label><label><input type="radio" name="mosca" value="goat" checked form="f"> GOAT</label><label><input type="radio" name="mosca" value="amarelo" form="f"> GOAT amarelo</label><label><input type="radio" name="mosca" value="propria" form="f"> Própria</label><label><input type="radio" name="mosca" value="sem" form="f"> Sem mosca</label></div></div>
     <div class="cell" id="moscaDrop" hidden><span class="k">Arquivo</span><span class="msg" id="moscaMsg" role="status" style="flex:1">PNG com fundo transparente</span><label class="acao addf">Escolher<input type="file" id="moscaFile" accept="image/png,image/webp" form="f"></label></div>
   </div>
+  <div class="cell" id="pFmt"><span class="k">Formato</span><div class="seg" role="radiogroup" aria-label="Formato">
+    <label><input type="radio" name="fmt" value="9:16" checked form="f"> 9:16</label><label class="soCompleta"><input type="radio" name="fmt" value="4:5" form="f"> 4:5</label><label class="soCompleta"><input type="radio" name="fmt" value="1:1" form="f"> 1:1</label><label><input type="radio" name="fmt" value="16:9" form="f"> 16:9</label></div></div>
   <div id="pVers">
     <label class="cell">Versão com legenda<input type="checkbox" class="sw" id="comLeg" checked form="f"></label>
     <label class="cell">Versão sem legenda<input type="checkbox" class="sw" id="semLeg" form="f"></label>

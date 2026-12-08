@@ -162,6 +162,7 @@ function vista(v) {
   document.body.dataset.v = v;
   if (v !== "pedidos") document.querySelectorAll(`#${v === "rapida" ? "vRapida" : "vCompleta"} [data-slot]`).forEach((s) => s.append($("#" + s.dataset.slot)));
   if (v === "pedidos") { window.scrollTo(0, 0); renderPeds(S.peds || [], true); }
+  if (v === "rapida" && !["9:16", "16:9"].includes(document.querySelector("input[name=fmt]:checked").value)) document.querySelector('input[name=fmt][value="9:16"]').checked = true;
   renderSum(); if (v === "rapida") ED.desenhar();
 }
 const mostrarTipo = () => vista();
@@ -169,11 +170,11 @@ document.querySelectorAll("input[name=tipo]").forEach((r) => r.addEventListener(
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-vista]"); if (b) vista(b.dataset.vista); });
 
 // ---------- resumo e pedidos ----------
-const fmt = () => (rapida() ? "9:16" : document.querySelector("input[name=fmt]:checked").value);
+const fmt = () => { const v = document.querySelector("input[name=fmt]:checked").value; return rapida() && !["9:16", "16:9"].includes(v) ? "9:16" : v; }; // a rápida só faz Reel ou YouTube
 function renderSum() {
   const refs = S.refs.filter((r) => S.sel.has(r.id)).map((r) => r.nome);
   const vers = [$("#comLeg").checked && "com legenda", $("#semLeg").checked && "sem legenda"].filter(Boolean);
-  const mosca = { unifor: "GOAT + Unifor", goat: "GOAT", amarelo: "GOAT amarelo", propria: S.mosca?.nome || "própria (envie o arquivo)" }[moscaSel()];
+  const mosca = { unifor: "GOAT + Unifor", goat: "GOAT", amarelo: "GOAT amarelo", propria: S.mosca?.nome || "própria (envie o arquivo)", sem: "sem mosca" }[moscaSel()];
   const mat = [S.bruto.length && S.bruto.length + " bruto", S.apoio.length && S.apoio.length + " apoio"].filter(Boolean).join(" · ");
   const rows = [["Título", $("#titulo").value.trim() || "—"], ["Material", mat || "—"], ["Estilo", refs.join(", ") || "—"], ["Entrega", [fmt(), ...vers, mosca].join(" · ")]];
   $("#sum").innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");

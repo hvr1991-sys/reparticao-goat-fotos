@@ -83,6 +83,7 @@ fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já est
 - **Imagens anexadas no chat** que não estão no disco: estão em base64 no transcript JSONL da sessão.
 
 - **Vídeo deitado (16:9) no Reel**: o painel grava o enquadramento em `tarja.quadro` (o dono arrasta a prévia com o vídeo tocando, ou usa "Enquadrar sozinho" rostos/bola com MediaPipe no navegador); `rapido.py` aplica com `sendcmd` + `crop`. Bola em câmera aberta é pouco confiável: o dono corrige gravando por cima.
+- **Entrega em 16:9** (opção do painel nas duas edições): 1920×1080; mosca horizontal padrão do dono = quadros inteiros `kit/artes-goat/img/mosca-16x9-goat.png` e `mosca-16x9-amarelo.png` (logo no canto superior direito, não reposicionar). Vídeo em pé num 16:9 fica inteiro no centro sobre ele mesmo desfocado (nunca barras pretas).
 
 ## Checklist antes de entregar
 0. Capa 9:16 entregue junto (`<slug>-capa.jpg`), legível também cortada em 4:5 no feed.

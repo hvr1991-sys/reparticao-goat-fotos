@@ -1,7 +1,7 @@
 // Editor de tarjas da edição rápida: prévia ao vivo; o que se vê aqui vira as camadas PNG que o vídeo usa
 // (camada = tarja + textos, durante o tempo pedido; fixo = mosca, o vídeo todo). video/tools/rapido.py só as sobrepõe.
 const ED = (() => {
-  const W = 1080, H = 1920;
+  let W = 1080, H = 1920, F = "9:16";
   // posição original de cada modelo no quadro 1080×1920 e textos [x, y, tamanho] relativos ao canto da tarja
   const MOD = {
     aspas: { x: 167, y: 1199, t: [[381, 136, 82], [381, 231, 36]] },
@@ -9,20 +9,24 @@ const ED = (() => {
     dividida: { x: 0, y: 878, t: [[555, 139, 82], [555, 202, 38]], div: true },
     "dividida-sem": { x: 0, y: 906, t: [[555, 111, 82], [555, 174, 38]], div: true },
   };
+  const MOD16 = { aspas: { x: 588, y: 714 }, simples: { x: 588, y: 759 } }; // 16:9 (1920×1080): tarja centrada no terço de baixo
   const MOSCA = { unifor: "tarjas/mosca-goat-unifor.png", goat: "tarjas/mosca-goat.png", amarelo: "tarjas/logo-amarelo.png" };
+  // 16:9: moscas horizontais do dono (kit/artes-goat/img/mosca-16x9-*.png, quadro 1920×1080) recortadas, com o lugar padrão delas
+  const MOSCA16 = { goat: "tarjas/mosca16-goat.png", amarelo: "tarjas/mosca16-amarelo.png" };
+  const POS16 = { goat: [1648, 54, 161], amarelo: [1643, 50, 172], unifor: [1660, 54, 150], propria: [1660, 54, 150], sem: [1660, 54, 150] };
   const COR = { branco: "#ffffff", amarelo: "#FFD318" };
   const IM = {};
   let C;
 
   const padrao = (m, velho = C) => ({
-    modelo: m, tx: MOD[m].x, ty: MOD[m].y, ts: 100,
+    modelo: m, tx: (F === "16:9" && MOD16[m] || MOD[m]).x, ty: (F === "16:9" && MOD16[m] || MOD[m]).y, ts: 100,
     textos: MOD[m].t.map(([dx, dy, tam], i) => ({ t: velho?.textos?.[i]?.t ?? "", dx, dy, tam, cor: velho?.textos?.[i]?.cor ?? (i ? "amarelo" : "branco") })),
-    mx: velho?.mx ?? 874, my: velho?.my ?? 150, mw: velho?.mw ?? 150,
-    legY: MOD[m].div ? 780 : velho?.legY ?? 1090, legTam: velho?.legTam ?? 64, legCor: MOD[m].div ? "amarelo" : velho?.legCor ?? "branco",
+    mx: velho?.mx ?? (F === "16:9" ? POS16[moscaSel()][0] : 874), my: velho?.my ?? (F === "16:9" ? POS16[moscaSel()][1] : 150), mw: velho?.mw ?? (F === "16:9" ? POS16[moscaSel()][2] : 150),
+    legY: MOD[m].div ? 780 : velho?.legY ?? (F === "16:9" ? 960 : 1090), legTam: velho?.legTam ?? 64, legCor: MOD[m].div ? "amarelo" : velho?.legCor ?? "branco",
     inicio: MOD[m].div ? 0 : velho?.inicio ?? 0, duracao: MOD[m].div ? 0 : velho?.duracao || 6, camada: velho?.camada, fixo: velho?.fixo, foto: velho?.foto,
   });
   const div = () => !!MOD[C.modelo].div;
-  const moscaSrc = () => (moscaSel() === "propria" ? S.moscaPrev : MOSCA[moscaSel()]);
+  const moscaSrc = () => (moscaSel() === "sem" ? null : moscaSel() === "propria" ? S.moscaPrev : F === "16:9" && MOSCA16[moscaSel()] || MOSCA[moscaSel()]);
   const altTarja = () => (IM[`tarjas/${C.modelo}.png`]?.height || 230) * C.ts / 100;
   // faixa ocupada pela tarja (com as aspas) e meia altura da legenda (uma linha: rapido.py quebra grupos largos)
   const faixa = () => [Math.round(C.ty) - 10, Math.round(C.ty + altTarja()) + 10];
@@ -88,8 +92,19 @@ const ED = (() => {
     if (bot.dataset.src !== (S.pvFoto || "")) { bot.dataset.src = S.pvFoto || ""; bot.innerHTML = S.pvFoto ? `<img alt="" src="${esc(S.pvFoto)}">` : ""; }
   }
 
+  // formato do pedido (9:16 Reel ou 16:9 YouTube): muda o quadro, a prévia e as posições padrão
+  function formato() {
+    F = fmt(); [W, H] = F === "16:9" ? [1920, 1080] : [1080, 1920];
+    Object.assign($("#pvCv"), { width: W, height: H }); $("#vRapida").dataset.fmt = F;
+    sliders(); TL.G.abriu?.(); // aba Enquadrar só existe no 9:16
+  }
   let pedido = 0;
   async function desenhar() {
+    $("#slMosca").hidden = moscaSel() === "sem";
+    if (fmt() !== F) { // trocou o formato: tarja, mosca e legenda voltam ao lugar padrão do quadro novo
+      formato();
+      if (C) { C = padrao(div() && F === "16:9" ? "aspas" : C.modelo, { ...C, mx: undefined, my: undefined, mw: undefined, legY: undefined }); return sincronizar(); }
+    }
     const n = ++pedido;
     await prontas();
     if (n !== pedido) return;
@@ -103,16 +118,17 @@ const ED = (() => {
   }
 
   // ---------- controles ----------
-  const GRUPOS = [ // [lugar, título, seletor de cor, sliders]
-    ["slTarja", "Posição", null, [["tx", "X", -540, 1080], ["ty", "Y", 0, 1900], ["ts", "Tamanho %", 40, 180]]],
+  const GRUPOS = () => [ // [lugar, título, seletor de cor, sliders]; limites conforme o quadro (9:16 ou 16:9)
+    ["slTarja", "Posição", null, [["tx", "X", -540, W], ["ty", "Y", 0, H - 20], ["ts", "Tamanho %", 40, 180]]],
     ["slTx0", "Posição", "0.cor", [["0.dx", "X", -300, 1300], ["0.dy", "Y", -700, 900], ["0.tam", "Tamanho", 20, 240]]],
     ["slTx1", "Posição", "1.cor", [["1.dx", "X", -300, 1300], ["1.dy", "Y", -700, 900], ["1.tam", "Tamanho", 14, 200]]],
-    ["slMosca", "Posição", null, [["mx", "X", 0, 1060], ["my", "Y", 0, 1880], ["mw", "Tamanho", 40, 500]]],
-    ["slLeg", "Posição", "legCor", [["legY", "Y", 150, 1800], ["legTam", "Tamanho", 30, 140]]],
+    ["slMosca", "Posição", null, [["mx", "X", 0, W - 20], ["my", "Y", 0, H - 40], ["mw", "Tamanho", 40, 500]]],
+    ["slLeg", "Posição", "legCor", [["legY", "Y", 150, H - 120], ["legTam", "Tamanho", 30, 140]]],
   ];
   const ler = (k) => (k.includes(".") ? C.textos[k[0]][k.slice(2)] : C[k]);
   const gravar = (k, v) => { if (k.includes(".")) C.textos[k[0]][k.slice(2)] = v; else C[k] = v; };
-  for (const [lugar, nome, cor, sl] of GRUPOS) $("#" + lugar).innerHTML = `<div class="slg"><h4>${nome}${cor ? `<select data-k="${cor}" aria-label="Cor"><option value="branco">Branco</option><option value="amarelo">Amarelo</option></select>` : ""}</h4>${sl.map(([k, r, a, z]) => `<div class="sl"><label for="sl-${k}">${r}</label><input type="range" id="sl-${k}" data-k="${k}" min="${a}" max="${z}" step="1"><output id="o-${k}"></output></div>`).join("")}</div>`;
+  const sliders = () => { for (const [lugar, nome, cor, sl] of GRUPOS()) $("#" + lugar).innerHTML = `<div class="slg"><h4>${nome}${cor ? `<select data-k="${cor}" aria-label="Cor"><option value="branco">Branco</option><option value="amarelo">Amarelo</option></select>` : ""}</h4>${sl.map(([k, r, a, z]) => `<div class="sl"><label for="sl-${k}">${r}</label><input type="range" id="sl-${k}" data-k="${k}" min="${a}" max="${z}" step="1"><output id="o-${k}"></output></div>`).join("")}</div>`; };
+  sliders();
 
   function sincronizar() {
     document.querySelectorAll(".sls [data-k]").forEach((el) => { el.value = ler(el.dataset.k); const o = document.getElementById("o-" + el.dataset.k); if (o) o.textContent = Math.round(el.value); });
@@ -147,7 +163,9 @@ const ED = (() => {
     if (e.code !== "Space" || e.repeat || document.body.dataset.v !== "rapida" || e.target.closest("input:not([type=range]),textarea,select,[contenteditable]")) return;
     e.preventDefault(); $("#tlPlay").click();
   });
-  document.querySelectorAll("input[name=mosca]").forEach((r) => r.addEventListener("change", desenhar));
+  document.querySelectorAll("input[name=fmt]").forEach((r) => r.addEventListener("change", desenhar));
+  // no 16:9 cada mosca tem o seu lugar padrão (o do quadro horizontal do dono)
+  document.querySelectorAll("input[name=mosca]").forEach((r) => r.addEventListener("change", () => { if (F === "16:9") [C.mx, C.my, C.mw] = POS16[moscaSel()]; sincronizar(); }));
   $("#comLeg").addEventListener("change", desenhar);
 
   // prévias locais: o arquivo escolhido abre na hora na prévia e na linha do tempo, sem esperar subir
@@ -176,8 +194,8 @@ const ED = (() => {
     if (S.foto?.enviando) throw new Error("Espere a foto terminar de enviar.");
     await prontas(); afastaLegenda();
     const camada = await subir(await png((x) => tarja(x)), "camada.png");
-    const fixo = IM[moscaSrc()] ? await subir(await png(mosca), "fixo.png") : C.fixo ?? null; // mosca própria sem arquivo à mão: mantém a anterior
-    return { ...C, ...TL.estado(), quadro: QD.estado(), corte: corte(), faixa: faixa(), camada, fixo, foto: div() ? (S.foto?.path ? S.foto : C.foto ?? null) : null };
+    const fixo = moscaSel() === "sem" ? null : IM[moscaSrc()] ? await subir(await png(mosca), "fixo.png") : C.fixo ?? null; // mosca própria sem arquivo à mão: mantém a anterior
+    return { ...C, ...TL.estado(), formato: F, quadro: F === "9:16" ? QD.estado() : null, corte: corte(), faixa: faixa(), camada, fixo, foto: div() ? (S.foto?.path ? S.foto : C.foto ?? null) : null };
   }
 
   function sairReedicao() {
@@ -199,6 +217,8 @@ const ED = (() => {
     const md = S.midia?.[p.id] || {};
     document.querySelector("input[name=tipo][value=rapida]").checked = true;
     const mr = document.querySelector(`input[name=mosca][value="${p.mosca}"]`); if (mr) mr.checked = true;
+    const fr = document.querySelector(`input[name=fmt][value="${p.tarja.formato || "9:16"}"]`); if (fr) fr.checked = true;
+    formato();
     S.reedita = p.id; S.foto = null; S.pvVideo = md.fundo || null; S.pvFoto = md.foto || null; S.moscaPrev = md.mosca || null;
     QD.carregar(p.tarja.quadro || null);
     TL.carregar(S.pvVideo, p.tarja.cortes || null, p.tarja.durFonte || 0);

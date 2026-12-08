@@ -62,12 +62,12 @@ function tarjaCfg(t: any) {
   if (t.cortes != null && !cortes) return null;
   return {
     modelo, textos, tx: num(t.tx, -2000, 2000, 0), ty: num(t.ty, -2000, 2500, 0), ts: num(t.ts, 10, 300, 100),
-    mx: num(t.mx, -500, 1600, 874), my: num(t.my, -500, 2400, 150), mw: num(t.mw, 10, 1080, 150),
+    mx: num(t.mx, -500, 2000, 874), my: num(t.my, -500, 2400, 150), mw: num(t.mw, 10, 1080, 150),
     legY: num(t.legY, 0, 1920, 1250), legTam: num(t.legTam, 16, 200, 64), legCor: t.legCor === "amarelo" ? "amarelo" : "branco",
     inicio: num(t.inicio, 0, 3600, 0), duracao: num(t.duracao, 0, 3600, 6), corte: num(t.corte, 200, 1720, 960),
     faixa: Array.isArray(t.faixa) ? [num(t.faixa[0], -2000, 3000, 0), num(t.faixa[1], -2000, 3000, 0)] : null,
     camada, fixo: arq(t.fixo), foto: modelo.startsWith("dividida") ? arq(t.foto) : null,
-    cortes, durFonte: cortes ? num(t.durFonte, 0, 36000, 0) : null, quadro: quadroCfg(t.quadro),
+    cortes, durFonte: cortes ? num(t.durFonte, 0, 36000, 0) : null, formato: t.formato === "16:9" ? "16:9" : "9:16", quadro: t.formato === "16:9" ? null : quadroCfg(t.quadro),
   };
 }
 // enquadramento 9:16 de vídeo deitado: [[segundo da fonte, centro 0–1, modo s|l|c]], em ordem
@@ -293,9 +293,9 @@ Deno.serve(async (req) => {
       const { data: p, error } = await sb.from("goat_pedidos").insert({
         titulo, briefing, roteiro, bruto: itens(b.bruto), apoio: itens(b.apoio), referencias: refs,
         com_legenda: b.comLegenda !== false, sem_legenda: b.semLegenda === true,
-        mosca: ["unifor", "goat", "amarelo", "propria"].includes(b.mosca) ? b.mosca : "goat",
+        mosca: ["unifor", "goat", "amarelo", "propria", "sem"].includes(b.mosca) ? b.mosca : "goat",
         mosca_arquivo: b.mosca === "propria" ? (itens([b.moscaArquivo]) as any[])[0] ?? null : null,
-        tarja, dono: quem.id, formato: tarja ? "9:16" : (["9:16", "4:5", "1:1"].includes(b.formato) ? b.formato : "9:16"),
+        tarja, dono: quem.id, formato: tarja ? tarja.formato : (["9:16", "4:5", "1:1", "16:9"].includes(b.formato) ? b.formato : "9:16"),
       }).select("id,worker_token").single();
       if (error) return fail("Não deu para salvar o pedido.", 500);
       const r = await dispararClaude(p.id, p.worker_token, titulo);
@@ -316,7 +316,7 @@ Deno.serve(async (req) => {
       // só um ajuste por vez: a troca de status é condicional (dois cliques não disparam duas sessões)
       if (novaTarja && !p.tarja) return fail("Este pedido não é de edição rápida.");
       if (novaTarja && p.tarja.proxy) novaTarja.proxy = p.tarja.proxy; // a cópia leve continua valendo
-      const { data: ok } = await sb.from("goat_pedidos").update({ ...(novaTarja ? { tarja: novaTarja } : {}), status: "ajuste", ajustes, notas: "Ajuste pedido: " + texto.slice(0, 300), atualizado_em: new Date().toISOString() })
+      const { data: ok } = await sb.from("goat_pedidos").update({ ...(novaTarja ? { tarja: novaTarja, formato: novaTarja.formato } : {}), status: "ajuste", ajustes, notas: "Ajuste pedido: " + texto.slice(0, 300), atualizado_em: new Date().toISOString() })
         .eq("id", p.id).in("status", ["pronto", "erro"]).select("id");
       if (!ok?.length) return fail("Este pedido já está em ajuste.");
       if (novaTarja) { // camadas antigas que saíram da tarja: apaga para não ocupar espaço

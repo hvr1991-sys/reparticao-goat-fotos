@@ -34,7 +34,8 @@ fade de 20 ms no áudio) e renormalizar em −14 LUFS.
 
 **Edição rápida** (pedido com `tarja` preenchido): não é HyperFrames nem criação; o dono montou tudo no editor do
 painel e o vídeo só aplica o que ele viu na prévia. `tarja.camada.url` (tarja + textos) e `tarja.fixo.url` (mosca) são PNGs
-1080×1920 transparentes; `tarja.foto.url` é a foto de baixo da tela dividida. Passos: `producao` → baixar o bruto
+do tamanho do formato (`tarja.formato`: `9:16` = 1080×1920, `16:9` = 1920×1080; o `rapido.py` lê sozinho e, em 16:9,
+vídeo em pé fica inteiro no centro com as laterais desfocadas) transparentes; `tarja.foto.url` é a foto de baixo da tela dividida. Passos: `producao` → baixar o bruto
 (`bruto[0]`), `camada`, `fixo` e `foto` → salvar `tarja` em `tarja.json` → para cada versão pedida
 (`com_legenda`, `sem_legenda`):
 `python3 video/tools/rapido.py bruto.mp4 --slug <slug> --cfg tarja.json --camada camada.png --fixo fixo.png [--foto foto.jpg] [--sem-legenda] [--nome <arquivo>.mp4]`
@@ -68,8 +69,15 @@ uma que já está na lista. Não escrever lição no `MEMORIA.md` pela sessão d
 aos próximos pedidos; a lista do banco chega.
 
 **Mosca** (campo `mosca`): `unifor` → `kit/artes-goat/img/mosca-goat-unifor.png`; `goat` →
-`kit/artes-goat/img/mosca-goat.png`; `amarelo` → `kit/artes-goat/img/logo-amarelo.png`; `propria` → baixar `mosca_arquivo.url`. Sempre no canto superior direito
+`kit/artes-goat/img/mosca-goat.png`; `amarelo` → `kit/artes-goat/img/logo-amarelo.png`; `propria` → baixar `mosca_arquivo.url`; `sem` → vídeo sem mosca nenhuma (não pôr logo). Sempre no canto superior direito
 (top 150, right 56, largura 150, z-index acima de tudo) e **nenhum letreiro, legenda ou foto pode encostar nela**.
+
+**Formato** (campo `formato` do pedido): `9:16` (padrão, 1080×1920), `4:5` (1080×1350), `1:1` (1080×1080) ou `16:9`
+(1920×1080, YouTube/TV). O projeto HyperFrames usa esse tamanho em `data-width`/`data-height`, e a capa sai no mesmo
+tamanho (em 16:9, JPG 1920×1080, sem a regra do corte 4:5). **Mosca em 16:9** (padrão do dono): usar o quadro inteiro
+pronto, por cima de tudo, em 1920×1080: `goat` → `kit/artes-goat/img/mosca-16x9-goat.png`; `amarelo` →
+`kit/artes-goat/img/mosca-16x9-amarelo.png`; `unifor`/`propria` (ainda sem versão horizontal) → a mosca vertical no
+canto superior direito em top 54, right 110, largura 150. Em 16:9 a legenda fica no terço de baixo, sem cobrir rosto.
 
 1. `w_status` `{status:"producao", notas:"Começando: …"}` logo no início.
 2. `w_pedido` → `{pedido, referencias}`. `bruto[]`/`apoio[]` trazem `url` (links do Drive, ou link assinado

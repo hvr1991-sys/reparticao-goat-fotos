@@ -7,7 +7,7 @@ const QD = (() => {
   let sel = -1, arrasto = null, arrastou = false, guardado = null, grav = null, mirando = false;
 
   const horizontal = () => v.videoWidth > v.videoHeight;
-  const ativo = () => !!TL.dur() && horizontal();
+  const ativo = () => !!TL.dur() && horizontal() && fmt() === "9:16"; // no 16:9 o vídeo deitado já cabe inteiro
   // mesma conta do rapido.py (quadro_x)
   const xEm = (t) => {
     if (!kf.length) return 0.5;
