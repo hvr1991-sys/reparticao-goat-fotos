@@ -73,7 +73,9 @@ aos próximos pedidos; a lista do banco chega.
 
 1. `w_status` `{status:"producao", notas:"Começando: …"}` logo no início.
 2. `w_pedido` → `{pedido, referencias}`. `bruto[]`/`apoio[]` trazem `url` (links do Drive, ou link assinado
-   válido por 6 h para arquivos enviados pela página). Drive: `gdown --fuzzy <url>`.
+   válido por 6 h para arquivos enviados pela página). Baixar qualquer link com `python3 video/tools/baixar.py <url> bruto.mp4`
+   (Drive, Instagram/post/reel, link direto). Código 2 = o site não liberou: `w_status` `erro` com a mensagem que ele
+   imprime (o Instagram às vezes nega sem login; o script já tenta 3 vezes).
    Cada referência tem `notas` com o projeto modelo em `video/projetos/<nome>-film/`.
 3. Produzir seguindo o `CLAUDE.md` (HyperFrames, regras do canal, −14 LUFS), num projeto novo
    `video/projetos/<slug>-film/`.

@@ -48,7 +48,7 @@ const mb = (n) => (n > 1 << 30 ? (n / 2 ** 30).toFixed(1) + " GB" : (n / 2 ** 20
 function renderList(key) {
   $("#" + key + "List").innerHTML = S[key].map((it, i) => {
     const arq = it.path || it.enviando, drive = /drive\.google|docs\.google/.test(it.url || "");
-    const sub = it.enviando ? "Arquivo · enviando…" : arq ? `Arquivo${it.tam ? " · " + mb(it.tam) : ""}` : drive ? "Google Drive · link" : "Link";
+    const sub = it.enviando ? "Arquivo · enviando…" : arq ? `Arquivo${it.tam ? " · " + mb(it.tam) : ""}` : drive ? "Google Drive · link" : /instagram\.com|instagr\.am/.test(it.url || "") ? "Instagram · o Claude tenta baixar" : "Link";
     return `<li><span class="ic${drive ? " drive" : ""}">${arq || !drive ? IC_ARQ : IC_DRIVE}</span><span class="it"><b>${esc(it.nome)}</b><small>${sub}</small></span><button type="button" class="x" data-k="${key}" data-i="${i}" aria-label="Remover ${esc(it.nome)}">×</button></li>`;
   }).join("");
   renderSum();
@@ -63,6 +63,9 @@ $("#brutoAdd").onclick = () => { addLink("bruto"); driveVer(); };
 // edição rápida só com link do Drive: a função repassa o vídeo para a prévia e a linha do tempo
 async function driveVer() {
   const l = S.bruto.find((i) => /drive\.google\.com/.test(i.url || ""));
+  if (rapida() && !l && !S.pvVideo && S.bruto.some((i) => /instagram\.com|instagr\.am/.test(i.url || ""))) { // o navegador não abre vídeo do Instagram
+    $("#goMsg").className = "msg"; $("#goMsg").textContent = "Link do Instagram: o Claude tenta baixar na hora de editar (se o Instagram recusar, o pedido avisa). Para ver a prévia e cortar aqui, escolha também o arquivo do aparelho."; return;
+  }
   if (!rapida() || !l || S.pvVideo || S.reedita) return;
   const msg = $("#goMsg"); msg.className = "msg"; msg.textContent = "Abrindo o vídeo do Drive…";
   try { const r = await api("driveVer", { url: l.url }); if (S.pvVideo) return; S.pvVideo = r.src; TL.carregar(r.src); ED.desenhar(); msg.textContent = ""; }
