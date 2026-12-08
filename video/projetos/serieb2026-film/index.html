@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Barlow Condensed"; font-weight: 500; src: url("assets/fonts/BarlowCondensed-Medium.woff2") format("woff2"); }
+      @font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("assets/fonts/BarlowCondensed-SemiBold.woff2") format("woff2"); }
+      @font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("assets/fonts/BarlowCondensed-Bold.woff2") format("woff2"); }
+      @font-face { font-family: "Barlow Semi Condensed"; font-weight: 800; src: url("assets/fonts/BarlowSemiCondensed-800.woff2") format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0b; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Barlow Condensed", sans-serif; color: #fff; }
+      #cam { position: absolute; inset: 0; }
+      #bg { position: absolute; inset: -40px; background: url("assets/img/torcida.jpg") center/cover; transform-origin: 50% 40%; }
+      #dim { position: absolute; inset: 0; background: #0b0b0b; opacity: .45; }
+      .big { font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; text-transform: uppercase; line-height: .9; }
+      .scene { position: absolute; inset: 0; }
+      /* gancho */
+      #h1 { position: absolute; left: 0; width: 1080px; top: 640px; text-align: center; font-size: 200px; color: #FFD318; opacity: 0; }
+      #h2, #h3 { position: absolute; left: 0; width: 1080px; text-align: center; font-size: 104px; opacity: 0; }
+      #h2 { top: 860px; } #h3 { top: 970px; color: #FFD318; }
+      /* tabela */
+      #tab { opacity: 0; }
+      #tit { position: absolute; left: 90px; top: 168px; font-weight: 600; font-size: 40px; letter-spacing: .1em; }
+      #tit b { color: #FFD318; font-weight: 700; }
+      #rlab { position: absolute; left: 92px; top: 300px; font-weight: 600; font-size: 44px; letter-spacing: .3em; }
+      #num { position: absolute; left: 86px; top: 352px; width: 340px; height: 160px; }
+      #num .cn { font-size: 170px; color: #FFD318; }
+      #badge { position: absolute; right: 90px; top: 300px; width: 410px; height: 212px; background: #FFD318; color: #0b0b0b; border-radius: 10px; }
+      #badge .lb { position: absolute; left: 0; width: 100%; top: 16px; text-align: center; font-weight: 700; font-size: 46px; letter-spacing: .16em; }
+      #fpos { position: absolute; left: 0; width: 100%; top: 72px; height: 130px; }
+      #fpos .cn { width: 100%; text-align: center; font-size: 130px; }
+      .cn { position: absolute; left: 0; top: 0; opacity: 0; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; line-height: 1; }
+      .pn { position: absolute; left: 90px; width: 66px; height: 43px; line-height: 43px; text-align: center; font-weight: 700; font-size: 31px; background: rgba(11,11,11,.82); border-radius: 6px 0 0 6px; }
+      .pn i { position: absolute; left: 0; top: 0; bottom: 0; width: 7px; border-radius: 6px 0 0 6px; }
+      .z1 { background: #36d07a; } .z2 { background: #4aa3ff; } .z3 { background: #ff4d4d; }
+      .row { position: absolute; left: 160px; width: 790px; height: 43px; line-height: 43px; background: rgba(11,11,11,.82); border-radius: 0 6px 6px 0; padding: 0 22px; font-weight: 600; font-size: 31px; letter-spacing: .03em; }
+      .row.dest { background: #FFD318; color: #0b0b0b; font-weight: 700; z-index: 5; }
+      .row .pts { position: absolute; right: 22px; top: 0; opacity: 0; font-weight: 700; }
+      #leg { position: absolute; left: 90px; top: 1533px; font-weight: 500; font-size: 30px; display: flex; gap: 34px; }
+      #leg i { display: inline-block; width: 18px; height: 18px; border-radius: 3px; margin-right: 10px; }
+      .band { position: absolute; left: 0; top: 290px; width: 1080px; height: 232px; background: #FFD318; color: #0b0b0b; display: flex; align-items: center; justify-content: center; transform: scaleX(0); z-index: 8; }
+      .band span { font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 170px; line-height: 1; padding-top: 10px; }
+      /* playoff */
+      #po { opacity: 0; }
+      #poT { position: absolute; left: 0; width: 1080px; top: 430px; text-align: center; font-weight: 700; font-size: 58px; letter-spacing: .24em; color: #FFD318; }
+      .jogo { position: absolute; left: 70px; width: 940px; height: 220px; background: rgba(11,11,11,.85); border-radius: 12px; border-left: 10px solid #FFD318; opacity: 0; }
+      .jogo .q { position: absolute; left: 40px; top: 24px; font-weight: 600; font-size: 38px; letter-spacing: .14em; color: #bbb; }
+      .jogo .p { position: absolute; left: 40px; top: 92px; font-size: 80px; white-space: nowrap; }
+      .jogo .p b { color: #FFD318; }
+      #j1 { top: 560px; } #j2 { top: 820px; }
+      #agg { position: absolute; left: 70px; width: 940px; top: 1090px; height: 150px; background: #FFD318; color: #0b0b0b; border-radius: 12px; text-align: center; font-size: 112px; line-height: 160px; opacity: 0; }
+      #pub { position: absolute; left: 0; width: 1080px; top: 1280px; text-align: center; font-weight: 600; font-size: 44px; letter-spacing: .08em; opacity: 0; }
+      /* final */
+      #fim { opacity: 0; }
+      #f1 { position: absolute; left: 0; width: 1080px; top: 640px; text-align: center; font-weight: 700; font-size: 84px; letter-spacing: .12em; opacity: 0; }
+      #f2 { position: absolute; left: 0; width: 1080px; top: 740px; text-align: center; font-size: 290px; color: #FFD318; opacity: 0; }
+      #f3 { position: absolute; left: 0; width: 1080px; top: 1030px; text-align: center; font-weight: 600; font-size: 54px; letter-spacing: .2em; opacity: 0; }
+      #cort { position: absolute; inset: 0; background: #FFD318; z-index: 30; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 31; }
+      #cred { position: absolute; left: 0; width: 1080px; top: 1606px; text-align: center; font-weight: 500; font-size: 28px; color: rgba(255,255,255,.75); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="44.86" data-width="1080" data-height="1920">
+      <div id="cam" class="clip" data-start="0" data-duration="44.86" data-track-index="0">
+        <div id="bg"></div><div id="dim"></div>
+        <div class="scene" id="gancho">
+          <div id="h1" class="big">FORTALEZA</div>
+          <div id="h2" class="big">DA LANTERNA</div>
+          <div id="h3" class="big">AO ACESSO</div>
+        </div>
+        <div class="scene" id="tab">
+          <div id="tit">SÉRIE B <b>2026</b> · RODADA A RODADA</div>
+          <div id="rlab">RODADA</div>
+          <div id="num" data-layout-allow-overlap><span class="cn" id="n1">1ª</span><span class="cn" id="n2">2ª</span><span class="cn" id="n3">3ª</span><span class="cn" id="n4">4ª</span><span class="cn" id="n5">5ª</span><span class="cn" id="n6">6ª</span><span class="cn" id="n7">7ª</span><span class="cn" id="n8">8ª</span><span class="cn" id="n9">9ª</span><span class="cn" id="n10">10ª</span><span class="cn" id="n11">11ª</span><span class="cn" id="n12">12ª</span><span class="cn" id="n13">13ª</span><span class="cn" id="n14">14ª</span><span class="cn" id="n15">15ª</span><span class="cn" id="n16">16ª</span><span class="cn" id="n17">17ª</span><span class="cn" id="n18">18ª</span><span class="cn" id="n19">19ª</span><span class="cn" id="n20">20ª</span><span class="cn" id="n21">21ª</span><span class="cn" id="n22">22ª</span><span class="cn" id="n23">23ª</span><span class="cn" id="n24">24ª</span><span class="cn" id="n25">25ª</span><span class="cn" id="n26">26ª</span><span class="cn" id="n27">27ª</span><span class="cn" id="n28">28ª</span><span class="cn" id="n29">29ª</span><span class="cn" id="n30">30ª</span><span class="cn" id="n31">31ª</span><span class="cn" id="n32">32ª</span><span class="cn" id="n33">33ª</span><span class="cn" id="n34">34ª</span><span class="cn" id="n35">35ª</span><span class="cn" id="n36">36ª</span><span class="cn" id="n37">37ª</span><span class="cn" id="n38">38ª</span></div>
+          <div id="badge" data-layout-allow-overlap><div class="lb">FORTALEZA</div><div id="fpos"><span class="cn" id="fp1">20º</span><span class="cn" id="fp2">18º</span><span class="cn" id="fp3">13º</span><span class="cn" id="fp4">8º</span><span class="cn" id="fp5">2º</span><span class="cn" id="fp6">2º</span><span class="cn" id="fp7">1º</span><span class="cn" id="fp8">3º</span><span class="cn" id="fp9">5º</span><span class="cn" id="fp10">5º</span><span class="cn" id="fp11">5º</span><span class="cn" id="fp12">4º</span><span class="cn" id="fp13">4º</span><span class="cn" id="fp14">8º</span><span class="cn" id="fp15">7º</span><span class="cn" id="fp16">4º</span><span class="cn" id="fp17">6º</span><span class="cn" id="fp18">5º</span><span class="cn" id="fp19">5º</span><span class="cn" id="fp20">4º</span><span class="cn" id="fp21">3º</span><span class="cn" id="fp22">4º</span><span class="cn" id="fp23">5º</span><span class="cn" id="fp24">5º</span><span class="cn" id="fp25">5º</span><span class="cn" id="fp26">5º</span><span class="cn" id="fp27">4º</span><span class="cn" id="fp28">4º</span><span class="cn" id="fp29">2º</span><span class="cn" id="fp30">3º</span><span class="cn" id="fp31">5º</span><span class="cn" id="fp32">4º</span><span class="cn" id="fp33">4º</span><span class="cn" id="fp34">4º</span><span class="cn" id="fp35">4º</span><span class="cn" id="fp36">5º</span><span class="cn" id="fp37">5º</span><span class="cn" id="fp38">4º</span></div></div>
+          <div class="pn" style="top:552px"><i class="z1"></i>1</div>
+<div class="pn" style="top:600px"><i class="z1"></i>2</div>
+<div class="pn" style="top:648px"><i class="z2"></i>3</div>
+<div class="pn" style="top:696px"><i class="z2"></i>4</div>
+<div class="pn" style="top:744px"><i class="z2"></i>5</div>
+<div class="pn" style="top:792px"><i class="z2"></i>6</div>
+<div class="pn" style="top:840px"><i class="z0"></i>7</div>
+<div class="pn" style="top:888px"><i class="z0"></i>8</div>
+<div class="pn" style="top:936px"><i class="z0"></i>9</div>
+<div class="pn" style="top:984px"><i class="z0"></i>10</div>
+<div class="pn" style="top:1032px"><i class="z0"></i>11</div>
+<div class="pn" style="top:1080px"><i class="z0"></i>12</div>
+<div class="pn" style="top:1128px"><i class="z0"></i>13</div>
+<div class="pn" style="top:1176px"><i class="z0"></i>14</div>
+<div class="pn" style="top:1224px"><i class="z0"></i>15</div>
+<div class="pn" style="top:1272px"><i class="z0"></i>16</div>
+<div class="pn" style="top:1320px"><i class="z3"></i>17</div>
+<div class="pn" style="top:1368px"><i class="z3"></i>18</div>
+<div class="pn" style="top:1416px"><i class="z3"></i>19</div>
+<div class="pn" style="top:1464px"><i class="z3"></i>20</div>
+          <div class="row" data-layout-allow-overlap id="r-AMM" style="top:0;transform:translateY(1368px)"><span class="nm">AMÉRICA MINEIRO</span><span class="pts">29 PTS</span></div>
+<div class="row" data-layout-allow-overlap id="r-ATH" style="top:0;transform:translateY(744px)"><span class="nm">ATHLETIC</span><span class="pts">48 PTS</span></div>
+<div class="row" data-layout-allow-overlap id="r-ATG" style="top:0;transform:translateY(1224px)"><span class="nm">ATLÉTICO GOIANIENSE</span><span class="pts">61 PTS</span></div>
+<div class="row" data-layout-allow-overlap id="r-AVA" style="top:0;transform:translateY(696px)"><span class="nm">AVAÍ</span><span class="pts">43 PTS</span></div>
+<div class="row" data-layout-allow-overlap id="r-BRP" style="top:0;transform:translateY(552px)"><span class="nm">BOTAFOGO-SP</span><span class="pts">51 PTS</span></div>
+<div class="row" data-layout-allow-overlap id="r-CEA" style="top:0;transform:translateY(1032px)"><span class="nm">CEARÁ</span><span class="pts">44 PTS</span></div>
+<div class="row" data-layout-allow-overlap id="r-CRB" style="top:0;transform:translateY(888px)"><span class="nm">CRB</span><span class="pts">59 PTS</span></div>
+<div class="row" data-layout-allow-overlap id="r-CRI" style="top:0;transform:translateY(840px)"><span class="nm">CRICIÚMA</span><span class="pts">62 PTS</span></div>
+<div class="row" data-layout-allow-overlap id="r-CUI" style="top:0;transform:translateY(1080px)"><span class="nm">CUIABÁ</span><span class="pts">47 PTS</span></div>
+<div class="row dest" data-layout-allow-overlap id="r-FOR" style="top:0;transform:translateY(1464px)"><span class="nm">FORTALEZA</span><span class="pts">65 PTS</span></div>
+<div class="row" data-layout-allow-overlap id="r-GOI" style="top:0;transform:translateY(648px)"><span class="nm">GOIÁS</span><span class="pts">58 PTS</span></div>
+<div class="row" data-layout-allow-overlap id="r-JUV" style="top:0;transform:translateY(1416px)"><span class="nm">JUVENTUDE</span><span class="pts">71 PTS</span></div>
+<div class="row" data-layout-allow-overlap id="r-LON" style="top:0;transform:translateY(600px)"><span class="nm">LONDRINA</span><span class="pts">35 PTS</span></div>
+<div class="row" data-layout-allow-overlap id="r-NAU" style="top:0;transform:translateY(1272px)"><span class="nm">NÁUTICO</span><span class="pts">46 PTS</span></div>
+<div class="row" data-layout-allow-overlap id="r-NOV" style="top:0;transform:translateY(1320px)"><span class="nm">NOVORIZONTINO</span><span class="pts">73 PTS</span></div>
+<div class="row" data-layout-allow-overlap id="r-OPF" style="top:0;transform:translateY(792px)"><span class="nm">OPERÁRIO-PR</span><span class="pts">57 PTS</span></div>
+<div class="row" data-layout-allow-overlap id="r-PON" style="top:0;transform:translateY(1176px)"><span class="nm">PONTE PRETA</span><span class="pts">15 PTS</span></div>
+<div class="row" data-layout-allow-overlap id="r-SBE" style="top:0;transform:translateY(984px)"><span class="nm">SÃO BERNARDO</span><span class="pts">53 PTS</span></div>
+<div class="row" data-layout-allow-overlap id="r-SPT" style="top:0;transform:translateY(1128px)"><span class="nm">SPORT</span><span class="pts">58 PTS</span></div>
+<div class="row" data-layout-allow-overlap id="r-VIL" style="top:0;transform:translateY(936px)"><span class="nm">VILA NOVA</span><span class="pts">66 PTS</span></div>
+          <div id="leg"><span><i class="z1"></i>Acesso</span><span><i class="z2"></i>Playoff</span><span><i class="z3"></i>Rebaixamento</span></div>
+          <div class="band" data-layout-allow-occlusion id="b1"><span>LANTERNA</span></div><div class="band" data-layout-allow-occlusion id="b7"><span>LÍDER</span></div><div class="band" data-layout-allow-occlusion id="b38"><span>4º · PLAYOFF</span></div>
+        </div>
+        <div class="scene" id="po">
+          <div id="poT">PLAYOFF DO ACESSO</div>
+          <div class="jogo" id="j1"><div class="q">IDA · 22/11 · CRICIÚMA</div><div class="p big">CRICIÚMA 1 × 0 <b>FORTALEZA</b></div></div>
+          <div class="jogo" id="j2"><div class="q">VOLTA · 28/11 · CASTELÃO</div><div class="p big"><b>FORTALEZA</b> 2 × 0 CRICIÚMA</div></div>
+          <div id="agg" class="big">AGREGADO 2 × 1</div>
+          <div id="pub">54.734 TORCEDORES NO CASTELÃO</div>
+        </div>
+        <div class="scene" id="fim">
+          <div id="f1">DE VOLTA À</div>
+          <div id="f2" class="big">SÉRIE A</div>
+          <div id="f3">FORTALEZA · 2027</div>
+        </div>
+        <div id="cred">Foto: A. M. B. Berwanger / Wikimedia (CC BY-SA 4.0)</div>
+      </div>
+      <div id="cort"></div><div id="flash"></div>
+      <img id="logo" data-layout-ignore class="clip" src="assets/img/logo-branco.png" data-start="0" data-duration="44.86" data-track-index="3" alt="Canal GOAT" style="position:absolute;top:150px;right:56px;width:150px;z-index:40;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))" />
+      <!-- Trilha: "Movement Proposition" — Kevin MacLeod (incompetech.com), CC BY 4.0 -->
+      <audio id="music" class="clip" src="assets/music/trilha.mp3" data-start="0" data-duration="44.86" data-media-start="0" data-track-index="10" data-volume="0.35" data-fade-in="0.3" data-fade-out="1.5"></audio>
+      <audio id="sfx00-impacto" class="clip" src="assets/sfx-limpo/impacto.wav" data-start="0.150" data-duration="2.0" data-track-index="20" data-volume="0.55"></audio>
+<audio id="sfx01-whoosh" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="0.420" data-duration="1.2" data-track-index="21" data-volume="0.35"></audio>
+<audio id="sfx02-impacto" class="clip" src="assets/sfx-limpo/impacto.wav" data-start="1.550" data-duration="2.0" data-track-index="22" data-volume="0.4"></audio>
+<audio id="sfx03-whoosh" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="2.090" data-duration="1.2" data-track-index="23" data-volume="0.45"></audio>
+<audio id="sfx04-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="4.870" data-duration="0.35" data-track-index="24" data-volume="0.22"></audio>
+<audio id="sfx05-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="5.490" data-duration="0.35" data-track-index="25" data-volume="0.22"></audio>
+<audio id="sfx06-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="6.110" data-duration="0.35" data-track-index="20" data-volume="0.22"></audio>
+<audio id="sfx07-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="6.730" data-duration="0.35" data-track-index="21" data-volume="0.22"></audio>
+<audio id="sfx08-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="7.350" data-duration="0.35" data-track-index="22" data-volume="0.22"></audio>
+<audio id="sfx09-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="7.970" data-duration="0.35" data-track-index="23" data-volume="0.22"></audio>
+<audio id="sfx10-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="9.990" data-duration="0.35" data-track-index="24" data-volume="0.22"></audio>
+<audio id="sfx11-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="10.610" data-duration="0.35" data-track-index="25" data-volume="0.22"></audio>
+<audio id="sfx12-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="11.230" data-duration="0.35" data-track-index="20" data-volume="0.22"></audio>
+<audio id="sfx13-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="11.850" data-duration="0.35" data-track-index="21" data-volume="0.22"></audio>
+<audio id="sfx14-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="12.470" data-duration="0.35" data-track-index="22" data-volume="0.22"></audio>
+<audio id="sfx15-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="13.090" data-duration="0.35" data-track-index="23" data-volume="0.22"></audio>
+<audio id="sfx16-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="13.710" data-duration="0.35" data-track-index="24" data-volume="0.22"></audio>
+<audio id="sfx17-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="14.330" data-duration="0.35" data-track-index="25" data-volume="0.22"></audio>
+<audio id="sfx18-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="14.950" data-duration="0.35" data-track-index="20" data-volume="0.22"></audio>
+<audio id="sfx19-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="15.570" data-duration="0.35" data-track-index="21" data-volume="0.22"></audio>
+<audio id="sfx20-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="16.190" data-duration="0.35" data-track-index="22" data-volume="0.22"></audio>
+<audio id="sfx21-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="16.810" data-duration="0.35" data-track-index="23" data-volume="0.22"></audio>
+<audio id="sfx22-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="17.430" data-duration="0.35" data-track-index="24" data-volume="0.22"></audio>
+<audio id="sfx23-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="18.050" data-duration="0.35" data-track-index="25" data-volume="0.22"></audio>
+<audio id="sfx24-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="18.670" data-duration="0.35" data-track-index="20" data-volume="0.22"></audio>
+<audio id="sfx25-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="19.290" data-duration="0.35" data-track-index="21" data-volume="0.22"></audio>
+<audio id="sfx26-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="19.910" data-duration="0.35" data-track-index="22" data-volume="0.22"></audio>
+<audio id="sfx27-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="20.530" data-duration="0.35" data-track-index="23" data-volume="0.22"></audio>
+<audio id="sfx28-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="21.150" data-duration="0.35" data-track-index="24" data-volume="0.22"></audio>
+<audio id="sfx29-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="21.770" data-duration="0.35" data-track-index="25" data-volume="0.22"></audio>
+<audio id="sfx30-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="22.390" data-duration="0.35" data-track-index="20" data-volume="0.22"></audio>
+<audio id="sfx31-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="23.010" data-duration="0.35" data-track-index="21" data-volume="0.22"></audio>
+<audio id="sfx32-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="23.630" data-duration="0.35" data-track-index="22" data-volume="0.22"></audio>
+<audio id="sfx33-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="24.250" data-duration="0.35" data-track-index="23" data-volume="0.22"></audio>
+<audio id="sfx34-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="24.870" data-duration="0.35" data-track-index="24" data-volume="0.22"></audio>
+<audio id="sfx35-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="25.490" data-duration="0.35" data-track-index="25" data-volume="0.22"></audio>
+<audio id="sfx36-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="26.110" data-duration="0.35" data-track-index="20" data-volume="0.22"></audio>
+<audio id="sfx37-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="26.730" data-duration="0.35" data-track-index="21" data-volume="0.22"></audio>
+<audio id="sfx38-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="27.350" data-duration="0.35" data-track-index="22" data-volume="0.22"></audio>
+<audio id="sfx39-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="27.970" data-duration="0.35" data-track-index="23" data-volume="0.22"></audio>
+<audio id="sfx40-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="28.590" data-duration="0.35" data-track-index="24" data-volume="0.22"></audio>
+<audio id="sfx41-impacto" class="clip" src="assets/sfx-limpo/impacto.wav" data-start="3.222" data-duration="2.0" data-track-index="25" data-volume="0.5"></audio>
+<audio id="sfx42-whoosh" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="3.892" data-duration="1.2" data-track-index="20" data-volume="0.3"></audio>
+<audio id="sfx43-impacto" class="clip" src="assets/sfx-limpo/impacto.wav" data-start="8.342" data-duration="2.0" data-track-index="21" data-volume="0.5"></audio>
+<audio id="sfx44-whoosh" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="9.012" data-duration="1.2" data-track-index="22" data-volume="0.3"></audio>
+<audio id="sfx45-impacto" class="clip" src="assets/sfx-limpo/impacto.wav" data-start="28.962" data-duration="2.0" data-track-index="23" data-volume="0.5"></audio>
+<audio id="sfx46-whoosh" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="30.232" data-duration="1.2" data-track-index="24" data-volume="0.3"></audio>
+<audio id="sfx47-riser" class="clip" src="assets/sfx-limpo/riser.wav" data-start="30.640" data-duration="2.78" data-track-index="25" data-volume="0.3"></audio>
+<audio id="sfx48-whoosh" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="31.730" data-duration="1.2" data-track-index="20" data-volume="0.45"></audio>
+<audio id="sfx49-whoosh" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="32.430" data-duration="1.2" data-track-index="21" data-volume="0.3"></audio>
+<audio id="sfx50-whoosh" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="33.730" data-duration="1.2" data-track-index="22" data-volume="0.3"></audio>
+<audio id="sfx51-whoosh" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="35.130" data-duration="1.2" data-track-index="23" data-volume="0.3"></audio>
+<audio id="sfx52-impacto" class="clip" src="assets/sfx-limpo/impacto.wav" data-start="37.160" data-duration="2.0" data-track-index="24" data-volume="0.5"></audio>
+<audio id="sfx53-whoosh" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="39.130" data-duration="1.2" data-track-index="25" data-volume="0.45"></audio>
+<audio id="sfx54-impacto-epico" class="clip" src="assets/sfx-limpo/impacto-epico.wav" data-start="39.810" data-duration="3.5" data-track-index="20" data-volume="0.6"></audio>
+    </div>
+    <script>
+      const D = {"times": [{"s": "AMM", "pos": [18, 20, 18, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19]}, {"s": "ATH", "pos": [5, 6, 8, 3, 6, 13, 13, 13, 14, 10, 9, 9, 11, 11, 9, 11, 12, 12, 11, 11, 11, 8, 9, 10, 13, 11, 12, 10, 13, 13, 14, 15, 13, 14, 14, 14, 14, 13]}, {"s": "ATG", "pos": [15, 19, 20, 16, 17, 14, 14, 10, 11, 14, 14, 13, 13, 13, 11, 13, 10, 10, 8, 7, 9, 11, 10, 9, 7, 8, 7, 6, 7, 6, 6, 6, 6, 6, 8, 9, 8, 6]}, {"s": "AVA", "pos": [4, 2, 2, 2, 5, 12, 12, 12, 15, 15, 17, 17, 18, 18, 18, 18, 18, 18, 17, 18, 18, 17, 16, 16, 16, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17]}, {"s": "BRP", "pos": [1, 1, 4, 9, 8, 10, 10, 15, 17, 17, 16, 16, 16, 15, 16, 14, 14, 15, 14, 15, 13, 13, 14, 14, 15, 15, 15, 16, 16, 16, 16, 16, 16, 13, 12, 12, 12, 12]}, {"s": "CEA", "pos": [11, 10, 6, 1, 3, 6, 9, 14, 9, 11, 13, 12, 14, 14, 15, 17, 17, 17, 18, 16, 16, 16, 17, 17, 17, 16, 16, 15, 15, 15, 15, 14, 15, 16, 16, 16, 16, 16]}, {"s": "CRB", "pos": [8, 15, 14, 18, 19, 19, 18, 17, 13, 8, 12, 15, 15, 16, 14, 15, 15, 13, 12, 8, 7, 9, 6, 7, 6, 6, 8, 7, 8, 7, 7, 7, 7, 7, 6, 6, 6, 7]}, {"s": "CRI", "pos": [7, 7, 12, 7, 10, 4, 6, 7, 8, 9, 8, 6, 6, 5, 3, 3, 1, 1, 1, 1, 1, 1, 1, 2, 3, 2, 5, 5, 6, 5, 4, 5, 5, 5, 5, 4, 4, 5]}, {"s": "CUI", "pos": [12, 12, 16, 17, 15, 17, 15, 16, 16, 16, 15, 14, 10, 10, 13, 10, 11, 11, 15, 14, 15, 14, 12, 12, 11, 13, 10, 11, 10, 10, 10, 10, 11, 11, 13, 13, 13, 14]}, {"s": "FOR", "pos": [20, 18, 13, 8, 2, 2, 1, 3, 5, 5, 5, 4, 4, 8, 7, 4, 6, 5, 5, 4, 3, 4, 5, 5, 5, 5, 4, 4, 2, 3, 5, 4, 4, 4, 4, 5, 5, 4]}, {"s": "GOI", "pos": [3, 5, 1, 6, 12, 16, 17, 11, 6, 6, 6, 10, 12, 12, 10, 9, 9, 7, 7, 9, 8, 10, 11, 11, 10, 12, 13, 12, 11, 11, 12, 11, 9, 9, 9, 7, 7, 8]}, {"s": "JUV", "pos": [19, 17, 19, 15, 11, 5, 7, 9, 10, 12, 10, 11, 8, 6, 5, 6, 5, 2, 4, 2, 2, 2, 2, 1, 1, 1, 1, 2, 4, 2, 2, 1, 3, 3, 2, 2, 2, 2]}, {"s": "LON", "pos": [2, 4, 10, 13, 16, 18, 19, 19, 18, 18, 18, 18, 17, 17, 17, 16, 16, 16, 16, 17, 17, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18]}, {"s": "NAU", "pos": [16, 8, 5, 10, 14, 8, 8, 4, 2, 2, 4, 7, 7, 9, 12, 12, 13, 14, 13, 13, 14, 15, 15, 15, 12, 10, 11, 14, 14, 14, 13, 13, 14, 15, 15, 15, 15, 15]}, {"s": "NOV", "pos": [17, 16, 15, 12, 4, 11, 11, 6, 7, 7, 7, 5, 5, 4, 2, 2, 4, 6, 6, 6, 6, 7, 4, 4, 4, 3, 2, 1, 3, 4, 3, 3, 2, 2, 1, 1, 1, 1]}, {"s": "OPF", "pos": [6, 3, 3, 5, 7, 9, 5, 8, 12, 13, 11, 8, 9, 7, 6, 5, 3, 3, 2, 3, 4, 5, 7, 8, 9, 7, 6, 8, 5, 8, 8, 9, 10, 10, 10, 11, 10, 10]}, {"s": "PON", "pos": [14, 14, 17, 19, 18, 15, 16, 18, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20]}, {"s": "SBE", "pos": [10, 13, 11, 14, 9, 3, 2, 1, 1, 1, 3, 2, 1, 2, 4, 7, 7, 8, 10, 12, 12, 12, 13, 13, 14, 14, 14, 13, 12, 12, 11, 12, 12, 12, 11, 10, 11, 11]}, {"s": "SPT", "pos": [13, 11, 9, 11, 13, 7, 3, 2, 3, 3, 1, 3, 3, 3, 8, 8, 8, 9, 9, 10, 10, 6, 8, 6, 8, 9, 9, 9, 9, 9, 9, 8, 8, 8, 7, 8, 9, 9]}, {"s": "VIL", "pos": [9, 9, 7, 4, 1, 1, 4, 5, 4, 4, 2, 1, 2, 1, 1, 1, 2, 4, 3, 5, 5, 3, 3, 3, 2, 4, 3, 3, 1, 1, 1, 2, 1, 1, 3, 3, 3, 3]}], "ini": {"1": 2.9, "2": 4.92, "3": 5.54, "4": 6.16, "5": 6.78, "6": 7.4, "7": 8.02, "8": 10.04, "9": 10.66, "10": 11.28, "11": 11.9, "12": 12.52, "13": 13.14, "14": 13.76, "15": 14.38, "16": 15.0, "17": 15.62, "18": 16.24, "19": 16.86, "20": 17.48, "21": 18.1, "22": 18.72, "23": 19.34, "24": 19.96, "25": 20.58, "26": 21.2, "27": 21.82, "28": 22.44, "29": 23.06, "30": 23.68, "31": 24.3, "32": 24.92, "33": 25.54, "34": 26.16, "35": 26.78, "36": 27.4, "37": 28.02, "38": 28.64}, "pausa": {"1": 1.4, "7": 1.4, "38": 3.0}};
+      const T0 = 2.9, TP = 32.26, TF = 39.66, DUR = 44.86, PASSO = 0.62, TOP = 552, PITCH = 48;
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#cort", { xPercent: 100 }, 0);
+      const Y = (p) => TOP + (p - 1) * PITCH;
+      const shake = (t) => tl.to("#cam", { keyframes: { x: [0, -16, 12, -7, 3, 0], y: [0, 8, -6, 3, 0, 0] }, duration: 0.32, ease: "none" }, t);
+      const flash = (t, o = 0.75) => tl.fromTo("#flash", { opacity: o }, { opacity: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, t);
+      const cortina = (t, sai, entra) => {
+        tl.fromTo("#cort", { xPercent: 100 }, { xPercent: 0, duration: 0.3, ease: "power3.in", immediateRender: false }, t);
+        tl.set(sai, { opacity: 0 }, t + 0.3); tl.set(entra, { opacity: 1 }, t + 0.3);
+        tl.to("#cort", { xPercent: -100, duration: 0.32, ease: "power3.out" }, t + 0.32);
+      };
+      // Fundo: torcida com zoom lento contínuo
+      tl.fromTo("#bg", { scale: 1.0 }, { scale: 1.14, duration: DUR, ease: "none" }, 0);
+      // GANCHO: FORTALEZA bate em 0,2 s
+      tl.fromTo("#h1", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power4.in" }, 0.02); flash(0.2); shake(0.2);
+      tl.fromTo("#h2", { opacity: 0, x: -140 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, 0.95);
+      tl.fromTo("#h3", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power4.in" }, 1.45); flash(1.6, 0.5); shake(1.6);
+      // TABELA
+      cortina(2.62, "#gancho", "#tab");
+      tl.to("#dim", { opacity: 0.6, duration: 0.01 }, 2.92);
+      for (let r = 1; r <= 38; r++) {
+        const t = D.ini[r];
+        tl.set("#n" + r, { opacity: 1 }, t); tl.set("#fp" + r, { opacity: 1 }, t);
+        if (r < 38) { tl.set("#n" + r, { opacity: 0 }, D.ini[r + 1]); tl.set("#fp" + r, { opacity: 0 }, D.ini[r + 1]); }
+        if (r > 1) {
+          D.times.forEach((x) => { if (x.pos[r - 1] !== x.pos[r - 2]) tl.to("#r-" + x.s, { y: Y(x.pos[r - 1]), duration: 0.42, ease: "power2.inOut" }, t - 0.05); });
+          tl.fromTo("#num", { scale: 1.12 }, { scale: 1, duration: 0.25, ease: "expo.out", transformOrigin: "0% 50%", immediateRender: false }, t);
+        }
+        if (D.pausa[r]) {
+          const tb = t + PASSO * 0.6, out = tb + 1.15 + (r === 38 ? 0.6 : 0);
+          tl.fromTo("#b" + r, { scaleX: 0 }, { scaleX: 1, duration: 0.14, ease: "power4.in" }, tb - 0.14);
+          tl.fromTo("#b" + r + " span", { scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.14, ease: "power4.in" }, tb - 0.14);
+          flash(tb, 0.55); shake(tb);
+          tl.to("#b" + r, { clipPath: "inset(0 0 0 100%)", duration: 0.3, ease: "power3.in" }, out);
+        }
+      }
+      tl.fromTo([...D.times].sort((a, b) => a.pos[37] - b.pos[37]).map((x) => "#r-" + x.s + " .pts"), { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.03, ease: "expo.out" }, D.ini[38] + 2.0);
+      // PLAYOFF
+      cortina(TP, "#tab", "#po");
+      tl.fromTo("#poT", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, TP + 0.4);
+      tl.fromTo("#j1", { opacity: 0, x: 200 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, TP + 0.7);
+      tl.fromTo("#j2", { opacity: 0, x: 200 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, TP + 2.0);
+      tl.fromTo("#pub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, TP + 3.4);
+      tl.fromTo("#agg", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power4.in" }, TP + 4.9 - 0.16); flash(TP + 4.9, 0.5); shake(TP + 4.9);
+      // FINAL: SÉRIE A trava no centro até o fim
+      cortina(TF, "#po", "#fim");
+      tl.to("#dim", { opacity: 0.4, duration: 0.01 }, TF + 0.3);
+      tl.fromTo("#f1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, TF + 0.4);
+      tl.fromTo("#f2", { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.in" }, TF + 0.55); flash(TF + 0.75, 0.85); shake(TF + 0.75);
+      tl.fromTo("#f3", { opacity: 0 }, { opacity: 1, duration: 0.4 }, TF + 1.3);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
