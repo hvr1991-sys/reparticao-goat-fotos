@@ -1,0 +1,49 @@
+{
+  "id": "be889b95-58a2-423c-9530-a60612f7ae1a-j305",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/yffdkhcq5ummdtgimjq1",
+      "pagina": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/yffdkhcq5ummdtgimjq1",
+      "credito": "Saudi Pro League",
+      "rotulo": "Nunez Diriyah brace",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/eouohtlngroz5waa3znl",
+      "pagina": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/eouohtlngroz5waa3znl",
+      "credito": "Saudi Pro League",
+      "rotulo": "Nunez Diriyah",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/v1796202077/prd/nk2w3xt54r5mxcdwgdac",
+      "pagina": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/v1796202077/prd/nk2w3xt54r5mxcdwgdac",
+      "credito": "Saudi Pro League",
+      "rotulo": "Nunez",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "4.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/v1796202383/prd/oh2znvyvkd5mmndsaxhv",
+      "pagina": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/v1796202383/prd/oh2znvyvkd5mmndsaxhv",
+      "credito": "Saudi Pro League",
+      "rotulo": "Diriyah",
+      "baixa_resolucao": false
+    }
+  ]
+}

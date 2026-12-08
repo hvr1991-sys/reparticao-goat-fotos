@@ -1,0 +1,48 @@
+{
+  "id": "c5845469-bea6-48e0-ba80-774390009e14-j304",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 3873,
+      "altura": 2582,
+      "url_imagem": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/55421586943_ef517f0222_o_44b429f529.jpg",
+      "pagina": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/55421586943_ef517f0222_o_44b429f529.jpg",
+      "credito": "Vitor Silva/Botafogo",
+      "rotulo": "Botafogo celebra 2026",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 4955,
+      "altura": 3770,
+      "url_imagem": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/54191866171_5bafa6cd7e_o.jpg",
+      "pagina": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/54191866171_5bafa6cd7e_o.jpg",
+      "credito": "Rafael Ribeiro/CBF",
+      "rotulo": "Botafogo 2024 premio",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.jpg",
+      "largura": 6000,
+      "altura": 4000,
+      "url_imagem": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/54190967007_36cc3dfb9e_o.jpg",
+      "pagina": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/54190967007_36cc3dfb9e_o.jpg",
+      "credito": "Rafael Ribeiro/CBF",
+      "rotulo": "Botafogo 2024 premio 2",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": false,
+      "pagina": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/n/grsa9ybqykir/b/portalcbf/o/WhatsApp%20Image%202024-12-08%20at%2019.46.41.jpeg",
+      "erro": "robô simples: HTTP Error 404: Not Found · navegador: página sem imagem principal (título: )"
+    },
+    {
+      "ok": false,
+      "pagina": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/n/grsa9ybqykir/b/portalcbf/o/WhatsApp%20Image%202024-12-08%20at%2020.09.02%20(2).jpeg",
+      "erro": "robô simples: HTTP Error 404: Not Found · navegador: página sem imagem principal (título: )"
+    }
+  ]
+}

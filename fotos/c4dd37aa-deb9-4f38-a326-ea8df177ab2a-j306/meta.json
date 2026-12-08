@@ -1,0 +1,38 @@
+{
+  "id": "c4dd37aa-deb9-4f38-a326-ea8df177ab2a-j306",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/zmwycjkdrmluppqurhow",
+      "pagina": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/zmwycjkdrmluppqurhow",
+      "credito": "Saudi Pro League",
+      "rotulo": "Toney e Spertsyan",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 512,
+      "altura": 512,
+      "url_imagem": "https://media-sdp.spl.com.sa/clubLogos/5c55f144687d497da1249c312392bb47.webp",
+      "pagina": "https://media-sdp.spl.com.sa/clubLogos/5c55f144687d497da1249c312392bb47.webp",
+      "credito": "Saudi Pro League",
+      "rotulo": "escudo Al Ittihad",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "3.png",
+      "largura": 512,
+      "altura": 512,
+      "url_imagem": "https://media-sdp.spl.com.sa/clubLogos/efdd3327b51d4fbd95b83d784301d411_light.webp",
+      "pagina": "https://media-sdp.spl.com.sa/clubLogos/efdd3327b51d4fbd95b83d784301d411_light.webp",
+      "credito": "Saudi Pro League",
+      "rotulo": "escudo Al Ahli",
+      "baixa_resolucao": true
+    }
+  ]
+}
