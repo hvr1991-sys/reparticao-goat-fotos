@@ -1,0 +1,38 @@
+{
+  "id": "c4dd37aa-deb9-4f38-a326-ea8df177ab2a-j307",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/v1790075274/prd/c77xkpw1i0gbmqlsmggz",
+      "pagina": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/v1790075274/prd/c77xkpw1i0gbmqlsmggz",
+      "credito": "Saudi Pro League",
+      "rotulo": "Toney em fase",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/rfbjaqjon9fqyasafz7u",
+      "pagina": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/rfbjaqjon9fqyasafz7u",
+      "credito": "Saudi Pro League",
+      "rotulo": "Toney comemora",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.png",
+      "largura": 624,
+      "altura": 936,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio2_3-size30-f_webp-c_fill/prd/syffu4jj4b8uzfdxhci4",
+      "pagina": "https://images.spl.com.sa/image/private/t_ratio2_3-size30-f_webp-c_fill/prd/syffu4jj4b8uzfdxhci4",
+      "credito": "Saudi Pro League",
+      "rotulo": "Toney retrato",
+      "baixa_resolucao": true
+    }
+  ]
+}
