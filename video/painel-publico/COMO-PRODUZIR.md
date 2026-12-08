@@ -38,7 +38,11 @@ painel e o vídeo só aplica o que ele viu na prévia. `tarja.camada.url` (tarja
 (`bruto[0]`), `camada`, `fixo` e `foto` → salvar `tarja` em `tarja.json` → para cada versão pedida
 (`com_legenda`, `sem_legenda`):
 `python3 video/tools/rapido.py bruto.mp4 --slug <slug> --cfg tarja.json --camada camada.png --fixo fixo.png [--foto foto.jpg] [--sem-legenda] [--nome <arquivo>.mp4]`
-(sai em até 45 MB, −14 LUFS, com a capa `<slug>-capa.jpg`) → `w_upload`/`w_entregue` do vídeo, da prévia leve (`previa-<nome>.mp4`, ver passo 4 abaixo) e da capa → `pronto`.
+(sai em até 45 MB, −14 LUFS, com a capa `<slug>-capa.jpg`). **Legenda sempre em português**: o `rapido.py` identifica sozinho
+a língua da fala. Se não for português, ele para com código 3 e mostra o caminho de `fala.info.json`: traduza os
+`trechos` para português do Brasil (natural, curto, mesmo sentido; um texto por trecho, mesma ordem), salve a lista em
+`traducao.json` e rode o mesmo comando de novo com `--traducao traducao.json` (não transcreve de novo; a versão sem
+legenda não precisa de tradução). Diga nas notas do pedido que a fala era em outra língua e foi traduzida → `w_upload`/`w_entregue` do vídeo, da prévia leve (`previa-<nome>.mp4`, ver passo 4 abaixo) e da capa → `pronto`.
 **Cortes** (`tarja.cortes`, trechos que ficam em segundos do original, feitos na linha do tempo do painel): o
 `rapido.py` aplica sozinho antes da legenda e confere `tarja.durFonte` com o vídeo baixado (diferença > 0,5 s =
 arquivo errado: `erro` pedindo o link do mesmo vídeo que o dono abriu no painel). `inicio`/`duracao` da tarja já

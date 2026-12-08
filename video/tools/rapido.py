@@ -1,11 +1,14 @@
 """Edição rápida GOAT: vídeo bruto + camada da tarja (feita no editor do painel) + mosca + legenda palavra a palavra.
 Uso: python3 rapido.py bruto.mp4 --slug nome --cfg tarja.json [--camada camada.png] [--fixo fixo.png]
-     [--foto foto.jpg] [--sem-legenda] [--nome arquivo.mp4] [--saida pasta]
+     [--foto foto.jpg] [--sem-legenda] [--nome arquivo.mp4] [--saida pasta] [--traducao traducao.json]
      python3 rapido.py bruto.mp4 --proxy proxy.mp4   (cópia leve 540p do original, para o painel reeditar os cortes)
 tarja.json é o campo `tarja` do pedido (inicio, duracao, corte, legY, legTam, legCor, cortes, durFonte).
 cortes = trechos que ficam, em segundos do original ([[a,b],…], feitos na linha do tempo do painel): são aplicados
 primeiro; inicio/duracao da tarja e a legenda já contam no vídeo cortado.
 camada.png e fixo.png são quadros 1080×1920 transparentes desenhados pelo painel (o que o dono viu na prévia).
+Legenda sempre em português: o idioma da fala é identificado sozinho. Fala em outra língua → o script para com código 3
+e pede a tradução de fala.info.json (um texto em português por trecho, na mesma ordem) em traducao.json; rode de novo
+com --traducao traducao.json (a transcrição não é refeita) e as palavras traduzidas ganham o tempo do trecho falado.
 Gera <slug>-com-legenda.mp4 (ou <slug>.mp4), ≤45 MB, −14 LUFS, e a capa .jpg."""
 import hashlib, json, os, subprocess, sys
 
@@ -115,6 +118,25 @@ def longe_da_tarja(y, tam, faixa):
     return acima if acima - m >= 0 and (abaixo + m > H or y - acima <= abaixo - y) else abaixo
 
 
+def traduzidas(palavras, textos):
+    """Tempo palavra a palavra da legenda traduzida: cada trecho em português ocupa o tempo em que o trecho original
+    foi falado, e cada palavra fica com uma fatia proporcional ao seu tamanho (o destaque acompanha a fala)."""
+    out = []
+    for i, texto in enumerate(textos):
+        ws = [p for p in palavras if p["seg"] == i]
+        novas = texto.split()
+        if not ws or not novas:
+            continue
+        a, b = ws[0]["start"], ws[-1]["end"]
+        pesos = [len(w) + 1 for w in novas]
+        t = a
+        for w, k in zip(novas, pesos):
+            d = (b - a) * k / sum(pesos)
+            out.append({"w": w, "start": round(t, 3), "end": round(t + d, 3)})
+            t += d
+    return out
+
+
 def legendas_ass(palavras, caminho, y, tam, cor):
     """Grupos de até 3 palavras numa linha só; a palavra dita fica na outra cor (karaokê exato pelo tempo do Whisper)."""
     from PIL import ImageFont
@@ -164,7 +186,7 @@ def main():
     cfg = json.load(open(opt("--cfg"), encoding="utf-8"))
     camada, fixo, foto = ab(opt("--camada")), ab(opt("--fixo")), ab(opt("--foto"))
     legenda = "--sem-legenda" not in sys.argv
-    saida = ab(opt("--saida", "."))
+    saida, trad = ab(opt("--saida", ".")), ab(opt("--traducao"))
     tmp = os.path.join(saida, f".{slug}-tmp")
     os.makedirs(tmp, exist_ok=True)
     os.chdir(tmp)  # caminhos relativos no filtro subtitles evitam escapes
@@ -208,8 +230,24 @@ def main():
         fc += f";[{k}:v]format=rgba[c];[{ult}][c]overlay=x={x}:y=0:enable='between(t,{t0},{t1 + .3})':shortest=1[b1]"
         ult, k = "b1", k + 1
     if legenda:
-        sh("python3", os.path.join(AQUI, "transcrever.py"), bruto, "fala.srt", "--modelo", opt("--modelo", "medium"))
-        legendas_ass(json.load(open("fala.words.json", encoding="utf-8")), "fala.ass",
+        info = json.load(open("fala.info.json", encoding="utf-8")) if os.path.exists("fala.info.json") else {}
+        if info.get("fonte") != bruto:  # mesma fonte já transcrita (2ª rodada, com a tradução): não refaz
+            sh("python3", os.path.join(AQUI, "transcrever.py"), bruto, "fala.srt", "--modelo", opt("--modelo", "medium"), "--idioma", "auto")
+            info = json.load(open("fala.info.json", encoding="utf-8"))
+            if info["idioma"] != "pt" and info.get("prob", 1) < 0.8:  # dúvida (sotaque, fala curta, música): fica em português
+                sh("python3", os.path.join(AQUI, "transcrever.py"), bruto, "fala.srt", "--modelo", opt("--modelo", "medium"), "--idioma", "pt")
+                info = json.load(open("fala.info.json", encoding="utf-8"))
+        palavras = json.load(open("fala.words.json", encoding="utf-8"))
+        if info["idioma"] != "pt":
+            if not trad:
+                print(f"FALA EM '{info['idioma']}': traduza os {len(info['trechos'])} trechos de {os.path.abspath('fala.info.json')} para "
+                      "português do Brasil (natural, curto, mesmo sentido; um texto por trecho, mesma ordem) em traducao.json "
+                      "(lista JSON de textos) e rode de novo com --traducao traducao.json", file=sys.stderr)
+                sys.exit(3)
+            textos = json.load(open(trad, encoding="utf-8"))
+            assert len(textos) == len(info["trechos"]), f"traducao.json tem {len(textos)} textos; a fala tem {len(info['trechos'])} trechos"
+            palavras = traduzidas(palavras, textos)
+        legendas_ass(palavras, "fala.ass",
                      longe_da_tarja(int(cfg.get("legY", 1090)), int(cfg.get("legTam", 64)), cfg.get("faixa") if camada else None),
                      int(cfg.get("legTam", 64)), cfg.get("legCor", "branco"))
         fc += f";[{ult}]subtitles=fala.ass:fontsdir={FONTES}[bl]"
@@ -254,5 +292,7 @@ def main():
 if __name__ == "__main__":
     assert filtro_cortes([[0, 1.5], [3, 4]]).endswith("[v0][a0][v1][a1]concat=n=2:v=1:a=1[cv][ca]") and "afade=t=out:st=0.980" in filtro_cortes([[3, 4]])
     assert quadro_x([[0, .2, "s"], [2, .8, "l"], [4, .5, "c"]], 1) == .5 and quadro_x([[0, .2, "s"], [2, .8, "l"], [4, .5, "c"]], 3.9) == .8 and para_fonte(2, [[1, 2], [5, 9]]) == 6
+    _t = traduzidas([{"w": "hello", "start": 1, "end": 1.4, "seg": 0}, {"w": "world", "start": 1.5, "end": 2, "seg": 0}], ["olá mundo"])
+    assert [p["w"] for p in _t] == ["olá", "mundo"] and _t[0]["start"] == 1 and _t[-1]["end"] == 2 and _t[0]["end"] == _t[1]["start"]
     assert longe_da_tarja(1250, 64, [1189, 1505]) == 1149 and longe_da_tarja(1480, 64, [1189, 1505]) == 1545 and longe_da_tarja(800, 64, [1189, 1505]) == 800
     main()
