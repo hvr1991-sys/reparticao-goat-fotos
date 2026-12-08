@@ -1,0 +1,25 @@
+{
+  "id": "aa58fe75-6b80-4dae-9bcf-f5520ae82819-j336",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://conteudo.cbf.com.br/clubes/21918/escudo.jpg",
+      "erro": "robô simples: <urlopen error timed out> · navegador: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://conteudo.cbf.com.br/clubes/21918/escudo.jpg\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "ok": false,
+      "pagina": "https://conteudo.cbf.com.br/clubes/20038/escudo.jpg",
+      "erro": "robô simples: <urlopen error timed out> · navegador: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://conteudo.cbf.com.br/clubes/20038/escudo.jpg\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "ok": false,
+      "pagina": "https://conteudo.cbf.com.br/clubes/20039/escudo.jpg",
+      "erro": "robô simples: <urlopen error timed out> · navegador: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://conteudo.cbf.com.br/clubes/20039/escudo.jpg\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "ok": false,
+      "pagina": "https://conteudo.cbf.com.br/clubes/20107/escudo.jpg",
+      "erro": "robô simples: <urlopen error timed out> · navegador: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://conteudo.cbf.com.br/clubes/20107/escudo.jpg\", waiting until \"domcontentloaded\"\n"
+    }
+  ]
+}

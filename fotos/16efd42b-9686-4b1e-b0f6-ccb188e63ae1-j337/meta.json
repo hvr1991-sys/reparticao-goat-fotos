@@ -1,0 +1,27 @@
+{
+  "id": "16efd42b-9686-4b1e-b0f6-ccb188e63ae1-j337",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 512,
+      "altura": 512,
+      "url_imagem": "https://media-sdp.spl.com.sa/clubLogos/1a2a221d20d34ffa8f41246ce61f2079_light.webp",
+      "pagina": "https://media-sdp.spl.com.sa/clubLogos/1a2a221d20d34ffa8f41246ce61f2079_light.webp",
+      "credito": "Saudi Pro League",
+      "rotulo": "Escudo Diriyah",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 512,
+      "altura": 512,
+      "url_imagem": "https://media-sdp.spl.com.sa/clubLogos/504ab03d43954464917361ed38f5cad2.webp",
+      "pagina": "https://media-sdp.spl.com.sa/clubLogos/504ab03d43954464917361ed38f5cad2.webp",
+      "credito": "Saudi Pro League",
+      "rotulo": "Escudo Al Fayha",
+      "baixa_resolucao": true
+    }
+  ]
+}

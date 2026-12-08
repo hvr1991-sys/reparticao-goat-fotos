@@ -1,0 +1,35 @@
+{
+  "id": "1819201f-ad91-484f-8387-728b40c75dee-j335",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://img.fcbayern.com/image/upload/f_auto/q_auto/w_1920/v1796420457/cms/public/images/fcbayern-com/homepage/Saison-26-27/Galerien/Spiele/fcb-paderborn/01-fcb-paderborn-251204-fcb.jpg",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x7a969031aca0>"
+    },
+    {
+      "ok": false,
+      "pagina": "https://img.fcbayern.com/image/upload/f_auto/q_auto/w_1920/v1796420457/cms/public/images/fcbayern-com/homepage/Saison-26-27/Galerien/Spiele/fcb-paderborn/05-fcb-paderborn-251204-fcb.jpg",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x7a969028f8d0>"
+    },
+    {
+      "ok": false,
+      "pagina": "https://img.fcbayern.com/image/upload/f_auto/q_auto/w_1920/v1796420457/cms/public/images/fcbayern-com/homepage/Saison-26-27/Galerien/Spiele/fcb-paderborn/06-fcb-paderborn-251204-fcb.jpg",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x7a96909e3c40>"
+    },
+    {
+      "ok": false,
+      "pagina": "https://img.fcbayern.com/image/upload/f_auto/q_auto/w_1920/v1796420457/cms/public/images/fcbayern-com/homepage/Saison-26-27/Galerien/Spiele/fcb-paderborn/07-fcb-paderborn-251204-fcb.jpg",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x7a96902cd0d0>"
+    },
+    {
+      "ok": false,
+      "pagina": "https://img.fcbayern.com/image/upload/f_auto/q_auto/w_1920/v1796420457/cms/public/images/fcbayern-com/homepage/Saison-26-27/Galerien/Spiele/fcb-paderborn/08-fcb-paderborn-251204-fcb.jpg",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x7a96902cc9f0>"
+    },
+    {
+      "ok": false,
+      "pagina": "https://img.fcbayern.com/image/upload/f_auto/q_auto/w_1920/v1796420457/cms/public/images/fcbayern-com/homepage/Saison-26-27/Galerien/Spiele/fcb-paderborn/10-fcb-paderborn-251204-fcb.jpg",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x7a969028f740>"
+    }
+  ]
+}
