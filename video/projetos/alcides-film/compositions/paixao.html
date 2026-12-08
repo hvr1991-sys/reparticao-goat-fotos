@@ -1,0 +1,38 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .px-top { position: absolute; left: 0; top: 0; width: 1080px; height: 820px; }
+    .px-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.7) 0%, rgba(0,0,0,.35) 55%, rgba(0,0,0,0) 100%); }
+    .px-line { position: absolute; left: 0; top: 292px; width: 1080px; text-align: center; font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; color: #fff; }
+    .px-k { font-weight: 500; font-size: 42px; letter-spacing: .32em; opacity: .85; }
+    .px-b { font-weight: 700; font-size: 84px; line-height: .95; margin-top: 6px; }
+    .px-giant { position: absolute; left: 0; width: 1080px; text-align: center; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; line-height: .9; text-transform: uppercase; color: #ffd318;  text-shadow: 0 8px 40px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.35); }
+    #px-a-g { top: 470px; font-size: 250px; }
+    #px-b-g { top: 300px; font-size: 215px; color: #ffd318; white-space: nowrap; }
+    .px-b em { font-style: normal; color: #ffd318; }
+    #px-flood { position: absolute; inset: 0; background: #ffd318; }
+    #px-stack { position: absolute; left: 0; top: 400px; width: 1080px; text-align: center; color: #0b0b0b; text-transform: uppercase; }
+    .px-m { overflow: hidden; }
+    #px-s1, #px-s3 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 150px; line-height: .95; }
+    #px-s2 { font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 330px; line-height: .86; letter-spacing: -.01em; }
+  </style>
+  <div id="root" data-composition-id="paixao" data-width="1080" data-height="1920">
+    <div id="px-c" class="clip" data-start="5.32" data-duration="2.13" data-track-index="1" style="position:absolute;inset:0">
+      <div id="px-flood"></div>
+      <div id="px-stack">
+        <div class="px-m"><div id="px-s1">Criar um clube</div></div>
+        <div class="px-m"><div id="px-s2">Forte</div></div>
+        <div class="px-m"><div id="px-s3">no Ceará</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Inundação amarela sobe do chão e vira o mundo do "clube forte"
+    tl.fromTo("#px-flood", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.38, ease: "power2.inOut" }, 5.32);
+    tl.fromTo("#px-s1", { yPercent: 110 }, { yPercent: 0, duration: 0.4, ease: "expo.out" }, 5.42);
+    tl.fromTo("#px-s2", { yPercent: 110, scale: 1.15 }, { yPercent: 0, scale: 1, duration: 0.45, ease: "expo.out" }, 6.12);
+    tl.fromTo("#px-s3", { yPercent: 110 }, { yPercent: 0, duration: 0.4, ease: "expo.out" }, 6.66);
+    window.__timelines["paixao"] = tl;
+  </script>
+</template>

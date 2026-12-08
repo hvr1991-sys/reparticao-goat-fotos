@@ -1,0 +1,93 @@
+# Memória do editor (ler antes de começar qualquer vídeo)
+
+O que já foi aprendido com o dono do canal em edições anteriores. Vale junto com as regras do `CLAUDE.md`.
+Ao terminar um vídeo, acrescente aqui o que o dono aprovou, reprovou ou pediu para mudar.
+Os ajustes pedidos pelo painel viram lições no banco (`goat_licoes`, chegam em `w_pedido` → `licoes` e aparecem
+no painel em Pedidos → "O que o Claude já aprendeu"): valem tanto quanto esta página.
+
+## Gosto do dono (aprovado / reprovado)
+- **Impacto logo no primeiro segundo.** Abertura que mostra só fundo (ex.: tela VHS vazia) "parece erro":
+  o letreiro tem de bater em ~0,2 s, com clarão + tremor + som de impacto (Ceará, campanha.html).
+- **Comunicar claro > enfeitar.** "Dinâmico e impactante, mas que comunique claramente": a mensagem
+  principal (ex.: "988") termina travada no centro, legível, até o fim.
+- **Nada de texto sobreposto a outro texto ou ao logo.** Letreiro pequeno do topo alinhado à esquerda,
+  na linha do logo, sem encostar nele (CR7).
+- **Nada encosta na mosca (logo do canto).** No vídeo do Fortaleza (pedido "A reestruturação") letreiros
+  passaram por cima do logo: reservar a faixa superior direita (~x>860, y 120–280) em todas as cenas e conferir
+  nos snapshots.
+- **Mosca conforme o pedido**: GOAT + Unifor, só GOAT, ou a enviada (`kit/artes-goat/img/mosca-*.png`).
+- **Só o logo do Canal GOAT** (`kit/artes-goat/img/logo-branco.png`, sem marcas de parceiros) no canto
+  superior direito, ~150 px de largura.
+- **Fundo preto de verdade com letras amarelas**; sem brilho/flare amarelo no fundo.
+- **Recortes de foto: usar os que o dono manda.** Recorte automático (remove-background) deixou halo e foi
+  reprovado. Se precisar recortar, conferir a borda em zoom antes de mostrar.
+- **Créditos de foto vão na legenda do post, não dentro do vídeo** (pedido do dono, Série B 2026). Foto de fundo fraca
+  (pequena, pouca torcida) foi reprovada: preferir a foto que o dono manda; cortar marcas d'água de perfis fora do quadro.
+- **Fotos de atletas** quando o roteiro cita nomes (figurinhas/polaroids com a foto do rosto). Só fotos com
+  licença livre (Wikimedia Commons, com crédito em `CREDITOS.md` do projeto) ou enviadas pelo dono.
+- **Fidelidade à referência**: quando o dono manda uma referência, copiar luz, textura, cor e animação,
+  trocando só as cores para a identidade GOAT.
+- **Entrega em até 45 MB** (H.264 duas passadas) é indistinguível no celular do arquivo de 300 MB.
+
+- **Tarjas do canal** (`kit/artes-goat/tarjas/`, PNG 1080×1920 sem fundo, feitos pelo dono): aspas, simples,
+  aspas tela dividida e tela dividida sem aspas. Texto em Barlow Condensed Bold, principal branco e crédito amarelo
+  (`#FFD318`), centralizados na tarja. Tela dividida: vídeo em cima, foto embaixo, a tarja cobre a emenda o tempo todo.
+  Na edição rápida, posição/tamanho/cor de tudo é do dono (editor do painel): não "corrigir" por conta própria.
+- **Legenda nunca sobre a tarja** (pedido do dono): o editor e o `rapido.py` empurram a legenda para fora da faixa
+  da tarja (para o lado mais perto) e quebram grupos largos para a legenda caber numa linha só.
+- **Tarja sem animação de entrada** (pedido do dono): aparece seca; só sai deslizando (com whoosh) quando tem tempo de
+  duração. "Até o fim" fica parada.
+- **Corte manual antes da legenda**: o dono corta na linha do tempo do painel (estilo app Fotos); a legenda é sempre
+  transcrita do vídeo já cortado, com fade curto no áudio de cada emenda.
+- **Painel no visual grafite da Apple** (aprovado: estúdio de vídeo no computador, jeito do app Fotos no celular,
+  listas agrupadas como os Ajustes na edição completa, Pedidos numa área só deles). Amarelo só na ação e no corte.
+
+## Estilos já aprovados (projetos-modelo em `video/projetos/`)
+| Estilo | Projeto | Ideia |
+|---|---|---|
+| Documental com arquivo | `alcides-film/` | apresentador recortado só nos ganchos, fotos P&B, tarjas amarelas inclinadas, datas em serifa itálica |
+| Arquivo VHS anos 90 | `ceara94-film/` | tela VHS (PLAY, data, contador), letreiro com aberração cromática, polaroids e figurinhas |
+| Festa dourada | `pele1000-film/` | fundo preto com confete, letreiro amarelo/dourado, subtítulo em serifa itálica |
+| Pôster com número gigante | `cr7-988-film/` | atleta recortado na frente de número gigante (Six Caps), zoom batendo em cada troca de foto, flash, tremor |
+
+Comece copiando a pasta do projeto-modelo mais próximo (`cp -r`), apague as cenas e troque o conteúdo:
+fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já estão prontos.
+
+## Receitas técnicas que funcionam
+- **Banco de efeitos do dono (preferir a qualquer outro)**: 581 efeitos do pacote EditorPro em `video/sfx/`
+  (licença liberada pelo dono, no git). Escolha pelo catálogo
+  `video/sfx-catalogo.tsv` (categoria, nome, segundos): Whoosh, Hits, Risers, Transitions, Interface, HUDs, Foley,
+  Diegetic, Emoção, Efeitos, Reverb, Retro, Tonalidade, Ambientes, Natureza. Ouça/meça antes (`ffmpeg -i x -af
+  ebur128`), recorte no tamanho usado com fade de entrada e saída e salve como WAV em `assets/sfx-limpo/` (sem crédito na descrição).
+  Evite os "Pop-Up" (regra do canal: nada de pop).
+- **HyperFrames CLI**: `HF="node $(ls -d /root/.claude/plugins/cache/hyperframes/hyperframes/*/ | tail -1)skills/hyperframes/scripts/plugin-cli.mjs"`;
+  `$HF check --json` (erros em `.hyperframes/artifacts/checks/*.json`), `$HF snapshot --at 1.2,3.4`
+  (quadros em `.hyperframes/artifacts/snapshots/`), `$HF render --output out.mp4`.
+  Sobreposição intencional: `data-layout-allow-occlusion` / `data-layout-allow-overlap`.
+  Elemento que só aparece depois: deixe `opacity:0` até a entrada, senão o check acusa `text_occluded`.
+- **Zoom de câmera** com `transform-origin` no alto da cabeça (`50% 18%`) para o zoom crescer para baixo e
+  não cortar o letreiro do topo.
+- **Whoosh do Mixkit** ("cinematic-whoosh-fast-transition"): o pico fica em 1,043 s → `data-start = batida − 1,043`.
+- **Música no "drop"**: `data-media-start = tempo_do_drop − tempo_da_batida_no_vídeo`.
+- **Volume**: clipes curtos precisam de loudnorm em **duas passadas** (medir com `print_format=json`, aplicar com
+  `linear=true`); uma passada só deu −15,7 LUFS. Alvo −14 LUFS.
+- **Master**: `-c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -movflags +faststart`.
+  Entrega (≤45 MB): duas passadas com `V = 45*8*1024*1024/dur/1000 − 192` kbps, `-maxrate 9M -bufsize 12M`.
+- **Legendas**: `python3 video/tools/transcrever.py video.mp4 --modelo medium`; posição logo abaixo do queixo;
+  conferir com snapshot que não colidem com letreiros (no Ceará a legenda bateu num letreiro nos "minutos finais").
+- **Wikimedia** limita muitas requisições (429): baixar poucas imagens por vez, com pausa.
+- **Tabela de campeonato rodada a rodada** (`projetos/serieb2026-film/`, gerado por `gerar.py` a partir de `dados.json`): a Wikipédia
+  tem a seção "Desempenho por rodada" com a posição de cada clube em cada rodada (ler com `pandas.read_html`; conferir que cada
+  rodada tem as posições 1–20 sem repetir, a de 2026 tinha erro na 32ª). O Wikimedia (pt.wikipedia e upload) pode dar 429 por até
+  uma hora: deixar um laço de nova tentativa em segundo plano (até 2 h) e seguir montando com foto provisória.
+- **Imagens anexadas no chat** que não estão no disco: estão em base64 no transcript JSONL da sessão.
+
+- **Vídeo deitado (16:9) no Reel**: o painel grava o enquadramento em `tarja.quadro` (o dono arrasta a prévia com o vídeo tocando, ou usa "Enquadrar sozinho" rostos/bola com MediaPipe no navegador); `rapido.py` aplica com `sendcmd` + `crop`. Bola em câmera aberta é pouco confiável: o dono corrige gravando por cima.
+- **Entrega em 16:9** (opção do painel nas duas edições): 1920×1080; mosca horizontal padrão do dono = quadros inteiros `kit/artes-goat/img/mosca-16x9-goat.png` e `mosca-16x9-amarelo.png` (logo no canto superior direito, não reposicionar). Vídeo em pé num 16:9 fica inteiro no centro sobre ele mesmo desfocado (nunca barras pretas).
+
+## Checklist antes de entregar
+0. Capa 9:16 entregue junto (`<slug>-capa.jpg`), legível também cortada em 4:5 no feed.
+1. `$HF check --json` sem erros; snapshots dos momentos de texto (abertura, cada gancho, final).
+2. Nenhum texto sobre outro texto, sobre o logo ou cortado na borda; nada cobrindo o rosto.
+3. Som: todo movimento com efeito; nenhum efeito cortado no meio; −14 LUFS no final.
+4. Créditos de música e fotos em `CREDITOS.md` e nas notas da entrega (Kevin MacLeod exige crédito no post).

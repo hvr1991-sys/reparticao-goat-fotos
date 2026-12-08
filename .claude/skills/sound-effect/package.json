@@ -1,0 +1,16 @@
+{
+  "name": "sound-effect",
+  "version": "1.0.0",
+  "description": "Agent skill: find, prepare, spot, place and verify sound effects for videos, with licences tracked.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "bin": { "sfx": "scripts/sfx.mjs" },
+  "scripts": {
+    "sfx": "node scripts/sfx.mjs",
+    "test": "node --test tests/sfx.test.mjs"
+  },
+  "repository": { "type": "git", "url": "https://github.com/flower0wine/sound-effect.git" },
+  "keywords": ["agent-skill", "claude-code", "sound-effects", "sfx", "hyperframes", "video", "audio"]
+}

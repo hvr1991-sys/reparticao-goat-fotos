@@ -1,0 +1,53 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; perspective: 1600px; }
+    #im-ground { position: absolute; inset: 0; background: #0b0b0b; overflow: hidden; }
+    #im-paper { position: absolute; left: -1200px; top: -900px; width: 3600px; height: auto; opacity: .22; }
+    #im-vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(11,11,11,.2) 0%, rgba(11,11,11,.95) 75%); }
+    .im-flash { position: absolute; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(255,255,255,.35) 25%, rgba(255,255,255,0) 60%); opacity: 0; }
+    #im-cam { position: absolute; left: 460px; top: 300px; width: 160px; height: 120px; }
+    #im-text { position: absolute; left: 0; top: 600px; width: 1080px; text-align: center; text-transform: uppercase; }
+    #im-l1 { font-family: "Barlow Condensed", sans-serif; font-weight: 500; font-size: 52px; letter-spacing: .3em; color: rgba(255,255,255,.85); }
+    #im-l2 { font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 150px; line-height: .92; color: #fff; margin-top: 14px; }
+    #im-l2 em { font-style: normal; color: #ffd318; }
+    #im-l3 { font-family: "EB Garamond", serif; font-style: italic; text-transform: none; font-size: 60px; color: rgba(255,255,255,.9); margin-top: 26px; }
+    .im-ch { display: inline-block; }
+    .kam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+  </style>
+  <div id="root" data-composition-id="imprensa" data-width="1080" data-height="1920">
+    <div id="im-scene" class="clip" data-start="0" data-duration="3.5" data-track-index="0">
+      <div class="kam" id="im-kam">
+      <div id="im-ground"><img id="im-paper" src="assets/img/jornal.jpg" alt="" /><div id="im-vig"></div></div>
+      <div class="im-flash" id="im-f1" style="left:-300px;top:200px"></div>
+      <div class="im-flash" id="im-f2" style="left:520px;top:900px"></div>
+      <div class="im-flash" id="im-f3" style="left:450px;top:-200px"></div>
+      <div class="im-flash" id="im-f4" style="left:-250px;top:1050px"></div>
+      <svg id="im-cam" viewBox="0 0 160 120"><rect x="6" y="28" width="148" height="86" rx="14" fill="none" stroke="#ffd318" stroke-width="8" /><rect x="52" y="8" width="56" height="26" rx="6" fill="#ffd318" /><circle cx="80" cy="71" r="26" fill="none" stroke="#ffd318" stroke-width="8" /></svg>
+      <div id="im-text">
+        <div id="im-l1">A imprensa do</div>
+        <div id="im-l2">Brasil <em>inteiro</em></div>
+        <div id="im-l3">pronta para cobrir a festa</div>
+      </div>
+          </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Corte seco para o escuro; o jornal desliza ao fundo
+    tl.fromTo("#im-paper", { x: 0 }, { x: -200, duration: 3.5, ease: "none" }, 0);
+    // Flashes de câmera espalhados (cada um com som de clique)
+    [["#im-f1", 0.15], ["#im-f2", 0.55], ["#im-f3", 1.15], ["#im-f4", 1.75], ["#im-f2", 2.45]].forEach(([id, t]) => {
+      tl.fromTo(id, { opacity: 0.95, scale: 0.6 }, { opacity: 0, scale: 1.1, duration: 0.35, ease: "power2.out", immediateRender: false }, t);
+    });
+    tl.fromTo("#im-cam", { opacity: 0, y: -30, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.7)" }, 0.05);
+    // "imprensa" (23,11) · "Brasil inteiro" (23,57–23,85) · "comemoração" (25,45)
+    tl.fromTo("#im-l1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 0.15);
+    tl.fromTo("#im-l2", { opacity: 0, scale: 1.25, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 0.6);
+    tl.fromTo("#im-l3", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 2.1);
+    tl.to(["#im-text", "#im-cam"], { opacity: 0, filter: "blur(10px)", duration: 0.16, ease: "power2.in" }, 3.32);
+    // Câmera da cena: movimento contínuo e suave sobre textos e imagens
+    tl.fromTo("#im-kam", { scale: 1.02, rotation: -0.6 }, { ...{ scale: 1.12, rotation: 0.6 }, duration: 3.5, ease: "power1.inOut" }, 0);
+    tl.to("#im-kam", { scale: "+=0.32", filter: "blur(12px)", duration: 0.24, ease: "power3.in" }, 3.26);
+    window.__timelines["imprensa"] = tl;
+  </script>
+</template>

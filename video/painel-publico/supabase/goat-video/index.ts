@@ -1,0 +1,393 @@
+// Função "goat-video": única porta do painel público de produção (senha conferida aqui, no servidor).
+// Ações do painel levam {senha}; ações "w_*" são da sessão do Claude e levam {pedido, token} (worker_token do pedido).
+import { createClient } from "npm:@supabase/supabase-js@2";
+import webpush from "npm:web-push@3.6.7";
+
+const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+const BUCKET = "goat-video";
+const FN_URL = `${Deno.env.get("SUPABASE_URL")}/functions/v1/goat-video`;
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info, range",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+};
+const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
+const fail = (m: string, s = 400) => json({ erro: m }, s);
+const txt = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+const https = (v: unknown) => (typeof v === "string" && /^https:\/\/\S+$/i.test(v.trim()) ? v.trim().slice(0, 1000) : null);
+const safeName = (n: unknown) => (txt(n, 120).normalize("NFD").replace(/[^\w.\-]+/g, "_") || "arquivo");
+
+type Quem = { id: string; nome: string; admin: boolean };
+async function entrar(login: unknown, senha: unknown): Promise<Quem | null> {
+  const { data, error } = await sb.rpc("goat_login", { p_login: typeof login === "string" ? login : "", p_senha: typeof senha === "string" ? senha : "" });
+  if (error) throw new Error(/Muitas tentativas|aguardando/.test(error.message) ? error.message : "Falha ao conferir a senha.");
+  return data?.[0] ?? null;
+}
+const erroSql = (e: any) => fail(String(e?.message ?? "").match(/^(A senha|E-mail|Esse e-mail|Escreva o nome|Muitos cadastros)[^\n]*/)?.[0] ?? "Não deu para salvar.");
+
+// itens de bruto/apoio: {url,nome} ou {path,nome,tipo} (path só dentro de uploads/)
+function itens(v: unknown) {
+  if (!Array.isArray(v)) return [];
+  return v.slice(0, 50).map((i: any) => {
+    const nome = txt(i?.nome, 200);
+    if (typeof i?.path === "string" && /^uploads\/[0-9a-f-]{36}\/[\w.\-]+$/.test(i.path)) return { path: i.path, nome, tipo: txt(i?.tipo, 100) };
+    const url = https(i?.url);
+    return url ? { url, nome: nome || url } : null;
+  }).filter(Boolean);
+}
+
+// configuração da tarja da edição rápida (editor do painel): números limitados, arquivos só de uploads/
+const num = (v: unknown, a: number, z: number, d: number) => { const n = Number(v); return Number.isFinite(n) ? Math.min(z, Math.max(a, n)) : d; };
+const arq = (v: unknown) => (itens([v]) as any[])[0]?.path ? (itens([v]) as any[])[0] : null;
+// cortes da linha do tempo: trechos que ficam, em segundos do original, em ordem e sem sobrepor
+function cortesCfg(v: unknown) {
+  if (!Array.isArray(v) || !v.length || v.length > 300) return null;
+  const out: number[][] = [];
+  for (const c of v) {
+    const a = num((c as any)?.[0], 0, 36000, NaN), b = num((c as any)?.[1], 0, 36000, NaN);
+    if (!(b - a >= 0.1) || (out.length && a < out[out.length - 1][1])) return null;
+    out.push([a, b]);
+  }
+  return out;
+}
+function tarjaCfg(t: any) {
+  if (!t || typeof t !== "object") return null;
+  const modelo = ["aspas", "simples", "dividida", "dividida-sem"].includes(t.modelo) ? t.modelo : "simples";
+  const textos = (Array.isArray(t.textos) ? t.textos : []).slice(0, 2).map((x: any) => ({
+    t: txt(x?.t, 300), dx: num(x?.dx, -2000, 3000, 0), dy: num(x?.dy, -2000, 3000, 0), tam: num(x?.tam, 8, 400, 80), cor: x?.cor === "amarelo" ? "amarelo" : "branco",
+  }));
+  const camada = arq(t.camada);
+  if (!camada) return null;
+  const cortes = t.cortes == null ? null : cortesCfg(t.cortes);
+  if (t.cortes != null && !cortes) return null;
+  return {
+    modelo, textos, tx: num(t.tx, -2000, 2000, 0), ty: num(t.ty, -2000, 2500, 0), ts: num(t.ts, 10, 300, 100),
+    mx: num(t.mx, -500, 2000, 874), my: num(t.my, -500, 2400, 150), mw: num(t.mw, 10, 1080, 150),
+    legY: num(t.legY, 0, 1920, 1250), legTam: num(t.legTam, 16, 200, 64), legCor: t.legCor === "amarelo" ? "amarelo" : "branco",
+    inicio: num(t.inicio, 0, 3600, 0), duracao: num(t.duracao, 0, 3600, 6), corte: num(t.corte, 200, 1720, 960),
+    faixa: Array.isArray(t.faixa) ? [num(t.faixa[0], -2000, 3000, 0), num(t.faixa[1], -2000, 3000, 0)] : null,
+    camada, fixo: arq(t.fixo), foto: modelo.startsWith("dividida") ? arq(t.foto) : null,
+    cortes, durFonte: cortes ? num(t.durFonte, 0, 36000, 0) : null, formato: t.formato === "16:9" ? "16:9" : "9:16", quadro: t.formato === "16:9" ? null : quadroCfg(t.quadro),
+  };
+}
+// enquadramento 9:16 de vídeo deitado: [[segundo da fonte, centro 0–1, modo s|l|c]], em ordem
+function quadroCfg(q: any) {
+  if (!Array.isArray(q) || !q.length) return null;
+  const l = q.slice(0, 600).filter((k: any) => Array.isArray(k)).map((k: any) => [num(k[0], 0, 36000, 0), num(k[1], 0, 1, 0.5), ["s", "l", "c"].includes(k[2]) ? k[2] : "s"]);
+  l.sort((a: any, b: any) => a[0] - b[0]);
+  return l.length ? l : null;
+}
+const arquivosTarja = (t: any) => (t ? [t.camada, t.fixo, t.foto, t.proxy].filter((i: any) => i?.path) : []);
+
+// Vídeo do Drive para a prévia/linha do tempo do painel: o navegador não lê o Drive direto (CORS), então a função
+// repassa os bytes (com Range, para o player pular para qualquer ponto). Só com assinatura curta, nunca proxy aberto.
+const enc = new TextEncoder();
+async function hmac(msg: string) {
+  const k = await crypto.subtle.importKey("raw", enc.encode(Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return [...new Uint8Array(await crypto.subtle.sign("HMAC", k, enc.encode(msg)))].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+const driveId = (u: unknown) => (typeof u === "string" ? (u.match(/\/file\/d\/([\w-]{10,})|[?&]id=([\w-]{10,})/) ?? []).slice(1).find(Boolean) ?? null : null);
+async function driveSrc(url: unknown) {
+  const id = driveId(url); if (!id) return null;
+  const exp = Math.floor(Date.now() / 1000) + 12 * 3600;
+  return `${FN_URL}?drive=${id}&exp=${exp}&sig=${await hmac(`${id}.${exp}`)}`;
+}
+async function driveVideo(req: Request) {
+  const q = new URL(req.url).searchParams, id = q.get("drive") ?? "", exp = Number(q.get("exp"));
+  if (!/^[\w-]{10,}$/.test(id) || !(exp > Date.now() / 1000) || q.get("sig") !== (await hmac(`${id}.${exp}`))) return fail("Link da prévia expirado: recarregue o painel.", 403);
+  const range = req.headers.get("range");
+  const r = await fetch(`https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`, { headers: range ? { Range: range } : {} });
+  const tipo = r.headers.get("content-type") ?? "";
+  if (!r.ok || tipo.startsWith("text/html")) { await r.body?.cancel(); return fail("O Drive não liberou o vídeo: deixe o link como \"qualquer pessoa com o link\".", 502); }
+  const h = new Headers({ ...CORS, "Access-Control-Expose-Headers": "Content-Length, Content-Range, Accept-Ranges", "Accept-Ranges": "bytes", "Cache-Control": "private, max-age=3600",
+    "Content-Type": /^video\/(mp4|webm)/.test(tipo) ? tipo : "video/mp4" }); // .mov do iPhone: o Chrome toca como mp4
+  for (const k of ["content-length", "content-range"]) { const v = r.headers.get(k); if (v) h.set(k, v); }
+  return new Response(r.body, { status: r.status, headers: h });
+}
+
+async function assinar(path: string, segundos: number) {
+  const { data } = await sb.storage.from(BUCKET).createSignedUrl(path, segundos);
+  return data?.signedUrl ?? null;
+}
+
+// Avisos no celular/computador: reaproveita as chaves VAPID do painel da Repartição (rg_secrets).
+async function avisar(payload: { title: string; body: string; tag: string }, usuarios: (string | null)[]) {
+  const { data: sec } = await sb.from("rg_secrets").select("name,value").in("name", ["vapid_subject", "vapid_public", "vapid_private"]);
+  const m = Object.fromEntries((sec ?? []).map((r) => [r.name, r.value]));
+  if (!m.vapid_public || !m.vapid_private) return 0;
+  webpush.setVapidDetails(m.vapid_subject, m.vapid_public, m.vapid_private);
+  const { data: adms } = await sb.from("goat_usuarios").select("id").eq("admin", true);
+  const ids = [...usuarios.filter(Boolean), ...(adms ?? []).map((a) => a.id)] as string[];
+  const { data: subs } = await sb.from("goat_push_subs").select("endpoint,p256dh,auth").in("usuario", ids.length ? ids : ["00000000-0000-0000-0000-000000000000"]);
+  let ok = 0;
+  for (const s of subs ?? []) {
+    try {
+      await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify({ ...payload, url: "https://producao-goat.vercel.app/" }), { TTL: 60 * 60 * 12, urgency: "high" });
+      ok++;
+    } catch (e) {
+      const code = (e as { statusCode?: number }).statusCode;
+      if (code === 404 || code === 410) await sb.from("goat_push_subs").delete().eq("endpoint", s.endpoint);
+    }
+  }
+  return ok;
+}
+
+async function dispararClaude(id: string, token: string, titulo: string, extra = "") {
+  const url = Deno.env.get("CLAUDE_ROUTINE_URL") ?? "https://api.anthropic.com/v1/claude_code/routines/trig_011ECL5ETGdDRZAAsZq693it/fire", key = Deno.env.get("CLAUDE_ROUTINE_TOKEN");
+  if (!url || !key) return { ok: false, motivo: "A rotina do Claude ainda não foi conectada (falta o segredo CLAUDE_ROUTINE_TOKEN na função)." };
+  const text = `${extra ? "AJUSTE de pedido entregue" : "Novo pedido"} do painel GOAT.\npedido=${id}\ntoken=${token}\napi=${FN_URL}\ntitulo=${titulo}${extra}`;
+  const r = await fetch(url, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "anthropic-version": "2023-06-01", "anthropic-beta": "experimental-cc-routine-2026-04-01", "Content-Type": "application/json" },
+    body: JSON.stringify({ text }),
+  });
+  const b = await r.json().catch(() => ({}));
+  if (!r.ok) return { ok: false, motivo: `A rotina do Claude recusou o chamado (${r.status}${b?.error?.message ? ": " + b.error.message : ""}).` };
+  return { ok: true, sessao: b.claude_code_session_url as string };
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
+  if (req.method === "GET" && new URL(req.url).searchParams.has("drive")) return driveVideo(req).catch(() => fail("Não deu para abrir o vídeo do Drive.", 502));
+  if (req.method !== "POST") return fail("Use POST.", 405);
+  let b: any;
+  try { b = await req.json(); } catch { return fail("JSON inválido."); }
+  const acao = String(b?.acao ?? "");
+
+  try {
+    // ---------- ações da sessão do Claude ----------
+    if (acao.startsWith("w_")) {
+      const { data: p } = await sb.from("goat_pedidos").select("*").eq("id", String(b.pedido ?? "")).maybeSingle();
+      if (!p || typeof b.token !== "string" || b.token !== p.worker_token) return fail("Pedido ou token inválido.", 403);
+      if (acao === "w_pedido") {
+        const { data: refs } = await sb.from("goat_referencias").select("id,nome,link,notas,tags").in("id", p.referencias.length ? p.referencias : ["00000000-0000-0000-0000-000000000000"]);
+        const comUrl = async (l: any[]) => Promise.all(l.map(async (i) => (i.path ? { ...i, url: await assinar(i.path, 6 * 3600) } : i)));
+        const { worker_token: _t, ...pub } = p;
+        const mosca_arquivo = p.mosca_arquivo?.path ? { ...p.mosca_arquivo, url: await assinar(p.mosca_arquivo.path, 6 * 3600) } : null;
+        const tarja = p.tarja ? { ...p.tarja, ...Object.fromEntries(await Promise.all(["camada", "fixo", "foto"].filter((k) => p.tarja[k]?.path).map(async (k) => [k, { ...p.tarja[k], url: await assinar(p.tarja[k].path, 6 * 3600) }]))) } : null;
+        const { data: licoes } = await sb.from("goat_licoes").select("texto,titulo,criado_em").order("criado_em");
+        return json({ pedido: { ...pub, tarja, bruto: await comUrl(p.bruto), apoio: await comUrl(p.apoio), mosca_arquivo, ajustes: await Promise.all(p.ajustes.map(async (x: any) => ({ ...x, anexos: await comUrl(x.anexos ?? []) }))) }, referencias: refs ?? [], licoes: licoes ?? [] });
+      }
+      if (acao === "w_licao") { // aprendizado tirado de um ajuste do dono: vale para todos os próximos pedidos
+        const texto = txt(b.texto, 600);
+        if (texto.length < 3) return fail("Escreva a lição.");
+        const { error } = await sb.from("goat_licoes").insert({ texto, pedido: p.id, titulo: p.titulo });
+        if (error) return fail("Não deu para salvar a lição.", 500);
+        return json({ ok: true });
+      }
+      if (acao === "w_status") {
+        const status = ["producao", "pronto", "erro"].includes(b.status) ? b.status : null;
+        if (!status) return fail("Status inválido.");
+        const upd: Record<string, unknown> = { status, notas: txt(b.notas, 4000) || p.notas, atualizado_em: new Date().toISOString() };
+        const br = txt(b.projeto?.branch, 200), pasta = txt(b.projeto?.pasta, 200);
+        if (/^[\w./-]+$/.test(br) && /^video\/projetos\/[\w.-]+$/.test(pasta)) upd.projeto = { branch: br, pasta };
+        await sb.from("goat_pedidos").update(upd).eq("id", p.id);
+        if (status !== p.status && status !== "producao") {
+          await avisar(status === "pronto"
+            ? { title: "Vídeo pronto", body: p.titulo, tag: "goat-" + p.id }
+            : { title: "Pedido precisa de ajuda", body: `${p.titulo}: ${txt(b.notas, 120)}`, tag: "goat-" + p.id }, [p.dono]).catch(() => 0);
+        }
+        return json({ ok: true });
+      }
+      if (acao === "w_upload") {
+        const path = `entregas/${p.id}/${safeName(b.nome)}`;
+        const { data, error } = await sb.storage.from(BUCKET).createSignedUploadUrl(path, { upsert: true });
+        if (error) return fail(error.message, 500);
+        return json({ path, signedUrl: data.signedUrl });
+      }
+      if (acao === "w_entregue") {
+        const path = String(b.path ?? "");
+        if (!path.startsWith(`entregas/${p.id}/`)) return fail("Caminho inválido.");
+        if (txt(b.nome, 200) === "proxy.mp4") { // cópia leve do original para o painel reeditar os cortes (não é entrega)
+          if (!p.tarja) return fail("Só pedidos de edição rápida têm cópia leve.");
+          await sb.from("goat_pedidos").update({ tarja: { ...p.tarja, proxy: { path, nome: "proxy.mp4" } } }).eq("id", p.id);
+          return json({ ok: true });
+        }
+        const entregas = [...p.entregas.filter((e: any) => e.path !== path), { path, nome: txt(b.nome, 200) || path.split("/").pop() }];
+        await sb.from("goat_pedidos").update({ entregas, atualizado_em: new Date().toISOString() }).eq("id", p.id);
+        return json({ ok: true });
+      }
+      return fail("Ação desconhecida.");
+    }
+
+    // ---------- cadastro feito pela própria pessoa: entra só depois que o administrador liberar ----------
+    if (acao === "cadastrar") {
+      const nome = txt(b.nome, 80);
+      const { error } = await sb.rpc("goat_criar_usuario", { p_login: txt(b.email, 120), p_nome: nome, p_senha: typeof b.nova === "string" ? b.nova : "", p_aprovado: false });
+      if (error) return erroSql(error);
+      await avisar({ title: "Novo cadastro no painel", body: `${nome} pediu acesso. Libere em Pedidos → Pessoas.`, tag: "goat-cadastro" }, []).catch(() => 0);
+      return json({ ok: true });
+    }
+
+    // ---------- ações do painel (login e senha de cada pessoa) ----------
+    const quem = await entrar(b.login, b.senha);
+    if (!quem) return fail("Login ou senha incorretos.", 401);
+    const meu = (p: any) => quem.admin || p?.dono === quem.id; // cada um só vê, baixa e apaga os próprios pedidos
+
+    if (acao === "entrar") return json({ ok: true, nome: quem.nome, admin: quem.admin });
+
+    if (acao === "listar") {
+      const [{ data: refs }, { data: peds }] = await Promise.all([
+        sb.from("goat_referencias").select("id,nome,link,notas,tags,capa").order("criado_em"),
+        (() => { const q = sb.from("goat_pedidos").select("id,titulo,status,notas,entregas,ajustes,mosca,arquivado,criado_em,atualizado_em,tarja,bruto,mosca_arquivo,dono,goat_usuarios(nome)"); return quem.admin ? q : q.eq("dono", quem.id); })().order("criado_em", { ascending: false }).limit(30),
+      ]);
+      const pedidos = await Promise.all((peds ?? []).map(async ({ bruto, mosca_arquivo, goat_usuarios: u, ...p }: any) => ({
+        ...p, por: quem.admin && p.dono !== quem.id ? u?.nome ?? "(acesso removido)" : undefined, entregas: await Promise.all(p.entregas.filter((e: any) => e.path !== p.tarja?.proxy?.path && !/^previa-/.test(e.nome)).map(async (e: any) => {
+          const pv = p.entregas.find((x: any) => x.nome === "previa-" + e.nome); // cópia leve para assistir no painel (gasta bem menos transferência)
+          return { nome: e.nome, url: await assinar(e.path, 24 * 3600), previa: pv ? await assinar(pv.path, 24 * 3600) : undefined };
+        })),
+        // edição rápida: links para a prévia do editor quando o dono reabre as tarjas
+        midia: p.tarja && !p.arquivado ? {
+          fundo: p.tarja.proxy?.path ? await assinar(p.tarja.proxy.path, 12 * 3600)
+            : bruto.find((i: any) => i.path && /^video\//.test(i.tipo)) ? await assinar(bruto.find((i: any) => i.path && /^video\//.test(i.tipo)).path, 12 * 3600)
+            : await driveSrc(bruto.find((i: any) => driveId(i.url))?.url),
+          foto: p.tarja.foto?.path ? await assinar(p.tarja.foto.path, 12 * 3600) : null,
+          mosca: mosca_arquivo?.path ? await assinar(mosca_arquivo.path, 12 * 3600) : null,
+        } : undefined,
+      })));
+      const [{ data: uso }, { data: vp }, { data: licoes }] = await Promise.all([sb.rpc("goat_uso"), sb.from("rg_secrets").select("value").eq("name", "vapid_public").maybeSingle(), sb.from("goat_licoes").select("id,texto,titulo,criado_em").order("criado_em", { ascending: false })]);
+      return json({ quem, referencias: refs ?? [], pedidos, licoes: licoes ?? [], uso: Number(uso ?? 0), limite: 1024 ** 3, vapid: vp?.value ?? null });
+    }
+
+    if (acao === "driveVer") { // prévia do vídeo do Drive no painel (edição rápida)
+      const src = await driveSrc(b.url);
+      if (!src) return fail("Esse não parece um link de arquivo do Google Drive.");
+      return json({ src });
+    }
+
+    if (acao === "apagarLicao") {
+      if (!quem.admin) return fail("Só o administrador apaga aprendizados.", 403);
+      const id = String(b.id ?? "");
+      if (!/^[0-9a-f-]{36}$/.test(id)) return fail("Lição inválida.");
+      await sb.from("goat_licoes").delete().eq("id", id);
+      return json({ ok: true });
+    }
+
+    if (acao === "salvarRef") {
+      const nome = txt(b.nome, 120);
+      if (!nome) return fail("Dê um nome à referência.");
+      const capa = typeof b.capa === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(b.capa) && b.capa.length <= 400000 ? b.capa : null;
+      const tags = Array.isArray(b.tags) ? b.tags.map((t: unknown) => txt(t, 40)).filter(Boolean).slice(0, 10) : [];
+      const { data, error } = await sb.from("goat_referencias").insert({ nome, link: https(b.link), notas: txt(b.notas, 2000), tags, capa }).select("id").single();
+      if (error) return fail("Não deu para salvar a referência.", 500);
+      return json({ id: data.id });
+    }
+
+    if (acao === "uploadUrl") {
+      const path = `uploads/${crypto.randomUUID()}/${safeName(b.nome)}`;
+      const { data, error } = await sb.storage.from(BUCKET).createSignedUploadUrl(path);
+      if (error) return fail(error.message, 500);
+      return json({ path, signedUrl: data.signedUrl });
+    }
+
+    if (acao === "criarPedido") {
+      const titulo = txt(b.titulo, 200);
+      if (!titulo) return fail("Dê um título ao vídeo.");
+      const briefing = txt(b.briefing, 8000), roteiro = txt(b.roteiro, 20000);
+      const tarja = b.tarja ? tarjaCfg(b.tarja) : null;
+      if (b.tarja && !tarja) return fail("A tarja não foi enviada: tente de novo.");
+      if (tarja?.modelo.startsWith("dividida") && !tarja.foto) return fail("Envie a foto da parte de baixo (tela dividida).");
+      if (tarja && !itens(b.bruto).length) return fail("Envie o vídeo bruto.");
+      if (!tarja && !briefing && !roteiro) return fail("Escreva o briefing ou cole o roteiro.");
+      const refs = Array.isArray(b.referencias) ? b.referencias.filter((r: unknown) => typeof r === "string" && /^[0-9a-f-]{36}$/.test(r)).slice(0, 10) : [];
+      const { data: p, error } = await sb.from("goat_pedidos").insert({
+        titulo, briefing, roteiro, bruto: itens(b.bruto), apoio: itens(b.apoio), referencias: refs,
+        com_legenda: b.comLegenda !== false, sem_legenda: b.semLegenda === true,
+        mosca: ["unifor", "goat", "amarelo", "propria", "sem"].includes(b.mosca) ? b.mosca : "goat",
+        mosca_arquivo: b.mosca === "propria" ? (itens([b.moscaArquivo]) as any[])[0] ?? null : null,
+        tarja, dono: quem.id, formato: tarja ? tarja.formato : (["9:16", "4:5", "1:1", "16:9"].includes(b.formato) ? b.formato : "9:16"),
+      }).select("id,worker_token").single();
+      if (error) return fail("Não deu para salvar o pedido.", 500);
+      const r = await dispararClaude(p.id, p.worker_token, titulo);
+      await sb.from("goat_pedidos").update(r.ok ? { sessao_url: r.sessao } : { status: "erro", notas: r.motivo }).eq("id", p.id);
+      return json({ id: p.id, disparado: r.ok, motivo: r.ok ? null : r.motivo });
+    }
+
+    if (acao === "pedirAjuste") {
+      const texto = txt(b.texto, 4000);
+      if (texto.length < 3) return fail("Descreva o ajuste.");
+      const novaTarja: any = b.tarja ? tarjaCfg(b.tarja) : null; // reedição de tarjas/textos/cortes da edição rápida
+      if (b.tarja && !novaTarja) return fail("A tarja não foi enviada: tente de novo.");
+      const { data: p } = await sb.from("goat_pedidos").select("id,titulo,status,worker_token,ajustes,arquivado,tarja,dono").eq("id", String(b.pedido ?? "")).maybeSingle();
+      if (!p || !meu(p)) return fail("Pedido não encontrado.", 404);
+      if (p.arquivado) return fail("Este pedido foi arquivado (os arquivos foram apagados): faça um pedido novo.");
+      if (!["pronto", "erro"].includes(p.status)) return fail("Espere o pedido atual terminar para pedir outro ajuste.");
+      const ajustes = [...p.ajustes, { texto, anexos: itens(b.anexos), em: new Date().toISOString() }];
+      // só um ajuste por vez: a troca de status é condicional (dois cliques não disparam duas sessões)
+      if (novaTarja && !p.tarja) return fail("Este pedido não é de edição rápida.");
+      if (novaTarja && p.tarja.proxy) novaTarja.proxy = p.tarja.proxy; // a cópia leve continua valendo
+      const { data: ok } = await sb.from("goat_pedidos").update({ ...(novaTarja ? { tarja: novaTarja, formato: novaTarja.formato } : {}), status: "ajuste", ajustes, notas: "Ajuste pedido: " + texto.slice(0, 300), atualizado_em: new Date().toISOString() })
+        .eq("id", p.id).in("status", ["pronto", "erro"]).select("id");
+      if (!ok?.length) return fail("Este pedido já está em ajuste.");
+      if (novaTarja) { // camadas antigas que saíram da tarja: apaga para não ocupar espaço
+        const novos = new Set(arquivosTarja(novaTarja).map((i: any) => i.path));
+        const velhos = arquivosTarja(p.tarja).map((i: any) => i.path).filter((x: string) => !novos.has(x));
+        if (velhos.length) await sb.storage.from(BUCKET).remove(velhos);
+      }
+      const r = await dispararClaude(p.id, p.worker_token, p.titulo, `\najuste=${ajustes.length}`);
+      if (!r.ok) await sb.from("goat_pedidos").update({ status: "erro", notas: r.motivo }).eq("id", p.id);
+      return json({ disparado: r.ok, motivo: r.ok ? null : r.motivo });
+    }
+
+    if (acao === "avisosInscrever") {
+      const sub = b.sub ?? {};
+      if (!https(sub.endpoint) || typeof sub.keys?.p256dh !== "string" || typeof sub.keys?.auth !== "string") return fail("Inscrição inválida.");
+      await sb.from("goat_push_subs").upsert({ endpoint: https(sub.endpoint), p256dh: sub.keys.p256dh.slice(0, 200), auth: sub.keys.auth.slice(0, 100), usuario: quem.id });
+      const n = await avisar({ title: "Produção GOAT", body: "Avisos ativados neste aparelho.", tag: "goat-teste" }, [quem.id]);
+      return json({ ok: true, enviados: n });
+    }
+
+    if (acao === "arquivar") {
+      const { data: p } = await sb.from("goat_pedidos").select("*").eq("id", String(b.pedido ?? "")).maybeSingle();
+      if (!p || !meu(p)) return fail("Pedido não encontrado.", 404);
+      if (!["pronto", "erro"].includes(p.status)) return fail("Só dá para arquivar pedidos prontos ou parados.");
+      const { data: ents } = await sb.storage.from(BUCKET).list(`entregas/${p.id}`, { limit: 1000 });
+      const paths = [
+        ...(ents ?? []).map((o) => `entregas/${p.id}/${o.name}`),
+        ...[...p.bruto, ...p.apoio, ...p.ajustes.flatMap((a: any) => a.anexos ?? []), p.mosca_arquivo, ...arquivosTarja(p.tarja)].filter((i: any) => i?.path).map((i: any) => i.path),
+      ];
+      if (paths.length) {
+        const { error } = await sb.storage.from(BUCKET).remove(paths);
+        if (error) return fail("Não deu para apagar os arquivos: " + error.message, 500);
+      }
+      await sb.from("goat_pedidos").update({ arquivado: true, entregas: [], atualizado_em: new Date().toISOString() }).eq("id", p.id);
+      return json({ ok: true, apagados: paths.length });
+    }
+
+    if (acao === "trocarSenha") {
+      const { error } = await sb.rpc("goat_definir_senha", { p_id: quem.id, p_nova: typeof b.nova === "string" ? b.nova : "" });
+      return error ? erroSql(error) : json({ ok: true });
+    }
+
+    // ---------- acessos (só administrador) ----------
+    if (["usuarios", "criarUsuario", "senhaUsuario", "removerUsuario", "liberarUsuario"].includes(acao) && !quem.admin) return fail("Só o administrador cuida dos acessos.", 403);
+    if (acao === "usuarios") {
+      const { data } = await sb.from("goat_usuarios").select("id,login,nome,admin,aprovado,criado_em").order("criado_em");
+      return json({ usuarios: data ?? [] });
+    }
+    if (acao === "criarUsuario") {
+      const nome = txt(b.nome, 80);
+      if (!nome) return fail("Escreva o nome da pessoa.");
+      const { error } = await sb.rpc("goat_criar_usuario", { p_login: txt(b.email, 120), p_nome: nome, p_senha: typeof b.nova === "string" ? b.nova : "", p_aprovado: true });
+      return error ? erroSql(error) : json({ ok: true });
+    }
+    if (acao === "senhaUsuario") {
+      const { error } = await sb.rpc("goat_definir_senha", { p_id: String(b.id ?? ""), p_nova: typeof b.nova === "string" ? b.nova : "" });
+      return error ? erroSql(error) : json({ ok: true });
+    }
+    if (acao === "liberarUsuario") {
+      await sb.from("goat_usuarios").update({ aprovado: true }).eq("id", String(b.id ?? ""));
+      return json({ ok: true });
+    }
+    if (acao === "removerUsuario") {
+      const id = String(b.id ?? "");
+      if (id === quem.id) return fail("Você não pode remover o próprio acesso.");
+      await sb.from("goat_usuarios").delete().eq("id", id).eq("admin", false);
+      return json({ ok: true });
+    }
+
+    return fail("Ação desconhecida.");
+  } catch (e) {
+    return fail(e instanceof Error ? e.message : "Erro interno.", 500);
+  }
+});

@@ -1,0 +1,298 @@
+// Editor de tarjas da edição rápida: prévia ao vivo; o que se vê aqui vira as camadas PNG que o vídeo usa
+// (camada = tarja + textos, durante o tempo pedido; fixo = mosca, o vídeo todo). video/tools/rapido.py só as sobrepõe.
+const ED = (() => {
+  let W = 1080, H = 1920, F = "9:16";
+  // posição original de cada modelo no quadro 1080×1920 e textos [x, y, tamanho] relativos ao canto da tarja
+  const MOD = {
+    aspas: { x: 167, y: 1199, t: [[381, 136, 82], [381, 231, 36]] },
+    simples: { x: 167, y: 1227, t: [[373, 118, 82], [373, 196, 36]] },
+    dividida: { x: 0, y: 878, t: [[555, 139, 82], [555, 202, 38]], div: true },
+    "dividida-sem": { x: 0, y: 906, t: [[555, 111, 82], [555, 174, 38]], div: true },
+  };
+  const MOD16 = { aspas: { x: 588, y: 714 }, simples: { x: 588, y: 759 } }; // 16:9 (1920×1080): tarja centrada no terço de baixo
+  const MOSCA = { unifor: "tarjas/mosca-goat-unifor.png", goat: "tarjas/mosca-goat.png", amarelo: "tarjas/logo-amarelo.png" };
+  // 16:9: moscas horizontais do dono (kit/artes-goat/img/mosca-16x9-*.png, quadro 1920×1080) recortadas, com o lugar padrão delas
+  const MOSCA16 = { goat: "tarjas/mosca16-goat.png", amarelo: "tarjas/mosca16-amarelo.png" };
+  const POS16 = { goat: [1648, 54, 161], amarelo: [1643, 50, 172], unifor: [1660, 54, 150], propria: [1660, 54, 150], sem: [1660, 54, 150] };
+  const COR = { branco: "#ffffff", amarelo: "#FFD318" };
+  const IM = {};
+  let C;
+
+  const padrao = (m, velho = C) => ({
+    modelo: m, tx: (F === "16:9" && MOD16[m] || MOD[m]).x, ty: (F === "16:9" && MOD16[m] || MOD[m]).y, ts: 100,
+    textos: MOD[m].t.map(([dx, dy, tam], i) => ({ t: velho?.textos?.[i]?.t ?? "", dx, dy, tam, cor: velho?.textos?.[i]?.cor ?? (i ? "amarelo" : "branco") })),
+    mx: velho?.mx ?? (F === "16:9" ? POS16[moscaSel()][0] : 874), my: velho?.my ?? (F === "16:9" ? POS16[moscaSel()][1] : 150), mw: velho?.mw ?? (F === "16:9" ? POS16[moscaSel()][2] : 150),
+    legY: MOD[m].div ? 780 : velho?.legY ?? (F === "16:9" ? 960 : 1090), legTam: velho?.legTam ?? 64, legCor: MOD[m].div ? "amarelo" : velho?.legCor ?? "branco",
+    inicio: MOD[m].div ? 0 : velho?.inicio ?? 0, duracao: MOD[m].div ? 0 : velho?.duracao || 6, camada: velho?.camada, fixo: velho?.fixo, foto: velho?.foto,
+  });
+  const div = () => !!MOD[C.modelo].div;
+  const moscaSrc = () => (moscaSel() === "sem" ? null : moscaSel() === "propria" ? S.moscaPrev : F === "16:9" && MOSCA16[moscaSel()] || MOSCA[moscaSel()]);
+  const altTarja = () => (IM[`tarjas/${C.modelo}.png`]?.height || 230) * C.ts / 100;
+  // faixa ocupada pela tarja (com as aspas) e meia altura da legenda (uma linha: rapido.py quebra grupos largos)
+  const faixa = () => [Math.round(C.ty) - 10, Math.round(C.ty + altTarja()) + 10];
+  const meiaLeg = () => Math.round(C.legTam * 0.62);
+  // a legenda nunca encosta na tarja: se entrar na faixa, pula para o lado mais perto (acima ou abaixo)
+  function afastaLegenda() {
+    const [a, b] = faixa(), m = meiaLeg();
+    if (C.legY + m <= a || C.legY - m >= b) return false;
+    const acima = a - m, abaixo = b + m, cabeAcima = acima - m >= 0, cabeAbaixo = abaixo + m <= H;
+    C.legY = cabeAcima && (!cabeAbaixo || C.legY - acima <= abaixo - C.legY) ? acima : abaixo;
+    return true;
+  }
+  const corte = () => Math.round(C.ty + altTarja() / 2); // tela dividida: emenda escondida no meio da tarja
+
+  function carregaImg(src) {
+    if (!src || IM[src]) return Promise.resolve();
+    return new Promise((ok) => {
+      const i = new Image();
+      if (/^https?:/.test(src)) i.crossOrigin = "anonymous";
+      i.onload = () => { IM[src] = i; ok(); }; i.onerror = () => ok(); i.src = src;
+    });
+  }
+  const prontas = () => Promise.all([carregaImg(`tarjas/${C.modelo}.png`), carregaImg(moscaSrc()), document.fonts.load('700 80px "GOAT Barlow"')]);
+
+  function linhas(ctx, txt, x, y, px, cor, alfa = 1) {
+    const ls = txt.split("\n"), lh = px * 0.98;
+    ctx.save(); ctx.globalAlpha = alfa;
+    ctx.font = `700 ${px}px "GOAT Barlow"`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = px * 0.12; ctx.shadowOffsetY = px * 0.04; ctx.fillStyle = COR[cor];
+    ls.forEach((l, i) => ctx.fillText(l, x, y + (i - (ls.length - 1) / 2) * lh));
+    ctx.restore();
+  }
+  function tarja(ctx, previa = false) {
+    const im = IM[`tarjas/${C.modelo}.png`], s = C.ts / 100;
+    if (im) ctx.drawImage(im, C.tx, C.ty, im.width * s, im.height * s);
+    C.textos.forEach((t, i) => {
+      const txt = t.t || (previa ? [$("#tx0"), $("#tx1")][i].placeholder : "");
+      if (txt) linhas(ctx, txt, C.tx + t.dx * s, C.ty + t.dy * s, t.tam * s, t.cor, t.t ? 1 : 0.35);
+    });
+  }
+  function mosca(ctx) {
+    const m = IM[moscaSrc()];
+    if (m) ctx.drawImage(m, C.mx, C.my, C.mw, m.height * C.mw / m.width);
+  }
+  function legendaExemplo(ctx) { // só na prévia: a legenda real vem da fala, palavra a palavra
+    const ws = ["AQUI", "VAI", "A", "LEGENDA"], px = C.legTam, outra = C.legCor === "amarelo" ? "branco" : "amarelo";
+    ctx.save(); ctx.font = `700 ${px}px "GOAT Barlow"`; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+    const esp = ctx.measureText(" ").width, larg = ws.reduce((a, w) => a + ctx.measureText(w).width, 0) + esp * (ws.length - 1);
+    let x = W / 2 - larg / 2;
+    ws.forEach((w, i) => {
+      ctx.lineWidth = 8; ctx.strokeStyle = "#0b0b0b"; ctx.strokeText(w, x, C.legY);
+      ctx.fillStyle = COR[i === ws.length - 1 ? outra : C.legCor]; ctx.fillText(w, x, C.legY);
+      x += ctx.measureText(w).width + esp;
+    });
+    ctx.restore();
+  }
+
+  // fundo da prévia: o vídeo bruto (linha.js cuida dele) e a foto de baixo na tela dividida
+  function fundo() {
+    const c = corte() / H * 100, top = $("#pvTop"), bot = $("#pvBot");
+    top.style.top = "0"; top.style.height = div() ? c + "%" : "100%";
+    bot.hidden = !div(); bot.style.top = c + "%"; bot.style.height = 100 - c + "%";
+    if (bot.dataset.src !== (S.pvFoto || "")) { bot.dataset.src = S.pvFoto || ""; bot.innerHTML = S.pvFoto ? `<img alt="" src="${esc(S.pvFoto)}">` : ""; }
+  }
+
+  // formato do pedido (9:16 Reel ou 16:9 YouTube): muda o quadro, a prévia e as posições padrão
+  function formato() {
+    F = fmt(); [W, H] = F === "16:9" ? [1920, 1080] : [1080, 1920];
+    Object.assign($("#pvCv"), { width: W, height: H }); $("#vRapida").dataset.fmt = F;
+    sliders(); TL.G.abriu?.(); // aba Enquadrar só existe no 9:16
+  }
+  let pedido = 0;
+  async function desenhar() {
+    $("#slMosca").hidden = moscaSel() === "sem";
+    if (fmt() !== F) { // trocou o formato: tarja, mosca e legenda voltam ao lugar padrão do quadro novo
+      formato();
+      if (C) { C = padrao(div() && F === "16:9" ? "aspas" : C.modelo, { ...C, mx: undefined, my: undefined, mw: undefined, legY: undefined }); return sincronizar(); }
+    }
+    const n = ++pedido;
+    await prontas();
+    if (n !== pedido) return;
+    if (afastaLegenda()) { $("#sl-legY").value = C.legY; $("#o-legY").textContent = C.legY; }
+    const ctx = $("#pvCv").getContext("2d");
+    ctx.clearRect(0, 0, W, H);
+    fundo();
+    if ($("#comLeg").checked) legendaExemplo(ctx);
+    tarja(ctx, true); mosca(ctx);
+    TL.render(); renderSum();
+  }
+
+  // ---------- controles ----------
+  const GRUPOS = () => [ // [lugar, título, seletor de cor, sliders]; limites conforme o quadro (9:16 ou 16:9)
+    ["slTarja", "Posição", null, [["tx", "X", -540, W], ["ty", "Y", 0, H - 20], ["ts", "Tamanho %", 40, 180]]],
+    ["slTx0", "Posição", "0.cor", [["0.dx", "X", -300, 1300], ["0.dy", "Y", -700, 900], ["0.tam", "Tamanho", 20, 240]]],
+    ["slTx1", "Posição", "1.cor", [["1.dx", "X", -300, 1300], ["1.dy", "Y", -700, 900], ["1.tam", "Tamanho", 14, 200]]],
+    ["slMosca", "Posição", null, [["mx", "X", 0, W - 20], ["my", "Y", 0, H - 40], ["mw", "Tamanho", 40, 500]]],
+    ["slLeg", "Posição", "legCor", [["legY", "Y", 150, H - 120], ["legTam", "Tamanho", 30, 140]]],
+  ];
+  const ler = (k) => (k.includes(".") ? C.textos[k[0]][k.slice(2)] : C[k]);
+  const gravar = (k, v) => { if (k.includes(".")) C.textos[k[0]][k.slice(2)] = v; else C[k] = v; };
+  const sliders = () => { for (const [lugar, nome, cor, sl] of GRUPOS()) $("#" + lugar).innerHTML = `<div class="slg"><h4>${nome}${cor ? `<select data-k="${cor}" aria-label="Cor"><option value="branco">Branco</option><option value="amarelo">Amarelo</option></select>` : ""}</h4>${sl.map(([k, r, a, z]) => `<div class="sl"><label for="sl-${k}">${r}</label><input type="range" id="sl-${k}" data-k="${k}" min="${a}" max="${z}" step="1"><output id="o-${k}"></output></div>`).join("")}</div>`; };
+  sliders();
+
+  function sincronizar() {
+    document.querySelectorAll(".sls [data-k]").forEach((el) => { el.value = ler(el.dataset.k); const o = document.getElementById("o-" + el.dataset.k); if (o) o.textContent = Math.round(el.value); });
+    $("#tx0").value = C.textos[0].t; $("#tx1").value = C.textos[1].t;
+    document.querySelector(`input[name=tModelo][value="${C.modelo}"]`).checked = true;
+    $("#fotoDrop").hidden = !div();
+    // tela dividida: a tarja esconde a emenda do 1º ao último quadro
+    $("#tIni").value = div() ? 0 : C.inicio; $("#tIni").disabled = div();
+    $("#tTodo").checked = div() || !C.duracao; $("#tTodo").disabled = div();
+    $("#tDur").value = C.duracao || 6; $("#tDur").disabled = $("#tTodo").checked;
+    desenhar();
+  }
+  $("#vRapida").addEventListener("input", (e) => {
+    const k = e.target.closest(".sls") && e.target.dataset.k; if (!k) return;
+    gravar(k, e.target.type === "range" ? +e.target.value : e.target.value);
+    const o = document.getElementById("o-" + k); if (o) o.textContent = e.target.value;
+    desenhar();
+  });
+  $("#tx0").addEventListener("input", (e) => { C.textos[0].t = e.target.value; desenhar(); });
+  $("#tx1").addEventListener("input", (e) => { C.textos[1].t = e.target.value; desenhar(); });
+  document.querySelectorAll("input[name=tModelo]").forEach((r) => r.addEventListener("change", () => { C = padrao(r.value); sincronizar(); }));
+  $("#tReset").onclick = () => { C = padrao(C.modelo); sincronizar(); };
+  $("#tIni").oninput = () => { C.inicio = Math.max(0, +$("#tIni").value || 0); TL.render(); };
+  $("#tDur").oninput = () => { C.duracao = Math.max(0.5, +$("#tDur").value || 6); TL.render(); };
+  $("#tTodo").onchange = () => { C.duracao = $("#tTodo").checked ? 0 : Math.max(0.5, +$("#tDur").value || 6); $("#tDur").disabled = $("#tTodo").checked; TL.render(); };
+  $("#tAqui").onclick = () => { if (div()) return; C.inicio = +TL.agora().toFixed(1); $("#tIni").value = C.inicio; TL.render(); };
+  // abas do estúdio (no celular viram a barra de ferramentas debaixo da prévia)
+  const aba = (t) => { $("#vRapida").dataset.tab = t; document.querySelectorAll(".tabs [data-tab]").forEach((b) => b.classList.toggle("on", b.dataset.tab === t)); };
+  document.querySelector(".tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (b) aba(b.dataset.tab); });
+  // barra de espaço toca/pausa a linha do tempo (fora de campos de texto)
+  document.addEventListener("keydown", (e) => {
+    if (e.code !== "Space" || e.repeat || document.body.dataset.v !== "rapida" || e.target.closest("input:not([type=range]),textarea,select,[contenteditable]")) return;
+    e.preventDefault(); $("#tlPlay").click();
+  });
+  document.querySelectorAll("input[name=fmt]").forEach((r) => r.addEventListener("change", desenhar));
+  // no 16:9 cada mosca tem o seu lugar padrão (o do quadro horizontal do dono)
+  document.querySelectorAll("input[name=mosca]").forEach((r) => r.addEventListener("change", () => { if (F === "16:9") [C.mx, C.my, C.mw] = POS16[moscaSel()]; sincronizar(); }));
+  $("#comLeg").addEventListener("change", desenhar);
+
+  // prévias locais: o arquivo escolhido abre na hora na prévia e na linha do tempo, sem esperar subir
+  const primeiro = (fs, tipo) => [...(fs || [])].find((f) => (f.type || (/\.(mov|mp4|m4v|webm)$/i.test(f.name) ? "video/" : "")).startsWith(tipo));
+  const local = (fs) => { const f = primeiro(fs, "video/"); if (f) { if (S.pvVideo?.startsWith("blob:")) URL.revokeObjectURL(S.pvVideo); S.pvVideo = URL.createObjectURL(f); TL.carregar(S.pvVideo); desenhar(); } };
+  $("#moscaDrop").addEventListener("change", (e) => { const f = primeiro(e.target.files, "image/"); if (f) { S.moscaPrev = URL.createObjectURL(f); desenhar(); } }, true);
+  $("#fotoFile").onchange = async () => {
+    const f = $("#fotoFile").files[0], m = $("#fotoMsg"); $("#fotoFile").value = "";
+    if (!f) return;
+    S.pvFoto = URL.createObjectURL(f); desenhar();
+    S.foto = { enviando: true }; m.className = "msg"; m.textContent = "Enviando a foto…";
+    const l = []; await upload([f], null, l, () => {});
+    S.foto = l[0]?.path ? l[0] : null;
+    m.className = S.foto ? "msg ok" : "msg err"; m.textContent = S.foto ? "Foto pronta: " + f.name : "Falha ao enviar a foto.";
+  };
+
+  // ---------- exportar e reeditar ----------
+  async function subir(blob, nome) {
+    const l = [];
+    await upload([new File([blob], nome, { type: "image/png" })], null, l, () => {});
+    if (!l[0]?.path) throw new Error("Falha ao enviar a tarja.");
+    return { path: l[0].path, nome };
+  }
+  const png = (fn) => { const c = document.createElement("canvas"); c.width = W; c.height = H; fn(c.getContext("2d")); return new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error("Não deu para gerar a tarja."))), "image/png")); };
+  async function exportar() {
+    if (S.foto?.enviando) throw new Error("Espere a foto terminar de enviar.");
+    await prontas(); afastaLegenda();
+    const camada = await subir(await png((x) => tarja(x)), "camada.png");
+    const fixo = moscaSel() === "sem" ? null : IM[moscaSrc()] ? await subir(await png(mosca), "fixo.png") : C.fixo ?? null; // mosca própria sem arquivo à mão: mantém a anterior
+    return { ...C, ...TL.estado(), formato: F, quadro: F === "9:16" ? QD.estado() : null, corte: corte(), faixa: faixa(), camada, fixo, foto: div() ? (S.foto?.path ? S.foto : C.foto ?? null) : null };
+  }
+
+  function sairReedicao() {
+    if (S.ajusta) { S.ajusta = null; delete $("#vRapida").dataset.modo; $("#abaAjuste").hidden = true; $("#reCancel").textContent = "Cancelar a reedição"; aba("video"); }
+    S.reedita = null; $("#f").classList.remove("reed"); $("#reBanner").hidden = true; $("#reCancel").hidden = true;
+    $("#go").textContent = "Produzir";
+  }
+  async function reenviar() {
+    const msg = $("#goMsg"); $("#go").disabled = true; msg.className = "msg"; msg.textContent = "Gerando a tarja nova…";
+    try {
+      const r = await api("pedirAjuste", { pedido: S.reedita, texto: "Tarjas e textos reeditados no painel.", tarja: await exportar() });
+      msg.className = r.disparado ? "msg ok" : "msg err";
+      msg.textContent = r.disparado ? "Reedição enviada: a versão nova aparece no pedido em alguns minutos." : r.motivo;
+      if (r.disparado) { sairReedicao(); limpar(); await carregar(true); vista("pedidos"); }
+    } catch (err) { msg.className = "msg err"; msg.textContent = err.message; }
+    $("#go").disabled = false;
+  }
+  function reeditar(p) {
+    const md = S.midia?.[p.id] || {};
+    document.querySelector("input[name=tipo][value=rapida]").checked = true;
+    const mr = document.querySelector(`input[name=mosca][value="${p.mosca}"]`); if (mr) mr.checked = true;
+    const fr = document.querySelector(`input[name=fmt][value="${p.tarja.formato || "9:16"}"]`); if (fr) fr.checked = true;
+    formato();
+    S.reedita = p.id; S.foto = null; S.pvVideo = md.fundo || null; S.pvFoto = md.foto || null; S.moscaPrev = md.mosca || null;
+    QD.carregar(p.tarja.quadro || null);
+    TL.carregar(S.pvVideo, p.tarja.cortes || null, p.tarja.durFonte || 0);
+    C = { ...padrao(p.tarja.modelo, p.tarja), ...p.tarja, textos: p.tarja.textos.map((t) => ({ ...t })) };
+    while (C.textos.length < 2) C.textos.push({ ...padrao(C.modelo).textos[C.textos.length] });
+    $("#f").classList.add("reed"); $("#reBanner").hidden = false;
+    $("#reBanner").textContent = `Reeditando "${p.titulo}". Mexa à vontade (cortes, tarja, textos) e aperte "Renderizar de novo".` + (S.pvVideo ? "" : " Este pedido não tem cópia leve do vídeo: os cortes anteriores ficam como estão.");
+    $("#go").textContent = "Renderizar de novo"; $("#reCancel").hidden = false;
+    vista(); sincronizar(); aba("tarja");
+  }
+  // ---------- ajuste na linha do tempo de um vídeo já entregue (edição completa) ----------
+  let notas = [];
+  const renderNotas = () => {
+    $("#ajNotas").innerHTML = notas.map((n, i) => `<li><button type="button" class="bt tc" data-ajir="${i}">${TL.tc(n.t)}</button><span>${esc(n.texto)}</span><button type="button" class="x2" data-ajx="${i}" aria-label="Apagar nota">×</button></li>`).join("");
+  };
+  $("#ajMarcar").onclick = () => {
+    const texto = $("#ajNota").value.trim(); if (!texto) return $("#ajNota").focus();
+    notas.push({ t: +$("#pvVid").currentTime.toFixed(2), texto }); notas.sort((a, b) => a.t - b.t); $("#ajNota").value = ""; renderNotas();
+  };
+  $("#ajNotas").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-ajir],[data-ajx]"); if (!b) return;
+    if (b.dataset.ajx) { notas.splice(+b.dataset.ajx, 1); renderNotas(); } else TL.ir(notas[+b.dataset.ajir].t);
+  });
+  $("#pvVid").addEventListener("timeupdate", () => { if (S.ajusta) $("#ajTc").textContent = TL.tc($("#pvVid").currentTime); });
+  $("#pvVid").addEventListener("seeked", () => { if (S.ajusta) $("#ajTc").textContent = TL.tc($("#pvVid").currentTime); });
+  function ajustar(p, e) {
+    if (TL.src() && !S.reedita && !S.ajusta && !confirm("Abrir o vídeo entregue na linha do tempo? A edição rápida que está aberta será descartada.")) return;
+    sairReedicao(); limpar(); notas = []; renderNotas(); $("#ajNota").value = ""; $("#ajGeral").value = "";
+    S.ajusta = p.id; S.ajustaDur = 0;
+    document.querySelector("input[name=tipo][value=rapida]").checked = true;
+    $("#vRapida").dataset.modo = "ajuste"; $("#abaAjuste").hidden = false;
+    $("#f").classList.add("reed"); $("#reBanner").hidden = false; $("#reBanner").textContent = `Ajustando "${p.titulo}" (${e.nome}).`;
+    $("#go").textContent = "Enviar ajuste"; $("#reCancel").textContent = "Cancelar o ajuste"; $("#reCancel").hidden = false; $("#goMsg").textContent = "";
+    TL.carregar(e.previa || e.url); vista(); aba("ajuste");
+  }
+  async function enviarAjuste() {
+    const msg = $("#goMsg"), { cortes } = TL.estado(), dur = TL.dur(), geral = $("#ajGeral").value.trim();
+    const pend = $("#ajNota").value.trim(); if (pend) $("#ajMarcar").click(); // nota escrita e não anotada: vale no ponto da agulha
+    const L = [];
+    if (cortes) L.push(`Cortes (tempos do vídeo entregue, que tem ${TL.tc(dur)}): manter só ${cortes.map(([a, b]) => TL.tc(a) + "–" + TL.tc(b)).join(", ")}; o resto sai.`);
+    for (const n of notas.slice(0, 30)) L.push(`Aos ${TL.tc(n.t)}: ${n.texto}`);
+    if (geral) L.push("Geral: " + geral);
+    msg.className = "msg err"; if (!L.length) { msg.textContent = "Corte algum trecho ou deixe uma nota."; return; }
+    const texto = ("Ajuste feito na linha do tempo do painel.\n" + L.join("\n")).slice(0, 3300) + "\nLINHA_TEMPO=" + JSON.stringify({ dur: +dur.toFixed(3), cortes, notas: notas.slice(0, 30).map((n) => [n.t, n.texto.slice(0, 80)]) }).slice(0, 590);
+    $("#go").disabled = true; msg.className = "msg"; msg.textContent = "Enviando o ajuste…";
+    try {
+      const r = await api("pedirAjuste", { pedido: S.ajusta, texto });
+      msg.className = r.disparado ? "msg ok" : "msg err"; msg.textContent = r.disparado ? "Ajuste enviado: a versão nova aparece no pedido quando o Claude terminar." : r.motivo;
+      if (r.disparado) { sairReedicao(); limpar(); await carregar(true); vista("pedidos"); }
+    } catch (err) { msg.className = "msg err"; msg.textContent = err.message; }
+    $("#go").disabled = false;
+  }
+  $("#peds").addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-ajtl]"); if (!b) return;
+    const p = (S.peds || []).find((x) => x.id === b.dataset.ajtl), vs = (p?.entregas || []).filter((x) => /\.(mp4|mov|webm)$/i.test(x.nome)), e = vs.filter((x) => !/sem-legenda/i.test(x.nome)).pop() || vs.pop(); // a mais nova, de preferência com legenda
+    if (p && e) ajustar(p, e);
+  });
+
+  $("#reCancel").onclick = () => { sairReedicao(); limpar(); $("#goMsg").textContent = ""; };
+  $("#peds").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-reed]"); if (!b) return;
+    const p = (S.peds || []).find((x) => x.id === b.dataset.reed); if (p?.tarja) reeditar(p);
+  });
+
+  function limpar() {
+    C = undefined; C = padrao("aspas"); S.foto = null; S.pvVideo = null; S.pvFoto = null; $("#fotoMsg").textContent = "";
+    QD.carregar(null); TL.carregar(null);
+    sincronizar();
+  }
+  C = padrao("aspas");
+  sincronizar();
+  const NOME = { aspas: "Aspas", simples: "Simples", dividida: "Tela dividida", "dividida-sem": "Dividida sem aspas" };
+  // tarja na linha do tempo, em segundos do vídeo já cortado (b = null: até o fim)
+  const tempoTarja = () => C && { a: div() ? 0 : C.inicio, b: div() || !C.duracao ? null : C.inicio + C.duracao, rotulo: `${NOME[C.modelo]}${C.textos[0].t ? ` · “${C.textos[0].t.replace(/\n/g, " ").slice(0, 40)}”` : ""}` };
+  Object.assign(TL.G, { tarja: tempoTarja, cortou: renderSum });
+  return { exportar, reenviar, enviarAjuste, limpar, desenhar, local, dividida: div, temFoto: () => !!(S.foto?.path || C.foto) };
+})();

@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #nm-ground { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, #13243c 0%, #0b1422 60%, #05080e 100%); }
+    #nm-a { position: absolute; inset: 0; }
+    #nm-k { position: absolute; left: 0; top: 360px; width: 1080px; text-align: center; font-family: "Barlow Condensed", sans-serif; font-weight: 500; font-size: 46px; letter-spacing: .4em; color: rgba(255,255,255,.75); text-transform: uppercase; }
+    #nm-name { position: absolute; left: 0; top: 450px; width: 1080px; text-align: center; font-family: "EB Garamond", serif; font-size: 190px; line-height: 1; color: #fff; }
+    #nm-name span { display: inline-block; }
+    #nm-club { position: absolute; left: 0; top: 680px; width: 1080px; text-align: center; font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 84px; letter-spacing: .38em; text-indent: .38em; color: #ffd318; text-transform: uppercase; }
+    #nm-note { position: absolute; left: 600px; top: 830px; padding: 12px 26px 8px; background: #fff; color: #0b0b0b; font-family: "EB Garamond", serif; font-style: italic; font-size: 48px; border-radius: 6px; }
+    #nm-b { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #nm-steel-k { position: absolute; left: 0; top: 480px; width: 1080px; text-align: center; font-family: "Barlow Condensed", sans-serif; font-weight: 500; font-size: 46px; letter-spacing: .4em; color: rgba(255,255,255,.75); text-transform: uppercase; }
+    #nm-steel { position: absolute; left: 0; top: 560px; width: 1080px; text-align: center; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 176px; line-height: .9; text-transform: uppercase; }
+    #nm-steel span { background: linear-gradient(100deg, #6f7a86 0%, #e9eef3 22%, #9aa5b1 40%, #ffffff 50%, #8792a0 62%, #dfe5ea 80%, #6f7a86 100%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+    #nm-tri { position: absolute; left: 340px; top: 1000px; width: 400px; height: 14px; display: flex; }
+    #nm-tri i { flex: 1; }
+  </style>
+  <div id="root" data-composition-id="nome" data-width="1080" data-height="1920">
+    <div id="nm-scene" class="clip" data-start="0" data-duration="5.95" data-track-index="0">
+      <div id="nm-ground"></div>
+      <div id="nm-a">
+        <div id="nm-k">Nascia o</div>
+        <div id="nm-name"><span>F</span><span>o</span><span>r</span><span>t</span><span>a</span><span>l</span><span>e</span><span>z</span><span>a</span></div>
+        <div id="nm-club">Sporting Club</div>
+        <div id="nm-note">um nome meio gringo</div>
+      </div>
+      <div id="nm-b">
+        <div id="nm-steel-k">O início do</div>
+        <div id="nm-steel"><span id="nm-steel-t">Tricolor<br />de aço</span></div>
+        <div id="nm-tri"><i style="background:#1d4e9e"></i><i style="background:#fff"></i><i style="background:#d7261e"></i></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    
+    tl.fromTo("#nm-k", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power3.out" }, 0.04);
+    // "Fortaleza" (32,36 s) letra a letra; "Sporting Club" (33,06 s) abre o espaçamento
+    tl.fromTo("#nm-name span", { opacity: 0.25, filter: "blur(8px)", y: 18 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.2, stagger: 0.045, ease: "power3.out" }, 0.5);
+    tl.fromTo("#nm-club", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "expo.out" }, 1.25);
+    // Bilhetinho "gringo" (34,5 s): cola na tela com leve giro
+    tl.fromTo("#nm-note", { opacity: 0, scale: 1.4, rotation: 10 }, { opacity: 1, scale: 1, rotation: 4, duration: 0.3, ease: "back.out(1.4)" }, 2.6);
+    // Troca de mundo (35,8 s): o nome sai borrando, entra o "tricolor de aço" com brilho metálico
+    tl.to("#nm-a", { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, 4.0);
+    tl.fromTo("#nm-steel-k", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 4.15);
+    tl.fromTo("#nm-steel", { opacity: 0, scale: 1.12, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 4.9);
+    tl.fromTo("#nm-steel-t", { backgroundPosition: "100% 0%" }, { backgroundPosition: "0% 0%", duration: 0.9, ease: "power2.inOut" }, 5.0);
+    tl.fromTo("#nm-tri", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 5.2);
+    window.__timelines["nome"] = tl;
+  </script>
+</template>

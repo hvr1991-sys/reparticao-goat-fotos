@@ -1,0 +1,57 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; perspective: 1600px; }
+    .kam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    #sb-ground { position: absolute; left: -60px; top: -60px; width: 1200px; height: 2040px; background: url("assets/img/tex-kraft.jpg") center / cover; }
+    #sb-vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 40%, rgba(40,20,0,.45) 100%); }
+    .sb-pol { position: absolute; width: 400px; padding: 20px 20px 96px; background: #fbf8f1; box-shadow: 0 30px 60px rgba(40,20,0,.45), 0 3px 8px rgba(40,20,0,.3); }
+    #sb-p1 { left: 60px; top: 330px; }
+    #sb-p2 { left: 600px; top: 760px; }
+    .sb-pic { width: 360px; height: 360px; display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, #2b2b2b 0%, #0f0f0f 100%); }
+    .sb-pic svg { width: 250px; height: 276px; }
+    .sb-cap { position: absolute; left: 0; bottom: 18px; width: 100%; text-align: center; font-family: "Caveat", cursive; font-weight: 700; font-size: 58px; color: #1a3d8f; line-height: 1; }
+    .sb-tape { position: absolute; width: 190px; height: 58px; background: rgba(255,240,190,.75); box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+    #sb-t1 { left: 170px; top: -26px; transform: rotate(-6deg); }
+    #sb-t2 { left: 120px; top: -28px; transform: rotate(5deg); }
+    .sb-name { position: absolute; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; text-transform: uppercase; line-height: .9; color: #141414; }
+    #sb-n1 { left: 520px; top: 440px; font-size: 80px; }
+    #sb-n2 { left: 60px; top: 900px; font-size: 80px; width: 500px; }
+    .sb-name small { display: block; font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 34px; letter-spacing: .28em; color: #6b4e24; margin-bottom: 6px; }
+    #sb-star { position: absolute; left: 930px; top: 720px; width: 120px; height: 120px; }
+  </style>
+  <div id="root" data-composition-id="elenco" data-width="1080" data-height="1920">
+    <div id="sb-scene" class="clip" data-start="0" data-duration="6.2" data-track-index="0">
+      <div class="kam" id="sb-kam">
+        <div id="sb-ground"></div><div id="sb-vig"></div>
+        <div class="sb-pol" id="sb-p1"><div class="sb-tape" id="sb-t1"></div>
+          <div class="sb-pic"><svg viewBox="0 0 190 210"><defs><pattern id="sb-s1" width="38" height="10" patternUnits="userSpaceOnUse"><rect width="19" height="10" fill="#141414" /><rect x="19" width="19" height="10" fill="#f4f1ea" /></pattern></defs><path d="M55 10 L20 30 L0 80 L35 95 L40 70 V200 H150 V70 L155 95 L190 80 L170 30 L135 10 Q95 40 55 10 Z" fill="url(#sb-s1)" stroke="#f4f1ea" stroke-width="5" /></svg></div>
+          <div class="sb-cap">o comandante</div></div>
+        <div class="sb-pol" id="sb-p2"><div class="sb-tape" id="sb-t2"></div>
+          <div class="sb-pic"><svg viewBox="0 0 190 210"><defs><pattern id="sb-s2" width="38" height="10" patternUnits="userSpaceOnUse"><rect width="19" height="10" fill="#141414" /><rect x="19" width="19" height="10" fill="#f4f1ea" /></pattern></defs><path d="M55 10 L20 30 L0 80 L35 95 L40 70 V200 H150 V70 L155 95 L190 80 L170 30 L135 10 Q95 40 55 10 Z" fill="url(#sb-s2)" stroke="#ffd318" stroke-width="6" /><text x="95" y="130" text-anchor="middle" font-family="Barlow Semi Condensed" font-weight="800" font-size="64" fill="#ffd318">★</text></svg></div>
+          <div class="sb-cap">a estrela</div></div>
+        <div class="sb-name" id="sb-n1"><small>Técnico · ídolo</small>Dimas<br />Filgueiras</div>
+        <div class="sb-name" id="sb-n2"><small>Atacante</small>Sérgio<br />Alves</div>
+        <svg id="sb-star" viewBox="0 0 100 100"><path d="M50 6 L61 38 L95 38 L67 58 L78 92 L50 71 L22 92 L33 58 L5 38 L39 38 Z" fill="none" stroke="#c81d14" stroke-width="5" stroke-linejoin="round" /></svg>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // O papel kraft cobre a tela como uma folha deslizando de baixo
+    tl.fromTo("#sb-ground", { yPercent: 100 }, { yPercent: 0, duration: 0.3, ease: "power3.out" }, 0);
+    tl.fromTo("#sb-vig", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 0.3);
+    // "Dimas Filgueiras" (12,21): a polaroide cai na mesa girando e é presa pela fita
+    tl.fromTo("#sb-p1", { y: -900, rotation: -25 }, { y: 0, rotation: -5, duration: 0.7, ease: "back.out(1.2)" }, 0.5);
+    tl.fromTo("#sb-t1", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.2, ease: "power2.out" }, 1.15);
+    tl.fromTo("#sb-n1", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 1.0);
+    // "Sérgio Alves" (14,83)
+    tl.fromTo("#sb-p2", { y: -900, rotation: 25, opacity: 0 }, { y: 0, rotation: 4, opacity: 1, duration: 0.7, ease: "back.out(1.2)" }, 3.15);
+    tl.fromTo("#sb-t2", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.2, ease: "power2.out" }, 3.8);
+    tl.fromTo("#sb-n2", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 3.65);
+    // "estrela" (16,41): estrela riscada à mão em volta
+    tl.fromTo("#sb-star path", { strokeDasharray: 420, strokeDashoffset: 420 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 4.85);
+    // Câmera: começa perto da primeira polaroide e desce até a segunda (pan diagonal)
+    tl.fromTo("#sb-kam", { scale: 1.08, x: 50, y: 60, rotation: -1 }, { scale: 1.0, x: -10, y: -20, rotation: 0.5, duration: 6.2, ease: "power1.inOut" }, 0);
+    window.__timelines["elenco"] = tl;
+  </script>
+</template>

@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; perspective: 2000px; }
+    #mc-ground { position: absolute; inset: 0; overflow: hidden; background: #0b0b0b; }
+    #mc-bg { position: absolute; left: -960px; top: 0; width: 3000px; height: 1920px; image-rendering: pixelated; }
+    #mc-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(11,11,11,.4) 0%, rgba(11,11,11,.85) 80%); }
+    #mc-cam { position: absolute; inset: 0; transform-origin: 50% 30%; }
+    #mc-paper { position: absolute; left: 40px; top: 590px; width: 1000px; height: auto; box-shadow: 0 50px 100px rgba(0,0,0,.7); transform-origin: 50% 0%; }
+    #mc-mark { position: absolute; left: 50px; top: 602px; width: 980px; height: 210px; background: #ffd318; mix-blend-mode: multiply; transform-origin: 0% 50%; }
+    #mc-k { position: absolute; left: 0; top: 500px; width: 1080px; text-align: center; font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 52px; letter-spacing: .34em; color: #ffd318; text-transform: uppercase; }
+  </style>
+  <div id="root" data-composition-id="manchete" data-width="1080" data-height="1920">
+    <div id="mc-scene" class="clip" data-start="0" data-duration="3.3" data-track-index="0">
+      <div id="mc-ground"><img id="mc-bg" src="assets/img/jornal-px.png" alt="" /><div id="mc-shade"></div></div>
+      <div id="mc-cam">
+        <img id="mc-paper" src="assets/img/jornal.jpg" alt="Jornal: Ceará vence o Santos no jogo mil de Pelé" />
+        <div id="mc-mark"></div>
+      </div>
+      <div id="mc-k">Vitória gigantesca</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#mc-ground", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.25, ease: "power3.out" }, 0);
+    tl.fromTo("#mc-bg", { x: 0 }, { x: -140, duration: 3.3, ease: "none" }, 0);
+    // O jornal é jogado na mesa: cai inclinado em 3D e assenta
+    tl.fromTo("#mc-paper", { y: 900, rotationX: 55, rotation: -8 }, { y: 0, rotationX: 0, rotation: -1.5, duration: 0.7, ease: "expo.out" }, 0.05);
+    tl.fromTo("#mc-mark", { y: 900, rotation: -8, opacity: 0 }, { y: 0, rotation: -1.5, opacity: 0, duration: 0.7, ease: "expo.out" }, 0.05);
+    tl.fromTo("#mc-k", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 0.75);
+    // "gigantesca" (39,09): marca-texto amarelo passa sobre a manchete; a câmera empurra até ela
+    tl.fromTo("#mc-mark", { scaleX: 0, opacity: 0.85 }, { scaleX: 1, opacity: 0.85, duration: 0.55, ease: "power2.inOut", immediateRender: false }, 0.9);
+    tl.fromTo("#mc-cam", { scale: 1, y: 0 }, { scale: 1.3, y: 60, duration: 2.2, ease: "power2.inOut" }, 1.0);
+    tl.to(["#mc-cam", "#mc-k"], { opacity: 0, filter: "blur(10px)", duration: 0.16, ease: "power2.in" }, 3.12);
+    window.__timelines["manchete"] = tl;
+  </script>
+</template>

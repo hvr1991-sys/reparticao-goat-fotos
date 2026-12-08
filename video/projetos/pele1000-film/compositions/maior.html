@@ -1,0 +1,39 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; perspective: 1600px; }
+    #ma-ground { position: absolute; inset: 0; background: radial-gradient(circle at 50% 36%, #4a3a10 0%, #1a1405 45%, #0b0b0b 75%); }
+    #ma-rays { position: absolute; left: -460px; top: -320px; width: 2000px; height: 2000px; background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,211,24,.10) 0deg 6deg, rgba(255,211,24,0) 6deg 18deg); }
+    #ma-disc { position: absolute; left: 290px; top: 360px; width: 500px; height: 500px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 10px #ffd318, 0 0 80px rgba(255,211,24,.55); }
+    #ma-img { position: absolute; left: -40px; top: -20px; width: 580px; height: auto; }
+    #ma-t1 { position: absolute; left: 0; top: 905px; width: 1080px; text-align: center; font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 56px; letter-spacing: .34em; color: #fff; text-transform: uppercase; }
+    #ma-t2 { position: absolute; left: 0; top: 1000px; padding-top: 6px; width: 1080px; text-align: center; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 104px; line-height: .95; text-transform: uppercase; }
+    #ma-t2 span { background: linear-gradient(180deg, #fff3b0 0%, #ffd318 50%, #b8860b 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .kam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+  </style>
+  <div id="root" data-composition-id="maior" data-width="1080" data-height="1920">
+    <div id="ma-scene" class="clip" data-start="0" data-duration="2.6" data-track-index="0">
+      <div class="kam" id="ma-kam">
+      <div id="ma-ground"></div>
+      <div id="ma-rays"></div>
+      <div id="ma-disc"><img id="ma-img" src="assets/img/pele.jpg" alt="Pelé" /></div>
+      <div id="ma-t1">O maior jogador</div>
+      <div id="ma-t2"><span>de todos os tempos</span></div>
+          </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Raios dourados giram devagar (constante, é o mundo girando); o retrato agora vira medalha
+    tl.fromTo("#ma-ground", { clipPath: "circle(0% at 50% 32%)" }, { clipPath: "circle(150% at 50% 32%)", duration: 0.4, ease: "power3.in" }, 0);
+    tl.fromTo("#ma-rays", { rotation: 0 }, { rotation: 24, duration: 2.6, ease: "none" }, 0);
+    tl.fromTo("#ma-disc", { scale: 0.4, opacity: 0, rotation: -25 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.7, ease: "back.out(1.5)" }, 0.1);
+    // "maior jogador" (44,03) · "todos os tempos" (44,93)
+    tl.fromTo("#ma-t1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 0.6);
+    tl.fromTo("#ma-t2", { opacity: 0, scale: 1.4, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 1.5);
+    tl.to(["#ma-disc", "#ma-t1", "#ma-t2"], { opacity: 0, filter: "blur(10px)", duration: 0.16, ease: "power2.in" }, 2.42);
+    // Câmera da cena: movimento contínuo e suave sobre textos e imagens
+    tl.fromTo("#ma-kam", { scale: 1.1 }, { ...{ scale: 1.0 }, duration: 2.6, ease: "power2.out" }, 0);
+    tl.to("#ma-kam", { scale: "+=0.32", filter: "blur(12px)", duration: 0.24, ease: "power3.in" }, 2.36);
+    window.__timelines["maior"] = tl;
+  </script>
+</template>

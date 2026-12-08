@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .kam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    #po-ground { position: absolute; left: -60px; top: -60px; width: 1200px; height: 2040px; background: url("assets/img/tex-cortica.jpg") center / cover; }
+    #po-vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 35%, rgba(30,15,0,.55) 100%); }
+    #po-pol { position: absolute; left: 110px; top: 470px; width: 860px; padding: 26px 26px 140px; background: #fbf8f1; box-shadow: 0 34px 70px rgba(30,15,0,.55); }
+    #po-img { display: block; width: 808px; height: 606px; }
+    #po-cap { position: absolute; left: 0; bottom: 34px; width: 100%; text-align: center; font-family: "Caveat", cursive; font-weight: 700; font-size: 66px; color: #1a3d8f; }
+    #po-pin { position: absolute; left: 520px; top: 440px; width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff6b5e 0%, #c81d14 60%, #7a0f0a 100%); box-shadow: 0 8px 14px rgba(0,0,0,.45); }
+    #po-k { position: absolute; left: 90px; top: 330px; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 88px; color: #fff; text-transform: uppercase; text-shadow: 0 6px 20px rgba(0,0,0,.6); }
+    #po-tag { position: absolute; left: 560px; top: 400px; padding: 16px 30px 10px; background: #ffd318; color: #141414; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 66px; text-transform: uppercase; box-shadow: 0 16px 30px rgba(0,0,0,.45); }
+  </style>
+  <div id="root" data-composition-id="ida" data-width="1080" data-height="1920">
+    <div id="po-scene" class="clip" data-start="0" data-duration="3.25" data-track-index="0">
+      <div class="kam" id="po-kam">
+        <div id="po-ground"></div><div id="po-vig"></div>
+        <div id="po-k">Jogo de ida</div>
+        <div id="po-pol"><img id="po-img" src="assets/img/castelao.jpg" alt="Castelão, Fortaleza" /><div id="po-cap">Castelão · 07/08/94</div></div>
+        <div id="po-pin"></div>
+        <div id="po-tag">Ceará 0 × 0 Grêmio</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Mural de cortiça entra por cortina; a polaroide é pregada com o alfinete
+    tl.fromTo("#po-ground", { xPercent: -100 }, { xPercent: 0, duration: 0.28, ease: "power3.out" }, 0);
+    tl.fromTo("#po-vig", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 0.28);
+    tl.fromTo("#po-pol", { y: -1100, rotation: 14 }, { y: 0, rotation: -2.5, duration: 0.65, ease: "back.out(1.1)" }, 0.1);
+    tl.fromTo("#po-pin", { y: -200, scale: 1.6, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.3, ease: "power3.in" }, 0.7);
+    tl.fromTo("#po-k", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 0.4);
+    tl.fromTo("#po-img", { scale: 1.0 }, { scale: 1.06, duration: 3.0, ease: "none" }, 0.2);
+    // "0 a 0" (51,53): etiqueta de placar colada de lado
+    tl.fromTo("#po-tag", { opacity: 0, x: 200, rotation: 12 }, { opacity: 1, x: 0, rotation: 4, duration: 0.45, ease: "back.out(1.6)" }, 1.7);
+    // Câmera: dolly lateral com rotação leve (olhando o mural)
+    tl.fromTo("#po-kam", { scale: 1.1, x: -40, rotation: 1.2 }, { scale: 1.0, x: 30, rotation: -0.6, duration: 3.25, ease: "sine.inOut" }, 0);
+    window.__timelines["ida"] = tl;
+  </script>
+</template>

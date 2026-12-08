@@ -1,0 +1,77 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .kam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    #tv-ground { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, #232733 0%, #0a0b10 75%); }
+    #tv-set { position: absolute; left: 50px; top: 400px; width: 980px; height: 760px; border-radius: 46px; background: linear-gradient(160deg, #3a3a3a 0%, #1a1a1a 100%); box-shadow: 0 40px 90px rgba(0,0,0,.7), inset 0 0 0 6px #4a4a4a; }
+    #tv-screen { position: absolute; left: 40px; top: 40px; width: 900px; height: 680px; border-radius: 40px / 34px; overflow: hidden; background: #14532d; }
+    #tv-pitch { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, #14532d 0 85px, #166534 85px 170px); }
+    #tv-svg { position: absolute; left: 0; top: 0; width: 900px; height: 680px; }
+    #tv-photo { position: absolute; inset: 0; }
+    #tv-photo img { width: 900px; height: 680px; object-fit: cover; }
+    #tv-scan { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.25) 0 2px, rgba(0,0,0,0) 2px 5px); }
+    #tv-glass { position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.14) 0%, rgba(255,255,255,0) 45%), radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 100%); }
+    #tv-replay { position: absolute; left: 36px; top: 30px; padding: 8px 20px 4px; background: #d7261e; color: #fff; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 42px; letter-spacing: .08em; }
+    #tv-slow { position: absolute; right: 36px; top: 36px; font-family: "Space Mono", monospace; font-size: 34px; color: #fff; text-shadow: 2px 0 rgba(255,0,60,.6), -2px 0 rgba(0,200,255,.6); }
+    #tv-lower { position: absolute; left: 36px; bottom: 34px; padding: 10px 22px 6px; background: rgba(10,10,10,.85); border-left: 10px solid #ffd318; color: #fff; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 40px; letter-spacing: .06em; text-transform: uppercase; }
+    #tv-k { position: absolute; left: 0; top: 310px; width: 1080px; text-align: center; font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 46px; letter-spacing: .32em; color: #fff; text-transform: uppercase; }
+    #tv-verdict { position: absolute; left: 0; top: 1105px; width: 1080px; text-align: center; }
+    #tv-verdict span { display: inline-block; padding: 14px 34px 6px; background: #d7261e; color: #fff; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 74px; text-transform: uppercase; box-shadow: 0 16px 40px rgba(0,0,0,.55); }
+  </style>
+  <div id="root" data-composition-id="penalti" data-width="1080" data-height="1920">
+    <div id="tv-scene" class="clip" data-start="0" data-duration="5.6" data-track-index="0">
+      <div class="kam" id="tv-kam">
+        <div id="tv-ground"></div>
+        <div id="tv-k">No Estádio Olímpico</div>
+        <div id="tv-set"><div id="tv-screen">
+          <div id="tv-pitch"></div>
+          <svg id="tv-svg" viewBox="0 0 900 680">
+            <g fill="none" stroke="rgba(255,255,255,.8)" stroke-width="5"><rect x="110" y="40" width="680" height="360" /><rect x="280" y="40" width="340" height="140" /><path d="M370 400 A110 110 0 0 0 530 400" /><line x1="0" y1="40" x2="900" y2="40" /></g>
+            <circle cx="450" cy="300" r="6" fill="#fff" />
+            <g id="tv-def"><circle r="22" fill="#0d3b8c" stroke="#fff" stroke-width="5" /></g>
+            <g id="tv-atk"><circle r="22" fill="#141414" stroke="#ffd318" stroke-width="5" /></g>
+            <circle id="tv-ring" cx="460" cy="345" r="78" fill="none" stroke="#ffd318" stroke-width="9" stroke-linecap="round" />
+            <path id="tv-arrow" d="M720 560 C 640 520, 560 430, 512 372" fill="none" stroke="#ffd318" stroke-width="9" stroke-linecap="round" />
+            <path id="tv-head" d="M512 372 l 34 4 M512 372 l 6 34" fill="none" stroke="#ffd318" stroke-width="9" stroke-linecap="round" />
+          </svg>
+          <div id="tv-photo"><img src="assets/img/olimpico.jpg" alt="Estádio Olímpico, Porto Alegre" /></div>
+          <div id="tv-scan"></div>
+          <div id="tv-replay">Replay</div>
+          <div id="tv-slow">◀◀ 1/4x</div>
+          <div id="tv-lower">Sérgio Alves · área do Grêmio</div>
+          <div id="tv-glass"></div>
+        </div></div>
+        <div id="tv-verdict"><span>Pênalti não marcado</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // A TV de tubo sobe do escuro; o replay em câmera lenta começa
+    tl.fromTo("#tv-ground", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.25, ease: "power3.out" }, 0);
+    tl.fromTo("#tv-set", { y: 300, rotationX: 30, scale: 0.85, opacity: 0 }, { y: 0, rotationX: 0, scale: 1, opacity: 1, duration: 0.6, ease: "expo.out" }, 0.05);
+    tl.fromTo("#tv-k", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.3);
+    tl.fromTo("#tv-replay", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, 0.5);
+    tl.set("#tv-photo", { opacity: 0 }, 0);
+    // Lance em câmera lenta: atacante entra na área, zagueiro chega
+    tl.fromTo("#tv-atk", { x: 460, y: 640 }, { x: 462, y: 345, duration: 1.4, ease: "power1.inOut" }, 0.4);
+    tl.fromTo("#tv-def", { x: 640, y: 200 }, { x: 498, y: 335, duration: 1.3, ease: "power1.inOut" }, 0.5);
+    tl.to("#tv-atk", { x: 440, y: 360, scale: 0.85, duration: 0.2, ease: "power3.out" }, 1.82);
+    // "pênalti claríssimo" (58,29): o comentarista desenha o círculo e a seta (telestrator)
+    tl.fromTo("#tv-ring", { strokeDasharray: 500, strokeDashoffset: 500 }, { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, 1.9);
+    tl.fromTo("#tv-arrow", { strokeDasharray: 320, strokeDashoffset: 320 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, 2.2);
+    tl.fromTo("#tv-head", { opacity: 0 }, { opacity: 1, duration: 0.05 }, 2.48);
+    tl.fromTo("#tv-verdict span", { opacity: 0, scale: 1.8, rotation: -6 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.26, ease: "expo.out" }, 1.95);
+    // "Sérgio Alves" (59,63)
+    tl.fromTo("#tv-lower", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, 3.2);
+    // "Estádio Olímpico" (60,99): a TV troca de canal para a foto do estádio (estalo de imagem)
+    tl.to("#tv-screen", { keyframes: { filter: ["brightness(1)", "brightness(3)", "brightness(1)"] }, duration: 0.18, ease: "none" }, 4.55);
+    tl.fromTo("#tv-photo", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, 4.62);
+    tl.fromTo("#tv-photo img", { scale: 1.12 }, { scale: 1.0, duration: 1.0, ease: "power2.out" }, 4.62);
+    tl.to("#tv-lower", { opacity: 0, duration: 0.1 }, 4.55);
+    tl.to("#tv-slow", { opacity: 0, duration: 0.1 }, 4.55);
+    // Câmera: aproximação lenta da TV, como quem se inclina para ver o replay
+    tl.fromTo("#tv-kam", { scale: 1.0 }, { scale: 1.12, duration: 5.6, ease: "power1.inOut" }, 0);
+    window.__timelines["penalti"] = tl;
+  </script>
+</template>

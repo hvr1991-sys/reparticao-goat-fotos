@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; perspective: 1600px; }
+    #pl-ground { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, #2b2412 0%, #0b0b0b 72%); }
+    #pl-k { position: absolute; left: 40px; top: 300px; width: 760px; text-align: center; font-family: "Barlow Condensed", sans-serif; font-weight: 500; font-size: 44px; letter-spacing: .34em; color: rgba(255,255,255,.8); text-transform: uppercase; }
+    #pl-frame { position: absolute; left: 290px; top: 380px; width: 500px; height: 680px; overflow: hidden; border-radius: 14px; box-shadow: 0 40px 80px rgba(0,0,0,.6), 0 0 0 4px rgba(255,211,24,.85); }
+    #pl-img { position: absolute; left: -10px; top: -10px; width: 520px; height: 728px; object-fit: cover; }
+    #pl-num { position: absolute; left: 0; top: 960px; width: 1080px; text-align: center; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 250px; line-height: 1; }
+    #pl-num span { background: linear-gradient(180deg, #fff3b0 0%, #ffd318 50%, #b8860b 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 10px 30px rgba(0,0,0,.7)); }
+    #pl-jogo { position: absolute; left: 0; top: 1200px; width: 1080px; text-align: center; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 64px; letter-spacing: .3em; text-indent: .3em; color: #fff; text-transform: uppercase; }
+    #pl-crown { position: absolute; left: 470px; top: 300px; width: 140px; height: 110px; }
+    .kam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+  </style>
+  <div id="root" data-composition-id="pele" data-width="1080" data-height="1920">
+    <div id="pl-scene" class="clip" data-start="0" data-duration="3.35" data-track-index="0">
+      <div class="kam" id="pl-kam">
+      <div id="pl-ground"></div>
+      <div id="pl-frame"><img id="pl-img" src="assets/img/pele.jpg" alt="Pelé" /></div>
+      <svg id="pl-crown" viewBox="0 0 140 110"><path d="M10 95 L18 30 L48 60 L70 12 L92 60 L122 30 L130 95 Z" fill="#ffd318" stroke="#b8860b" stroke-width="4" stroke-linejoin="round" /><rect x="10" y="92" width="120" height="14" rx="4" fill="#ffd318" /></svg>
+      <div id="pl-k">O milésimo jogo do Rei</div>
+      <div id="pl-num"><span id="pl-count">1000º</span></div>
+      <div id="pl-jogo">Com a camisa do Peixe</div>
+          </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Corte por íris abrindo do centro do retrato
+    tl.fromTo("#pl-ground", { clipPath: "circle(0% at 50% 38%)" }, { clipPath: "circle(150% at 50% 38%)", duration: 0.4, ease: "power3.in" }, 0);
+    tl.fromTo("#pl-frame", { scale: 0.7, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.6, ease: "expo.out" }, 0.12);
+    // Retrato respira com push lento (a câmera, não o título)
+    tl.fromTo("#pl-img", { scale: 1.0 }, { scale: 1.12, duration: 3.2, ease: "none" }, 0.1);
+    tl.fromTo("#pl-k", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 0.2);
+    // "milésimo" (14,85) · "jogo" (15,57): contador mecânico até 1000
+    const n = { v: 1 };
+    tl.fromTo(n, { v: 1 }, { v: 1000, duration: 0.9, ease: "power3.out", onUpdate: () => { document.querySelector("#pl-count").textContent = `${Math.round(n.v)}º`; } }, 0.25);
+    tl.fromTo("#pl-num", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out" }, 0.25);
+    tl.to("#pl-num", { scale: 1.08, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.out" }, 1.15);
+    // "Rei" (16,09): a coroa desce e assenta; o texto cede lugar
+    tl.to("#pl-k", { opacity: 0, duration: 0.15 }, 1.35);
+    tl.fromTo("#pl-crown", { y: -160, opacity: 0, rotation: -12 }, { y: 0, opacity: 1, rotation: 0, duration: 0.5, ease: "back.out(1.6)" }, 1.42);
+    tl.fromTo("#pl-jogo", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power3.out" }, 2.3);
+    tl.to(["#pl-frame", "#pl-num", "#pl-jogo", "#pl-crown"], { opacity: 0, filter: "blur(10px)", duration: 0.16, ease: "power2.in" }, 3.18);
+    // Câmera da cena: movimento contínuo e suave sobre textos e imagens
+    tl.fromTo("#pl-kam", { rotationY: -9, scale: 1.1 }, { ...{ rotationY: 5, scale: 1.04 }, duration: 3.35, ease: "sine.inOut" }, 0);
+    tl.to("#pl-kam", { scale: "+=0.32", filter: "blur(12px)", duration: 0.24, ease: "power3.in" }, 3.11);
+    window.__timelines["pele"] = tl;
+  </script>
+</template>

@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; perspective: 1400px; }
+    .kam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    #gx-ground { position: absolute; inset: 0; background: #0b0b0b; }
+    #gx-flash { position: absolute; inset: 0; background: #e0261c; }
+    #gx-scan { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.3) 0 2px, rgba(0,0,0,0) 2px 6px); }
+    .gx-slice { position: absolute; left: 0; width: 1080px; background: rgba(255,255,255,.08); }
+    #gx-card { position: absolute; left: 380px; top: 410px; width: 320px; height: 450px; border-radius: 26px; background: linear-gradient(160deg, #ff3b30 0%, #c81d14 100%); box-shadow: 0 0 120px rgba(255,59,48,.6), 0 40px 80px rgba(0,0,0,.6); }
+    .gx-w { position: absolute; left: 0; top: 860px; width: 1080px; text-align: center; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 200px; line-height: .9; text-transform: uppercase; }
+    #gx-w { color: #fff; }
+    #gx-wr { color: rgba(255,0,60,.8); mix-blend-mode: screen; }
+    #gx-wb { color: rgba(0,200,255,.8); mix-blend-mode: screen; }
+    #gx-who { position: absolute; left: 0; top: 1035px; width: 1080px; text-align: center; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 72px; color: #ffd318; text-transform: uppercase; }
+    #gx-why { position: absolute; left: 0; top: 1105px; width: 1080px; text-align: center; font-family: "Caveat", cursive; font-weight: 700; font-size: 62px; color: #fff; }
+    #gx-bug { position: absolute; left: 200px; top: 300px; width: 680px; height: 84px; display: flex; border-radius: 10px; overflow: hidden; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; text-transform: uppercase; }
+    .gx-t { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 42px; color: #fff; }
+    #gx-g { background: #0d3b8c; } #gx-c { background: #141414; border: 3px solid #fff; }
+    #gx-s { width: 160px; display: flex; align-items: center; justify-content: center; background: #ffd318; color: #141414; font-size: 52px; }
+  </style>
+  <div id="root" data-composition-id="expulsao" data-width="1080" data-height="1920">
+    <div id="gx-scene" class="clip" data-start="0" data-duration="4.6" data-track-index="0">
+      <div class="kam" id="gx-kam">
+        <div id="gx-ground"></div>
+        <div id="gx-flash"></div>
+        <div class="gx-slice" id="gx-s1" style="top:520px;height:40px"></div>
+        <div class="gx-slice" id="gx-s2" style="top:960px;height:24px"></div>
+        <div id="gx-bug"><div class="gx-t" id="gx-g">Grêmio</div><div id="gx-s">1 × 0</div><div class="gx-t" id="gx-c">Ceará</div></div>
+        <div id="gx-card"></div>
+        <div class="gx-w" id="gx-wr" data-layout-allow-overlap>Expulso</div>
+        <div class="gx-w" id="gx-wb" data-layout-allow-overlap>Expulso</div>
+        <div class="gx-w" id="gx-w" data-layout-allow-overlap>Expulso</div>
+        <div id="gx-who">Sérgio Alves</div>
+        <div id="gx-why">por reclamação, nos minutos finais</div>
+        <div id="gx-scan"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Corte com glitch: a tela pisca vermelho e as faixas de interferência correm
+    tl.fromTo("#gx-flash", { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "power2.out" }, 0.02);
+    tl.fromTo("#gx-s1", { x: -1080 }, { x: 1080, duration: 0.5, ease: "none" }, 0);
+    tl.fromTo("#gx-s2", { x: 1080 }, { x: -1080, duration: 0.6, ease: "none" }, 0.9);
+    tl.fromTo("#gx-bug", { y: -120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 0.2);
+    // O cartão vermelho gira saindo do bolso e trava no "expulsão" (63,03)
+    tl.fromTo("#gx-card", { y: 800, rotationY: 720, rotationZ: -25, scale: 0.5 }, { y: 0, rotationY: 0, rotationZ: 8, scale: 1, duration: 0.95, ease: "expo.out" }, 0.08);
+    tl.fromTo("#gx-w", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.24, ease: "expo.out" }, 1.0);
+    tl.fromTo("#gx-wr", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.24, ease: "expo.out" }, 1.0);
+    tl.fromTo("#gx-wb", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.24, ease: "expo.out" }, 1.0);
+    // Separação RGB some aos poucos (o sinal estabiliza)
+    tl.to("#gx-wr", { x: -6, duration: 0.6, ease: "power2.out" }, 1.24);
+    tl.to("#gx-wb", { x: 6, duration: 0.6, ease: "power2.out" }, 1.24);
+    tl.fromTo("#gx-flash", { opacity: 0.55 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 1.02);
+    tl.fromTo("#gx-who", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 1.85);
+    // "reclamação" (65,17)
+    tl.fromTo("#gx-why", { opacity: 0, rotation: -4, y: 20 }, { opacity: 1, rotation: -2, y: 0, duration: 0.4, ease: "back.out(1.5)" }, 3.15);
+    tl.fromTo("#gx-kam", { x: 0 }, { keyframes: { x: [0, -18, 14, -8, 4, 0] }, duration: 0.32, ease: "none", immediateRender: false }, 1.04);
+    tl.fromTo("#gx-kam", { scale: 1.02 }, { scale: 1.08, duration: 4.38, ease: "power1.inOut", immediateRender: false }, 0);
+    tl.to("#gx-kam", { scale: 1.42, filter: "blur(12px)", duration: 0.22, ease: "power3.in" }, 4.38);
+    window.__timelines["expulsao"] = tl;
+  </script>
+</template>
