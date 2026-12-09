@@ -75,8 +75,6 @@
       .ring { position: absolute; left: 540px; top: 960px; width: 2300px; height: 2300px; margin: -1150px 0 0 -1150px; border-radius: 50%; border: 6px solid var(--goat); z-index: 2; opacity: 0; }
       .slice { position: absolute; left: 0; width: 1080px; overflow: hidden; }
 
-<<<<<<< Updated upstream
-=======
       /* Selo de temporada (ajuste 1: datas claras) */
       .sea { position: absolute; left: 0; top: -78px; display: inline-block; white-space: nowrap; font-weight: 700; font-size: 46px; line-height: 1;
              color: var(--night); background: var(--goat); padding: 12px 22px 7px; border-radius: 14px; opacity: 0; box-shadow: 0 12px 30px rgba(0,0,0,.4); }
@@ -91,7 +89,6 @@
       .tlrow .tx { flex: 1; background: rgba(11,11,11,.9); border: 2px solid rgba(255,255,255,.14); border-left: 0; color: #fff; font-weight: 700; font-size: 58px;
                line-height: 1; padding: 26px 30px 20px; text-transform: uppercase; display: flex; flex-direction: column; justify-content: center; }
       .tlrow .tx b { color: var(--goat); font-weight: 700; }
->>>>>>> Stashed changes
       #flash { position: absolute; inset: 0; z-index: 90; background: #fff; opacity: 0; pointer-events: none; }
       #mosca { position: absolute; top: 150px; right: 56px; width: 150px; z-index: 100; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .35)); }
     </style>
@@ -146,10 +143,7 @@
 
       <!-- Cartão: limite de estrangeiros 10 → 16 -->
       <div class="card" id="stat">
-<<<<<<< Updated upstream
-=======
         <div class="sea" id="stat-sea"><em>A PARTIR DA TEMPORADA</em>28/29</div>
->>>>>>> Stashed changes
         <div class="lbl">Estrangeiros por clube</div>
         <div class="num" id="statn">10</div>
         <div class="delta" id="statd">+6</div>
@@ -157,11 +151,6 @@
 
       <!-- Cartão: nova regra paralela -->
       <div class="card" id="regra">
-<<<<<<< Updated upstream
-        <div class="lbl"><span class="dot"></span>Nova regra</div>
-        <div class="tt">Minutagem mínima para o <b>sub-23</b></div>
-      </div>
-=======
         <div class="sea" id="regra-sea"><em>A PARTIR DA TEMPORADA</em>27/28</div>
         <div class="lbl"><span class="dot"></span>Nova regra</div>
         <div class="tt">Minutagem mínima para o <b>sub-23</b></div>
@@ -171,7 +160,6 @@
         <div class="lbl"><span class="dot" style="display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--goat);margin-right:12px;vertical-align:4px"></span>Teto salarial jovem</div>
         <div class="tt">A partir da temporada <b>27/28</b></div>
       </div>
->>>>>>> Stashed changes
 
       <!-- Motivos para ficar -->
       <div id="motivos">
@@ -200,10 +188,7 @@
         <div class="vig"></div>
         <div class="stage"><div class="ph" id="c2a" style="left:50px;top:600px;width:980px;height:552px"><img src="assets/img/craques.jpg" alt="Craques estrangeiros da liga" /></div></div>
         <div class="cap" style="top:1230px"><span id="cap2">16 ESTRANGEIROS POR CLUBE</span></div>
-<<<<<<< Updated upstream
-=======
         <div class="cap" style="top:1330px"><span class="k" id="cap2b">A PARTIR DA TEMPORADA 28/29</span></div>
->>>>>>> Stashed changes
         <div class="ring" id="ring2"></div>
       </div>
 
@@ -231,15 +216,10 @@
       <div class="cw" id="cw5">
         <img class="bg" src="assets/img/rsl.jpg" alt="" />
         <div class="vig"></div>
-<<<<<<< Updated upstream
-        <div class="stage"><div class="ph" id="c5a" style="left:50px;top:640px;width:980px;height:551px"><img src="assets/img/rsl.jpg" alt="Logo da Roshn Saudi League" /></div></div>
-        <div class="cap" style="top:1270px"><span id="cap5">A PARTIR DA PRÓXIMA TEMPORADA</span></div>
-=======
         <div class="stage"><div class="ph" id="c5a" style="left:190px;top:400px;width:700px;height:394px"><img src="assets/img/rsl.jpg" alt="Logo da Roshn Saudi League" /></div></div>
         <div class="cap" style="top:860px"><span class="k" id="cap5">O QUE MUDA E QUANDO</span></div>
         <div class="tlrow" id="tl1" style="top:990px"><div class="yr"><div><small>TEMPORADA</small>27/28</div></div><div class="tx"><span>Minutagem mínima</span><span><b>e teto salarial</b> dos sauditas</span></div></div>
         <div class="tlrow" id="tl2" style="top:1240px"><div class="yr"><div><small>TEMPORADA</small>28/29</div></div><div class="tx"><span>Limite sobe para</span><span><b>16 estrangeiros</b></span></div></div>
->>>>>>> Stashed changes
         <div class="edge" id="edge5" style="top:0;height:1920px;width:26px;left:-26px"></div>
       </div>
 
@@ -311,10 +291,7 @@
       tl.to(cnt, { v: 16, duration: 0.55, ease: "none", onUpdate: () => { document.getElementById("statn").textContent = Math.round(cnt.v); } }, 9.45);
       tl.fromTo("#statd", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)" }, 10.05);
       tl.to("#stat", { y: -14, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 0 }, 10.1);
-<<<<<<< Updated upstream
-=======
       tl.fromTo("#stat-sea", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2.5)" }, 10.35);
->>>>>>> Stashed changes
       tl.to("#stat", { opacity: 0, x: -120, duration: 0.25, ease: "power3.in" }, 11.55);
 
       // C2: abre em íris com anel amarelo
@@ -325,10 +302,7 @@
       tl.set("#ring2", { opacity: 0 }, C2a + 0.46);
       tl.fromTo("#c2a", { scale: 1.12, rotationX: 10 }, { scale: 1, rotationX: -3, duration: C2b - C2a, ease: "sine.out" }, C2a);
       tl.fromTo("#cap2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 12.15);
-<<<<<<< Updated upstream
-=======
       tl.fromTo("#cap2b", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 12.45);
->>>>>>> Stashed changes
       tl.to("#cw2", { clipPath: "inset(0 0 100% 0)", duration: 0.28, ease: "power3.in" }, C2b - 0.25);
       tl.set("#cw2", { visibility: "hidden" }, C2b + 0.05);
 
@@ -372,10 +346,7 @@
       // Cartão: nova regra
       tl.fromTo("#regra", { opacity: 0, x: 160 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 31.45);
       tl.to("#regra", { y: -16, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 31.9);
-<<<<<<< Updated upstream
-=======
       tl.fromTo("#regra-sea", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2.5)" }, 32.0);
->>>>>>> Stashed changes
       tl.to("#regra", { opacity: 0, x: 160, duration: 0.25, ease: "power3.in" }, 34.7);
 
       // 3.000 MINUTOS (contador) → SUB-23
@@ -415,12 +386,9 @@
       [["#s23", 59.42], ["#s21", 60.2], ["#s18", 60.8]].forEach(([s, t]) =>
         tl.fromTo(s, { opacity: 0, scale: 0.2, rotation: -12 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2.5)" }, t));
       out("#w-subs", 61.3);
-<<<<<<< Updated upstream
-=======
       tl.fromTo("#tetoc", { opacity: 0, x: 160 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 58.3);
       tl.to("#tetoc", { y: -14, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 58.75);
       tl.to("#tetoc", { opacity: 0, x: 160, duration: 0.25, ease: "power3.in" }, 61.15);
->>>>>>> Stashed changes
 
       // FORTUNAS: letras caem uma a uma
       const fort = "FORTUNAS";
@@ -441,23 +409,15 @@
       out("#w-compl", 73.0);
 
       // C5: cartão vira (3D) sobre o fundo da liga
-<<<<<<< Updated upstream
-      const C5a = 73.2, C5b = 75.7;
-=======
       const C5a = 73.2, C5b = 77.9;
->>>>>>> Stashed changes
       tl.set("#cw5", { visibility: "visible", clipPath: "inset(0 100% 0 0)" }, C5a - 0.05);
       tl.to("#cw5", { clipPath: "inset(0 0% 0 0)", duration: 0.35, ease: "power3.inOut" }, C5a - 0.05);
       tl.fromTo("#edge5", { x: 0 }, { x: 1106, duration: 0.35, ease: "power3.inOut" }, C5a - 0.05);
       tl.fromTo("#c5a", { rotationY: -90, scale: 0.8 }, { rotationY: 0, scale: 1, duration: 0.6, ease: "back.out(1.4)" }, C5a + 0.05);
       tl.to("#c5a", { rotationY: 6, rotationX: 4, y: -18, duration: C5b - C5a - 0.7, ease: "sine.inOut" }, C5a + 0.65);
-<<<<<<< Updated upstream
-      tl.fromTo("#cap5", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 74.55);
-=======
       tl.fromTo("#cap5", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 73.6);
       tl.fromTo("#tl1", { opacity: 0, x: -200 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 74.0);
       tl.fromTo("#tl2", { opacity: 0, x: 200 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 74.75);
->>>>>>> Stashed changes
       tl.to("#cw5", { clipPath: "inset(0 0 0 100%)", duration: 0.28, ease: "power3.in" }, C5b - 0.2);
       tl.set("#cw5", { visibility: "hidden" }, C5b + 0.1);
 
