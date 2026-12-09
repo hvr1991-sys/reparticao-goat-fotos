@@ -1,0 +1,27 @@
+{
+  "id": "ff5feced-0f14-40e3-bb78-67ede2f094f5-j374",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_q-good/prd/assets/site%20image/Slide_16_9_-_1_clou9h.jpg",
+      "pagina": "https://www.spl.com.sa/en/teams/al-hilal",
+      "credito": "Saudi Pro League",
+      "rotulo": "Al Hilal / Al Kholood: foto limpa de jogo para o item 1 (não usar a de AL HILAL NA PONTA nem TONEY X EN-NESYRI)",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_q-good/prd/assets/site%20image/Slide_16_9_-_1_clou9h.jpg",
+      "pagina": "https://www.spl.com.sa/en/news/765247/al-ittihad-v-al-ahli-where-sea-derby-will-be-won-or-lost",
+      "credito": "Saudi Pro League",
+      "rotulo": "Al Ittihad x Al Ahli: foto limpa para o item 2 (diferente da usada na agenda anterior)",
+      "baixa_resolucao": false
+    }
+  ]
+}

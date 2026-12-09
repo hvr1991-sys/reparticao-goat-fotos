@@ -1,0 +1,27 @@
+{
+  "id": "9b108d04-ae4b-46ef-871b-0f0199cfbd21-j372",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_q-good/prd/assets/site%20image/Slide_16_9_-_1_clou9h.jpg",
+      "pagina": "https://www.spl.com.sa/en/match/646d813fbca5465794fe573fca90b2f6/al-hazem-vs-al-riyadh",
+      "credito": "Saudi Pro League",
+      "rotulo": "Pululu (Al Hazem) comemorando, rosto inteiro",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_q-good/prd/assets/site%20image/Slide_16_9_-_1_clou9h.jpg",
+      "pagina": "https://www.spl.com.sa/en/teams/al-hazem",
+      "credito": "Saudi Pro League",
+      "rotulo": "Al Hazem, jogador em comemoração",
+      "baixa_resolucao": false
+    }
+  ]
+}

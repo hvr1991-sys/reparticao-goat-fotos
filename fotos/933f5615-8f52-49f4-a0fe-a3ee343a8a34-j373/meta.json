@@ -1,0 +1,27 @@
+{
+  "id": "933f5615-8f52-49f4-a0fe-a3ee343a8a34-j373",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/pbkfm0gt7ih4pj9adm5k",
+      "pagina": "https://www.spl.com.sa/en/news/al-kholood-on-the-climb-assessing-their-superb-start-to-season",
+      "credito": "Saudi Pro League",
+      "rotulo": "Julien Domingues (Al Kholood), rosto inteiro, camisa do Al Kholood",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_q-good/prd/assets/site%20image/Slide_16_9_-_1_clou9h.jpg",
+      "pagina": "https://www.spl.com.sa/en/match/aa25c78799dd466483259f0d31711fc4/khl-vs-ahl",
+      "credito": "Saudi Pro League",
+      "rotulo": "Domingues em jogo do Al Kholood",
+      "baixa_resolucao": false
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "640ad601-9b56-420a-9cdb-0a6b8a68f056-j371",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://www.bundesliga.com/en/bundesliga/news/paderborn-elversberg-defying-expectations-promoted-wagner-kettemann-40331",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x737d7275db20>"
+    },
+    {
+      "ok": false,
+      "pagina": "https://fcbayern.com/de/news/2026/12/nachbericht-bundesliga-fc-bayern-sc-paderborn",
+      "erro": "robô simples: The read operation timed out · navegador: página sem imagem principal (título: FC Bayern München - Support)"
+    }
+  ]
+}
