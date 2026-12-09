@@ -59,7 +59,7 @@ html_shots.append(f'''<div class="cena" id="abre">{shot_html("ab0", ABRE["foto"]
 js.append('tl.set("#abre",{opacity:1},0); tl.set("#abre",{opacity:0},%.3f);' % T_ABRE)
 entra_shot("ab0", 0.12, T_ABRE - 0.12, "F", True)
 js.append('tl.set("#ab0",{opacity:0},0); tl.set("#ab0",{opacity:1},0.12);')
-js.append('tl.fromTo("#ab0 .kb",{scale:1.5},{scale:1.32,duration:%.3f,ease:"expo.out"},0.12);' % (T_ABRE - 0.12))
+js.append('tl.fromTo("#ab0 .kb",{scale:1.3,xPercent:-14},{scale:1.12,xPercent:-14,duration:%.3f,ease:"expo.out"},0.12);' % (T_ABRE - 0.12))
 js.append('tl.fromTo("#cr7",{opacity:0,scale:2.6},{opacity:1,scale:1,duration:.2,ease:"expo.out"},0.12);')
 js.append('tl.to("#cr7",{scale:1.08,duration:%.3f,ease:"none"},0.32);' % (T_ABRE - 0.32))
 sfx("hit-epico", 0.12, 0.9); sfx("swipe7", 0.12, 0.5)
@@ -174,9 +174,10 @@ html, body {{ width:{W}px; height:{H}px; overflow:hidden; background:#0b0b0b; }}
 .clube {{ font-family:"Barlow Semi Condensed",sans-serif; font-weight:800; font-size:168px; line-height:.9; letter-spacing:.01em; text-transform:uppercase;
   color:#ffd318; -webkit-text-stroke:12px #0b0b0b; paint-order:stroke fill; text-shadow:12px 12px 0 #0b0b0b; transform:skewX(-10deg); }}
 .anos {{ margin-top:22px; }}
+.tit-esq .clube, .tit-baixo .clube {{ transform-origin:0 50%; }} .tit-dir .clube {{ transform-origin:100% 50%; }}
 .anos span {{ display:inline-block; background:#0b0b0b; color:#fff; font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:62px; letter-spacing:.12em;
   padding:6px 26px 4px; transform:skewX(-10deg); border-left:10px solid #ffd318; }}
-.cr7 {{ position:absolute; left:0; right:0; bottom:40px; text-align:center; z-index:5; font-family:"Barlow Semi Condensed",sans-serif; font-weight:800; font-size:520px; line-height:.85;
+.cr7 {{ position:absolute; left:0; right:110px; bottom:30px; text-align:right; z-index:5; font-family:"Barlow Semi Condensed",sans-serif; font-weight:800; font-size:400px; line-height:.85;
   color:#ffd318; -webkit-text-stroke:20px #0b0b0b; paint-order:stroke fill; text-shadow:18px 18px 0 #0b0b0b; transform-origin:50% 70%; }}
 #logo {{ position:absolute; inset:0; opacity:0; background:radial-gradient(ellipse 60% 60% at 50% 45%, #1d1a08 0%, #0b0b0b 70%); overflow:hidden; }}
 #llin {{ position:absolute; left:-15%; top:-30%; width:130%; height:160%; opacity:.22; }}
