@@ -15,7 +15,11 @@ SONS = [
     ("whoosh2", 5.12, .45), ("shutter", 5.55, .35), ("ui2", 6.0, .3), ("whoosh", 8.5, .35),
     ("ui", 9.3, .4), *[("tick", 9.5 + i * 0.09, .22) for i in range(6)], ("whoosh", 11.62, .25),
     ("zoom", 11.79, .45), ("ui2", 12.2, .3), ("whoosh", 13.45, .35),
+<<<<<<< Updated upstream
     ("impacto", 15.05, .4), ("whoosh", 15.38, .35), ("click", 16.93, .45),
+=======
+    ("impacto", 15.05, .4), ("whoosh", 15.38, .35), ("click", 16.93, .45), ("tick", 10.38, .3), ("tick", 12.48, .3), ("tick", 32.03, .3), ("whoosh", 58.33, .25), ("whoosh", 61.2, .2),
+>>>>>>> Stashed changes
     *[("tick", 18.35 + i * 0.1, .25) for i in range(5)], ("whoosh2", 22.63, .35),
     ("whoosh2", 25.13, .45), ("shutter", 25.45, .3), ("whoosh", 26.3, .3),
     ("impacto", 28.01, .55), ("ui", 31.5, .4), ("whoosh", 34.75, .25),
@@ -25,7 +29,11 @@ SONS = [
     ("impacto", 57.81, .5), ("whoosh", 58.11, .3), ("click", 59.45, .4), ("click", 60.23, .4), ("click", 60.83, .4), ("whoosh", 61.35, .22),
     ("riser", 63.71, .35), ("whoosh", 64.85, .2),
     ("glitch", 70.72, .35), ("glitch", 70.98, .3), ("whoosh", 73.1, .2),
+<<<<<<< Updated upstream
     ("whoosh2", 73.2, .45), ("click", 74.58, .35), ("whoosh", 75.55, .3),
+=======
+    ("whoosh2", 73.2, .45), ("click", 73.65, .3), ("whoosh", 74.05, .3), ("whoosh", 74.8, .3), ("whoosh", 77.75, .3),
+>>>>>>> Stashed changes
     ("whoosh", 80.88, .35), ("impacto", 83.46, .45), ("impacto", 85.88, .6), ("riser", 85.95, .35),
 ]
 

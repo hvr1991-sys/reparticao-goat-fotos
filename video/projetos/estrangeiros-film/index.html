@@ -75,6 +75,23 @@
       .ring { position: absolute; left: 540px; top: 960px; width: 2300px; height: 2300px; margin: -1150px 0 0 -1150px; border-radius: 50%; border: 6px solid var(--goat); z-index: 2; opacity: 0; }
       .slice { position: absolute; left: 0; width: 1080px; overflow: hidden; }
 
+<<<<<<< Updated upstream
+=======
+      /* Selo de temporada (ajuste 1: datas claras) */
+      .sea { position: absolute; left: 0; top: -78px; display: inline-block; white-space: nowrap; font-weight: 700; font-size: 46px; line-height: 1;
+             color: var(--night); background: var(--goat); padding: 12px 22px 7px; border-radius: 14px; opacity: 0; box-shadow: 0 12px 30px rgba(0,0,0,.4); }
+      .sea em { font-style: normal; font-size: 30px; letter-spacing: .1em; margin-right: 10px; vertical-align: 6px; }
+      #tetoc { left: 470px; top: 1360px; width: 550px; padding: 30px 34px 34px; }
+      #tetoc .tt { font-weight: 700; font-size: 70px; line-height: .95; color: #fff; margin-top: 12px; }
+      #tetoc .tt b { color: var(--goat); }
+      .tlrow { position: absolute; left: 60px; width: 960px; display: flex; align-items: stretch; opacity: 0; border-radius: 22px; overflow: hidden;
+               box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+      .tlrow .yr { flex: 0 0 290px; display: grid; place-items: center; background: var(--goat); color: var(--night); font-weight: 700; font-size: 104px; line-height: 1; padding-top: 10px; }
+      .tlrow .yr small { display: block; font-size: 26px; letter-spacing: .14em; text-align: center; margin-bottom: -6px; }
+      .tlrow .tx { flex: 1; background: rgba(11,11,11,.9); border: 2px solid rgba(255,255,255,.14); border-left: 0; color: #fff; font-weight: 700; font-size: 58px;
+               line-height: 1; padding: 26px 30px 20px; text-transform: uppercase; display: flex; flex-direction: column; justify-content: center; }
+      .tlrow .tx b { color: var(--goat); font-weight: 700; }
+>>>>>>> Stashed changes
       #flash { position: absolute; inset: 0; z-index: 90; background: #fff; opacity: 0; pointer-events: none; }
       #mosca { position: absolute; top: 150px; right: 56px; width: 150px; z-index: 100; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .35)); }
     </style>
@@ -138,6 +155,10 @@
 
       <!-- Cartão: limite de estrangeiros 10 → 16 -->
       <div class="card" id="stat">
+<<<<<<< Updated upstream
+=======
+        <div class="sea" id="stat-sea"><em>A PARTIR DA TEMPORADA</em>28/29</div>
+>>>>>>> Stashed changes
         <div class="lbl">Estrangeiros por clube</div>
         <div class="num" id="statn">10</div>
         <div class="delta" id="statd">+6</div>
@@ -145,9 +166,21 @@
 
       <!-- Cartão: nova regra paralela -->
       <div class="card" id="regra">
+<<<<<<< Updated upstream
         <div class="lbl"><span class="dot"></span>Nova regra</div>
         <div class="tt">Minutagem mínima para o <b>sub-23</b></div>
       </div>
+=======
+        <div class="sea" id="regra-sea"><em>A PARTIR DA TEMPORADA</em>27/28</div>
+        <div class="lbl"><span class="dot"></span>Nova regra</div>
+        <div class="tt">Minutagem mínima para o <b>sub-23</b></div>
+      </div>
+      <!-- Cartão: teto salarial (ajuste 1) -->
+      <div class="card" id="tetoc">
+        <div class="lbl"><span class="dot" style="display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--goat);margin-right:12px;vertical-align:4px"></span>Teto salarial jovem</div>
+        <div class="tt">A partir da temporada <b>27/28</b></div>
+      </div>
+>>>>>>> Stashed changes
 
       <!-- Motivos para ficar -->
       <div id="motivos">
@@ -176,6 +209,10 @@
         <div class="vig"></div>
         <div class="stage"><div class="ph" id="c2a" style="left:50px;top:600px;width:980px;height:552px"><img src="assets/img/craques.jpg" alt="Craques estrangeiros da liga" /></div></div>
         <div class="cap" style="top:1230px"><span id="cap2">16 ESTRANGEIROS POR CLUBE</span></div>
+<<<<<<< Updated upstream
+=======
+        <div class="cap" style="top:1330px"><span class="k" id="cap2b">A PARTIR DA TEMPORADA 28/29</span></div>
+>>>>>>> Stashed changes
         <div class="ring" id="ring2"></div>
       </div>
 
@@ -203,8 +240,15 @@
       <div class="cw" id="cw5">
         <img class="bg" src="assets/img/rsl.jpg" alt="" />
         <div class="vig"></div>
+<<<<<<< Updated upstream
         <div class="stage"><div class="ph" id="c5a" style="left:50px;top:640px;width:980px;height:551px"><img src="assets/img/rsl.jpg" alt="Logo da Roshn Saudi League" /></div></div>
         <div class="cap" style="top:1270px"><span id="cap5">A PARTIR DA PRÓXIMA TEMPORADA</span></div>
+=======
+        <div class="stage"><div class="ph" id="c5a" style="left:190px;top:400px;width:700px;height:394px"><img src="assets/img/rsl.jpg" alt="Logo da Roshn Saudi League" /></div></div>
+        <div class="cap" style="top:860px"><span class="k" id="cap5">O QUE MUDA E QUANDO</span></div>
+        <div class="tlrow" id="tl1" style="top:990px"><div class="yr"><div><small>TEMPORADA</small>27/28</div></div><div class="tx"><span>Minutagem mínima</span><span><b>e teto salarial</b> dos sauditas</span></div></div>
+        <div class="tlrow" id="tl2" style="top:1240px"><div class="yr"><div><small>TEMPORADA</small>28/29</div></div><div class="tx"><span>Limite sobe para</span><span><b>16 estrangeiros</b></span></div></div>
+>>>>>>> Stashed changes
         <div class="edge" id="edge5" style="top:0;height:1920px;width:26px;left:-26px"></div>
       </div>
 
@@ -239,6 +283,7 @@
       <audio id="sfx21" class="clip" src="assets/sfx-limpo/impacto.wav" data-start="14.710" data-media-start="0.000" data-duration="1.400" data-track-index="21" data-volume="0.4"></audio>
       <audio id="sfx22" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="15.170" data-media-start="0.000" data-duration="0.900" data-track-index="22" data-volume="0.35"></audio>
       <audio id="sfx23" class="clip" src="assets/sfx-limpo/click.wav" data-start="16.880" data-media-start="0.000" data-duration="0.500" data-track-index="23" data-volume="0.45"></audio>
+<<<<<<< Updated upstream
       <audio id="sfx24" class="clip" src="assets/sfx-limpo/tick.wav" data-start="18.240" data-media-start="0.000" data-duration="0.250" data-track-index="20" data-volume="0.25"></audio>
       <audio id="sfx25" class="clip" src="assets/sfx-limpo/tick.wav" data-start="18.340" data-media-start="0.000" data-duration="0.250" data-track-index="21" data-volume="0.25"></audio>
       <audio id="sfx26" class="clip" src="assets/sfx-limpo/tick.wav" data-start="18.440" data-media-start="0.000" data-duration="0.250" data-track-index="22" data-volume="0.25"></audio>
@@ -287,6 +332,63 @@
       <audio id="sfx69" class="clip" src="assets/sfx-limpo/impacto.wav" data-start="83.120" data-media-start="0.000" data-duration="1.400" data-track-index="21" data-volume="0.45"></audio>
       <audio id="sfx70" class="clip" src="assets/sfx-limpo/impacto.wav" data-start="85.540" data-media-start="0.000" data-duration="0.950" data-track-index="22" data-volume="0.6"></audio>
       <audio id="sfx71" class="clip" src="assets/sfx-limpo/riser.wav" data-start="85.680" data-media-start="0.000" data-duration="0.810" data-track-index="23" data-volume="0.35"></audio>
+=======
+      <audio id="sfx24" class="clip" src="assets/sfx-limpo/tick.wav" data-start="10.270" data-media-start="0.000" data-duration="0.250" data-track-index="20" data-volume="0.3"></audio>
+      <audio id="sfx25" class="clip" src="assets/sfx-limpo/tick.wav" data-start="12.370" data-media-start="0.000" data-duration="0.250" data-track-index="21" data-volume="0.3"></audio>
+      <audio id="sfx26" class="clip" src="assets/sfx-limpo/tick.wav" data-start="31.920" data-media-start="0.000" data-duration="0.250" data-track-index="22" data-volume="0.3"></audio>
+      <audio id="sfx27" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="58.120" data-media-start="0.000" data-duration="0.900" data-track-index="23" data-volume="0.25"></audio>
+      <audio id="sfx28" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="60.990" data-media-start="0.000" data-duration="0.900" data-track-index="20" data-volume="0.2"></audio>
+      <audio id="sfx29" class="clip" src="assets/sfx-limpo/tick.wav" data-start="18.240" data-media-start="0.000" data-duration="0.250" data-track-index="21" data-volume="0.25"></audio>
+      <audio id="sfx30" class="clip" src="assets/sfx-limpo/tick.wav" data-start="18.340" data-media-start="0.000" data-duration="0.250" data-track-index="22" data-volume="0.25"></audio>
+      <audio id="sfx31" class="clip" src="assets/sfx-limpo/tick.wav" data-start="18.440" data-media-start="0.000" data-duration="0.250" data-track-index="23" data-volume="0.25"></audio>
+      <audio id="sfx32" class="clip" src="assets/sfx-limpo/tick.wav" data-start="18.540" data-media-start="0.000" data-duration="0.250" data-track-index="20" data-volume="0.25"></audio>
+      <audio id="sfx33" class="clip" src="assets/sfx-limpo/tick.wav" data-start="18.640" data-media-start="0.000" data-duration="0.250" data-track-index="21" data-volume="0.25"></audio>
+      <audio id="sfx34" class="clip" src="assets/sfx-limpo/whoosh2.wav" data-start="22.100" data-media-start="0.000" data-duration="0.900" data-track-index="22" data-volume="0.35"></audio>
+      <audio id="sfx35" class="clip" src="assets/sfx-limpo/whoosh2.wav" data-start="24.600" data-media-start="0.000" data-duration="0.900" data-track-index="23" data-volume="0.45"></audio>
+      <audio id="sfx36" class="clip" src="assets/sfx-limpo/shutter.wav" data-start="25.390" data-media-start="0.000" data-duration="0.700" data-track-index="20" data-volume="0.3"></audio>
+      <audio id="sfx37" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="26.090" data-media-start="0.000" data-duration="0.900" data-track-index="21" data-volume="0.3"></audio>
+      <audio id="sfx38" class="clip" src="assets/sfx-limpo/impacto.wav" data-start="27.670" data-media-start="0.000" data-duration="1.400" data-track-index="22" data-volume="0.55"></audio>
+      <audio id="sfx39" class="clip" src="assets/sfx-limpo/ui.wav" data-start="31.410" data-media-start="0.000" data-duration="0.900" data-track-index="23" data-volume="0.4"></audio>
+      <audio id="sfx40" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="34.540" data-media-start="0.000" data-duration="0.900" data-track-index="20" data-volume="0.25"></audio>
+      <audio id="sfx41" class="clip" src="assets/sfx-limpo/impacto.wav" data-start="35.550" data-media-start="0.000" data-duration="1.400" data-track-index="21" data-volume="0.4"></audio>
+      <audio id="sfx42" class="clip" src="assets/sfx-limpo/tick.wav" data-start="35.810" data-media-start="0.000" data-duration="0.250" data-track-index="22" data-volume="0.2"></audio>
+      <audio id="sfx43" class="clip" src="assets/sfx-limpo/tick.wav" data-start="35.900" data-media-start="0.000" data-duration="0.250" data-track-index="23" data-volume="0.2"></audio>
+      <audio id="sfx44" class="clip" src="assets/sfx-limpo/tick.wav" data-start="35.990" data-media-start="0.000" data-duration="0.250" data-track-index="20" data-volume="0.2"></audio>
+      <audio id="sfx45" class="clip" src="assets/sfx-limpo/tick.wav" data-start="36.080" data-media-start="0.000" data-duration="0.250" data-track-index="21" data-volume="0.2"></audio>
+      <audio id="sfx46" class="clip" src="assets/sfx-limpo/tick.wav" data-start="36.170" data-media-start="0.000" data-duration="0.250" data-track-index="22" data-volume="0.2"></audio>
+      <audio id="sfx47" class="clip" src="assets/sfx-limpo/click.wav" data-start="36.340" data-media-start="0.000" data-duration="0.500" data-track-index="23" data-volume="0.3"></audio>
+      <audio id="sfx48" class="clip" src="assets/sfx-limpo/click.wav" data-start="38.030" data-media-start="0.000" data-duration="0.500" data-track-index="20" data-volume="0.4"></audio>
+      <audio id="sfx49" class="clip" src="assets/sfx-limpo/whoosh2.wav" data-start="42.090" data-media-start="0.000" data-duration="0.900" data-track-index="21" data-volume="0.45"></audio>
+      <audio id="sfx50" class="clip" src="assets/sfx-limpo/ui2.wav" data-start="42.740" data-media-start="0.000" data-duration="0.900" data-track-index="22" data-volume="0.3"></audio>
+      <audio id="sfx51" class="clip" src="assets/sfx-limpo/click.wav" data-start="44.970" data-media-start="0.000" data-duration="0.500" data-track-index="23" data-volume="0.35"></audio>
+      <audio id="sfx52" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="45.210" data-media-start="0.000" data-duration="0.900" data-track-index="20" data-volume="0.3"></audio>
+      <audio id="sfx53" class="clip" src="assets/sfx-limpo/ui.wav" data-start="47.630" data-media-start="0.000" data-duration="0.900" data-track-index="21" data-volume="0.35"></audio>
+      <audio id="sfx54" class="clip" src="assets/sfx-limpo/click.wav" data-start="50.410" data-media-start="0.000" data-duration="0.500" data-track-index="22" data-volume="0.4"></audio>
+      <audio id="sfx55" class="clip" src="assets/sfx-limpo/click.wav" data-start="51.550" data-media-start="0.000" data-duration="0.500" data-track-index="23" data-volume="0.4"></audio>
+      <audio id="sfx56" class="clip" src="assets/sfx-limpo/click.wav" data-start="53.090" data-media-start="0.000" data-duration="0.500" data-track-index="20" data-volume="0.4"></audio>
+      <audio id="sfx57" class="clip" src="assets/sfx-limpo/click.wav" data-start="54.800" data-media-start="0.000" data-duration="0.500" data-track-index="21" data-volume="0.4"></audio>
+      <audio id="sfx58" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="55.190" data-media-start="0.000" data-duration="0.900" data-track-index="22" data-volume="0.3"></audio>
+      <audio id="sfx59" class="clip" src="assets/sfx-limpo/impacto.wav" data-start="57.470" data-media-start="0.000" data-duration="1.400" data-track-index="23" data-volume="0.5"></audio>
+      <audio id="sfx60" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="57.900" data-media-start="0.000" data-duration="0.900" data-track-index="20" data-volume="0.3"></audio>
+      <audio id="sfx61" class="clip" src="assets/sfx-limpo/click.wav" data-start="59.400" data-media-start="0.000" data-duration="0.500" data-track-index="21" data-volume="0.4"></audio>
+      <audio id="sfx62" class="clip" src="assets/sfx-limpo/click.wav" data-start="60.180" data-media-start="0.000" data-duration="0.500" data-track-index="22" data-volume="0.4"></audio>
+      <audio id="sfx63" class="clip" src="assets/sfx-limpo/click.wav" data-start="60.780" data-media-start="0.000" data-duration="0.500" data-track-index="23" data-volume="0.4"></audio>
+      <audio id="sfx64" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="61.140" data-media-start="0.000" data-duration="0.900" data-track-index="20" data-volume="0.22"></audio>
+      <audio id="sfx65" class="clip" src="assets/sfx-limpo/riser.wav" data-start="63.440" data-media-start="0.000" data-duration="2.600" data-track-index="21" data-volume="0.35"></audio>
+      <audio id="sfx66" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="64.640" data-media-start="0.000" data-duration="0.900" data-track-index="22" data-volume="0.2"></audio>
+      <audio id="sfx67" class="clip" src="assets/sfx-limpo/glitch.wav" data-start="70.670" data-media-start="0.000" data-duration="0.450" data-track-index="23" data-volume="0.35"></audio>
+      <audio id="sfx68" class="clip" src="assets/sfx-limpo/glitch.wav" data-start="70.930" data-media-start="0.000" data-duration="0.450" data-track-index="20" data-volume="0.3"></audio>
+      <audio id="sfx69" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="72.890" data-media-start="0.000" data-duration="0.900" data-track-index="21" data-volume="0.2"></audio>
+      <audio id="sfx70" class="clip" src="assets/sfx-limpo/whoosh2.wav" data-start="72.670" data-media-start="0.000" data-duration="0.900" data-track-index="22" data-volume="0.45"></audio>
+      <audio id="sfx71" class="clip" src="assets/sfx-limpo/click.wav" data-start="73.600" data-media-start="0.000" data-duration="0.500" data-track-index="23" data-volume="0.3"></audio>
+      <audio id="sfx72" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="73.840" data-media-start="0.000" data-duration="0.900" data-track-index="20" data-volume="0.3"></audio>
+      <audio id="sfx73" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="74.590" data-media-start="0.000" data-duration="0.900" data-track-index="21" data-volume="0.3"></audio>
+      <audio id="sfx74" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="77.540" data-media-start="0.000" data-duration="0.900" data-track-index="22" data-volume="0.3"></audio>
+      <audio id="sfx75" class="clip" src="assets/sfx-limpo/whoosh.wav" data-start="80.670" data-media-start="0.000" data-duration="0.900" data-track-index="23" data-volume="0.35"></audio>
+      <audio id="sfx76" class="clip" src="assets/sfx-limpo/impacto.wav" data-start="83.120" data-media-start="0.000" data-duration="1.400" data-track-index="20" data-volume="0.45"></audio>
+      <audio id="sfx77" class="clip" src="assets/sfx-limpo/impacto.wav" data-start="85.540" data-media-start="0.000" data-duration="0.950" data-track-index="21" data-volume="0.6"></audio>
+      <audio id="sfx78" class="clip" src="assets/sfx-limpo/riser.wav" data-start="85.680" data-media-start="0.000" data-duration="0.810" data-track-index="22" data-volume="0.35"></audio>
+>>>>>>> Stashed changes
     </div>
     <script>
       window.__timelines = window.__timelines || {};
@@ -347,6 +449,10 @@
       tl.to(cnt, { v: 16, duration: 0.55, ease: "none", onUpdate: () => { document.getElementById("statn").textContent = Math.round(cnt.v); } }, 9.45);
       tl.fromTo("#statd", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)" }, 10.05);
       tl.to("#stat", { y: -14, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 0 }, 10.1);
+<<<<<<< Updated upstream
+=======
+      tl.fromTo("#stat-sea", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2.5)" }, 10.35);
+>>>>>>> Stashed changes
       tl.to("#stat", { opacity: 0, x: -120, duration: 0.25, ease: "power3.in" }, 11.55);
 
       // C2: abre em íris com anel amarelo
@@ -357,6 +463,10 @@
       tl.set("#ring2", { opacity: 0 }, C2a + 0.46);
       tl.fromTo("#c2a", { scale: 1.12, rotationX: 10 }, { scale: 1, rotationX: -3, duration: C2b - C2a, ease: "sine.out" }, C2a);
       tl.fromTo("#cap2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 12.15);
+<<<<<<< Updated upstream
+=======
+      tl.fromTo("#cap2b", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 12.45);
+>>>>>>> Stashed changes
       tl.to("#cw2", { clipPath: "inset(0 0 100% 0)", duration: 0.28, ease: "power3.in" }, C2b - 0.25);
       tl.set("#cw2", { visibility: "hidden" }, C2b + 0.05);
 
@@ -400,6 +510,10 @@
       // Cartão: nova regra
       tl.fromTo("#regra", { opacity: 0, x: 160 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 31.45);
       tl.to("#regra", { y: -16, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 31.9);
+<<<<<<< Updated upstream
+=======
+      tl.fromTo("#regra-sea", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2.5)" }, 32.0);
+>>>>>>> Stashed changes
       tl.to("#regra", { opacity: 0, x: 160, duration: 0.25, ease: "power3.in" }, 34.7);
 
       // 3.000 MINUTOS (contador) → SUB-23
@@ -439,6 +553,12 @@
       [["#s23", 59.42], ["#s21", 60.2], ["#s18", 60.8]].forEach(([s, t]) =>
         tl.fromTo(s, { opacity: 0, scale: 0.2, rotation: -12 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2.5)" }, t));
       out("#w-subs", 61.3);
+<<<<<<< Updated upstream
+=======
+      tl.fromTo("#tetoc", { opacity: 0, x: 160 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 58.3);
+      tl.to("#tetoc", { y: -14, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 58.75);
+      tl.to("#tetoc", { opacity: 0, x: 160, duration: 0.25, ease: "power3.in" }, 61.15);
+>>>>>>> Stashed changes
 
       // FORTUNAS: letras caem uma a uma
       const fort = "FORTUNAS";
@@ -459,13 +579,23 @@
       out("#w-compl", 73.0);
 
       // C5: cartão vira (3D) sobre o fundo da liga
+<<<<<<< Updated upstream
       const C5a = 73.2, C5b = 75.7;
+=======
+      const C5a = 73.2, C5b = 77.9;
+>>>>>>> Stashed changes
       tl.set("#cw5", { visibility: "visible", clipPath: "inset(0 100% 0 0)" }, C5a - 0.05);
       tl.to("#cw5", { clipPath: "inset(0 0% 0 0)", duration: 0.35, ease: "power3.inOut" }, C5a - 0.05);
       tl.fromTo("#edge5", { x: 0 }, { x: 1106, duration: 0.35, ease: "power3.inOut" }, C5a - 0.05);
       tl.fromTo("#c5a", { rotationY: -90, scale: 0.8 }, { rotationY: 0, scale: 1, duration: 0.6, ease: "back.out(1.4)" }, C5a + 0.05);
       tl.to("#c5a", { rotationY: 6, rotationX: 4, y: -18, duration: C5b - C5a - 0.7, ease: "sine.inOut" }, C5a + 0.65);
+<<<<<<< Updated upstream
       tl.fromTo("#cap5", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 74.55);
+=======
+      tl.fromTo("#cap5", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 73.6);
+      tl.fromTo("#tl1", { opacity: 0, x: -200 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 74.0);
+      tl.fromTo("#tl2", { opacity: 0, x: 200 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 74.75);
+>>>>>>> Stashed changes
       tl.to("#cw5", { clipPath: "inset(0 0 0 100%)", duration: 0.28, ease: "power3.in" }, C5b - 0.2);
       tl.set("#cw5", { visibility: "hidden" }, C5b + 0.1);
 
