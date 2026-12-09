@@ -49,7 +49,7 @@ def cut_tags():
         for i, (a, b) in enumerate(CUT_WINS))
 
 
-HTML = open("modelo.html", encoding="utf-8").read()
+HTML = open("modelo.tpl", encoding="utf-8").read()
 HTML = (HTML.replace("{{DUR}}", f"{DUR}").replace("{{SONS}}", audio_tags()).replace("{{CUTS_TAGS}}", cut_tags())
         .replace("{{CUTS}}", str(CUTS)).replace("{{CUT_WINS}}", str([list(w) for w in CUT_WINS])))
 open("index.html", "w", encoding="utf-8").write(HTML)

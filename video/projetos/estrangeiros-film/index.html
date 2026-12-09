@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
-    <!-- Gerado por gerar.py a partir de modelo.html: edite o modelo e rode python3 gerar.py -->
+    <!-- Gerado por gerar.py a partir de modelo.tpl: edite o modelo e rode python3 gerar.py -->
     <script src="assets/gsap.min.js"></script>
     <style>
       @font-face { font-family: "Barlow Condensed"; font-weight: 500; src: url("assets/fonts/BarlowCondensed-Medium.woff2") format("woff2"); }
@@ -22,12 +22,12 @@
       #presenter, .cutv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
 
       /* Zona dos ganchos: entre a mosca e o alto da cabeça; a base passa por trás do recorte */
-      #wz { position: absolute; left: 30px; top: 268px; width: 1020px; height: 420px; z-index: 10; }
+      #wz { position: absolute; left: 30px; top: 250px; width: 1020px; height: 362px; z-index: 10; }
       .hw { position: absolute; left: 0; bottom: 0; width: 100%; text-align: center; white-space: nowrap; opacity: 0;
             font-weight: 700; line-height: .8; color: var(--goat); text-transform: uppercase; letter-spacing: .01em; }
       .hw .l { display: inline-block; }
       .shadow { filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .45)); }
-      .outline { color: transparent; -webkit-text-stroke: 7px #fff; }
+      .outline { color: transparent; -webkit-text-stroke: 10px #fff; filter: drop-shadow(0 6px 18px rgba(0,0,0,.5)); }
       .white { color: #fff; }
       .mask { overflow: hidden; padding-top: 30px; }
       .bar { position: absolute; height: 16px; background: var(--goat); left: 50%; transform-origin: 0 50%; }
@@ -72,7 +72,7 @@
       .cap span { display: inline-block; font-weight: 700; font-size: 66px; line-height: 1; color: var(--night); background: var(--goat); padding: 16px 34px 10px; border-radius: 16px; text-transform: uppercase; opacity: 0; }
       .cap span.k { background: rgba(11,11,11,.85); color: #fff; border: 2px solid rgba(255,255,255,.2); }
       .edge { position: absolute; background: var(--goat); z-index: 2; }
-      .ring { position: absolute; left: 540px; top: 960px; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; border: 6px solid var(--goat); z-index: 2; opacity: 0; }
+      .ring { position: absolute; left: 540px; top: 960px; width: 2300px; height: 2300px; margin: -1150px 0 0 -1150px; border-radius: 50%; border: 6px solid var(--goat); z-index: 2; opacity: 0; }
       .slice { position: absolute; left: 0; width: 1080px; overflow: hidden; }
 
       #flash { position: absolute; inset: 0; z-index: 90; background: #fff; opacity: 0; pointer-events: none; }
@@ -89,7 +89,7 @@
       <div id="wz" data-layout-allow-occlusion data-layout-allow-overlap>
         <div class="hw shadow" id="w-aprovado" style="font-size:250px">APROVADO</div>
         <div class="hw shadow" id="w-16" style="font-size:470px;line-height:.78">16</div>
-        <div class="hw white shadow mask" id="w-estr" style="font-size:178px"><span class="l" id="w-estr-in">ESTRANGEIROS</span></div>
+        <div class="hw white shadow mask" id="w-estr" style="font-size:165px"><span class="l" id="w-estr-in">ESTRANGEIROS</span></div>
         <div class="bar" id="bar-estr" style="bottom:-6px;width:640px;margin-left:-320px;transform:scaleX(0)"></div>
         <div id="rslcard"><img src="assets/img/rsl.jpg" alt="Logo da Roshn Saudi League" /></div>
         <div class="hw outline" id="w-10" style="font-size:440px;line-height:.78">10</div>
@@ -98,22 +98,22 @@
         <div class="hw white shadow" id="w-bast" style="font-size:200px"></div>
         <div class="hw shadow" id="w-minut" style="font-size:200px">MINUTAGEM</div>
         <div class="hw" id="w-aprovou" style="font-size:200px"><span class="stamp">APROVOU</span></div>
-        <div class="hw shadow" id="w-3000" style="font-size:330px;bottom:70px"><span id="n3000">0</span></div>
-        <div class="hw white" id="w-min" style="font-size:84px;letter-spacing:.32em;line-height:1">MINUTOS</div>
+        <div class="hw shadow" id="w-3000" style="font-size:300px"><span id="n3000">0</span></div>
+        <div class="hw white" id="w-min" style="font-size:84px;letter-spacing:.32em;line-height:1;bottom:250px">MINUTOS</div>
         <div class="hw" id="w-sub23" style="font-size:190px"><span class="pill o">SUB-23</span></div>
-        <div class="bar" id="bar-teto" style="top:0;width:860px;margin-left:-430px;height:18px;transform:scaleX(0)"></div>
-        <div class="hw shadow" id="w-teto" style="font-size:280px;bottom:120px">TETO</div>
-        <div class="hw white shadow" id="w-sal" style="font-size:120px;letter-spacing:.18em">SALARIAL</div>
-        <div class="hw" id="w-subs" style="font-size:130px">
+        <div class="bar" id="bar-teto" style="top:30px;width:640px;margin-left:-320px;height:18px;transform:scaleX(0)"></div>
+        <div class="hw shadow" id="w-teto" style="font-size:210px;bottom:135px">TETO</div>
+        <div class="hw white shadow" id="w-sal" style="font-size:150px;letter-spacing:.1em">SALARIAL</div>
+        <div class="hw" id="w-subs" style="font-size:96px">
           <span class="pill" id="s23">SUB-23</span> <span class="pill" id="s21">SUB-21</span> <span class="pill" id="s18">SUB-18</span>
         </div>
-        <div class="hw shadow" id="w-fort" style="font-size:270px"></div>
+        <div class="hw shadow" id="w-fort" style="font-size:220px"></div>
         <div class="hw white shadow" id="w-muda" style="font-size:340px">MUDA</div>
-        <div class="hw shadow" id="w-compl" style="font-size:170px">COMPLETAMENTE</div>
-        <div class="hw outline" id="w-sel" style="font-size:280px">SELEÇÃO</div>
-        <div class="hw shadow" id="w-sel-fill" style="font-size:280px;clip-path:inset(0 100% 0 0)">SELEÇÃO</div>
-        <div class="hw white shadow" id="w-copa" style="font-size:150px;bottom:250px;letter-spacing:.2em">COPA</div>
-        <div class="hw shadow" id="w-2034" style="font-size:300px">2034</div>
+        <div class="hw shadow" id="w-compl" style="font-size:140px">COMPLETAMENTE</div>
+        <div class="hw outline" id="w-sel" style="font-size:240px">SELEÇÃO</div>
+        <div class="hw shadow" id="w-sel-fill" style="font-size:240px;clip-path:inset(0 100% 0 0)">SELEÇÃO</div>
+        <div class="hw white shadow" id="w-copa" style="font-size:130px;bottom:230px;letter-spacing:.2em">COPA</div>
+        <div class="hw shadow" id="w-2034" style="font-size:280px">2034</div>
       </div>
 
       <!-- Recorte do apresentador só nas janelas dos ganchos -->
@@ -299,7 +299,7 @@
       let sc = 1.0;
       tl.set(Z, { scale: sc }, 0);
       CUTS.forEach((t, i) => {
-        const nxt = i % 2 === 0 ? 1.12 : 1.0;
+        const nxt = i % 2 === 0 ? 1.1 : 1.0;
         tl.fromTo(Z, { scale: sc }, { scale: nxt, duration: 0.5, ease: "power3.out", immediateRender: false }, t);
         sc = nxt;
       });
@@ -353,7 +353,7 @@
       const C2a = 11.78, C2b = 13.67;
       tl.set("#cw2", { visibility: "visible", clipPath: "circle(0% at 50% 50%)" }, C2a);
       tl.to("#cw2", { clipPath: "circle(75% at 50% 50%)", duration: 0.45, ease: "power3.out" }, C2a);
-      tl.fromTo("#ring2", { opacity: 1, width: 10, height: 10, margin: -5 }, { width: 2300, height: 2300, margin: -1150, duration: 0.45, ease: "power3.out" }, C2a);
+      tl.fromTo("#ring2", { opacity: 1, scale: 0.005 }, { scale: 1, duration: 0.45, ease: "power3.out" }, C2a);
       tl.set("#ring2", { opacity: 0 }, C2a + 0.46);
       tl.fromTo("#c2a", { scale: 1.12, rotationX: 10 }, { scale: 1, rotationX: -3, duration: C2b - C2a, ease: "sine.out" }, C2a);
       tl.fromTo("#cap2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 12.15);
@@ -364,7 +364,7 @@
       tl.fromTo("#w-10", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power4.out" }, 15.02);
       shake(15.05, 0.7);
       tl.fromTo("#bar-10", { scaleX: 0 }, { scaleX: 1, duration: 0.25, ease: "power3.out" }, 15.38);
-      tl.to("#w-10", { opacity: 0.45, duration: 0.2 }, 15.45);
+      tl.to("#w-10", { opacity: 0.75, duration: 0.2 }, 15.45);
       hide(["#w-10", "#bar-10"], 16.9);
       tl.fromTo("#w-sub21", { opacity: 0, scale: 0.2, rotation: -10 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.35, ease: "back.out(2.5)" }, 16.9);
       out("#w-sub21", 17.55);
@@ -378,7 +378,7 @@
       out("#w-bast", 19.75);
 
       // MINUTAGEM: letras se juntam
-      tl.fromTo("#w-minut", { opacity: 0, letterSpacing: "0.5em", filter: "blur(14px)" }, { opacity: 1, letterSpacing: "0.01em", filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 22.6);
+      tl.fromTo("#w-minut", { opacity: 0, scaleX: 1.6, filter: "blur(14px)" }, { opacity: 1, scaleX: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 22.6);
       tl.to("#w-minut", { scale: 1.05, duration: 2.0, ease: "none" }, 23.05);
       out("#w-minut", 25.0);
 
@@ -407,7 +407,7 @@
       tl.fromTo("#w-3000", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, 35.85);
       tl.to(m3, { v: 3000, duration: 0.5, ease: "power2.out", onUpdate: () => { document.getElementById("n3000").textContent = Math.round(m3.v / 10) * 10 >= 1000 ? (Math.round(m3.v / 10) * 10).toLocaleString("pt-BR") : Math.round(m3.v / 10) * 10; } }, 35.89);
       shake(35.9, 0.6);
-      tl.fromTo("#w-min", { opacity: 0, letterSpacing: "0.7em" }, { opacity: 1, letterSpacing: "0.32em", duration: 0.4, ease: "expo.out" }, 36.36);
+      tl.fromTo("#w-min", { opacity: 0, scaleX: 1.5 }, { opacity: 1, scaleX: 1, duration: 0.4, ease: "expo.out" }, 36.36);
       hide(["#w-3000", "#w-min"], 38.05);
       tl.fromTo("#w-sub23", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, 38.05);
       out("#w-sub23", 39.9);
@@ -431,7 +431,7 @@
 
       // TETO cai do alto (linha do teto) + SALARIAL
       tl.fromTo("#bar-teto", { scaleX: 0 }, { scaleX: 1, duration: 0.25, ease: "expo.out" }, 57.68);
-      tl.fromTo("#w-teto", { opacity: 0, y: -240 }, { opacity: 1, y: 0, duration: 0.25, ease: "bounce.out" }, 57.72);
+      tl.fromTo("#w-teto", { opacity: 0, y: -200 }, { opacity: 1, y: 0, duration: 0.25, ease: "bounce.out" }, 57.72);
       shake(57.85, 0.9);
       tl.fromTo("#w-sal", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, 58.08);
       hide(["#w-teto", "#w-sal", "#bar-teto"], 59.42);
@@ -476,7 +476,7 @@
       hide(["#w-sel", "#w-sel-fill"], 82.6);
 
       // Final: COPA → 2034 (fica até o fim)
-      tl.fromTo("#w-copa", { opacity: 0, y: 60, letterSpacing: "0.6em" }, { opacity: 1, y: 0, letterSpacing: "0.2em", duration: 0.4, ease: "expo.out" }, 83.42);
+      tl.fromTo("#w-copa", { opacity: 0, y: 60, scaleX: 1.6 }, { opacity: 1, y: 0, scaleX: 1, duration: 0.4, ease: "expo.out" }, 83.42);
       shake(83.5, 0.6);
       tl.fromTo("#w-2034", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power4.out" }, 85.84);
       shake(85.9, 1.2); flash(85.88, 0.5);
