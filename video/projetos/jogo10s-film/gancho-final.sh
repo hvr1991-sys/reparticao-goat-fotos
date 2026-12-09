@@ -2,12 +2,16 @@
 # Ajuste 2 (v3): os últimos ~4 s do vídeo editado vão também para o começo, como gancho curioso.
 # O trecho começa em 55,97 s (pausa entre "Tudo aí dá pra fazer." e "Eu estava pensando só..."),
 # para não cortar nenhuma fala, e vai até o fim (60,1 s, com o "ELIMINADO TAMBÉM").
+# Ajuste 3 (v4): sem pausa entre o gancho e o começo real. O gancho termina em 58,8 s, logo depois do
+# "ELIMINADO TAMBÉM" (sem o quadro congelado do fim), com fade de 0,35 s no som; o começo real entra em 0,15 s,
+# colado no "JOGO" (0,28 s).
 # Uso: render do index.html em out/v2-render.mp4 e depois  bash gancho-final.sh
 set -euo pipefail
 cd "$(dirname "$0")/out"
-A=55.97; D=60.1; N=jogo-dos-10-segundos-v3.mp4
-F="[0:v]trim=$A:$D,setpts=PTS-STARTPTS[v0];[0:a]atrim=$A:$D,asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st=4.1:d=0.03[a0];"
-F+="[0:v]trim=0:$D,setpts=PTS-STARTPTS[v1];[0:a]atrim=0:$D,asetpts=PTS-STARTPTS,afade=t=in:d=0.02[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]"
+A=55.97; D=60.1; G=58.8; I=0.15; N=jogo-dos-10-segundos-v4.mp4
+FO=$(python3 -c "print(round($G-$A-0.35,3))")
+F="[0:v]trim=$A:$G,setpts=PTS-STARTPTS[v0];[0:a]atrim=$A:$G,asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st=$FO:d=0.35[a0];"
+F+="[0:v]trim=$I:$D,setpts=PTS-STARTPTS[v1];[0:a]atrim=$I:$D,asetpts=PTS-STARTPTS,afade=t=in:d=0.02[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]"
 ffmpeg -y -v error -i v2-render.mp4 -filter_complex "$F" -map "[v]" -map "[a]" -c:v libx264 -crf 14 -preset fast -pix_fmt yuv420p -c:a pcm_s16le junto.mkv
 # −14 LUFS em duas passadas
 J=$(ffmpeg -hide_banner -i junto.mkv -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
