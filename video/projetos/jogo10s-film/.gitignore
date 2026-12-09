@@ -1,0 +1,7 @@
+*.mp4
+*.mov
+.hyperframes/
+*.mkv
+out/*.wav
+out/*.json
+out/p2*
