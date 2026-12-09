@@ -1,0 +1,15 @@
+{
+  "id": "7cc0490f-04c3-43f9-a2b2-5d83b8abe9ac-j362",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://www.vfb.de/images/redaktion/images/profis/2627-Bildergalerien/02-Bundesliga/09-Bremen/26-11-07-BL_VfB-Bremen-006_Mittelstaedt-und-El-Khannouss_00000_frz_1920x1080.jpeg",
+      "erro": "robô simples: HTTP Error 404: Not Found · navegador: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://www.vfb.de/images/redaktion/images/profis/2627-Bildergalerien/02-Bundesliga/09-Bremen/26-11-07-BL_VfB-Bremen-006_Mittelstaedt-und-El-Khannouss_00000_frz_1920x1080.jpeg\nCall log:\n  - navigat"
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.vfb.de/images/redaktion/images/profis/2627-Bildergalerien/02-Bundesliga/11-Frankfurt/26-11-28-BL_VfB-Frankfurt-007_Proemel_00000_frz_1920x1080.jpeg",
+      "erro": "robô simples: HTTP Error 404: Not Found · navegador: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://www.vfb.de/images/redaktion/images/profis/2627-Bildergalerien/02-Bundesliga/11-Frankfurt/26-11-28-BL_VfB-Frankfurt-007_Proemel_00000_frz_1920x1080.jpeg\nCall log:\n  - navigating to \"https://"
+    }
+  ]
+}

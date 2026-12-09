@@ -1,0 +1,60 @@
+{
+  "id": "155228b5-a6a4-4426-947c-92e14c65331e-j361",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 960,
+      "altura": 539,
+      "url_imagem": "https://botafogofutebolsa.com.br/wp-content/uploads/2026/06/gol-do-botafogo.jpg",
+      "pagina": "https://botafogofutebolsa.com.br/wp-content/uploads/2026/06/gol-do-botafogo.jpg",
+      "credito": "Botafogo-SP",
+      "rotulo": "gol BotaSP",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 960,
+      "altura": 539,
+      "url_imagem": "https://botafogofutebolsa.com.br/wp-content/uploads/2026/07/Sport-3-x-3-Botafogo-1.jpg",
+      "pagina": "https://botafogofutebolsa.com.br/wp-content/uploads/2026/07/Sport-3-x-3-Botafogo-1.jpg",
+      "credito": "Botafogo-SP",
+      "rotulo": "Sport x BotaSP",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "3.png",
+      "largura": 228,
+      "altura": 348,
+      "url_imagem": "https://botafogofutebolsa.com.br/wp-content/uploads/2019/03/BotafogoFCRB-1.png",
+      "pagina": "https://botafogofutebolsa.com.br/botafogo-vence-e-sobe-na-tabela-de-classificacao/",
+      "credito": "Botafogo-SP",
+      "rotulo": "vence Avai",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "4.png",
+      "largura": 228,
+      "altura": 348,
+      "url_imagem": "https://botafogofutebolsa.com.br/wp-content/uploads/2019/03/BotafogoFCRB-1.png",
+      "pagina": "https://botafogofutebolsa.com.br/botafogo-vence-amplia-serie-invicta-e-fica-a-seis-pontos-do-g-6/",
+      "credito": "Botafogo-SP",
+      "rotulo": "vence Juventude",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "5.png",
+      "largura": 228,
+      "altura": 348,
+      "url_imagem": "https://botafogofutebolsa.com.br/wp-content/uploads/2019/03/BotafogoFCRB-1.png",
+      "pagina": "https://botafogofutebolsa.com.br/com-golaco-de-rafael-gava-botafogo-vence-o-ceara-fora-de-casa-e-conquista-a-2a-vitoria-consecutiva-na-serie-b/",
+      "credito": "Botafogo-SP",
+      "rotulo": "Ceara",
+      "baixa_resolucao": true
+    }
+  ]
+}
