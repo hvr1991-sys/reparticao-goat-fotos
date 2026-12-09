@@ -1,0 +1,15 @@
+{
+ "musica": {"arquivo": "trilha.mp3", "inicio": 0, "vol": 0.5},
+ "dur_cena": 1.75,
+ "abertura": {"foto": "pt1", "foco": "50% 22%"},
+ "clubes": [
+  {"nome": "SPORTING", "anos": "2002–2003", "fotos": [["sp1","R","50% 35%"]]},
+  {"nome": "MANCHESTER|UNITED", "anos": "2003–2009", "dur": 2.1, "fotos": [["mu1","F","50% 30%"],["mu2","L","50% 25%"]]},
+  {"nome": "REAL|MADRID", "anos": "2009–2018", "dur": 2.1, "fotos": [["rm2","R","50% 30%"],["rm4","L","50% 20%"],["rm1","R","50% 30%"]]},
+  {"nome": "JUVENTUS", "anos": "2018–2021", "fotos": [["ju1","L","60% 25%"],["ju2","R","50% 25%"]]},
+  {"nome": "MANCHESTER|UNITED", "anos": "2021–2022", "fotos": [["mv2","R","30% 25%"],["mv1","L","50% 30%"]]},
+  {"nome": "AL NASSR", "anos": "2023–", "fotos": [["an3","L","50% 20%"],["an1","R","50% 25%"]]},
+  {"nome": "PORTUGAL", "anos": "SELEÇÃO", "dur": 2.1, "fotos": [["pt3","R","50% 20%"],["pt4","L","50% 25%"],["pt5","R","50% 25%"]]}
+ ],
+ "rajada": [["mu4","50% 50%"],["rm4","50% 20%"],["ju1","60% 20%"],["an3","50% 15%"],["mv2","30% 20%"],["rm2","50% 25%"],["pt1","50% 25%"],["mu2","50% 25%"]]
+}
