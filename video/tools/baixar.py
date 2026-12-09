@@ -21,8 +21,16 @@ def main():
     url, saida = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else "bruto.mp4")
     t = tipo(url)
     if t == "drive":
-        r = subprocess.run(["gdown", "--fuzzy", url, "-O", saida])
-        if r.returncode or not os.path.exists(saida):
+        # link direto do drive.usercontent (o gdown 6 não tem --fuzzy e o proxy da nuvem bloqueia o host antigo de download)
+        m = re.search(r"/d/([\w-]{20,})|[?&]id=([\w-]{20,})", url)
+        if m:
+            fid = m.group(1) or m.group(2)
+            subprocess.run(["curl", "-fsSL", "-o", saida, f"https://drive.usercontent.google.com/download?id={fid}&export=download&confirm=t"])
+            if os.path.exists(saida) and open(saida, "rb").read(64).lstrip()[:1] == b"<":
+                os.remove(saida)  # veio página HTML (sem permissão), não o vídeo
+        if not os.path.exists(saida):
+            subprocess.run(["gdown", "--fuzzy", url, "-O", saida])
+        if not os.path.exists(saida):
             falha('O Drive não liberou o vídeo: deixe o link como "qualquer pessoa com o link".')
     elif t == "direto":
         if subprocess.run(["curl", "-fsSL", "-o", saida, url]).returncode:
