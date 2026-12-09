@@ -1,0 +1,22 @@
+{
+ "fonte": "bruto.mp4",
+ "idioma": "pt",
+ "prob": 1,
+ "trechos": [
+  {
+   "a": 0.05,
+   "b": 5.01,
+   "texto": "E aí, gostou desse vídeo? Então para mais conteúdos como esse, deixe o like e o joinha"
+  },
+  {
+   "a": 5.01,
+   "b": 9.61,
+   "texto": "aqui embaixo, não esqueça de se inscrever no canal Goat e também ativar as notificações"
+  },
+  {
+   "a": 9.61,
+   "b": 13.13,
+   "texto": "pra sempre ficar antenado na programação do Boadinho. Até mais!"
+  }
+ ]
+}
