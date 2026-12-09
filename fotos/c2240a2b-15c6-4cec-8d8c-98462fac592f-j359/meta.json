@@ -1,0 +1,49 @@
+{
+  "id": "c2240a2b-15c6-4cec-8d8c-98462fac592f-j359",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 2050,
+      "altura": 1367,
+      "url_imagem": "https://d2m68vyp61dni.cloudfront.net/image/975050198774/image_snmp4ot8s14bb3jrv4ng544459/-FWEBP",
+      "pagina": "https://www.borussia.de/news/borussia-dreht-das-spiel-und-feiert-ersten-sieg",
+      "credito": "Borussia Mönchengladbach",
+      "rotulo": "Primeira vitoria",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 2050,
+      "altura": 1367,
+      "url_imagem": "https://d2m68vyp61dni.cloudfront.net/image/975050198774/image_5l2s2m8e4p40vdqnooee8cd32p/-FWEBP",
+      "pagina": "https://www.borussia.de/news/kein-lohn-fuer-einen-engagierten-auftritt",
+      "credito": "Borussia Mönchengladbach",
+      "rotulo": "Engajado",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.png",
+      "largura": 2050,
+      "altura": 1367,
+      "url_imagem": "https://d2m68vyp61dni.cloudfront.net/image/975050198774/image_b14nillcr931f6dhefl2i8v00h/-FWEBP",
+      "pagina": "https://www.borussia.de/news/borussia-verliert-1-2-in-leverkusen",
+      "credito": "Borussia Mönchengladbach",
+      "rotulo": "Em Leverkusen",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "4.png",
+      "largura": 2050,
+      "altura": 1367,
+      "url_imagem": "https://d2m68vyp61dni.cloudfront.net/image/975050198774/image_kbsh1ser4h4cd4hradcu5buk3q/-FWEBP",
+      "pagina": "https://www.borussia.de/news/eine-grosse-chance-verpasst",
+      "credito": "Borussia Mönchengladbach",
+      "rotulo": "Chance",
+      "baixa_resolucao": false
+    }
+  ]
+}

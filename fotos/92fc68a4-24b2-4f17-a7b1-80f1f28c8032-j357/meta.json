@@ -1,0 +1,38 @@
+{
+  "id": "92fc68a4-24b2-4f17-a7b1-80f1f28c8032-j357",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_q-good/prd/assets/site%20image/Slide_16_9_-_1_clou9h.jpg",
+      "pagina": "https://www.spl.com.sa/en/news/1019989/another-step-forward-ronaldo-felix-fire-al-nassr-closer-to-title",
+      "credito": "Saudi Pro League",
+      "rotulo": "CR7 another step",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_q-good/prd/assets/site%20image/Slide_16_9_-_1_clou9h.jpg",
+      "pagina": "https://www.spl.com.sa/en/news/1067252/al-nassr-and-ronaldo-prevented-title-win-by-bentos-98th-minute-own-goal",
+      "credito": "Saudi Pro League",
+      "rotulo": "CR7 title",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_q-good/prd/assets/site%20image/Slide_16_9_-_1_clou9h.jpg",
+      "pagina": "https://www.spl.com.sa/en/teams/al-nassr",
+      "credito": "Saudi Pro League",
+      "rotulo": "Al Nassr time",
+      "baixa_resolucao": false
+    }
+  ]
+}

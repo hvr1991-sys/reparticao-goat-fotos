@@ -1,0 +1,38 @@
+{
+  "id": "a5bacd4a-fdd6-4c44-8603-5a8a5c610aca-j360",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1280,
+      "altura": 854,
+      "url_imagem": "https://s7g10.scene7.com/is/image/BORUSSIADORTMUNDGMBHANDCOKGAA/guirassy-derby2",
+      "pagina": "https://www.bvb.de/de/en/news/news-overview/news.html/2026/12/6/Derbysieger-BVB-Wins-at-Schalke.html",
+      "credito": "Borussia Dortmund",
+      "rotulo": "Derby",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1280,
+      "altura": 854,
+      "url_imagem": "https://s7g10.scene7.com/is/image/BORUSSIADORTMUNDGMBHANDCOKGAA/Guirassy-Schalke",
+      "pagina": "https://www.bvb.de/de/en/news/news-overview/news.html/2026/12/6/Derby-Facts-Streaks-Extended-Back-in-First-and-Striking-Shot-Stats.html",
+      "credito": "Borussia Dortmund",
+      "rotulo": "Derby facts",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.jpg",
+      "largura": 1280,
+      "altura": 854,
+      "url_imagem": "https://s7g10.scene7.com/is/image/BORUSSIADORTMUNDGMBHANDCOKGAA/kovac-derby1",
+      "pagina": "https://www.bvb.de/de/en/news/news-overview/news.html/2026/12/6/Postgame-Reactions-All-in-All-Were-Deserved-Winners.html",
+      "credito": "Borussia Dortmund",
+      "rotulo": "Derby reacoes",
+      "baixa_resolucao": false
+    }
+  ]
+}

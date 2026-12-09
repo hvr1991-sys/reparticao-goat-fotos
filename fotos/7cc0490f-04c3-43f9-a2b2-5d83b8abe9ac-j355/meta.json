@@ -1,0 +1,49 @@
+{
+  "id": "7cc0490f-04c3-43f9-a2b2-5d83b8abe9ac-j355",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 960,
+      "altura": 540,
+      "url_imagem": "https://www.vfb.de/images/redaktion/images/profis/2627-Bildergalerien/02-Bundesliga/09-Bremen/26-11-07-BL_VfB-Bremen-016_Mannschaft_00000_frz_960x540.jpg",
+      "pagina": "https://www.vfb.de/de/vfb/aktuell/neues/profis/2627/rueckblick-auf-vfb-stuttgart-gegen-werder-bremen/",
+      "credito": "VfB Stuttgart",
+      "rotulo": "VfB x Werder",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 960,
+      "altura": 540,
+      "url_imagem": "https://www.vfb.de/images/redaktion/images/profis/2627-Bildergalerien/02-Bundesliga/10-Schalke/26-11-21-BL_Schalke-VfB-014_Mannschaft_00000_frz_960x540.jpg",
+      "pagina": "https://www.vfb.de/de/vfb/aktuell/neues/profis/2627/rueckblick-schalke-04-gegen-vfb-stuttgart/",
+      "credito": "VfB Stuttgart",
+      "rotulo": "Schalke x VfB",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "3.jpg",
+      "largura": 960,
+      "altura": 540,
+      "url_imagem": "https://www.vfb.de/images/redaktion/images/profis/2627-Bildergalerien/02-Bundesliga/11-Frankfurt/26-11-28-BL_VfB-Frankfurt-007_Proemel_00000_frz_960x540.jpeg",
+      "pagina": "https://www.vfb.de/de/vfb/profis/saison/bundesliga/2627/11-vfb-stuttgart----e--frankfurt-/",
+      "credito": "VfB Stuttgart",
+      "rotulo": "VfB x Frankfurt",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "4.jpg",
+      "largura": 960,
+      "altura": 540,
+      "url_imagem": "https://www.vfb.de/images/redaktion/images/profis/2627-Bildergalerien/02-Bundesliga/09-Bremen/26-11-07-BL_VfB-Bremen-006_Mittelstaedt-und-El-Khannouss_00000_frz_960x540.jpeg",
+      "pagina": "https://www.vfb.de/de/vfb/profis/saison/bundesliga/2627/9-vfb-stuttgart----werder-bremen-/",
+      "credito": "VfB Stuttgart",
+      "rotulo": "VfB x Werder jogo",
+      "baixa_resolucao": true
+    }
+  ]
+}

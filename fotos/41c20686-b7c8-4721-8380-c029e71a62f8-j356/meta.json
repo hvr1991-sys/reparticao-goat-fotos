@@ -1,0 +1,49 @@
+{
+  "id": "41c20686-b7c8-4721-8380-c029e71a62f8-j356",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/v1790763929/prd/ycykiw0byazmvdzhgldh",
+      "pagina": "https://www.spl.com.sa/en/news/with-lacazette-in-form-and-inspiring-neom-sc-are-forging-forward",
+      "credito": "Saudi Pro League",
+      "rotulo": "Lacazette em forma",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_q-good/prd/assets/site%20image/Slide_16_9_-_1_clou9h.jpg",
+      "pagina": "https://www.spl.com.sa/en/news/997419/midas-man-examining-lacazettes-crucial-influence-on-neom-sc",
+      "credito": "Saudi Pro League",
+      "rotulo": "Lacazette Midas",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/hplpegpfu1xigjcu7sqr",
+      "pagina": "https://www.spl.com.sa/en/news/fiery-galtier-demands-neom-sc-break-free-from-slump-and-forge-forward",
+      "credito": "Saudi Pro League",
+      "rotulo": "Neom",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "4.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/rfbjaqjon9fqyasafz7u",
+      "pagina": "https://www.spl.com.sa/en/news/ronaldo-s-raid-al-hilal-s-hunt-toney-on-top-neom-sc-entry-fray-the-season-so-far",
+      "credito": "Saudi Pro League",
+      "rotulo": "Temporada ate aqui",
+      "baixa_resolucao": false
+    }
+  ]
+}

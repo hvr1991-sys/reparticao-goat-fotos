@@ -1,0 +1,60 @@
+{
+  "id": "155228b5-a6a4-4426-947c-92e14c65331e-j358",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 228,
+      "altura": 348,
+      "url_imagem": "https://botafogofutebolsa.com.br/wp-content/uploads/2019/03/BotafogoFCRB-1.png",
+      "pagina": "https://botafogofutebolsa.com.br/botafogo-inicia-venda-de-ingressos-para-o-ultimo-jogo-da-temporada-no-estadio-santa-cruz-arena-nicnet/",
+      "credito": "Botafogo-SP",
+      "rotulo": "BotaSP ultimo jogo",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 228,
+      "altura": 348,
+      "url_imagem": "https://botafogofutebolsa.com.br/wp-content/uploads/2019/03/BotafogoFCRB-1.png",
+      "pagina": "https://botafogofutebolsa.com.br/ingressos-para-a-partida-do-botafogo-diante-do-sport-ja-estao-a-venda",
+      "credito": "Botafogo-SP",
+      "rotulo": "BotaSP Sport",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "3.png",
+      "largura": 228,
+      "altura": 348,
+      "url_imagem": "https://botafogofutebolsa.com.br/wp-content/uploads/2019/03/BotafogoFCRB-1.png",
+      "pagina": "https://botafogofutebolsa.com.br/botafogo-inicia-venda-de-ingressos-para-o-duelo-contra-o-crb/",
+      "credito": "Botafogo-SP",
+      "rotulo": "BotaSP CRB",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "4.png",
+      "largura": 228,
+      "altura": 348,
+      "url_imagem": "https://botafogofutebolsa.com.br/wp-content/uploads/2019/03/BotafogoFCRB-1.png",
+      "pagina": "https://botafogofutebolsa.com.br/botafogo-comeca-a-venda-de-ingressos-nas-bilheterias-para-o-confronto-contra-o-goias/",
+      "credito": "Botafogo-SP",
+      "rotulo": "BotaSP Goias",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "5.png",
+      "largura": 228,
+      "altura": 348,
+      "url_imagem": "https://botafogofutebolsa.com.br/wp-content/uploads/2019/03/BotafogoFCRB-1.png",
+      "pagina": "https://botafogofutebolsa.com.br/classic-blog/noticiasdopantera/",
+      "credito": "Botafogo-SP",
+      "rotulo": "BotaSP noticias",
+      "baixa_resolucao": true
+    }
+  ]
+}

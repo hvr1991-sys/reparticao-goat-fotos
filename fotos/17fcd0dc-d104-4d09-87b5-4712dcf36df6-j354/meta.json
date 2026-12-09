@@ -1,0 +1,25 @@
+{
+  "id": "17fcd0dc-d104-4d09-87b5-4712dcf36df6-j354",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://www.werder.de/news/maenner/2026-2027/spielbericht-paderborn-17102026",
+      "erro": "robô simples: HTTP Error 429: Too Many Requests · navegador: página sem imagem principal (título: Vercel Security Checkpoint)"
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.werder.de/news/maenner/2026-2027/spielbericht-gladbach-27112026",
+      "erro": "robô simples: HTTP Error 429: Too Many Requests · navegador: Page.goto: net::ERR_CONNECTION_RESET at https://www.werder.de/news/maenner/2026-2027/spielbericht-gladbach-27112026\nCall log:\n  - navigating to \"https://www.werder.de/news/maenner/2026-2027/spielbericht-gladbach-27112026\", waiting until \"d"
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.werder.de/news/maenner/2026-2027/spielbericht-hamburg-22112026",
+      "erro": "robô simples: HTTP Error 429: Too Many Requests · navegador: página sem imagem principal (título: Vercel Security Checkpoint)"
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.werder.de/news/maenner/2026-2027/statistik-frankfurt-02122026",
+      "erro": "robô simples: HTTP Error 429: Too Many Requests · navegador: página sem imagem principal (título: Vercel Security Checkpoint)"
+    }
+  ]
+}
