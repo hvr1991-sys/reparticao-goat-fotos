@@ -8,6 +8,7 @@ ap.add_argument("ent"); ap.add_argument("sai")
 ap.add_argument("--k", type=int, default=12)
 ap.add_argument("--largura", type=int, default=2200)
 ap.add_argument("--traco", type=float, default=1.0)
+ap.add_argument("--suave", type=float, default=0.0, help="0 = efeito cheio; 0.3 = alivia um pouco (traço, retícula, saturação e mistura com a foto)")
 a = ap.parse_args()
 
 img = cv2.imread(a.ent)
@@ -29,7 +30,7 @@ q = centers[lab].reshape(h, w, 3).astype(np.uint8)
 q = cv2.medianBlur(q, 5)
 # saturação e contraste "anime"
 hsv = cv2.cvtColor(q, cv2.COLOR_BGR2HSV).astype(np.float32)
-hsv[..., 1] = np.clip(hsv[..., 1] * 1.35, 0, 255)
+hsv[..., 1] = np.clip(hsv[..., 1] * (1.35 - 0.4 * a.suave), 0, 255)
 hsv[..., 2] = np.clip((hsv[..., 2] - 128) * 1.12 + 136, 0, 255)
 q = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR)
 
@@ -47,7 +48,7 @@ lim = max(18, int(w * h / 90000))
 keep = (area >= lim) & (ext >= lim // 2); keep[0] = False
 m = keep[lbl].astype(np.uint8)
 ink = 1 - cv2.GaussianBlur(m.astype(np.float32), (3, 3), 0)
-ink = 1 - (1 - ink) * a.traco
+ink = 1 - (1 - ink) * a.traco * (1 - a.suave)
 
 # retícula (screentone) nas sombras
 lum = cv2.cvtColor(q, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255
@@ -57,8 +58,9 @@ cx = (xx + yy) / np.sqrt(2); cy = (xx - yy) / np.sqrt(2)
 dist = np.sqrt(((cx % per) - per / 2) ** 2 + ((cy % per) - per / 2) ** 2) / (per / 2)
 rad = np.clip((0.42 - lum) / 0.42, 0, 1) * 0.9
 dots = (dist < rad).astype(np.float32)
-tone = 1 - dots * 0.55
+tone = 1 - dots * 0.55 * (1 - a.suave)
 
 out = q.astype(np.float32) * ink[..., None] * tone[..., None]
+out = out * (1 - 0.6 * a.suave) + img.astype(np.float32) * (0.6 * a.suave)  # devolve um pouco da foto
 cv2.imwrite(a.sai, np.clip(out, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 92])
 print(a.sai, w, h)
