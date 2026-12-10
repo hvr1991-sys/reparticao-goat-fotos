@@ -64,6 +64,7 @@ function tarjaCfg(t: any) {
     modelo, textos, tx: num(t.tx, -2000, 2000, 0), ty: num(t.ty, -2000, 2500, 0), ts: num(t.ts, 10, 300, 100),
     mx: num(t.mx, -500, 2000, 874), my: num(t.my, -500, 2400, 150), mw: num(t.mw, 10, 1080, 150),
     legY: num(t.legY, 0, 1920, 1250), legTam: num(t.legTam, 16, 200, 64), legCor: t.legCor === "amarelo" ? "amarelo" : "branco",
+    legEstilo: t.legEstilo === "caixa" ? "caixa" : "palavra", cxL: num(t.cxL, 100, 1920, 980), cxA: num(t.cxA, 40, 800, 160),
     inicio: num(t.inicio, 0, 3600, 0), duracao: num(t.duracao, 0, 3600, 6), corte: num(t.corte, 200, 1720, 960),
     faixa: Array.isArray(t.faixa) ? [num(t.faixa[0], -2000, 3000, 0), num(t.faixa[1], -2000, 3000, 0)] : null,
     camada, fixo: arq(t.fixo), foto: modelo.startsWith("dividida") ? arq(t.foto) : null,

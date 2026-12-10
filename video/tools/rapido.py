@@ -3,6 +3,8 @@ Uso: python3 rapido.py bruto.mp4 --slug nome --cfg tarja.json [--camada camada.p
      [--foto foto.jpg] [--sem-legenda] [--nome arquivo.mp4] [--saida pasta] [--traducao traducao.json]
      python3 rapido.py bruto.mp4 --proxy proxy.mp4   (cópia leve 540p do original, para o painel reeditar os cortes)
 tarja.json é o campo `tarja` do pedido (formato, inicio, duracao, corte, legY, legTam, legCor, cortes, durFonte).
+legEstilo "caixa": caixa preta cxL×cxA centrada em legY, parada o vídeo todo (esconde a legenda que já vem no vídeo),
+com a legenda dentro; vale também na versão sem legenda.
 formato "9:16" (Reel, 1080×1920, padrão) ou "16:9" (YouTube, 1920×1080; vídeo em pé ganha as laterais desfocadas).
 cortes = trechos que ficam, em segundos do original ([[a,b],…], feitos na linha do tempo do painel): são aplicados
 primeiro; inicio/duracao da tarja e a legenda já contam no vídeo cortado.
@@ -108,11 +110,11 @@ def proxy(bruto, destino):
     print(destino, f"({os.path.getsize(destino) / 2**20:.1f} MB)")
 
 
-def longe_da_tarja(y, tam, faixa):
+def longe_da_tarja(y, tam, faixa, meia=None):
     """Mesma regra do editor: se a legenda entra na faixa da tarja, pula para o lado mais perto (acima ou abaixo)."""
     if not faixa:
         return y
-    a, b, m = faixa[0], faixa[1], round(tam * 0.62)
+    a, b, m = faixa[0], faixa[1], meia or round(tam * 0.62)
     if y + m <= a or y - m >= b:
         return y
     acima, abaixo = a - m, b + m
@@ -138,7 +140,7 @@ def traduzidas(palavras, textos):
     return out
 
 
-def legendas_ass(palavras, caminho, y, tam, cor):
+def legendas_ass(palavras, caminho, y, tam, cor, larg_max=None):
     """Grupos de até 3 palavras numa linha só; a palavra dita fica na outra cor (karaokê exato pelo tempo do Whisper)."""
     from PIL import ImageFont
     f = ImageFont.truetype(os.path.join(FONTES, "BarlowCondensed-Bold.ttf"), tam)
@@ -146,7 +148,7 @@ def legendas_ass(palavras, caminho, y, tam, cor):
     base, dest = COR[cor], COR["branco" if cor == "amarelo" else "amarelo"]
     grupos, g = [], []
     for p in palavras:
-        if g and (len(g) == 3 or largura(g + [p]) > W - 180 or p["start"] - g[-1]["end"] > 0.6 or g[-1]["w"][-1:] in ".?!,;:"):
+        if g and (len(g) == 3 or largura(g + [p]) > (larg_max or W - 180) or p["start"] - g[-1]["end"] > 0.6 or g[-1]["w"][-1:] in ".?!,;:"):
             grupos.append(g)
             g = []
         g.append(p)
@@ -236,6 +238,12 @@ def main():
         x = "0" if foto or d <= 0 else f"'if(gt(t,{t1}),-w*(t-{t1})/.3,0)'"
         fc += f";[{k}:v]format=rgba[c];[{ult}][c]overlay=x={x}:y=0:enable='between(t,{t0},{t1 + .3})':shortest=1[b1]"
         ult, k = "b1", k + 1
+    caixa = cfg.get("legEstilo") == "caixa"
+    cxl, cxa = min(int(cfg.get("cxL", 980)), W), int(cfg.get("cxA", 160))
+    ly = longe_da_tarja(int(cfg.get("legY", 1090)), int(cfg.get("legTam", 64)), cfg.get("faixa") if camada else None, cxa // 2 if caixa else None)
+    if caixa:  # caixa da legenda: o vídeo todo, por baixo do texto
+        fc += f";[{ult}]drawbox=x={(W - cxl) // 2}:y={ly - cxa // 2}:w={cxl}:h={cxa}:color=0x0b0b0b@1:t=fill[bx]"
+        ult = "bx"
     if legenda:
         info = json.load(open("fala.info.json", encoding="utf-8")) if os.path.exists("fala.info.json") else {}
         if info.get("fonte") != bruto:  # mesma fonte já transcrita (2ª rodada, com a tradução): não refaz
@@ -254,9 +262,7 @@ def main():
             textos = json.load(open(trad, encoding="utf-8"))
             assert len(textos) == len(info["trechos"]), f"traducao.json tem {len(textos)} textos; a fala tem {len(info['trechos'])} trechos"
             palavras = traduzidas(palavras, textos)
-        legendas_ass(palavras, "fala.ass",
-                     longe_da_tarja(int(cfg.get("legY", 1090)), int(cfg.get("legTam", 64)), cfg.get("faixa") if camada else None),
-                     int(cfg.get("legTam", 64)), cfg.get("legCor", "branco"))
+        legendas_ass(palavras, "fala.ass", ly, int(cfg.get("legTam", 64)), cfg.get("legCor", "branco"), cxl - 60 if caixa else None)
         fc += f";[{ult}]subtitles=fala.ass:fontsdir={FONTES}[bl]"
         ult = "bl"
     if fixo:  # mosca: o vídeo todo, acima de tudo
@@ -301,5 +307,5 @@ if __name__ == "__main__":
     assert quadro_x([[0, .2, "s"], [2, .8, "l"], [4, .5, "c"]], 1) == .5 and quadro_x([[0, .2, "s"], [2, .8, "l"], [4, .5, "c"]], 3.9) == .8 and para_fonte(2, [[1, 2], [5, 9]]) == 6
     _t = traduzidas([{"w": "hello", "start": 1, "end": 1.4, "seg": 0}, {"w": "world", "start": 1.5, "end": 2, "seg": 0}], ["olá mundo"])
     assert [p["w"] for p in _t] == ["olá", "mundo"] and _t[0]["start"] == 1 and _t[-1]["end"] == 2 and _t[0]["end"] == _t[1]["start"]
-    assert longe_da_tarja(1250, 64, [1189, 1505]) == 1149 and longe_da_tarja(1480, 64, [1189, 1505]) == 1545 and longe_da_tarja(800, 64, [1189, 1505]) == 800
+    assert longe_da_tarja(1250, 64, [1189, 1505], 80) == 1109 and longe_da_tarja(1250, 64, [1189, 1505]) == 1149 and longe_da_tarja(1480, 64, [1189, 1505]) == 1545 and longe_da_tarja(800, 64, [1189, 1505]) == 800
     main()
