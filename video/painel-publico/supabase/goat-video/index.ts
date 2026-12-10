@@ -105,6 +105,28 @@ async function driveVideo(req: Request) {
   return new Response(r.body, { status: r.status, headers: h });
 }
 
+// Vídeo de post do X para a prévia do painel (mesmo motivo do Drive): endereço público do vídeo pela api.fxtwitter.com,
+// repassado com assinatura curta e só de servidores de mídia do X.
+const xId = (u: unknown) => (typeof u === "string" ? u.match(/(?:x|twitter)\.com\/[^/]+\/status(?:es)?\/(\d+)/)?.[1] ?? null : null);
+async function xSrc(url: unknown) {
+  const id = xId(url); if (!id) return null;
+  const r = await fetch(`https://api.fxtwitter.com/status/${id}`, { headers: { "User-Agent": "GoatPainel/1.0" } });
+  const v = (await r.json().catch(() => ({})))?.tweet?.media?.videos?.[0]?.url;
+  if (typeof v !== "string" || !/^https:\/\/video\.twimg\.com\//.test(v)) return null;
+  const exp = Math.floor(Date.now() / 1000) + 6 * 3600;
+  return `${FN_URL}?midia=${encodeURIComponent(v)}&exp=${exp}&sig=${await hmac(`m.${v}.${exp}`)}`;
+}
+async function midiaVideo(req: Request) {
+  const q = new URL(req.url).searchParams, v = q.get("midia") ?? "", exp = Number(q.get("exp"));
+  if (!/^https:\/\/video\.twimg\.com\//.test(v) || !(exp > Date.now() / 1000) || q.get("sig") !== (await hmac(`m.${v}.${exp}`))) return fail("Link da prévia expirado: recarregue o painel.", 403);
+  const range = req.headers.get("range");
+  const r = await fetch(v, { headers: range ? { Range: range } : {} });
+  if (!r.ok) { await r.body?.cancel(); return fail("O X não liberou o vídeo para a prévia.", 502); }
+  const h = new Headers({ ...CORS, "Access-Control-Expose-Headers": "Content-Length, Content-Range, Accept-Ranges", "Accept-Ranges": "bytes", "Cache-Control": "private, max-age=3600", "Content-Type": "video/mp4" });
+  for (const k of ["content-length", "content-range"]) { const x = r.headers.get(k); if (x) h.set(k, x); }
+  return new Response(r.body, { status: r.status, headers: h });
+}
+
 async function assinar(path: string, segundos: number) {
   const { data } = await sb.storage.from(BUCKET).createSignedUrl(path, segundos);
   return data?.signedUrl ?? null;
@@ -148,6 +170,7 @@ async function dispararClaude(id: string, token: string, titulo: string, extra =
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
+  if (req.method === "GET" && new URL(req.url).searchParams.has("midia")) return midiaVideo(req).catch(() => fail("Não deu para abrir o vídeo do X.", 502));
   if (req.method === "GET" && new URL(req.url).searchParams.has("drive")) return driveVideo(req).catch(() => fail("Não deu para abrir o vídeo do Drive.", 502));
   if (req.method !== "POST") return fail("Use POST.", 405);
   let b: any;
@@ -255,7 +278,7 @@ Deno.serve(async (req) => {
         midia: p.tarja && !p.arquivado ? {
           fundo: p.tarja.proxy?.path ? await assinar(p.tarja.proxy.path, 12 * 3600)
             : bruto.find((i: any) => i.path && /^video\//.test(i.tipo)) ? await assinar(bruto.find((i: any) => i.path && /^video\//.test(i.tipo)).path, 12 * 3600)
-            : await driveSrc(bruto.find((i: any) => driveId(i.url))?.url),
+            : await driveSrc(bruto.find((i: any) => driveId(i.url))?.url) ?? await xSrc(bruto.find((i: any) => xId(i.url))?.url).catch(() => null),
           foto: p.tarja.foto?.path ? await assinar(p.tarja.foto.path, 12 * 3600) : null,
           mosca: mosca_arquivo?.path ? await assinar(mosca_arquivo.path, 12 * 3600) : null,
         } : undefined,
@@ -267,6 +290,12 @@ Deno.serve(async (req) => {
     if (acao === "driveVer") { // prévia do vídeo do Drive no painel (edição rápida)
       const src = await driveSrc(b.url);
       if (!src) return fail("Esse não parece um link de arquivo do Google Drive.");
+      return json({ src });
+    }
+
+    if (acao === "xVer") { // prévia do vídeo de um post do X no painel (edição rápida)
+      const src = await xSrc(b.url);
+      if (!src) return fail("Não achei vídeo nesse post do X (apagado, privado ou sem vídeo).");
       return json({ src });
     }
 

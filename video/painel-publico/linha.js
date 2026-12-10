@@ -92,7 +92,7 @@ const TL = (() => {
   // miniaturas: uma cópia leve feita no próprio navegador, quadro a quadro
   // (com zoom, refaz com mais quadros num canvas à parte e troca no fim, sem piscar)
   async function tiras(url, refazer = false) {
-    const remoto = /[?&]drive=/.test(url); // Drive passa pelo servidor e gasta a cota de transferência: poucas miniaturas
+    const remoto = /[?&](drive|midia)=/.test(url); // Drive passa pelo servidor e gasta a cota de transferência: poucas miniaturas
     if (remoto && refazer) return;
     const g = ++geracao, n = Math.max(6, Math.min(remoto ? 8 : 60, Math.round(lane.clientWidth / 64) || 12)), cw = 72, ch = 128;
     const alvo = refazer ? document.createElement("canvas") : film;
@@ -124,14 +124,14 @@ const TL = (() => {
     film.getContext("2d").clearRect(0, 0, film.width, film.height);
     if (!url) { v.removeAttribute("src"); v.load(); render(); G.cortou?.(); G.abriu?.(); return; }
     if (/^https?:/.test(url)) v.crossOrigin = "anonymous"; else v.removeAttribute("crossorigin");
-    v.preload = /[?&]drive=/.test(url) ? "metadata" : "auto"; // Drive: só baixa o que for tocado
+    v.preload = /[?&](drive|midia)=/.test(url) ? "metadata" : "auto"; // Drive: só baixa o que for tocado
     v.src = url;
     v.onloadedmetadata = () => {
       if (!isFinite(v.duration) || src !== url) return;
       dur = v.duration; segs = cortes ? deLista(cortes) : [{ a: 0, b: dur, off: false }];
       v.currentTime = ini() + 0.01; mudou(); tiras(url); G.abriu?.();
     };
-    v.onerror = () => { if (src === url) { $("#goMsg").className = "msg err"; $("#goMsg").textContent = /[?&]drive=/.test(url) ? "Não deu para abrir o vídeo do Drive: deixe o link como \"qualquer pessoa com o link\" ou escolha o arquivo do aparelho (o pedido segue com o vídeo inteiro)." : "Este navegador não abre esse vídeo para a prévia (tente o Safari ou o Chrome atualizado). O corte fica indisponível, mas o pedido segue com o vídeo inteiro."; } };
+    v.onerror = () => { if (src === url) { $("#goMsg").className = "msg err"; $("#goMsg").textContent = /[?&](drive|midia)=/.test(url) ? "Não deu para abrir o vídeo do Drive: deixe o link como \"qualquer pessoa com o link\" ou escolha o arquivo do aparelho (o pedido segue com o vídeo inteiro)." : "Este navegador não abre esse vídeo para a prévia (tente o Safari ou o Chrome atualizado). O corte fica indisponível, mas o pedido segue com o vídeo inteiro."; } };
     render();
   }
   // o que vai no pedido: null = vídeo inteiro
