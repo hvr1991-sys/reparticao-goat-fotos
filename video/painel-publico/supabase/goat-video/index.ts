@@ -195,6 +195,21 @@ Deno.serve(async (req) => {
         if (error) return fail(error.message, 500);
         return json({ path, signedUrl: data.signedUrl });
       }
+      if (acao === "w_buscar") { // vídeo do Instagram/X: o ambiente do Claude não alcança os servidores de mídia (nomes variam), a função busca e guarda
+        let u: URL;
+        try { u = new URL(String(b.url ?? "")); } catch { return fail("Link inválido."); }
+        if (u.protocol !== "https:" || !/(^|\.)(cdninstagram\.com|fbcdn\.net|twimg\.com)$/.test(u.hostname)) return fail("Só servidores de mídia do Instagram e do X.");
+        const r = await fetch(u, { headers: { "User-Agent": "Mozilla/5.0", Referer: "https://www.instagram.com/" } });
+        if (!r.ok || !r.body) return fail(`O servidor do vídeo respondeu ${r.status}.`, 502);
+        const tam = Number(r.headers.get("content-length") ?? 0);
+        if (tam > 48 * 2 ** 20) { await r.body.cancel(); return fail("Vídeo grande demais para buscar por aqui (> 48 MB)."); }
+        const path = `entregas/${p.id}/_fonte-${safeName(b.nome)}`; // pasta do pedido: o arquivar apaga junto
+        const { data: up, error } = await sb.storage.from(BUCKET).createSignedUploadUrl(path, { upsert: true });
+        if (error) return fail(error.message, 500);
+        const put = await fetch(up.signedUrl, { method: "PUT", body: await r.arrayBuffer(), headers: { "Content-Type": r.headers.get("content-type") ?? "video/mp4" } });
+        if (!put.ok) return fail(`Não deu para guardar o vídeo (${put.status}).`, 502);
+        return json({ path, url: await assinar(path, 3600) });
+      }
       if (acao === "w_entregue") {
         const path = String(b.path ?? "");
         if (!path.startsWith(`entregas/${p.id}/`)) return fail("Caminho inválido.");
