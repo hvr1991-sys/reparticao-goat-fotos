@@ -250,10 +250,6 @@ $("#miniPeds").addEventListener("click", (e) => { const b = e.target.closest("[d
 // lembra quais pedidos estão abertos (a lista é redesenhada quando o status muda); fechar pausa o vídeo
 $("#peds").addEventListener("toggle", (e) => { const d = e.target.closest?.("details.ped"); if (!d) return; if (d.open) S.aberto.add(d.dataset.id); else { S.aberto.delete(d.dataset.id); d.querySelectorAll("video").forEach((v) => v.pause()); } }, true);
 
-// aprendizados: cada ajuste vira regra para os próximos vídeos (o Claude registra; o dono pode apagar)
-function renderLicoes(l) {
-  $("#licoes").innerHTML = l.map((x) => `<li><span class="it"><b>${esc(x.texto)}</b><small>${esc(x.titulo || "")}${x.titulo ? " · " : ""}${quando(x.criado_em)}</small></span><button type="button" class="x2" data-licao="${esc(x.id)}" aria-label="Apagar esta lição">×</button></li>`).join("") || '<li class="empty">Ainda nenhuma: aparecem aqui depois do primeiro ajuste.</li>';
-}
 // ---------- baixar entregas ----------
 // No celular o link "download" de outro domínio só abre o vídeo em tela cheia (iPhone ignora o atributo).
 // Então no iPhone/iPad o painel baixa o arquivo e abre a folha de compartilhar, que tem "Salvar vídeo" (vai para Fotos).
@@ -310,10 +306,6 @@ $("#usuarios").addEventListener("click", async (e) => {
   } catch (err) { alert(err.message); }
 });
 
-$("#licoes").addEventListener("click", async (e) => {
-  const b = e.target.closest("[data-licao]"); if (!b || !confirm("Apagar esta lição? O Claude deixa de seguir ela nos próximos vídeos.")) return;
-  try { await api("apagarLicao", { id: b.dataset.licao }); await carregar(true); } catch (err) { alert(err.message); }
-});
 
 const anexosHtml = (id) => (S.ajAnexos[id] || []).map((it, i) => `<li><span>${it.path || it.enviando ? "Arquivo: " : "Link: "}${esc(it.nome)}${it.enviando ? " (enviando…)" : ""}</span><button type="button" class="ajx x2" data-id="${esc(id)}" data-i="${i}" aria-label="Remover">×</button></li>`).join("");
 const renderAnexos = (id) => { const ul = document.getElementById("ajl-" + id); if (ul) ul.innerHTML = anexosHtml(id); };
@@ -384,7 +376,6 @@ async function carregar(forcar = false) {
   S.midia ||= {};
   for (const p of d.pedidos) { if (p.midia) S.midia[p.id] ||= p.midia; delete p.midia; } // links assinados mudam a cada consulta
   if (d.quem && S.quem?.id !== d.quem.id) { S.quem = d.quem; document.body.classList.toggle("adm", d.quem.admin); $("#pessoas").hidden = !d.quem.admin; $("#quemSou").textContent = "Entrou como " + d.quem.nome; if (d.quem.admin) renderPessoas().catch(() => {}); }
-  renderLicoes(d.licoes || []);
   S.refs = d.referencias; renderRefs(); S.peds = d.pedidos; renderPeds(d.pedidos, forcar);
   if (d.limite) {
     const pct = Math.min(100, (d.uso / d.limite) * 100);

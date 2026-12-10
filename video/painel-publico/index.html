@@ -59,7 +59,7 @@ ul.items{list-style:none;margin:0;padding:0}
 ul.items li{display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--hl)}
 ul.items li:first-child{border-top:0}
 .ic{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--p3);flex:none}.ic.drive{background:#1a73e8}
-body:not(.adm) [data-licao]{display:none}.it{flex:1;display:grid}#licoes .it b{white-space:normal}.it b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.it small{font:12px/1.3 var(--mono);color:var(--mute)}
+.it{flex:1;display:grid}.it b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.it small{font:12px/1.3 var(--mono);color:var(--mute)}
 .x,.x2{background:none;border:0;color:var(--mute);font-size:22px;cursor:pointer;min-width:36px;min-height:36px}
 input.sw{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:99px;background:var(--p3);position:relative;cursor:pointer;transition:background .2s;flex:none;margin:0 0 0 auto}
 input.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:transform .2s}
@@ -411,9 +411,6 @@ body[data-v=rapida] #topInfo{display:block}
   <p class="msg" id="avMsg" role="status"></p>
   <div class="uso" id="uso" hidden><small id="usoTxt"></small><div class="bar"><i id="usoBar"></i></div></div>
   <div class="peds" id="peds"><div class="empty">Nenhum pedido ainda.</div></div>
-  <span class="lbl" style="margin-top:40px">O que o Claude já aprendeu</span>
-  <div class="grp"><ul class="items" id="licoes"></ul></div>
-  <p class="nota" style="margin:8px 16px 0">Cada ajuste que você pede vira uma regra para os próximos vídeos. Apague a que não valer mais.</p>
   <div id="pessoas" hidden>
     <span class="lbl" style="margin-top:40px">Pessoas com acesso</span>
     <div class="grp"><ul class="items" id="usuarios"></ul></div>
