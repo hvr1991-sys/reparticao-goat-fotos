@@ -1,7 +1,18 @@
 """Gera index.html do vídeo "CR7 x Al-Shabab" (Henrique Veiga). Tempos já na linha do tempo cortada (sem pausas).
 Rodar: python3 gerar.py"""
-D = 115.49
-CUTS = [12.5, 19.08, 38.4, 51.24, 55.82, 69.2, 75.14, 89.78, 93.96, 96.74, 99.52, 111.48]
+import json
+# v1: tempos escritos na linha do tempo da 1ª entrega (dados/mapa-v1.json). v2 (ajuste 1): respiros cortados
+# (dados/mapa.json); M() leva um tempo da v1 para a linha do tempo nova (pelo tempo do bruto).
+V1 = json.load(open("dados/mapa-v1.json")); V2 = json.load(open("dados/mapa.json"))
+def M(t):
+    a, b, c = next((x for x in reversed(V1) if t >= x[2] - 1e-6), V1[0])
+    br = a + (t - c)
+    for a2, b2, c2 in V2:
+        if br < a2: return round(c2, 3)          # caiu num respiro cortado: vai para a emenda
+        if br <= b2: return round(c2 + br - a2, 3)
+    return round(V2[-1][2] + V2[-1][1] - V2[-1][0], 3)
+D = round(V2[-1][2] + V2[-1][1] - V2[-1][0], 2)
+CUTS = [x[2] for x in V2[1:]]
 Z = [1.0, 1.08]  # zoom alternado a cada emenda (parece troca de câmera)
 
 # Ganchos sobre o apresentador (uma palavra por vez, atrás do recorte): janela do recorte, palavras [t, texto, classe]
@@ -12,15 +23,16 @@ GANCHOS = [
     (75.2, 78.6, [(75.9, "988", "n")]),
     (88.0, 89.7, [(88.78, "MILÉSIMO", "w")]),
 ]
+GANCHOS = [(M(a), M(b), [(M(t), x, c) for t, x, c in ws]) for a, b, ws in GANCHOS]
 
 sfx = []  # (t, arquivo, duração, volume)
 def s(t, f, v=0.4):
     dur = {"hit": 1.6, "whoosh-fino": 0.9, "tick": 0.5, "erro": 1.0, "acerto": 0.8, "whoosh-curto": 1.0}[f]
-    sfx.append((round(t, 2), f, dur, v))
+    sfx.append((round(M(t), 2), f, dur, v))
 
 for a, b, ws in GANCHOS:
     for t, _, _ in ws:
-        s(t, "hit", 0.55)
+        sfx.append((t, "hit", 1.6, 0.55))
 
 # cartões e fotos
 s(3.3, "whoosh-curto", 0.35); s(7.5, "tick", 0.3); s(9.1, "whoosh-fino", 0.3); s(10.85, "tick", 0.3)
@@ -38,6 +50,7 @@ s(85.9, "whoosh-fino", 0.3)
 s(90.6, "whoosh-curto", 0.35)
 for t in (92.82, 94.06, 96.84): s(t, "tick", 0.35)
 for t in (99.62, 101.52, 102.2): s(t, "tick", 0.35)
+s(102.75, "acerto", 0.35)  # @canalgoatbr (ajuste 1)
 s(112.6, "hit", 0.45)
 
 cut_tags = "\n".join(
@@ -57,7 +70,7 @@ audio_tags = "\n".join(
 
 zoom_js = []
 for i, c in enumerate(CUTS):
-    zoom_js.append(f'tl.to("#cam", {{ scale: {Z[(i + 1) % 2]}, duration: 0.45, ease: "power2.out" }}, {c});')
+    zoom_js.append(f'raw.to("#cam", {{ scale: {Z[(i + 1) % 2]}, duration: 0.45, ease: "power2.out" }}, {c});')
 
 html = f"""<!doctype html>
 <html lang="pt-BR">
@@ -83,7 +96,9 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: #0b0b
 #vig {{ position: absolute; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 60%, rgba(0,0,0,.4) 100%); }}
 /* fotos de tela cheia */
 .foto {{ position: absolute; inset: 0; z-index: 10; overflow: hidden; clip-path: inset(0 0 100% 0); }}
+.foto .in {{ position: absolute; inset: 0; }}
 .foto img {{ position: absolute; left: -50px; top: -90px; width: 1180px; height: 2100px; object-fit: cover; }}
+.edge {{ position: absolute; left: 0; top: 0; width: 1080px; height: 18px; margin-top: -9px; z-index: 11; opacity: 0; background: #ffd318; box-shadow: 0 0 24px rgba(0,0,0,.45); }}
 .foto .sh {{ position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.85) 100%); }}
 .tag {{ position: absolute; left: 70px; font-family: "Barlow Condensed"; font-weight: 700; text-transform: uppercase; line-height: 1; opacity: 0; }}
 .tag.big {{ font-size: 150px; color: #0b0b0b; background: #ffd318; padding: 14px 30px 6px; }}
@@ -112,6 +127,7 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: #0b0b
 .bw img {{ filter: grayscale(1) contrast(1.15) brightness(.92); }}
 .tj {{ position: absolute; left: 50px; z-index: 3; font-family: "Barlow Condensed"; font-weight: 700; text-transform: uppercase; line-height: 1; color: #0b0b0b; background: #ffd318; padding: 14px 30px 6px; transform: rotate(-4deg); opacity: 0; }}
 .dt {{ position: absolute; left: 60px; font-family: "EB Garamond", "DejaVu Serif", serif; font-style: italic; font-size: 64px; color: rgba(255,255,255,.92); opacity: 0; }}
+#k4 {{ display: inline-block; margin-top: 6px; font-family: "Barlow Condensed"; font-weight: 700; text-transform: none; font-size: 104px; line-height: 1; color: #0b0b0b; background: #ffd318; padding: 16px 40px 8px; opacity: 0; }}
 #fim {{ position: absolute; left: 0; width: 1080px; top: 1280px; text-align: center; z-index: 12; opacity: 0; font-family: "Barlow Condensed"; font-weight: 700; text-transform: uppercase; }}
 #fim .a {{ display: inline-block; font-size: 64px; color: #fff; background: rgba(11,11,11,.9); padding: 12px 30px 6px; }}
 #fim .b {{ display: block; margin: 12px auto 0; width: 900px; font-size: 120px; line-height: .95; color: #0b0b0b; background: #ffd318; padding: 20px 20px 10px; }}
@@ -127,28 +143,30 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: #0b0b
   </div>
   <div id="vig"></div>
 
-  <div class="foto" id="b-sorri"><video id="v-sorri" class="clip" src="assets/video/x-cr7-sorri.mp4" data-start="3.3" data-media-start="0" data-duration="6.1" data-track-index="5" muted playsinline style="position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover"></video><div class="sh"></div>
+  <div class="foto" id="b-sorri"><div class="in"><video id="v-sorri" class="clip" src="assets/video/x-cr7-sorri.mp4" data-start="{M(3.3)}" data-media-start="0" data-duration="6.1" data-track-index="5" muted playsinline style="position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover"></video></div><div class="sh"></div>
     <div class="tj" id="t-fav" style="top:1420px;font-size:112px">ADVERSÁRIO FAVORITO</div></div>
-  <div class="foto" id="b-foto1"><img src="assets/img/x-cr7-1.jpg" alt="Cristiano Ronaldo comemora gol contra o Al-Shabab" /><div class="sh"></div>
+  <div class="foto" id="b-foto1"><div class="in"><img src="assets/img/x-cr7-1.jpg" alt="Cristiano Ronaldo comemora gol contra o Al-Shabab" /></div><div class="sh"></div>
     <div class="tj" id="t-arabia" style="top:1440px;font-size:96px">NA ARÁBIA DESDE 2023</div></div>
-  <div class="foto" id="b-corre"><video id="v-corre" class="clip" src="assets/video/x-cr7-corre.mp4" data-start="12.4" data-media-start="0" data-duration="3.0" data-track-index="5" muted playsinline style="position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover"></video><div class="sh"></div>
+  <div class="foto" id="b-corre"><div class="in"><video id="v-corre" class="clip" src="assets/video/x-cr7-corre.mp4" data-start="{M(12.4)}" data-media-start="0" data-duration="3.0" data-track-index="5" muted playsinline style="position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover"></video></div><div class="sh"></div>
     <div class="tj" id="t-ingr" style="top:1440px;font-size:104px">1º INGREDIENTE</div></div>
-  <div class="foto" id="b-foto2"><img src="assets/img/x-cr7-2.jpg" alt="Cristiano Ronaldo comemora com companheiro" /><div class="sh"></div>
+  <div class="foto" id="b-foto2"><div class="in"><img src="assets/img/x-cr7-2.jpg" alt="Cristiano Ronaldo comemora com companheiro" /></div><div class="sh"></div>
     <div class="tj" id="t-grande" style="top:1440px;font-size:104px">MAIS UM JOGO GRANDE</div></div>
 
   <div class="foto" id="f-shabab">
-    <img src="assets/img/shabab.jpg" alt="Jogador do Al-Shabab segurando figurinha rasgada do Al-Hilal" />
+    <div class="in"><img src="assets/img/shabab.jpg" alt="Jogador do Al-Shabab segurando figurinha rasgada do Al-Hilal" /></div>
     <div class="sh"></div>
     <div class="tag big" id="t-shabab" style="top:1380px">AL-SHABAB</div>
     <div class="tag sm" id="t-riyadh" style="top:1560px">TAMBÉM É DE <span style="color:#ffd318">RIYADH</span></div>
   </div>
 
   <div class="foto bw" id="f-cr7">
-    <img src="assets/img/cr7-comemora.jpg" alt="Cristiano Ronaldo comemora contra o Al-Shabab" />
+    <div class="in"><img src="assets/img/cr7-comemora.jpg" alt="Cristiano Ronaldo comemora contra o Al-Shabab" /></div>
     <div class="sh"></div>
     <div class="dt" id="t-raro" style="top:1300px">um raro…</div>
     <div class="tj" id="t-hat" style="top:1400px;font-size:122px">HAT-TRICK DE PÊNALTI</div>
   </div>
+
+  <div class="edge" id="e-b-sorri"></div><div class="edge" id="e-b-foto1"></div><div class="edge" id="e-b-corre"></div><div class="edge" id="e-b-foto2"></div><div class="edge" id="e-f-shabab"></div><div class="edge" id="e-f-cr7"></div>
 
   <div class="card" id="c-ingr" style="top:1330px">
     <div class="chip" id="ch1"><b>✔</b> HISTÓRIA</div>
@@ -192,6 +210,7 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: #0b0b
     <div class="chip" id="k1">💬 COMENTA</div>
     <div class="chip" id="k2">👍 CURTE</div>
     <div class="chip" id="k3">SEGUE O <b>GOAT</b></div>
+    <div id="k4">@canalgoatbr</div>
   </div>
 
   <div id="fim"><span class="a">O GOAT É A VERDADEIRA</span><span class="b">CASA DO FUTEBOL SAUDITA</span></div>
@@ -205,29 +224,57 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: #0b0b
 </div>
 <script>
 window.__timelines = window.__timelines || {{}};
-const tl = gsap.timeline({{ paused: true }});
-tl.set("#cam", {{ scale: 1 }}, 0);
+const raw = gsap.timeline({{ paused: true }});
+// posições escritas na linha do tempo da v1 → M() leva para a linha do tempo com os respiros cortados
+const V1 = {json.dumps(V1)}, V2 = {json.dumps(V2)};
+function M(t) {{
+  let k = 0; for (let i = 0; i < V1.length; i++) if (t >= V1[i][2] - 1e-6) k = i;
+  const br = V1[k][0] + (t - V1[k][2]);
+  for (const [a, b, c] of V2) {{ if (br < a) return c; if (br <= b) return c + br - a; }}
+  return {D};
+}}
+const P = (p) => (typeof p === "number" ? M(p) : p);
+const tl = {{
+  to: (s, v, p) => raw.to(s, v, P(p)),
+  fromTo: (s, a, b, p) => raw.fromTo(s, a, b, P(p)),
+  set: (s, v, p) => raw.set(s, v, P(p)),
+}};
+raw.set("#cam", {{ scale: 1 }}, 0);
 {chr(10).join(zoom_js)}
 function shake(t) {{
-  tl.fromTo("#cam", {{ x: 0, rotation: 0 }}, {{ keyframes: {{ x: [0, -16, 12, -6, 3, 0], rotation: [0, -0.5, 0.4, -0.2, 0, 0] }}, duration: 0.3, ease: "none", immediateRender: false }}, t + 0.02);
-  tl.fromTo("#flash", {{ opacity: 0.45 }}, {{ opacity: 0, duration: 0.16, ease: "power2.out", immediateRender: false }}, t);
+  raw.fromTo("#cam", {{ x: 0, rotation: 0 }}, {{ keyframes: {{ x: [0, -16, 12, -6, 3, 0], rotation: [0, -0.5, 0.4, -0.2, 0, 0] }}, duration: 0.3, ease: "none", immediateRender: false }}, t + 0.02);
+  raw.fromTo("#flash", {{ opacity: 0.45 }}, {{ opacity: 0, duration: 0.16, ease: "power2.out", immediateRender: false }}, t);
 }}
 function gancho(sel, a, b) {{
-  tl.fromTo(sel, {{ opacity: 0, scale: 1.45, y: -30 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.22, ease: "power4.out", immediateRender: false }}, a);
-  tl.to(sel, {{ opacity: 0, duration: 0.08 }}, b);
+  raw.fromTo(sel, {{ opacity: 0, scale: 1.45, y: -30 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.22, ease: "power4.out", immediateRender: false }}, a);
+  raw.to(sel, {{ opacity: 0, duration: 0.08 }}, b);
   shake(a);
 }}
 function scrim(a, b) {{
-  tl.fromTo("#scrim", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.15, immediateRender: false }}, a);
-  tl.to("#scrim", {{ opacity: 0, duration: 0.12 }}, b - 0.12);
+  raw.fromTo("#scrim", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.15, immediateRender: false }}, a);
+  raw.to("#scrim", {{ opacity: 0, duration: 0.12 }}, b - 0.12);
 }}
 {chr(10).join(word_js)}
 // cortina de foto (borda definida, sem fade)
+// cortina de cima para baixo com friso amarelo na borda (entra e sai no mesmo sentido, sem fade);
+// a foto desce um pouco junto com a cortina e segue num zoom lento. Ajuste 1: transição mais macia e com borda marcada.
+const TR = 0.42, EZ = "power2.inOut";
+function friso(sel, t) {{
+  const e = sel.replace("#", "#e-");
+  raw.fromTo(e, {{ y: -40, opacity: 1 }}, {{ y: 1940, duration: TR, ease: EZ, immediateRender: false }}, t);
+  raw.set(e, {{ opacity: 0 }}, t + TR);
+}}
 function foto(sel, a, b, sai = true) {{
-  tl.fromTo(sel, {{ clipPath: "inset(0 0 100% 0)" }}, {{ clipPath: "inset(0 0 0% 0)", duration: 0.35, ease: "power3.inOut", immediateRender: false }}, a);
-  tl.fromTo(sel + " img", {{ scale: 1.12 }}, {{ scale: 1.0, duration: b - a, ease: "none", immediateRender: false }}, a);
-  if (sai) tl.to(sel, {{ clipPath: "inset(100% 0 0% 0)", duration: 0.3, ease: "power3.in" }}, b - 0.3);
-  else tl.set(sel, {{ clipPath: "inset(100% 0 0% 0)" }}, b);
+  a = M(a); b = M(b);
+  raw.fromTo(sel, {{ clipPath: "inset(0 0 100% 0)" }}, {{ clipPath: "inset(0 0 0% 0)", duration: TR, ease: EZ, immediateRender: false }}, a);
+  friso(sel, a);
+  raw.fromTo(sel + " .in", {{ y: -140, scale: 1.16 }}, {{ y: 0, scale: 1.08, duration: TR + 0.25, ease: "power3.out", immediateRender: false }}, a);
+  raw.fromTo(sel + " .in", {{ scale: 1.08 }}, {{ scale: 1.0, duration: Math.max(0.5, b - a - TR - 0.25), ease: "none", immediateRender: false }}, a + TR + 0.25);
+  if (sai) {{
+    raw.to(sel, {{ clipPath: "inset(100% 0 0% 0)", duration: TR, ease: EZ }}, b - TR);
+    raw.to(sel + " .in", {{ y: 120, duration: TR, ease: EZ }}, b - TR);
+    friso(sel, b - TR);
+  }} else raw.set(sel, {{ clipPath: "inset(100% 0 0% 0)" }}, b + TR + 0.05); // só some depois que a próxima cobriu a tela
 }}
 function pop(sel, t, from) {{
   tl.fromTo(sel, from || {{ opacity: 0, x: -60 }}, {{ opacity: 1, x: 0, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.8)", immediateRender: false }}, t);
@@ -276,11 +323,12 @@ card("#c-poll", 90.6, 99.5);
 pop("#o1", 92.78); pop("#o2", 94.02); pop("#o3", 96.8);
 card("#c-cta", 99.55, 109.6);
 pop("#k1", 99.58, {{ opacity: 0, y: 40 }}); pop("#k2", 101.48, {{ opacity: 0, y: 40 }}); pop("#k3", 102.16, {{ opacity: 0, y: 40 }});
+tl.fromTo("#k4", {{ opacity: 0, scale: 1.35 }}, {{ opacity: 1, scale: 1, duration: 0.24, ease: "power4.out", immediateRender: false }}, 102.75);
 tl.fromTo("#fim", {{ opacity: 0, y: 60 }}, {{ opacity: 1, y: 0, duration: 0.3, ease: "power3.out", immediateRender: false }}, 111.55);
 tl.fromTo("#fim .b", {{ scale: 1.25, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.22, ease: "power4.out", immediateRender: false }}, 112.6);
-tl.fromTo("#grain-img", {{ x: 0, y: 0 }}, {{ keyframes: {{ x: [0, -90, 60, -140, 110, 0], y: [0, 70, -110, 40, -60, 0] }}, duration: 0.4, ease: "steps(6)", repeat: Math.floor({D} / 0.4) - 1 }}, 0);
-tl.set({{}}, {{}}, {D});
-window.__timelines["main"] = tl;
+raw.fromTo("#grain-img", {{ x: 0, y: 0 }}, {{ keyframes: {{ x: [0, -90, 60, -140, 110, 0], y: [0, 70, -110, 40, -60, 0] }}, duration: 0.4, ease: "steps(6)", repeat: Math.floor({D} / 0.4) - 1 }}, 0);
+raw.set({{}}, {{}}, {D});
+window.__timelines["main"] = raw;
 </script>
 </body>
 </html>

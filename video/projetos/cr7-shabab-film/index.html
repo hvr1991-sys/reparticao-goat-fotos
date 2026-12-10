@@ -22,7 +22,9 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0
 #vig { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 60%, rgba(0,0,0,.4) 100%); }
 /* fotos de tela cheia */
 .foto { position: absolute; inset: 0; z-index: 10; overflow: hidden; clip-path: inset(0 0 100% 0); }
+.foto .in { position: absolute; inset: 0; }
 .foto img { position: absolute; left: -50px; top: -90px; width: 1180px; height: 2100px; object-fit: cover; }
+.edge { position: absolute; left: 0; top: 0; width: 1080px; height: 18px; margin-top: -9px; z-index: 11; opacity: 0; background: #ffd318; box-shadow: 0 0 24px rgba(0,0,0,.45); }
 .foto .sh { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.85) 100%); }
 .tag { position: absolute; left: 70px; font-family: "Barlow Condensed"; font-weight: 700; text-transform: uppercase; line-height: 1; opacity: 0; }
 .tag.big { font-size: 150px; color: #0b0b0b; background: #ffd318; padding: 14px 30px 6px; }
@@ -51,47 +53,50 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0
 .bw img { filter: grayscale(1) contrast(1.15) brightness(.92); }
 .tj { position: absolute; left: 50px; z-index: 3; font-family: "Barlow Condensed"; font-weight: 700; text-transform: uppercase; line-height: 1; color: #0b0b0b; background: #ffd318; padding: 14px 30px 6px; transform: rotate(-4deg); opacity: 0; }
 .dt { position: absolute; left: 60px; font-family: "EB Garamond", "DejaVu Serif", serif; font-style: italic; font-size: 64px; color: rgba(255,255,255,.92); opacity: 0; }
+#k4 { display: inline-block; margin-top: 6px; font-family: "Barlow Condensed"; font-weight: 700; text-transform: none; font-size: 104px; line-height: 1; color: #0b0b0b; background: #ffd318; padding: 16px 40px 8px; opacity: 0; }
 #fim { position: absolute; left: 0; width: 1080px; top: 1280px; text-align: center; z-index: 12; opacity: 0; font-family: "Barlow Condensed"; font-weight: 700; text-transform: uppercase; }
 #fim .a { display: inline-block; font-size: 64px; color: #fff; background: rgba(11,11,11,.9); padding: 12px 30px 6px; }
 #fim .b { display: block; margin: 12px auto 0; width: 900px; font-size: 120px; line-height: .95; color: #0b0b0b; background: #ffd318; padding: 20px 20px 10px; }
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="115.49" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="107.36" data-width="1080" data-height="1920">
   <div id="cam">
-    <video id="pres" class="clip" src="assets/video/apresentador.mp4" data-start="0" data-duration="115.49" data-track-index="0" data-has-audio="true" playsinline></video>
+    <video id="pres" class="clip" src="assets/video/apresentador.mp4" data-start="0" data-duration="107.36" data-track-index="0" data-has-audio="true" playsinline></video>
     <div id="scrim"></div>
     <div class="gw w" id="g00" data-layout-allow-occlusion>FALTAM</div><div class="gw n" id="g01" data-layout-allow-occlusion>12</div><div class="gw w" id="g10" data-layout-allow-occlusion>CLÁSSICO</div><div class="gw w" id="g20" data-layout-allow-occlusion>DÉRBI</div><div class="gw n" id="g30" data-layout-allow-occlusion>988</div><div class="gw w" id="g40" data-layout-allow-occlusion>MILÉSIMO</div>
-    <video id="cut-00" class="clip" src="assets/cut/gancho-00.webm" data-start="0.0" data-media-start="0" data-duration="3.4" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:3"></video>
-<video id="cut-01" class="clip" src="assets/cut/gancho-01.webm" data-start="16.9" data-media-start="0" data-duration="2.1" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:3"></video>
-<video id="cut-02" class="clip" src="assets/cut/gancho-02.webm" data-start="26.7" data-media-start="0" data-duration="2.0" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:3"></video>
-<video id="cut-03" class="clip" src="assets/cut/gancho-03.webm" data-start="75.2" data-media-start="0" data-duration="3.4" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:3"></video>
-<video id="cut-04" class="clip" src="assets/cut/gancho-04.webm" data-start="88.0" data-media-start="0" data-duration="1.7" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:3"></video>
+    <video id="cut-00" class="clip" src="assets/cut/gancho-00.webm" data-start="0" data-media-start="0" data-duration="2.99" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:3"></video>
+<video id="cut-01" class="clip" src="assets/cut/gancho-01.webm" data-start="15.58" data-media-start="0" data-duration="1.7" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:3"></video>
+<video id="cut-02" class="clip" src="assets/cut/gancho-02.webm" data-start="24.84" data-media-start="0" data-duration="1.33" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:3"></video>
+<video id="cut-03" class="clip" src="assets/cut/gancho-03.webm" data-start="69.24" data-media-start="0" data-duration="3.4" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:3"></video>
+<video id="cut-04" class="clip" src="assets/cut/gancho-04.webm" data-start="81.21" data-media-start="0" data-duration="1.7" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:3"></video>
   </div>
   <div id="vig"></div>
 
-  <div class="foto" id="b-sorri"><video id="v-sorri" class="clip" src="assets/video/x-cr7-sorri.mp4" data-start="3.3" data-media-start="0" data-duration="6.1" data-track-index="5" muted playsinline style="position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover"></video><div class="sh"></div>
+  <div class="foto" id="b-sorri"><div class="in"><video id="v-sorri" class="clip" src="assets/video/x-cr7-sorri.mp4" data-start="2.89" data-media-start="0" data-duration="6.1" data-track-index="5" muted playsinline style="position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover"></video></div><div class="sh"></div>
     <div class="tj" id="t-fav" style="top:1420px;font-size:112px">ADVERSÁRIO FAVORITO</div></div>
-  <div class="foto" id="b-foto1"><img src="assets/img/x-cr7-1.jpg" alt="Cristiano Ronaldo comemora gol contra o Al-Shabab" /><div class="sh"></div>
+  <div class="foto" id="b-foto1"><div class="in"><img src="assets/img/x-cr7-1.jpg" alt="Cristiano Ronaldo comemora gol contra o Al-Shabab" /></div><div class="sh"></div>
     <div class="tj" id="t-arabia" style="top:1440px;font-size:96px">NA ARÁBIA DESDE 2023</div></div>
-  <div class="foto" id="b-corre"><video id="v-corre" class="clip" src="assets/video/x-cr7-corre.mp4" data-start="12.4" data-media-start="0" data-duration="3.0" data-track-index="5" muted playsinline style="position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover"></video><div class="sh"></div>
+  <div class="foto" id="b-corre"><div class="in"><video id="v-corre" class="clip" src="assets/video/x-cr7-corre.mp4" data-start="11.24" data-media-start="0" data-duration="3.0" data-track-index="5" muted playsinline style="position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover"></video></div><div class="sh"></div>
     <div class="tj" id="t-ingr" style="top:1440px;font-size:104px">1º INGREDIENTE</div></div>
-  <div class="foto" id="b-foto2"><img src="assets/img/x-cr7-2.jpg" alt="Cristiano Ronaldo comemora com companheiro" /><div class="sh"></div>
+  <div class="foto" id="b-foto2"><div class="in"><img src="assets/img/x-cr7-2.jpg" alt="Cristiano Ronaldo comemora com companheiro" /></div><div class="sh"></div>
     <div class="tj" id="t-grande" style="top:1440px;font-size:104px">MAIS UM JOGO GRANDE</div></div>
 
   <div class="foto" id="f-shabab">
-    <img src="assets/img/shabab.jpg" alt="Jogador do Al-Shabab segurando figurinha rasgada do Al-Hilal" />
+    <div class="in"><img src="assets/img/shabab.jpg" alt="Jogador do Al-Shabab segurando figurinha rasgada do Al-Hilal" /></div>
     <div class="sh"></div>
     <div class="tag big" id="t-shabab" style="top:1380px">AL-SHABAB</div>
     <div class="tag sm" id="t-riyadh" style="top:1560px">TAMBÉM É DE <span style="color:#ffd318">RIYADH</span></div>
   </div>
 
   <div class="foto bw" id="f-cr7">
-    <img src="assets/img/cr7-comemora.jpg" alt="Cristiano Ronaldo comemora contra o Al-Shabab" />
+    <div class="in"><img src="assets/img/cr7-comemora.jpg" alt="Cristiano Ronaldo comemora contra o Al-Shabab" /></div>
     <div class="sh"></div>
     <div class="dt" id="t-raro" style="top:1300px">um raro…</div>
     <div class="tj" id="t-hat" style="top:1400px;font-size:122px">HAT-TRICK DE PÊNALTI</div>
   </div>
+
+  <div class="edge" id="e-b-sorri"></div><div class="edge" id="e-b-foto1"></div><div class="edge" id="e-b-corre"></div><div class="edge" id="e-b-foto2"></div><div class="edge" id="e-f-shabab"></div><div class="edge" id="e-f-cr7"></div>
 
   <div class="card" id="c-ingr" style="top:1330px">
     <div class="chip" id="ch1"><b>✔</b> HISTÓRIA</div>
@@ -135,109 +140,153 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0
     <div class="chip" id="k1">💬 COMENTA</div>
     <div class="chip" id="k2">👍 CURTE</div>
     <div class="chip" id="k3">SEGUE O <b>GOAT</b></div>
+    <div id="k4">@canalgoatbr</div>
   </div>
 
   <div id="fim"><span class="a">O GOAT É A VERDADEIRA</span><span class="b">CASA DO FUTEBOL SAUDITA</span></div>
 
   <div id="flash"></div>
-  <img id="logo" class="clip" data-layout-ignore src="assets/img/mosca-goat.png" data-start="0" data-duration="115.49" data-track-index="3" alt="Canal GOAT" style="position:absolute;top:150px;right:56px;width:150px;z-index:100" />
-  <div id="grain" class="clip" data-start="0" data-duration="115.49" data-track-index="11" style="position:absolute;inset:0;overflow:hidden;z-index:50;pointer-events:none"><img id="grain-img" src="assets/img/grain.png" alt="" style="position:absolute;left:-180px;top:-320px;width:1440px;height:2560px;opacity:.07;mix-blend-mode:overlay" /></div>
+  <img id="logo" class="clip" data-layout-ignore src="assets/img/mosca-goat.png" data-start="0" data-duration="107.36" data-track-index="3" alt="Canal GOAT" style="position:absolute;top:150px;right:56px;width:150px;z-index:100" />
+  <div id="grain" class="clip" data-start="0" data-duration="107.36" data-track-index="11" style="position:absolute;inset:0;overflow:hidden;z-index:50;pointer-events:none"><img id="grain-img" src="assets/img/grain.png" alt="" style="position:absolute;left:-180px;top:-320px;width:1440px;height:2560px;opacity:.07;mix-blend-mode:overlay" /></div>
 
-  <audio id="music" class="clip" src="assets/music/trilha.mp3" data-start="0" data-duration="115.49" data-media-start="0" data-track-index="10" data-volume="0.035" data-fade-in="0.5" data-fade-out="2"></audio>
-<audio id="sfx-00-hit" class="clip" src="assets/sfx-limpo/hit.wav" data-start="0.12" data-duration="1.6" data-track-index="20" data-volume="0.55"></audio>
-<audio id="sfx-01-hit" class="clip" src="assets/sfx-limpo/hit.wav" data-start="1.06" data-duration="1.6" data-track-index="21" data-volume="0.55"></audio>
-<audio id="sfx-02-hit" class="clip" src="assets/sfx-limpo/hit.wav" data-start="17.78" data-duration="1.6" data-track-index="22" data-volume="0.55"></audio>
-<audio id="sfx-03-hit" class="clip" src="assets/sfx-limpo/hit.wav" data-start="27.18" data-duration="1.6" data-track-index="23" data-volume="0.55"></audio>
-<audio id="sfx-04-hit" class="clip" src="assets/sfx-limpo/hit.wav" data-start="75.9" data-duration="1.6" data-track-index="20" data-volume="0.55"></audio>
-<audio id="sfx-05-hit" class="clip" src="assets/sfx-limpo/hit.wav" data-start="88.78" data-duration="1.6" data-track-index="21" data-volume="0.55"></audio>
-<audio id="sfx-06-whoosh-curto" class="clip" src="assets/sfx-limpo/whoosh-curto.wav" data-start="3.3" data-duration="1.0" data-track-index="22" data-volume="0.35"></audio>
-<audio id="sfx-07-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="7.5" data-duration="0.5" data-track-index="23" data-volume="0.3"></audio>
-<audio id="sfx-08-whoosh-fino" class="clip" src="assets/sfx-limpo/whoosh-fino.wav" data-start="9.1" data-duration="0.9" data-track-index="20" data-volume="0.3"></audio>
-<audio id="sfx-09-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="10.85" data-duration="0.5" data-track-index="21" data-volume="0.3"></audio>
-<audio id="sfx-10-whoosh-fino" class="clip" src="assets/sfx-limpo/whoosh-fino.wav" data-start="12.4" data-duration="0.9" data-track-index="22" data-volume="0.3"></audio>
-<audio id="sfx-11-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="12.74" data-duration="0.5" data-track-index="23" data-volume="0.3"></audio>
-<audio id="sfx-12-whoosh-fino" class="clip" src="assets/sfx-limpo/whoosh-fino.wav" data-start="15.3" data-duration="0.9" data-track-index="20" data-volume="0.25"></audio>
-<audio id="sfx-13-whoosh-curto" class="clip" src="assets/sfx-limpo/whoosh-curto.wav" data-start="80.2" data-duration="1.0" data-track-index="21" data-volume="0.35"></audio>
-<audio id="sfx-14-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="84.7" data-duration="0.5" data-track-index="22" data-volume="0.3"></audio>
-<audio id="sfx-15-whoosh-curto" class="clip" src="assets/sfx-limpo/whoosh-curto.wav" data-start="21.9" data-duration="1.0" data-track-index="23" data-volume="0.35"></audio>
-<audio id="sfx-16-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="22.44" data-duration="0.5" data-track-index="20" data-volume="0.3"></audio>
-<audio id="sfx-17-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="24.3" data-duration="0.5" data-track-index="21" data-volume="0.3"></audio>
-<audio id="sfx-18-whoosh-fino" class="clip" src="assets/sfx-limpo/whoosh-fino.wav" data-start="26.55" data-duration="0.9" data-track-index="22" data-volume="0.3"></audio>
-<audio id="sfx-19-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="28.8" data-duration="0.5" data-track-index="23" data-volume="0.35"></audio>
-<audio id="sfx-20-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="30.12" data-duration="0.5" data-track-index="20" data-volume="0.35"></audio>
-<audio id="sfx-21-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="32.04" data-duration="0.5" data-track-index="21" data-volume="0.35"></audio>
-<audio id="sfx-22-whoosh-fino" class="clip" src="assets/sfx-limpo/whoosh-fino.wav" data-start="41.2" data-duration="0.9" data-track-index="22" data-volume="0.3"></audio>
-<audio id="sfx-23-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="43.3" data-duration="0.5" data-track-index="23" data-volume="0.38"></audio>
-<audio id="sfx-24-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="45.54" data-duration="0.5" data-track-index="20" data-volume="0.38"></audio>
-<audio id="sfx-25-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="46.96" data-duration="0.5" data-track-index="21" data-volume="0.38"></audio>
-<audio id="sfx-26-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="48.7" data-duration="0.5" data-track-index="22" data-volume="0.38"></audio>
-<audio id="sfx-27-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="49.92" data-duration="0.5" data-track-index="23" data-volume="0.38"></audio>
-<audio id="sfx-28-acerto" class="clip" src="assets/sfx-limpo/acerto.wav" data-start="52.5" data-duration="0.8" data-track-index="20" data-volume="0.35"></audio>
-<audio id="sfx-29-whoosh-curto" class="clip" src="assets/sfx-limpo/whoosh-curto.wav" data-start="57.55" data-duration="1.0" data-track-index="21" data-volume="0.4"></audio>
-<audio id="sfx-30-hit" class="clip" src="assets/sfx-limpo/hit.wav" data-start="61.26" data-duration="1.6" data-track-index="22" data-volume="0.45"></audio>
-<audio id="sfx-31-whoosh-fino" class="clip" src="assets/sfx-limpo/whoosh-fino.wav" data-start="62.3" data-duration="0.9" data-track-index="23" data-volume="0.3"></audio>
-<audio id="sfx-32-acerto" class="clip" src="assets/sfx-limpo/acerto.wav" data-start="62.6" data-duration="0.8" data-track-index="20" data-volume="0.3"></audio>
-<audio id="sfx-33-acerto" class="clip" src="assets/sfx-limpo/acerto.wav" data-start="63.2" data-duration="0.8" data-track-index="21" data-volume="0.3"></audio>
-<audio id="sfx-34-hit" class="clip" src="assets/sfx-limpo/hit.wav" data-start="68.3" data-duration="1.6" data-track-index="22" data-volume="0.4"></audio>
-<audio id="sfx-35-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="69.72" data-duration="0.5" data-track-index="23" data-volume="0.35"></audio>
-<audio id="sfx-36-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="71.98" data-duration="0.5" data-track-index="20" data-volume="0.35"></audio>
-<audio id="sfx-37-erro" class="clip" src="assets/sfx-limpo/erro.wav" data-start="73.86" data-duration="1.0" data-track-index="21" data-volume="0.4"></audio>
-<audio id="sfx-38-whoosh-fino" class="clip" src="assets/sfx-limpo/whoosh-fino.wav" data-start="85.9" data-duration="0.9" data-track-index="22" data-volume="0.3"></audio>
-<audio id="sfx-39-whoosh-curto" class="clip" src="assets/sfx-limpo/whoosh-curto.wav" data-start="90.6" data-duration="1.0" data-track-index="23" data-volume="0.35"></audio>
-<audio id="sfx-40-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="92.82" data-duration="0.5" data-track-index="20" data-volume="0.35"></audio>
-<audio id="sfx-41-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="94.06" data-duration="0.5" data-track-index="21" data-volume="0.35"></audio>
-<audio id="sfx-42-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="96.84" data-duration="0.5" data-track-index="22" data-volume="0.35"></audio>
-<audio id="sfx-43-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="99.62" data-duration="0.5" data-track-index="23" data-volume="0.35"></audio>
-<audio id="sfx-44-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="101.52" data-duration="0.5" data-track-index="20" data-volume="0.35"></audio>
-<audio id="sfx-45-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="102.2" data-duration="0.5" data-track-index="21" data-volume="0.35"></audio>
-<audio id="sfx-46-hit" class="clip" src="assets/sfx-limpo/hit.wav" data-start="112.6" data-duration="1.6" data-track-index="22" data-volume="0.45"></audio>
+  <audio id="music" class="clip" src="assets/music/trilha.mp3" data-start="0" data-duration="107.36" data-media-start="0" data-track-index="10" data-volume="0.035" data-fade-in="0.5" data-fade-out="2"></audio>
+<audio id="sfx-00-hit" class="clip" src="assets/sfx-limpo/hit.wav" data-start="0" data-duration="1.6" data-track-index="20" data-volume="0.55"></audio>
+<audio id="sfx-01-hit" class="clip" src="assets/sfx-limpo/hit.wav" data-start="0.65" data-duration="1.6" data-track-index="21" data-volume="0.55"></audio>
+<audio id="sfx-02-hit" class="clip" src="assets/sfx-limpo/hit.wav" data-start="16.12" data-duration="1.6" data-track-index="22" data-volume="0.55"></audio>
+<audio id="sfx-03-hit" class="clip" src="assets/sfx-limpo/hit.wav" data-start="25.32" data-duration="1.6" data-track-index="23" data-volume="0.55"></audio>
+<audio id="sfx-04-hit" class="clip" src="assets/sfx-limpo/hit.wav" data-start="69.94" data-duration="1.6" data-track-index="20" data-volume="0.55"></audio>
+<audio id="sfx-05-hit" class="clip" src="assets/sfx-limpo/hit.wav" data-start="81.99" data-duration="1.6" data-track-index="21" data-volume="0.55"></audio>
+<audio id="sfx-06-whoosh-curto" class="clip" src="assets/sfx-limpo/whoosh-curto.wav" data-start="2.89" data-duration="1.0" data-track-index="22" data-volume="0.35"></audio>
+<audio id="sfx-07-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="7.09" data-duration="0.5" data-track-index="23" data-volume="0.3"></audio>
+<audio id="sfx-08-whoosh-fino" class="clip" src="assets/sfx-limpo/whoosh-fino.wav" data-start="8.69" data-duration="0.9" data-track-index="20" data-volume="0.3"></audio>
+<audio id="sfx-09-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="10.2" data-duration="0.5" data-track-index="21" data-volume="0.3"></audio>
+<audio id="sfx-10-whoosh-fino" class="clip" src="assets/sfx-limpo/whoosh-fino.wav" data-start="11.24" data-duration="0.9" data-track-index="22" data-volume="0.3"></audio>
+<audio id="sfx-11-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="11.48" data-duration="0.5" data-track-index="23" data-volume="0.3"></audio>
+<audio id="sfx-12-whoosh-fino" class="clip" src="assets/sfx-limpo/whoosh-fino.wav" data-start="14.04" data-duration="0.9" data-track-index="20" data-volume="0.25"></audio>
+<audio id="sfx-13-whoosh-curto" class="clip" src="assets/sfx-limpo/whoosh-curto.wav" data-start="74.24" data-duration="1.0" data-track-index="21" data-volume="0.35"></audio>
+<audio id="sfx-14-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="78.19" data-duration="0.5" data-track-index="22" data-volume="0.3"></audio>
+<audio id="sfx-15-whoosh-curto" class="clip" src="assets/sfx-limpo/whoosh-curto.wav" data-start="20.04" data-duration="1.0" data-track-index="23" data-volume="0.35"></audio>
+<audio id="sfx-16-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="20.58" data-duration="0.5" data-track-index="20" data-volume="0.3"></audio>
+<audio id="sfx-17-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="22.44" data-duration="0.5" data-track-index="21" data-volume="0.3"></audio>
+<audio id="sfx-18-whoosh-fino" class="clip" src="assets/sfx-limpo/whoosh-fino.wav" data-start="24.69" data-duration="0.9" data-track-index="22" data-volume="0.3"></audio>
+<audio id="sfx-19-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="26.27" data-duration="0.5" data-track-index="23" data-volume="0.35"></audio>
+<audio id="sfx-20-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="27.59" data-duration="0.5" data-track-index="20" data-volume="0.35"></audio>
+<audio id="sfx-21-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="29.51" data-duration="0.5" data-track-index="21" data-volume="0.35"></audio>
+<audio id="sfx-22-whoosh-fino" class="clip" src="assets/sfx-limpo/whoosh-fino.wav" data-start="38.06" data-duration="0.9" data-track-index="22" data-volume="0.3"></audio>
+<audio id="sfx-23-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="40.06" data-duration="0.5" data-track-index="23" data-volume="0.38"></audio>
+<audio id="sfx-24-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="42.09" data-duration="0.5" data-track-index="20" data-volume="0.38"></audio>
+<audio id="sfx-25-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="43.3" data-duration="0.5" data-track-index="21" data-volume="0.38"></audio>
+<audio id="sfx-26-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="45.04" data-duration="0.5" data-track-index="22" data-volume="0.38"></audio>
+<audio id="sfx-27-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="46.26" data-duration="0.5" data-track-index="23" data-volume="0.38"></audio>
+<audio id="sfx-28-acerto" class="clip" src="assets/sfx-limpo/acerto.wav" data-start="48.61" data-duration="0.8" data-track-index="20" data-volume="0.35"></audio>
+<audio id="sfx-29-whoosh-curto" class="clip" src="assets/sfx-limpo/whoosh-curto.wav" data-start="53.07" data-duration="1.0" data-track-index="21" data-volume="0.4"></audio>
+<audio id="sfx-30-hit" class="clip" src="assets/sfx-limpo/hit.wav" data-start="56.63" data-duration="1.6" data-track-index="22" data-volume="0.45"></audio>
+<audio id="sfx-31-whoosh-fino" class="clip" src="assets/sfx-limpo/whoosh-fino.wav" data-start="57.67" data-duration="0.9" data-track-index="23" data-volume="0.3"></audio>
+<audio id="sfx-32-acerto" class="clip" src="assets/sfx-limpo/acerto.wav" data-start="57.97" data-duration="0.8" data-track-index="20" data-volume="0.3"></audio>
+<audio id="sfx-33-acerto" class="clip" src="assets/sfx-limpo/acerto.wav" data-start="58.25" data-duration="0.8" data-track-index="21" data-volume="0.3"></audio>
+<audio id="sfx-34-hit" class="clip" src="assets/sfx-limpo/hit.wav" data-start="63.0" data-duration="1.6" data-track-index="22" data-volume="0.4"></audio>
+<audio id="sfx-35-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="64.31" data-duration="0.5" data-track-index="23" data-volume="0.35"></audio>
+<audio id="sfx-36-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="66.57" data-duration="0.5" data-track-index="20" data-volume="0.35"></audio>
+<audio id="sfx-37-erro" class="clip" src="assets/sfx-limpo/erro.wav" data-start="68.14" data-duration="1.0" data-track-index="21" data-volume="0.4"></audio>
+<audio id="sfx-38-whoosh-fino" class="clip" src="assets/sfx-limpo/whoosh-fino.wav" data-start="79.11" data-duration="0.9" data-track-index="22" data-volume="0.3"></audio>
+<audio id="sfx-39-whoosh-curto" class="clip" src="assets/sfx-limpo/whoosh-curto.wav" data-start="83.69" data-duration="1.0" data-track-index="23" data-volume="0.35"></audio>
+<audio id="sfx-40-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="85.91" data-duration="0.5" data-track-index="20" data-volume="0.35"></audio>
+<audio id="sfx-41-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="87.01" data-duration="0.5" data-track-index="21" data-volume="0.35"></audio>
+<audio id="sfx-42-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="89.71" data-duration="0.5" data-track-index="22" data-volume="0.35"></audio>
+<audio id="sfx-43-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="92.42" data-duration="0.5" data-track-index="23" data-volume="0.35"></audio>
+<audio id="sfx-44-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="94.32" data-duration="0.5" data-track-index="20" data-volume="0.35"></audio>
+<audio id="sfx-45-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="95.0" data-duration="0.5" data-track-index="21" data-volume="0.35"></audio>
+<audio id="sfx-46-acerto" class="clip" src="assets/sfx-limpo/acerto.wav" data-start="95.55" data-duration="0.8" data-track-index="22" data-volume="0.35"></audio>
+<audio id="sfx-47-hit" class="clip" src="assets/sfx-limpo/hit.wav" data-start="104.69" data-duration="1.6" data-track-index="23" data-volume="0.45"></audio>
 </div>
 <script>
 window.__timelines = window.__timelines || {};
-const tl = gsap.timeline({ paused: true });
-tl.set("#cam", { scale: 1 }, 0);
-tl.to("#cam", { scale: 1.08, duration: 0.45, ease: "power2.out" }, 12.5);
-tl.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 19.08);
-tl.to("#cam", { scale: 1.08, duration: 0.45, ease: "power2.out" }, 38.4);
-tl.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 51.24);
-tl.to("#cam", { scale: 1.08, duration: 0.45, ease: "power2.out" }, 55.82);
-tl.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 69.2);
-tl.to("#cam", { scale: 1.08, duration: 0.45, ease: "power2.out" }, 75.14);
-tl.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 89.78);
-tl.to("#cam", { scale: 1.08, duration: 0.45, ease: "power2.out" }, 93.96);
-tl.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 96.74);
-tl.to("#cam", { scale: 1.08, duration: 0.45, ease: "power2.out" }, 99.52);
-tl.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 111.48);
+const raw = gsap.timeline({ paused: true });
+// posições escritas na linha do tempo da v1 → M() leva para a linha do tempo com os respiros cortados
+const V1 = [[2.09, 14.59, 0], [14.99, 21.57, 12.5], [22.21, 41.53, 19.08], [42.27, 55.11, 38.4], [55.33, 59.91, 51.24], [60.49, 73.87, 55.82], [74.17, 80.11, 69.2], [80.73, 95.37, 75.14], [95.59, 99.77, 89.78], [100.07, 102.85, 93.96], [103.09, 105.87, 96.74], [106.35, 118.31, 99.52], [118.61, 122.49, 111.48]], V2 = [[2.5, 12.45, 0], [12.69, 13.98, 9.95], [14.99, 19.33, 11.24], [19.73, 21.43, 15.58], [22.27, 30.78, 17.28], [31.45, 38.19, 25.79], [38.39, 41.22, 32.53], [42.27, 44.97, 35.36], [45.17, 49.04, 38.06], [49.25, 50.47, 41.93], [50.68, 54.93, 43.15], [55.38, 59.66, 47.4], [60.72, 62.11, 51.68], [62.37, 67.55, 53.07], [68.22, 73.79, 58.25], [74.2, 77.93, 63.82], [78.24, 79.89, 67.55], [80.75, 87.48, 69.2], [88.03, 91.15, 75.93], [91.43, 95.29, 79.05], [95.63, 99.66, 82.91], [100.1, 102.77, 86.94], [103.09, 105.8, 89.61], [106.35, 112.83, 92.32], [113.09, 116.53, 98.8], [116.84, 118.17, 102.24], [118.61, 122.4, 103.57]];
+function M(t) {
+  let k = 0; for (let i = 0; i < V1.length; i++) if (t >= V1[i][2] - 1e-6) k = i;
+  const br = V1[k][0] + (t - V1[k][2]);
+  for (const [a, b, c] of V2) { if (br < a) return c; if (br <= b) return c + br - a; }
+  return 107.36;
+}
+const P = (p) => (typeof p === "number" ? M(p) : p);
+const tl = {
+  to: (s, v, p) => raw.to(s, v, P(p)),
+  fromTo: (s, a, b, p) => raw.fromTo(s, a, b, P(p)),
+  set: (s, v, p) => raw.set(s, v, P(p)),
+};
+raw.set("#cam", { scale: 1 }, 0);
+raw.to("#cam", { scale: 1.08, duration: 0.45, ease: "power2.out" }, 9.95);
+raw.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 11.24);
+raw.to("#cam", { scale: 1.08, duration: 0.45, ease: "power2.out" }, 15.58);
+raw.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 17.28);
+raw.to("#cam", { scale: 1.08, duration: 0.45, ease: "power2.out" }, 25.79);
+raw.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 32.53);
+raw.to("#cam", { scale: 1.08, duration: 0.45, ease: "power2.out" }, 35.36);
+raw.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 38.06);
+raw.to("#cam", { scale: 1.08, duration: 0.45, ease: "power2.out" }, 41.93);
+raw.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 43.15);
+raw.to("#cam", { scale: 1.08, duration: 0.45, ease: "power2.out" }, 47.4);
+raw.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 51.68);
+raw.to("#cam", { scale: 1.08, duration: 0.45, ease: "power2.out" }, 53.07);
+raw.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 58.25);
+raw.to("#cam", { scale: 1.08, duration: 0.45, ease: "power2.out" }, 63.82);
+raw.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 67.55);
+raw.to("#cam", { scale: 1.08, duration: 0.45, ease: "power2.out" }, 69.2);
+raw.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 75.93);
+raw.to("#cam", { scale: 1.08, duration: 0.45, ease: "power2.out" }, 79.05);
+raw.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 82.91);
+raw.to("#cam", { scale: 1.08, duration: 0.45, ease: "power2.out" }, 86.94);
+raw.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 89.61);
+raw.to("#cam", { scale: 1.08, duration: 0.45, ease: "power2.out" }, 92.32);
+raw.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 98.8);
+raw.to("#cam", { scale: 1.08, duration: 0.45, ease: "power2.out" }, 102.24);
+raw.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 103.57);
 function shake(t) {
-  tl.fromTo("#cam", { x: 0, rotation: 0 }, { keyframes: { x: [0, -16, 12, -6, 3, 0], rotation: [0, -0.5, 0.4, -0.2, 0, 0] }, duration: 0.3, ease: "none", immediateRender: false }, t + 0.02);
-  tl.fromTo("#flash", { opacity: 0.45 }, { opacity: 0, duration: 0.16, ease: "power2.out", immediateRender: false }, t);
+  raw.fromTo("#cam", { x: 0, rotation: 0 }, { keyframes: { x: [0, -16, 12, -6, 3, 0], rotation: [0, -0.5, 0.4, -0.2, 0, 0] }, duration: 0.3, ease: "none", immediateRender: false }, t + 0.02);
+  raw.fromTo("#flash", { opacity: 0.45 }, { opacity: 0, duration: 0.16, ease: "power2.out", immediateRender: false }, t);
 }
 function gancho(sel, a, b) {
-  tl.fromTo(sel, { opacity: 0, scale: 1.45, y: -30 }, { opacity: 1, scale: 1, y: 0, duration: 0.22, ease: "power4.out", immediateRender: false }, a);
-  tl.to(sel, { opacity: 0, duration: 0.08 }, b);
+  raw.fromTo(sel, { opacity: 0, scale: 1.45, y: -30 }, { opacity: 1, scale: 1, y: 0, duration: 0.22, ease: "power4.out", immediateRender: false }, a);
+  raw.to(sel, { opacity: 0, duration: 0.08 }, b);
   shake(a);
 }
 function scrim(a, b) {
-  tl.fromTo("#scrim", { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, a);
-  tl.to("#scrim", { opacity: 0, duration: 0.12 }, b - 0.12);
+  raw.fromTo("#scrim", { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, a);
+  raw.to("#scrim", { opacity: 0, duration: 0.12 }, b - 0.12);
 }
-gancho("#g00", 0.12, 1.06);
-gancho("#g01", 1.06, 3.35);
-scrim(0.0, 3.4);
-gancho("#g10", 17.78, 18.95);
-scrim(16.9, 19.0);
-gancho("#g20", 27.18, 28.65);
-scrim(26.7, 28.7);
-gancho("#g30", 75.9, 78.55);
-scrim(75.2, 78.6);
-gancho("#g40", 88.78, 89.65);
-scrim(88.0, 89.7);
+gancho("#g00", 0, 0.65);
+gancho("#g01", 0.65, 2.94);
+scrim(0, 2.99);
+gancho("#g10", 16.12, 17.23);
+scrim(15.58, 17.28);
+gancho("#g20", 25.32, 26.12);
+scrim(24.84, 26.17);
+gancho("#g30", 69.94, 72.59);
+scrim(69.24, 72.64);
+gancho("#g40", 81.99, 82.86);
+scrim(81.21, 82.91);
 // cortina de foto (borda definida, sem fade)
+// cortina de cima para baixo com friso amarelo na borda (entra e sai no mesmo sentido, sem fade);
+// a foto desce um pouco junto com a cortina e segue num zoom lento. Ajuste 1: transição mais macia e com borda marcada.
+const TR = 0.42, EZ = "power2.inOut";
+function friso(sel, t) {
+  const e = sel.replace("#", "#e-");
+  raw.fromTo(e, { y: -40, opacity: 1 }, { y: 1940, duration: TR, ease: EZ, immediateRender: false }, t);
+  raw.set(e, { opacity: 0 }, t + TR);
+}
 function foto(sel, a, b, sai = true) {
-  tl.fromTo(sel, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.35, ease: "power3.inOut", immediateRender: false }, a);
-  tl.fromTo(sel + " img", { scale: 1.12 }, { scale: 1.0, duration: b - a, ease: "none", immediateRender: false }, a);
-  if (sai) tl.to(sel, { clipPath: "inset(100% 0 0% 0)", duration: 0.3, ease: "power3.in" }, b - 0.3);
-  else tl.set(sel, { clipPath: "inset(100% 0 0% 0)" }, b);
+  a = M(a); b = M(b);
+  raw.fromTo(sel, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: TR, ease: EZ, immediateRender: false }, a);
+  friso(sel, a);
+  raw.fromTo(sel + " .in", { y: -140, scale: 1.16 }, { y: 0, scale: 1.08, duration: TR + 0.25, ease: "power3.out", immediateRender: false }, a);
+  raw.fromTo(sel + " .in", { scale: 1.08 }, { scale: 1.0, duration: Math.max(0.5, b - a - TR - 0.25), ease: "none", immediateRender: false }, a + TR + 0.25);
+  if (sai) {
+    raw.to(sel, { clipPath: "inset(100% 0 0% 0)", duration: TR, ease: EZ }, b - TR);
+    raw.to(sel + " .in", { y: 120, duration: TR, ease: EZ }, b - TR);
+    friso(sel, b - TR);
+  } else raw.set(sel, { clipPath: "inset(100% 0 0% 0)" }, b + TR + 0.05); // só some depois que a próxima cobriu a tela
 }
 function pop(sel, t, from) {
   tl.fromTo(sel, from || { opacity: 0, x: -60 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.8)", immediateRender: false }, t);
@@ -286,11 +335,12 @@ card("#c-poll", 90.6, 99.5);
 pop("#o1", 92.78); pop("#o2", 94.02); pop("#o3", 96.8);
 card("#c-cta", 99.55, 109.6);
 pop("#k1", 99.58, { opacity: 0, y: 40 }); pop("#k2", 101.48, { opacity: 0, y: 40 }); pop("#k3", 102.16, { opacity: 0, y: 40 });
+tl.fromTo("#k4", { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.24, ease: "power4.out", immediateRender: false }, 102.75);
 tl.fromTo("#fim", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, 111.55);
 tl.fromTo("#fim .b", { scale: 1.25, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "power4.out", immediateRender: false }, 112.6);
-tl.fromTo("#grain-img", { x: 0, y: 0 }, { keyframes: { x: [0, -90, 60, -140, 110, 0], y: [0, 70, -110, 40, -60, 0] }, duration: 0.4, ease: "steps(6)", repeat: Math.floor(115.49 / 0.4) - 1 }, 0);
-tl.set({}, {}, 115.49);
-window.__timelines["main"] = tl;
+raw.fromTo("#grain-img", { x: 0, y: 0 }, { keyframes: { x: [0, -90, 60, -140, 110, 0], y: [0, 70, -110, 40, -60, 0] }, duration: 0.4, ease: "steps(6)", repeat: Math.floor(107.36 / 0.4) - 1 }, 0);
+raw.set({}, {}, 107.36);
+window.__timelines["main"] = raw;
 </script>
 </body>
 </html>
