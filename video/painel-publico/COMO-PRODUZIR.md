@@ -35,7 +35,7 @@ fade de 20 ms no áudio) e renormalizar em −14 LUFS.
 **Edição rápida** (pedido com `tarja` preenchido): não é HyperFrames nem criação; o dono montou tudo no editor do
 painel e o vídeo só aplica o que ele viu na prévia. `tarja.camada.url` (tarja + textos) e `tarja.fixo.url` (mosca) são PNGs
 do tamanho do formato (`tarja.formato`: `9:16` = 1080×1920, `16:9` = 1920×1080; o `rapido.py` lê sozinho e, em 16:9,
-vídeo em pé fica inteiro no centro com as laterais desfocadas) transparentes; `tarja.foto.url` é a foto de baixo da tela dividida. `tarja.legEstilo` `caixa` = caixa preta `cxL`×`cxA` em `legY` o vídeo todo (o `rapido.py` já desenha). `tarja.modelo` `sem` = sem tarja: a `camada` vem vazia (transparente) e `faixa` nula; o resto é igual. Passos: `producao` → baixar o bruto
+vídeo em pé fica inteiro no centro com as laterais desfocadas) transparentes; `tarja.foto.url` é a foto de baixo da tela dividida. `tarja.legEstilo` `caixa` = legenda dentro de caixa preta arredondada do tamanho do texto (o `rapido.py` já desenha). `tarja.modelo` `sem` = sem tarja: a `camada` vem vazia (transparente) e `faixa` nula; o resto é igual. Passos: `producao` → baixar o bruto
 (`bruto[0]`), `camada`, `fixo` e `foto` → salvar `tarja` em `tarja.json` → para cada versão pedida
 (`com_legenda`, `sem_legenda`):
 `python3 video/tools/rapido.py bruto.mp4 --slug <slug> --cfg tarja.json --camada camada.png --fixo fixo.png [--foto foto.jpg] [--sem-legenda] [--nome <arquivo>.mp4]`

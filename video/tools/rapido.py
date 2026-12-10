@@ -3,8 +3,7 @@ Uso: python3 rapido.py bruto.mp4 --slug nome --cfg tarja.json [--camada camada.p
      [--foto foto.jpg] [--sem-legenda] [--nome arquivo.mp4] [--saida pasta] [--traducao traducao.json]
      python3 rapido.py bruto.mp4 --proxy proxy.mp4   (cópia leve 540p do original, para o painel reeditar os cortes)
 tarja.json é o campo `tarja` do pedido (formato, inicio, duracao, corte, legY, legTam, legCor, cortes, durFonte).
-legEstilo "caixa": caixa preta cxL×cxA centrada em legY, parada o vídeo todo (esconde a legenda que já vem no vídeo),
-com a legenda dentro; vale também na versão sem legenda.
+legEstilo "caixa": cada grupo da legenda ganha uma caixa preta de cantos arredondados do tamanho do texto, centrada em legY.
 formato "9:16" (Reel, 1080×1920, padrão) ou "16:9" (YouTube, 1920×1080; vídeo em pé ganha as laterais desfocadas).
 cortes = trechos que ficam, em segundos do original ([[a,b],…], feitos na linha do tempo do painel): são aplicados
 primeiro; inicio/duracao da tarja e a legenda já contam no vídeo cortado.
@@ -140,7 +139,16 @@ def traduzidas(palavras, textos):
     return out
 
 
-def legendas_ass(palavras, caminho, y, tam, cor, larg_max=None):
+def caixa_ass(w, h):
+    """Retângulo de cantos arredondados (desenho ASS, curvas de Bézier) de w×h."""
+    r = h * 0.32
+    k, f = r * 0.45, lambda v: f"{v:.0f}"
+    return " ".join(["m", f(r), "0", "l", f(w - r), "0", "b", f(w - k), "0", f(w), f(k), f(w), f(r), "l", f(w), f(h - r),
+                     "b", f(w), f(h - k), f(w - k), f(h), f(w - r), f(h), "l", f(r), f(h), "b", f(k), f(h), "0", f(h - k), "0", f(h - r),
+                     "l", "0", f(r), "b", "0", f(k), f(k), "0", f(r), "0"])
+
+
+def legendas_ass(palavras, caminho, y, tam, cor, caixa=False):
     """Grupos de até 3 palavras numa linha só; a palavra dita fica na outra cor (karaokê exato pelo tempo do Whisper)."""
     from PIL import ImageFont
     f = ImageFont.truetype(os.path.join(FONTES, "BarlowCondensed-Bold.ttf"), tam)
@@ -148,7 +156,7 @@ def legendas_ass(palavras, caminho, y, tam, cor, larg_max=None):
     base, dest = COR[cor], COR["branco" if cor == "amarelo" else "amarelo"]
     grupos, g = [], []
     for p in palavras:
-        if g and (len(g) == 3 or largura(g + [p]) > (larg_max or W - 180) or p["start"] - g[-1]["end"] > 0.6 or g[-1]["w"][-1:] in ".?!,;:"):
+        if g and (len(g) == 3 or largura(g + [p]) > W - 180 - (tam if caixa else 0) or p["start"] - g[-1]["end"] > 0.6 or g[-1]["w"][-1:] in ".?!,;:"):
             grupos.append(g)
             g = []
         g.append(p)
@@ -157,13 +165,22 @@ def legendas_ass(palavras, caminho, y, tam, cor, larg_max=None):
     ev = []
     for g in grupos:
         txt = [p["w"].upper().replace("{", "").replace("}", "") for p in g]
+        lg = largura(g) * tam / sum(f.getmetrics())  # libass mede a fonte pela altura (ascendente + descendente), não pelo em
         for i, p in enumerate(g):
             fim = g[i + 1]["start"] if i + 1 < len(g) else p["end"] + 0.25
             linha = " ".join(f"{{\\c{dest}}}{t}{{\\c{base}}}" if j == i else t for j, t in enumerate(txt))
-            ev.append([p["start"], fim, linha])
+            ev.append([p["start"], fim, linha, lg])
     for e, prox in zip(ev, ev[1:]):  # nunca duas legendas na tela: cada uma some quando a próxima entra
         e[1] = min(e[1], prox[0])
-    ev = [f"Dialogue: 0,{ass_tempo(a)},{ass_tempo(b)},L,,0,0,0,,{{\\an5\\pos({W // 2},{y})\\c{base}}}{linha}" for a, b, linha in ev if b > a]
+    sem_borda = "\\bord0\\shad0" if caixa else ""
+    linhas = []
+    for a, b, linha, lg in ev:
+        if b <= a:
+            continue
+        if caixa:  # caixa do tamanho do grupo (fica igual enquanto as palavras do grupo trocam o destaque)
+            linhas.append(f"Dialogue: 0,{ass_tempo(a)},{ass_tempo(b)},L,,0,0,0,,{{\\an5\\pos({W // 2},{y})\\p1\\bord0\\shad0\\1c&H0B0B0B&}}{caixa_ass(lg + tam * 0.9, tam * 1.3)}{{\\p0}}")
+        linhas.append(f"Dialogue: 1,{ass_tempo(a)},{ass_tempo(b)},L,,0,0,0,,{{\\an5\\pos({W // 2},{y})\\c{base}{sem_borda}}}{linha}")
+    ev = linhas
     with open(caminho, "w", encoding="utf-8") as f:
         f.write(f"""[Script Info]
 ScriptType: v4.00+
@@ -238,12 +255,8 @@ def main():
         x = "0" if foto or d <= 0 else f"'if(gt(t,{t1}),-w*(t-{t1})/.3,0)'"
         fc += f";[{k}:v]format=rgba[c];[{ult}][c]overlay=x={x}:y=0:enable='between(t,{t0},{t1 + .3})':shortest=1[b1]"
         ult, k = "b1", k + 1
-    caixa = cfg.get("legEstilo") == "caixa"
-    cxl, cxa = min(int(cfg.get("cxL", 980)), W), int(cfg.get("cxA", 160))
-    ly = longe_da_tarja(int(cfg.get("legY", 1090)), int(cfg.get("legTam", 64)), cfg.get("faixa") if camada else None, cxa // 2 if caixa else None)
-    if caixa:  # caixa da legenda: o vídeo todo, por baixo do texto
-        fc += f";[{ult}]drawbox=x={(W - cxl) // 2}:y={ly - cxa // 2}:w={cxl}:h={cxa}:color=0x0b0b0b@1:t=fill[bx]"
-        ult = "bx"
+    caixa, lt = cfg.get("legEstilo") == "caixa", int(cfg.get("legTam", 64))
+    ly = longe_da_tarja(int(cfg.get("legY", 1090)), lt, cfg.get("faixa") if camada else None, round(lt * 0.65) if caixa else None)
     if legenda:
         info = json.load(open("fala.info.json", encoding="utf-8")) if os.path.exists("fala.info.json") else {}
         if info.get("fonte") != bruto:  # mesma fonte já transcrita (2ª rodada, com a tradução): não refaz
@@ -262,7 +275,7 @@ def main():
             textos = json.load(open(trad, encoding="utf-8"))
             assert len(textos) == len(info["trechos"]), f"traducao.json tem {len(textos)} textos; a fala tem {len(info['trechos'])} trechos"
             palavras = traduzidas(palavras, textos)
-        legendas_ass(palavras, "fala.ass", ly, int(cfg.get("legTam", 64)), cfg.get("legCor", "branco"), cxl - 60 if caixa else None)
+        legendas_ass(palavras, "fala.ass", ly, lt, cfg.get("legCor", "branco"), caixa)
         fc += f";[{ult}]subtitles=fala.ass:fontsdir={FONTES}[bl]"
         ult = "bl"
     if fixo:  # mosca: o vídeo todo, acima de tudo

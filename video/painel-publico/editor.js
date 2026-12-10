@@ -23,7 +23,7 @@ const ED = (() => {
     modelo: m, tx: (F === "16:9" && MOD16[m] || MOD[m]).x, ty: (F === "16:9" && MOD16[m] || MOD[m]).y, ts: 100,
     textos: MOD[m].t.map(([dx, dy, tam], i) => ({ t: velho?.textos?.[i]?.t ?? "", dx, dy, tam, cor: velho?.textos?.[i]?.cor ?? (i ? "amarelo" : "branco") })),
     mx: velho?.mx ?? (F === "16:9" ? POS16[moscaSel()][0] : 874), my: velho?.my ?? (F === "16:9" ? POS16[moscaSel()][1] : 150), mw: velho?.mw ?? (F === "16:9" ? POS16[moscaSel()][2] : 150),
-    legY: MOD[m].div ? 780 : velho?.legY ?? (F === "16:9" ? 960 : 1090), legTam: velho?.legTam ?? 64, legEstilo: velho?.legEstilo ?? "palavra", cxL: velho?.cxL ?? (F === "16:9" ? 1400 : 980), cxA: velho?.cxA ?? 160, legCor: MOD[m].div ? "amarelo" : velho?.legCor ?? "branco",
+    legY: MOD[m].div ? 780 : velho?.legY ?? (F === "16:9" ? 960 : 1090), legTam: velho?.legTam ?? 64, legEstilo: velho?.legEstilo ?? "palavra", legCor: MOD[m].div ? "amarelo" : velho?.legCor ?? "branco",
     inicio: MOD[m].div ? 0 : velho?.inicio ?? 0, duracao: MOD[m].div ? 0 : velho?.duracao || 6, camada: velho?.camada, fixo: velho?.fixo, foto: velho?.foto,
   });
   const div = () => !!MOD[C.modelo].div;
@@ -33,7 +33,7 @@ const ED = (() => {
   // faixa ocupada pela tarja (com as aspas) e meia altura da legenda (uma linha: rapido.py quebra grupos largos)
   const faixa = () => sem() ? null : [Math.round(C.ty) - 10, Math.round(C.ty + altTarja()) + 10];
   const caixa = () => C.legEstilo === "caixa";
-  const meiaLeg = () => (caixa() ? Math.round(C.cxA / 2) : Math.round(C.legTam * 0.62));
+  const meiaLeg = () => Math.round(C.legTam * (caixa() ? 0.65 : 0.62));
   // a legenda nunca encosta na tarja: se entrar na faixa, pula para o lado mais perto (acima ou abaixo)
   function afastaLegenda() {
     if (sem()) return false;
@@ -76,18 +76,16 @@ const ED = (() => {
     const m = IM[moscaSrc()];
     if (m) ctx.drawImage(m, C.mx, C.my, C.mw, m.height * C.mw / m.width);
   }
-  // legenda em caixa: caixa preta parada o vídeo todo (esconde a legenda que já vem no vídeo); o texto passa dentro
-  function caixaLeg(ctx) {
-    if (!caixa()) return;
-    ctx.fillStyle = "#0b0b0b"; ctx.fillRect(Math.round((W - C.cxL) / 2), Math.round(C.legY - C.cxA / 2), C.cxL, C.cxA);
-  }
   function legendaExemplo(ctx) { // só na prévia: a legenda real vem da fala, palavra a palavra
     const ws = ["AQUI", "VAI", "A", "LEGENDA"], px = C.legTam, outra = C.legCor === "amarelo" ? "branco" : "amarelo";
     ctx.save(); ctx.font = `700 ${px}px "GOAT Barlow"`; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
     const esp = ctx.measureText(" ").width, larg = ws.reduce((a, w) => a + ctx.measureText(w).width, 0) + esp * (ws.length - 1);
     let x = W / 2 - larg / 2;
+    if (caixa()) { // caixa preta de cantos arredondados do tamanho do texto (mesma proporção do rapido.py)
+      const h = px * 1.1; ctx.fillStyle = "#0b0b0b"; ctx.beginPath(); ctx.roundRect(x - px * 0.38, C.legY - h / 2, larg + px * 0.76, h, h * 0.32); ctx.fill();
+    }
     ws.forEach((w, i) => {
-      ctx.lineWidth = 8; ctx.strokeStyle = "#0b0b0b"; ctx.strokeText(w, x, C.legY);
+      if (!caixa()) { ctx.lineWidth = 8; ctx.strokeStyle = "#0b0b0b"; ctx.strokeText(w, x, C.legY); }
       ctx.fillStyle = COR[i === ws.length - 1 ? outra : C.legCor]; ctx.fillText(w, x, C.legY);
       x += ctx.measureText(w).width + esp;
     });
@@ -122,8 +120,6 @@ const ED = (() => {
     const ctx = $("#pvCv").getContext("2d");
     ctx.clearRect(0, 0, W, H);
     fundo();
-    $("#slCaixa").hidden = !caixa();
-    caixaLeg(ctx);
     if ($("#comLeg").checked) legendaExemplo(ctx);
     tarja(ctx, true); mosca(ctx);
     TL.render(); renderSum();
@@ -136,7 +132,6 @@ const ED = (() => {
     ["slTx1", "Posição", "1.cor", [["1.dx", "X", -300, 1300], ["1.dy", "Y", -700, 900], ["1.tam", "Tamanho", 14, 200]]],
     ["slMosca", "Posição", null, [["mx", "X", 0, W - 20], ["my", "Y", 0, H - 40], ["mw", "Tamanho", 40, 500]]],
     ["slLeg", "Posição", "legCor", [["legY", "Y", 150, H - 120], ["legTam", "Tamanho", 30, 140]]],
-    ["slCaixa", "Caixa", null, [["cxL", "Largura", 200, W], ["cxA", "Altura", 60, 600]]],
   ];
   const ler = (k) => (k.includes(".") ? C.textos[k[0]][k.slice(2)] : C[k]);
   const gravar = (k, v) => { if (k.includes(".")) C.textos[k[0]][k.slice(2)] = v; else C[k] = v; };
