@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Barlow Condensed"; font-weight: 500; src: url("assets/fonts/BarlowCondensed-Medium.woff2") format("woff2"); }
+      @font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("assets/fonts/BarlowCondensed-SemiBold.woff2") format("woff2"); }
+      @font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("assets/fonts/BarlowCondensed-Bold.woff2") format("woff2"); }
+      :root { --goat: #ffd318; --night: #0b0b0b; --glass: rgba(11, 11, 11, 0.84); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--night); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Barlow Condensed", sans-serif; color: #fff; }
+      #stage { position: absolute; inset: 0; }
+      #cam, #cam-cut { position: absolute; inset: 0; transform-origin: 50% 38%; }
+      #cam { z-index: 0; }
+      #cam-cut { z-index: 12; pointer-events: none; }
+      #presenter, .cutv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #vignette { position: absolute; inset: 0; z-index: 2; background: radial-gradient(ellipse 80% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.38) 100%); }
+      #dim { position: absolute; inset: 0; z-index: 3; background: #0b0b0b; opacity: 0; }
+      #flash { position: absolute; inset: 0; z-index: 60; background: #fff; opacity: 0; }
+      #logo-wrap { position: absolute; top: 150px; right: 56px; width: 150px; z-index: 80; }
+      #logo-wrap img { width: 150px; display: block; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.35)); }
+
+      /* cabeçalho fixo, na linha da mosca */
+      #head { position: absolute; top: 150px; left: 56px; height: 92px; z-index: 40; display: flex; align-items: stretch; opacity: 0;
+              box-shadow: 0 16px 40px rgba(0,0,0,0.35); border-radius: 16px; overflow: hidden; }
+      #head .h-a { background: var(--goat); color: var(--night); font-weight: 700; font-size: 44px; line-height: 92px; padding: 0 22px; letter-spacing: 1px; }
+      #head .h-b { background: var(--glass); padding: 12px 22px 0; }
+      #head .h-b b { display: block; font-size: 38px; line-height: 40px; font-weight: 700; letter-spacing: 1px; }
+      #head .h-b span { display: block; font-size: 24px; line-height: 28px; color: var(--goat); font-weight: 600; letter-spacing: 3px; }
+
+      /* ganchos atrás do recorte */
+      .hook { position: absolute; left: 0; width: 1080px; text-align: center; z-index: 10; opacity: 0; }
+      .hk-s { font-size: 84px; line-height: 96px; font-weight: 700; color: #fff; letter-spacing: 10px; -webkit-text-stroke: 8px #0b0b0b; paint-order: stroke fill; text-shadow: 0 6px 24px rgba(0,0,0,0.55); }
+      .hk-w { font-weight: 700; line-height: 0.86; color: var(--goat); letter-spacing: 2px; -webkit-text-stroke: 10px #0b0b0b; paint-order: stroke fill; text-shadow: 0 14px 40px rgba(0,0,0,0.55); white-space: nowrap; }
+
+      /* cards flutuantes */
+      .card { position: absolute; z-index: 30; opacity: 0; }
+      .gcard { left: 56px; top: 290px; width: 968px; height: 372px; border-radius: 34px; background: var(--glass);
+               border: 2px solid rgba(255, 211, 24, 0.38); box-shadow: 0 30px 80px rgba(0,0,0,0.5); overflow: hidden; padding: 30px 40px 0 58px; }
+      .g-acc { position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: var(--goat); }
+      .g-top { display: flex; justify-content: space-between; align-items: center; }
+      .pill { background: var(--goat); color: var(--night); font-weight: 700; font-size: 34px; line-height: 50px; padding: 0 20px; border-radius: 12px; letter-spacing: 1px; }
+      .g-live { font-size: 28px; font-weight: 600; letter-spacing: 3px; color: rgba(255,255,255,0.86); display: flex; align-items: center; }
+      .g-live i { width: 16px; height: 16px; border-radius: 50%; background: #ff3b30; margin-right: 12px; box-shadow: 0 0 14px #ff3b30; }
+      .g-times { margin-top: 22px; font-size: 92px; line-height: 100px; font-weight: 700; display: flex; align-items: baseline; gap: 26px; white-space: nowrap; }
+      .g-times em { font-style: normal; color: var(--goat); font-size: 64px; font-weight: 600; }
+      .g-bot { margin-top: 18px; display: flex; justify-content: space-between; align-items: flex-end; }
+      .g-hora { font-size: 112px; line-height: 100px; font-weight: 700; color: var(--goat); display: flex; align-items: flex-end; gap: 16px; }
+      .g-hora span { font-size: 24px; line-height: 30px; letter-spacing: 2px; color: rgba(255,255,255,0.75); width: 130px; font-weight: 600; margin-bottom: 8px; }
+      .g-hora-s { font-size: 84px; line-height: 92px; }
+      .g-tag { border: 3px solid var(--goat); color: var(--goat); font-weight: 700; font-size: 32px; line-height: 56px; padding: 0 20px; border-radius: 12px; letter-spacing: 1px; margin-bottom: 14px; white-space: nowrap; text-align: center; }
+      .gcard-v { top: 290px; height: 372px; }
+      .g-vid { position: absolute; inset: 0; opacity: 0.32; }
+      .g-vid video { width: 100%; height: 100%; object-fit: cover; }
+
+      .loc { left: 56px; top: 290px; display: flex; align-items: center; gap: 22px; padding: 20px 34px 20px 24px; border-radius: 28px;
+             background: var(--glass); border: 2px solid rgba(255,211,24,0.38); box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+      .loc svg { width: 70px; height: 70px; flex: none; }
+      .loc b { display: block; font-size: 70px; line-height: 72px; font-weight: 700; letter-spacing: 1px; }
+      .loc .l-sub { position: relative; height: 40px; overflow: hidden; }
+      .loc .l-sub span { position: absolute; left: 0; top: 0; font-size: 34px; line-height: 40px; color: var(--goat); font-weight: 600; letter-spacing: 3px; white-space: nowrap; }
+
+      .pcard { left: 56px; top: 290px; width: 968px; height: 400px; display: flex; gap: 30px; align-items: center; }
+      .pcard .p-img { width: 330px; height: 400px; border-radius: 28px; overflow: hidden; border: 4px solid var(--goat); box-shadow: 0 30px 70px rgba(0,0,0,0.5); flex: none; transform: rotate(-3deg); }
+      .pcard .p-img img { width: 100%; height: 100%; object-fit: cover; }
+      .pcard .p-info { background: var(--glass); border-radius: 28px; padding: 26px 32px; border: 2px solid rgba(255,211,24,0.38); box-shadow: 0 24px 60px rgba(0,0,0,0.45); position: relative; }
+      .pcard .p-info b { display: block; font-size: 78px; line-height: 80px; font-weight: 700; white-space: nowrap; }
+      .pcard .p-info span { display: block; font-size: 32px; line-height: 40px; color: var(--goat); font-weight: 600; letter-spacing: 2px; }
+      .stamp { display: inline-block; margin-top: 16px; background: var(--goat); color: var(--night); font-weight: 700; font-size: 46px; line-height: 64px; padding: 0 22px; border-radius: 10px; letter-spacing: 2px; transform: rotate(-4deg); opacity: 0; }
+      #neom .p-img { width: 420px; height: 336px; }
+
+      /* b-roll em card grande (fundo do apresentador desfocado) */
+      .bcard { left: 108px; top: 300px; width: 864px; height: 1080px; border-radius: 40px; overflow: hidden; border: 4px solid var(--goat); box-shadow: 0 40px 100px rgba(0,0,0,0.6); }
+      .bcard video, .bcard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .blabel { position: absolute; left: 108px; top: 1412px; z-index: 31; opacity: 0; }
+      .blabel b { display: inline-block; background: var(--goat); color: var(--night); font-size: 60px; line-height: 78px; padding: 0 24px; border-radius: 12px; font-weight: 700; letter-spacing: 1px; }
+      .blabel span { display: block; margin-top: 12px; font-size: 40px; line-height: 46px; font-weight: 600; letter-spacing: 2px; text-shadow: 0 4px 16px rgba(0,0,0,0.6); }
+      #derbi-card { left: 56px; top: 520px; width: 968px; height: 545px; }
+      #derbi-lab { left: 56px; top: 1100px; }
+      #tifo { position: absolute; inset: 0; z-index: 25; clip-path: inset(100% 0 0 0); }
+      #tifo video { width: 1080px; height: 1920px; object-fit: cover; }
+      #tifo-lab { left: 56px; top: 1290px; z-index: 32; }
+
+      /* resumo final da sexta */
+      #recap { left: 56px; top: 300px; width: 968px; z-index: 30; }
+      #recap .r-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; }
+      #recap .r-h b { font-size: 96px; line-height: 96px; font-weight: 700; }
+      #recap .r-h b em { font-style: normal; color: var(--goat); }
+      .rrow { display: flex; align-items: center; height: 196px; margin-bottom: 22px; border-radius: 30px; background: var(--glass); border: 2px solid rgba(255,211,24,0.38);
+              box-shadow: 0 24px 60px rgba(0,0,0,0.45); overflow: hidden; opacity: 0; }
+      .rrow .r-t { width: 260px; height: 100%; background: var(--goat); color: var(--night); font-size: 96px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
+      .rrow .r-j { padding-left: 36px; font-size: 70px; line-height: 76px; font-weight: 700; white-space: nowrap; }
+      .rrow .r-j em { font-style: normal; color: var(--goat); font-weight: 600; font-size: 52px; padding: 0 10px; }
+      .rrow .r-j small { display: block; font-size: 30px; line-height: 38px; color: rgba(255,255,255,0.75); letter-spacing: 3px; font-weight: 600; }
+      #recap .r-f { margin-top: 10px; text-align: center; font-size: 44px; font-weight: 700; letter-spacing: 4px; color: var(--goat); opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="113.1" data-width="1080" data-height="1920">
+      <div id="stage">
+        <div id="cam">
+          <video id="presenter" class="clip" src="assets/presenter.mp4" data-start="0" data-duration="113.1" data-track-index="0" data-has-audio="true" playsinline></video>
+        </div>
+        <div id="vignette"></div>
+        <div id="dim"></div>
+
+      <div id="hk0" class="hook" style="top:626.0px">
+        <div class="hk-w" style="font-size:200px">15ª RODADA</div>
+      </div>
+      <div id="hk1" class="hook" style="top:488.0px">
+        <div class="hk-s">SUPER</div><div class="hk-w" style="font-size:300px">SEXTA</div>
+      </div>
+      <div id="hk2" class="hook" style="top:536.9200000000001px">
+        <div class="hk-s">O CLÁSSICO</div><div class="hk-w" style="font-size:178px">DÉRBI DO MAR</div>
+      </div>
+      <div id="hk3" class="hook" style="top:500.20000000000005px">
+        <div class="hk-w" style="font-size:230px">CRISTIANO</div>
+      </div>
+      <div id="hk4" class="hook" style="top:514.2px">
+        <div class="hk-s">RUMO AO</div><div class="hk-w" style="font-size:330px">1000</div>
+      </div>
+        <div id="cam-cut">
+        <video id="cut-00" class="clip cutv" src="assets/cut/gancho-00.webm" data-start="7.8" data-media-start="0" data-duration="2.6" data-track-index="6" data-layout-allow-occlusion muted playsinline></video>
+        <video id="cut-01" class="clip cutv" src="assets/cut/gancho-01.webm" data-start="23.95" data-media-start="0" data-duration="2.65" data-track-index="7" data-layout-allow-occlusion muted playsinline></video>
+        <video id="cut-02" class="clip cutv" src="assets/cut/gancho-02.webm" data-start="57.2" data-media-start="0" data-duration="2.5" data-track-index="8" data-layout-allow-occlusion muted playsinline></video>
+        <video id="cut-03" class="clip cutv" src="assets/cut/gancho-03.webm" data-start="91.45" data-media-start="0" data-duration="2.55" data-track-index="9" data-layout-allow-occlusion muted playsinline></video>
+        <video id="cut-04" class="clip cutv" src="assets/cut/gancho-04.webm" data-start="110.85" data-media-start="0" data-duration="2.25" data-track-index="10" data-layout-allow-occlusion muted playsinline></video>
+        </div>
+      </div>
+
+      <div id="head"><div class="h-a">SAUDI PRO LEAGUE</div><div class="h-b"><b>AGENDA GOAT</b><span>15ª RODADA</span></div></div>
+
+      <div id="loc1" class="card loc">
+        <svg viewBox="0 0 24 24"><path fill="#ffd318" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        <div><b>AL-AWWAL PARK</b><div class="l-sub"><span id="loc1-a">RIAD · ARÁBIA SAUDITA</span><span id="loc1-b" style="opacity:0">HOJE, CASA DO DIRIYAH</span></div></div>
+      </div>
+      <div id="loc2" class="card loc">
+        <svg viewBox="0 0 24 24"><path fill="#ffd318" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        <div><b>AL-AWWAL PARK</b><div class="l-sub"><span>ABRE E FECHA A 15ª RODADA</span></div></div>
+      </div>
+
+      <div id="bruno" class="card pcard">
+        <div class="p-img"><img src="assets/img/bruno-lage.jpg" alt="" style="transform:scale(1.7);transform-origin:58% 42%" /></div>
+        <div class="p-info"><b>BRUNO LAGE</b><span>TÉCNICO DO DIRIYAH</span><div id="bruno-st" class="stamp">PRESSIONADO</div></div>
+      </div>
+      <div id="neom" class="card pcard">
+        <div class="p-img"><img src="assets/img/neom.jpg" alt="" /></div>
+        <div class="p-info"><span>SÁBADO · 12/12</span><b>NEOM</b><b><em style="font-style:normal;color:#ffd318;font-size:56px">x</em> AL TAAWOUN</b></div>
+      </div>
+
+      <div id="j1" class="card gcard">
+        <div class="g-acc"></div>
+        
+        <div class="g-top"><span class="pill">SEXTA · 11/12</span><span class="g-live"><i></i>AO VIVO NO CANAL GOAT</span></div>
+        <div class="g-times"><span>AL QADSIAH</span><em>x</em><span>AL FATEH</span></div>
+        <div class="g-bot"><div class="g-hora">08:40<span>HORÁRIO DE BRASÍLIA</span></div><div class="g-tag">ESTREIA DO ARAMCO STADIUM</div></div>
+      </div>
+      <div id="j1b" class="card gcard">
+        <div class="g-acc"></div>
+        
+        <div class="g-top"><span class="pill">SEXTA · 11/12</span><span class="g-live"><i></i>AO VIVO NO CANAL GOAT</span></div>
+        <div class="g-times"><span>AL QADSIAH</span><em>x</em><span>AL FATEH</span></div>
+        <div class="g-bot"><div class="g-hora">08:40<span>HORÁRIO DE BRASÍLIA</span></div><div class="g-tag">ESTREIA DO ARAMCO STADIUM</div></div>
+      </div>
+      <div id="j2" class="card gcard">
+        <div class="g-acc"></div>
+        
+        <div class="g-top"><span class="pill">SEXTA · 11/12</span><span class="g-live"><i></i>AO VIVO NO CANAL GOAT</span></div>
+        <div class="g-times"><span>AL KHOLOOD</span><em>x</em><span>AL HILAL</span></div>
+        <div class="g-bot"><div class="g-hora">11:50<span>HORÁRIO DE BRASÍLIA</span></div><div class="g-tag">VALE A LIDERANÇA</div></div>
+      </div>
+      <div id="j3" class="card gcard">
+        <div class="g-acc"></div>
+        
+        <div class="g-top"><span class="pill">SEXTA · 11/12</span><span class="g-live"><i></i>AO VIVO NO CANAL GOAT</span></div>
+        <div class="g-times"><span>AL ITTIHAD</span><em>x</em><span>AL AHLI</span></div>
+        <div class="g-bot"><div class="g-hora">14:30<span>HORÁRIO DE BRASÍLIA</span></div><div class="g-tag">DÉRBI DO MAR</div></div>
+      </div>
+      <div id="j4" class="card gcard">
+        <div class="g-acc"></div>
+        
+        <div class="g-top"><span class="pill">SÁBADO · 12/12</span><span class="g-live"><i></i>AO VIVO NO CANAL GOAT</span></div>
+        <div class="g-times"><span>AL NASSR</span><em>x</em><span>AL SHABAB</span></div>
+        <div class="g-bot"><div class="g-hora g-hora-s">SÁBADO<span>NA 15ª RODADA</span></div><div class="g-tag"><span class="t1">DÉRBI DE RIAD</span><span class="t2" style="display:none">BRIGA PELA LIDERANÇA</span></div></div>
+      </div>
+
+      <!-- Aramco Stadium -->
+      <div id="aramco" class="card bcard">
+        <video id="ar-a" class="clip" src="assets/broll/aramco-a.mp4" data-start="28.85" data-duration="4.15" data-track-index="20" muted playsinline></video>
+        <video id="ar-c" class="clip" src="assets/broll/aramco-c.mp4" data-start="33.0" data-duration="3.5" data-track-index="21" muted playsinline></video>
+        <video id="ar-q" class="clip" src="assets/broll/qadsiah.mp4" data-start="36.5" data-duration="1.25" data-media-start="0.5" data-track-index="22" muted playsinline style="object-fit:cover"></video>
+      </div>
+      <div id="aramco-lab" class="blabel"><b id="ar-l1">ARAMCO STADIUM</b><span id="ar-s1">INAUGURAÇÃO NA SEXTA · AL QADSIAH x AL FATEH</span></div>
+      <div id="aramco-lab2" class="blabel"><b>COPA DO MUNDO 2034</b><span id="ar-s2">1º ESTÁDIO PRONTO · 8 ANOS ANTES DA COPA</span></div>
+
+      <!-- Dérbi do Mar -->
+      <div id="derbi-card" class="card bcard"><img src="assets/img/derbi.jpg" alt="" /></div>
+      <div id="derbi-lab" class="blabel"><b>DÉRBI DO MAR</b><span>AL ITTIHAD x AL AHLI · SEXTA, 14:30</span></div>
+      <div id="tifo"><video id="tifo-v" class="clip" src="assets/broll/tifo.mp4" data-start="63.45" data-duration="5.3" data-media-start="0.5" data-track-index="23" muted playsinline></video></div>
+      <div id="tifo-lab" class="blabel"><b>AL ITTIHAD</b><span>EM LUA DE MEL COM A TORCIDA</span></div>
+
+      <!-- resumo da sexta -->
+      <div id="recap" class="card">
+        <div class="r-h"><b>SUPER <em>SEXTA</em></b><span class="pill">11/12</span></div>
+        <div class="rrow"><div class="r-t">08:40</div><div class="r-j"><small>ARAMCO STADIUM</small>AL QADSIAH<em>x</em>AL FATEH</div></div>
+        <div class="rrow"><div class="r-t">11:50</div><div class="r-j"><small>VALE A LIDERANÇA</small>AL KHOLOOD<em>x</em>AL HILAL</div></div>
+        <div class="rrow"><div class="r-t">14:30</div><div class="r-j"><small>DÉRBI DO MAR</small>AL ITTIHAD<em>x</em>AL AHLI</div></div>
+        <div class="r-f">AO VIVO NO CANAL GOAT · HORÁRIO DE BRASÍLIA</div>
+      </div>
+
+      <div id="flash"></div>
+      <div id="logo-wrap"><img src="assets/img/mosca-goat.png" alt="" /></div>
+
+      <audio id="trilha" class="clip" src="assets/music/trilha.mp3" data-start="0" data-duration="113.1" data-track-index="39" data-volume="0.13"></audio>
+      <audio id="sfx-00" class="clip" src="assets/sfx-limpo/hit.wav" data-start="0.12" data-duration="1.8" data-track-index="40" data-volume="0.55"></audio>
+      <audio id="sfx-01" class="clip" src="assets/sfx-limpo/whoosh-card.wav" data-start="1.13" data-duration="1.38" data-track-index="41" data-volume="0.5"></audio>
+      <audio id="sfx-02" class="clip" src="assets/sfx-limpo/swipe.wav" data-start="6.70" data-duration="0.97" data-track-index="42" data-volume="0.35"></audio>
+      <audio id="sfx-03" class="clip" src="assets/sfx-limpo/whoosh-card.wav" data-start="11.33" data-duration="1.38" data-track-index="43" data-volume="0.5"></audio>
+      <audio id="sfx-04" class="clip" src="assets/sfx-limpo/swipe.wav" data-start="15.90" data-duration="0.97" data-track-index="44" data-volume="0.35"></audio>
+      <audio id="sfx-05" class="clip" src="assets/sfx-limpo/whoosh-card.wav" data-start="26.03" data-duration="1.38" data-track-index="45" data-volume="0.5"></audio>
+      <audio id="sfx-06" class="clip" src="assets/sfx-limpo/swipe.wav" data-start="28.60" data-duration="0.97" data-track-index="46" data-volume="0.35"></audio>
+      <audio id="sfx-07" class="clip" src="assets/sfx-limpo/whoosh-card.wav" data-start="37.58" data-duration="1.38" data-track-index="47" data-volume="0.5"></audio>
+      <audio id="sfx-08" class="clip" src="assets/sfx-limpo/swipe.wav" data-start="40.25" data-duration="0.97" data-track-index="48" data-volume="0.35"></audio>
+      <audio id="sfx-09" class="clip" src="assets/sfx-limpo/whoosh-card.wav" data-start="41.43" data-duration="1.38" data-track-index="49" data-volume="0.5"></audio>
+      <audio id="sfx-10" class="clip" src="assets/sfx-limpo/swipe.wav" data-start="47.25" data-duration="0.97" data-track-index="50" data-volume="0.35"></audio>
+      <audio id="sfx-11" class="clip" src="assets/sfx-limpo/whoosh-card.wav" data-start="69.13" data-duration="1.38" data-track-index="51" data-volume="0.5"></audio>
+      <audio id="sfx-12" class="clip" src="assets/sfx-limpo/swipe.wav" data-start="73.20" data-duration="0.97" data-track-index="52" data-volume="0.35"></audio>
+      <audio id="sfx-13" class="clip" src="assets/sfx-limpo/whoosh-card.wav" data-start="73.98" data-duration="1.38" data-track-index="53" data-volume="0.5"></audio>
+      <audio id="sfx-14" class="clip" src="assets/sfx-limpo/swipe.wav" data-start="80.85" data-duration="0.97" data-track-index="54" data-volume="0.35"></audio>
+      <audio id="sfx-15" class="clip" src="assets/sfx-limpo/whoosh-card.wav" data-start="94.13" data-duration="1.38" data-track-index="55" data-volume="0.5"></audio>
+      <audio id="sfx-16" class="clip" src="assets/sfx-limpo/swipe.wav" data-start="97.70" data-duration="0.97" data-track-index="56" data-volume="0.35"></audio>
+      <audio id="sfx-17" class="clip" src="assets/sfx-limpo/whoosh-card.wav" data-start="97.93" data-duration="1.38" data-track-index="57" data-volume="0.5"></audio>
+      <audio id="sfx-18" class="clip" src="assets/sfx-limpo/swipe.wav" data-start="103.70" data-duration="0.97" data-track-index="58" data-volume="0.35"></audio>
+      <audio id="sfx-19" class="clip" src="assets/sfx-limpo/click.wav" data-start="4.05" data-duration="0.77" data-track-index="59" data-volume="0.45"></audio>
+      <audio id="sfx-20" class="clip" src="assets/sfx-limpo/shutter.wav" data-start="11.50" data-duration="0.56" data-track-index="60" data-volume="0.5"></audio>
+      <audio id="sfx-21" class="clip" src="assets/sfx-limpo/click.wav" data-start="12.62" data-duration="0.77" data-track-index="61" data-volume="0.5"></audio>
+      <audio id="sfx-22" class="clip" src="assets/sfx-limpo/click.wav" data-start="43.50" data-duration="0.77" data-track-index="62" data-volume="0.45"></audio>
+      <audio id="sfx-23" class="clip" src="assets/sfx-limpo/click.wav" data-start="102.55" data-duration="0.77" data-track-index="63" data-volume="0.45"></audio>
+      <audio id="sfx-24" class="clip" src="assets/sfx-limpo/riser.wav" data-start="21.40" data-duration="2.79" data-track-index="64" data-volume="0.38"></audio>
+      <audio id="sfx-25" class="clip" src="assets/sfx-limpo/hit.wav" data-start="7.96" data-duration="1.8" data-track-index="65" data-volume="0.6"></audio>
+      <audio id="sfx-26" class="clip" src="assets/sfx-limpo/hit-grande.wav" data-start="24.14" data-duration="2.4" data-track-index="66" data-volume="0.7"></audio>
+      <audio id="sfx-27" class="clip" src="assets/sfx-limpo/hit.wav" data-start="57.38" data-duration="1.8" data-track-index="67" data-volume="0.6"></audio>
+      <audio id="sfx-28" class="clip" src="assets/sfx-limpo/hit.wav" data-start="91.60" data-duration="1.8" data-track-index="68" data-volume="0.6"></audio>
+      <audio id="sfx-29" class="clip" src="assets/sfx-limpo/hit-grande.wav" data-start="110.98" data-duration="2.12" data-track-index="69" data-volume="0.7"></audio>
+      <audio id="sfx-30" class="clip" src="assets/sfx-limpo/whoosh-card.wav" data-start="28.80" data-duration="1.38" data-track-index="70" data-volume="0.55"></audio>
+      <audio id="sfx-31" class="clip" src="assets/sfx-limpo/swipe.wav" data-start="32.95" data-duration="0.97" data-track-index="71" data-volume="0.4"></audio>
+      <audio id="sfx-32" class="clip" src="assets/sfx-limpo/click.wav" data-start="33.35" data-duration="0.77" data-track-index="72" data-volume="0.45"></audio>
+      <audio id="sfx-33" class="clip" src="assets/sfx-limpo/click.wav" data-start="36.12" data-duration="0.77" data-track-index="73" data-volume="0.45"></audio>
+      <audio id="sfx-34" class="clip" src="assets/sfx-limpo/swipe.wav" data-start="37.55" data-duration="0.97" data-track-index="74" data-volume="0.4"></audio>
+      <audio id="sfx-35" class="clip" src="assets/sfx-limpo/whoosh-card.wav" data-start="59.60" data-duration="1.38" data-track-index="75" data-volume="0.55"></audio>
+      <audio id="sfx-36" class="clip" src="assets/sfx-limpo/swipe.wav" data-start="63.40" data-duration="0.97" data-track-index="76" data-volume="0.45"></audio>
+      <audio id="sfx-37" class="clip" src="assets/sfx-limpo/swipe.wav" data-start="68.70" data-duration="0.97" data-track-index="77" data-volume="0.45"></audio>
+      <audio id="sfx-38" class="clip" src="assets/sfx-limpo/click.wav" data-start="74.12" data-duration="0.77" data-track-index="78" data-volume="0.45"></audio>
+      <audio id="sfx-39" class="clip" src="assets/sfx-limpo/whoosh-card.wav" data-start="104.20" data-duration="1.38" data-track-index="79" data-volume="0.55"></audio>
+      <audio id="sfx-40" class="clip" src="assets/sfx-limpo/click.wav" data-start="104.75" data-duration="0.77" data-track-index="80" data-volume="0.4"></audio>
+      <audio id="sfx-41" class="clip" src="assets/sfx-limpo/click.wav" data-start="105.07" data-duration="0.77" data-track-index="81" data-volume="0.4"></audio>
+      <audio id="sfx-42" class="clip" src="assets/sfx-limpo/click.wav" data-start="105.39" data-duration="0.77" data-track-index="82" data-volume="0.4"></audio>
+      <audio id="sfx-43" class="clip" src="assets/sfx-limpo/swipe.wav" data-start="110.62" data-duration="0.97" data-track-index="83" data-volume="0.4"></audio>
+    </div>
+    <script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+const DUR = 113.1;
+const CUTS = [7.077, 10.692, 13.343, 15.622, 16.09, 18.465, 19.503, 23.193, 23.781, 28.617, 29.74, 34.169, 35.877, 37.326, 40.41, 42.79, 46.222, 47.559, 55.378, 56.942, 60.203, 63.324, 71.987, 77.055, 81.211, 84.231, 90.249, 95.302, 100.071, 103.867, 106.355, 110.775];
+tl.set(["#cam", "#cam-cut"], { scale: 1.0 }, 0);
+CUTS.forEach((c, i) => { tl.to(["#cam", "#cam-cut"], { scale: i % 2 ? 1.0 : 1.1, duration: 0.5, ease: "power2.out" }, c); });
+tl.fromTo("#head", { opacity: 0, x: -60, scale: 1.15 }, { opacity: 1, x: 0, scale: 1, duration: 0.4, ease: "expo.out" }, 0.12);
+tl.fromTo("#flash", { opacity: 0.5 }, { opacity: 0, duration: 0.2, ease: "power2.out", immediateRender: false }, 0.12);
+tl.fromTo("#stage", { x: 0 }, { keyframes: { x: [0, -14, 10, -5, 2, 0] }, duration: 0.3, ease: "none", immediateRender: false }, 0.14);
+function card(sel, t0, t1) {
+  tl.fromTo(sel, { opacity: 0, y: 70, scale: 0.9, rotationX: 18, transformPerspective: 1200 },
+    { opacity: 1, y: 0, scale: 1, rotationX: 0, duration: 0.55, ease: "back.out(1.6)" }, t0);
+  tl.to(sel, { y: -10, rotation: 0.6, duration: (t1 - t0 - 0.8) / 2, ease: "sine.inOut", yoyo: true, repeat: 1 }, t0 + 0.55);
+  tl.to(sel, { opacity: 0, y: -50, scale: 0.94, duration: 0.3, ease: "power2.in" }, t1 - 0.3);
+}
+card("#loc1", 1.25, 6.95);
+card("#bruno", 11.45, 16.15);
+card("#j1", 26.15, 28.85);
+card("#j1b", 37.7, 40.5);
+card("#j2", 41.55, 47.5);
+card("#j3", 69.25, 73.45);
+card("#neom", 74.1, 81.1);
+card("#loc2", 94.25, 97.95);
+card("#j4", 98.05, 103.95);
+tl.to("#loc1-a", { opacity: 0, y: -30, duration: 0.25 }, 4.0); tl.fromTo("#loc1-b", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 4.05);
+tl.fromTo("#bruno-st", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 12.6);
+tl.fromTo("#j2 .g-tag", { scale: 1 }, { keyframes: { scale: [1, 1.18, 1] }, duration: 0.4 }, 43.5);
+tl.fromTo("#j4 .g-tag", { scale: 1 }, { keyframes: { scale: [1, 1.18, 1] }, duration: 0.4 }, 102.55);
+tl.set("#j4 .g-tag .t1", { display: "none" }, 102.55); tl.set("#j4 .g-tag .t2", { display: "inline" }, 102.55);
+tl.fromTo("#hk0", { opacity: 0, scale: 1.7, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.28, ease: "expo.out" }, 7.94);
+tl.to("#hk0", { scale: 1.06, duration: 2.00, ease: "none" }, 8.23);
+tl.to("#hk0", { opacity: 0, scale: 0.9, duration: 0.15, ease: "power2.in" }, 10.23);
+tl.fromTo("#flash", { opacity: 0.45 }, { opacity: 0, duration: 0.18, ease: "power2.out", immediateRender: false }, 7.98);
+tl.fromTo("#stage", { x: 0, rotation: 0 }, { keyframes: { x: [0, -18, 13, -7, 3, 0], rotation: [0, -0.5, 0.4, -0.2, 0, 0] }, duration: 0.32, ease: "none", immediateRender: false }, 8.0);
+tl.fromTo("#head", { opacity: 1 }, { opacity: 0, duration: 0.15 }, 7.880000000000001); 
+tl.to("#head", { opacity: 1, duration: 0.25 }, 10.4);
+tl.fromTo("#hk1", { opacity: 0, scale: 1.7, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.28, ease: "expo.out" }, 24.12);
+tl.to("#hk1", { scale: 1.06, duration: 2.02, ease: "none" }, 24.41);
+tl.to("#hk1", { opacity: 0, scale: 0.9, duration: 0.15, ease: "power2.in" }, 26.43);
+tl.fromTo("#flash", { opacity: 0.45 }, { opacity: 0, duration: 0.18, ease: "power2.out", immediateRender: false }, 24.16);
+tl.fromTo("#stage", { x: 0, rotation: 0 }, { keyframes: { x: [0, -18, 13, -7, 3, 0], rotation: [0, -0.5, 0.4, -0.2, 0, 0] }, duration: 0.32, ease: "none", immediateRender: false }, 24.18);
+tl.fromTo("#head", { opacity: 1 }, { opacity: 0, duration: 0.15 }, 24.06); 
+tl.to("#head", { opacity: 1, duration: 0.25 }, 26.6);
+tl.fromTo("#hk2", { opacity: 0, scale: 1.7, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.28, ease: "expo.out" }, 57.36);
+tl.to("#hk2", { scale: 1.06, duration: 1.88, ease: "none" }, 57.65);
+tl.to("#hk2", { opacity: 0, scale: 0.9, duration: 0.15, ease: "power2.in" }, 59.53000000000001);
+tl.fromTo("#flash", { opacity: 0.45 }, { opacity: 0, duration: 0.18, ease: "power2.out", immediateRender: false }, 57.4);
+tl.fromTo("#stage", { x: 0, rotation: 0 }, { keyframes: { x: [0, -18, 13, -7, 3, 0], rotation: [0, -0.5, 0.4, -0.2, 0, 0] }, duration: 0.32, ease: "none", immediateRender: false }, 57.42);
+tl.fromTo("#head", { opacity: 1 }, { opacity: 0, duration: 0.15 }, 57.3); 
+tl.to("#head", { opacity: 1, duration: 0.25 }, 59.7);
+tl.fromTo("#hk3", { opacity: 0, scale: 1.7, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.28, ease: "expo.out" }, 91.58);
+tl.to("#hk3", { scale: 1.06, duration: 1.96, ease: "none" }, 91.87);
+tl.to("#hk3", { opacity: 0, scale: 0.9, duration: 0.15, ease: "power2.in" }, 93.83);
+tl.fromTo("#flash", { opacity: 0.45 }, { opacity: 0, duration: 0.18, ease: "power2.out", immediateRender: false }, 91.62);
+tl.fromTo("#stage", { x: 0, rotation: 0 }, { keyframes: { x: [0, -18, 13, -7, 3, 0], rotation: [0, -0.5, 0.4, -0.2, 0, 0] }, duration: 0.32, ease: "none", immediateRender: false }, 91.64);
+tl.fromTo("#head", { opacity: 1 }, { opacity: 0, duration: 0.15 }, 91.52000000000001); 
+tl.to("#head", { opacity: 1, duration: 0.25 }, 94.0);
+tl.fromTo("#hk4", { opacity: 0, scale: 1.7, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.28, ease: "expo.out" }, 110.96);
+tl.to("#hk4", { scale: 1.06, duration: 1.68, ease: "none" }, 111.25);
+tl.fromTo("#flash", { opacity: 0.45 }, { opacity: 0, duration: 0.18, ease: "power2.out", immediateRender: false }, 111.0);
+tl.fromTo("#stage", { x: 0, rotation: 0 }, { keyframes: { x: [0, -18, 13, -7, 3, 0], rotation: [0, -0.5, 0.4, -0.2, 0, 0] }, duration: 0.32, ease: "none", immediateRender: false }, 111.02);
+tl.fromTo("#head", { opacity: 1 }, { opacity: 0, duration: 0.15 }, 110.9); 
+tl.set("#cam", { filter: "blur(0px) brightness(1)" }, 0);
+tl.to("#cam", { filter: "blur(16px) brightness(0.6)", duration: 0.35, ease: "power2.out" }, 28.85);
+tl.to("#dim", { opacity: 0.35, duration: 0.35 }, 28.85);
+tl.to("#cam", { filter: "blur(0px) brightness(1)", duration: 0.35, ease: "power2.inOut" }, 37.45);
+tl.to("#dim", { opacity: 0, duration: 0.35 }, 37.45);
+tl.to("#head", { opacity: 0, duration: 0.25 }, 28.85); tl.to("#head", { opacity: 1, duration: 0.3 }, 37.55);
+card("#aramco", 28.85, 37.75);
+tl.fromTo("#aramco-lab", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(2)" }, 29.15); tl.to("#aramco-lab", { opacity: 0, x: 40, duration: 0.2 }, 32.95);
+tl.fromTo("#aramco-lab2", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(2)" }, 33.3); tl.to("#aramco-lab2", { opacity: 0, y: -30, duration: 0.25 }, 37.45);
+tl.fromTo("#aramco", { scale: 1.0 }, { keyframes: { scale: [1, 1.04, 1] }, duration: 0.35, immediateRender: false }, 33.0);
+tl.to("#cam", { filter: "blur(16px) brightness(0.6)", duration: 0.35, ease: "power2.out" }, 59.6);
+tl.to("#dim", { opacity: 0.35, duration: 0.35 }, 59.6);
+tl.to("#cam", { filter: "blur(0px) brightness(1)", duration: 0.35, ease: "power2.inOut" }, 63.300000000000004);
+tl.to("#dim", { opacity: 0, duration: 0.35 }, 63.300000000000004);
+tl.to("#head", { opacity: 0, duration: 0.25 }, 59.6); tl.to("#head", { opacity: 1, duration: 0.3 }, 63.4);
+card("#derbi-card", 59.6, 63.6);
+tl.fromTo("#derbi-card img", { scale: 1.0 }, { scale: 1.12, duration: 4.0, ease: "none" }, 59.6);
+tl.fromTo("#derbi-lab", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(2)" }, 59.9); tl.to("#derbi-lab", { opacity: 0, duration: 0.2 }, 63.35);
+tl.fromTo("#tifo", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power3.inOut" }, 63.45);
+tl.fromTo("#tifo video", { scale: 1.12 }, { scale: 1.0, duration: 5.3, ease: "none" }, 63.45);
+tl.to("#tifo", { clipPath: "inset(0% 0% 100% 0%)", duration: 0.45, ease: "power3.inOut" }, 68.3);
+tl.fromTo("#tifo-lab", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(2)" }, 63.9); tl.to("#tifo-lab", { opacity: 0, duration: 0.2 }, 68.2);
+tl.to("#head", { opacity: 0, duration: 0.2 }, 63.45); tl.to("#head", { opacity: 1, duration: 0.3 }, 68.75);
+tl.to("#cam", { filter: "blur(16px) brightness(0.6)", duration: 0.35, ease: "power2.out" }, 104.2);
+tl.to("#dim", { opacity: 0.35, duration: 0.35 }, 104.2);
+tl.to("#cam", { filter: "blur(0px) brightness(1)", duration: 0.35, ease: "power2.inOut" }, 110.45);
+tl.to("#dim", { opacity: 0, duration: 0.35 }, 110.45);
+tl.to("#head", { opacity: 0, duration: 0.25 }, 104.2); tl.to("#head", { opacity: 1, duration: 0.3 }, 110.55);
+tl.fromTo("#recap", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, 104.2);
+gsap.utils.toArray("#recap .rrow").forEach((r, k) => { tl.fromTo(r, { opacity: 0, x: k % 2 ? 120 : -120, rotationY: k % 2 ? -25 : 25, transformPerspective: 1200 }, { opacity: 1, x: 0, rotationY: 0, duration: 0.5, ease: "back.out(1.5)" }, 104.75 + k * 0.32); });
+tl.fromTo("#recap .r-f", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 105.9);
+tl.to("#recap", { y: -10, duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 106.0);
+tl.to("#recap", { opacity: 0, y: -60, scale: 0.95, duration: 0.3, ease: "power2.in" }, 110.45);
+tl.set({}, {}, DUR);
+window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
