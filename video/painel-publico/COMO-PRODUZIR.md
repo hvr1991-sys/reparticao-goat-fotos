@@ -86,6 +86,9 @@ canto superior direito em top 54, right 110, largura 150. Em 16:9 a legenda fica
    vídeo do Instagram vem pela função, ação `w_buscar`, porque o ambiente não alcança os servidores de mídia dele). Código 2 = o site não liberou: `w_status` `erro` com a mensagem que ele
    imprime (o Instagram às vezes nega sem login; o script já tenta 3 vezes).
    Cada referência tem `notas` com o projeto modelo em `video/projetos/<nome>-film/`.
+   Prévia do Instagram: quando o dono cola um link do Instagram, o painel dispara a rotina com "PRÉVIA do Instagram";
+   a sessão só roda `python3 video/tools/previa.py --previa <previa> --token <token> --api <api> --url <url>` (ações `wp_*`)
+   e o arquivo vira o bruto do pedido (`uploads/<previa>/instagram.mp4`), já com `url` assinada.
 3. Produzir seguindo o `CLAUDE.md` (HyperFrames, regras do canal, −14 LUFS), num projeto novo
    `video/projetos/<slug>-film/`.
 4. Entregar cada versão (com/sem legenda) em até 45 MB (limite do bucket: 50 MB). Padrão aprovado: H.264 em
