@@ -11,7 +11,9 @@ import glob, os, subprocess, sys
 import numpy as np
 
 # launcher do plugin HyperFrames instalado (versão mais nova encontrada)
-HF = ["node", sorted(glob.glob(os.path.expanduser("~/.claude/plugins/cache/hyperframes/hyperframes/*/skills/hyperframes/scripts/plugin-cli.mjs")))[-1]]
+_plug = sorted(glob.glob(os.path.expanduser("~/.claude/plugins/cache/hyperframes/hyperframes/*/skills/hyperframes/scripts/plugin-cli.mjs")))
+# sem o plugin instalado, usa a CLI do video/node_modules (npm install)
+HF = ["node", _plug[-1]] if _plug else [os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "node_modules", ".bin", "hyperframes")]
 src, wins = sys.argv[1], [tuple(map(float, w.split("-"))) for w in sys.argv[2:]]
 assert wins, "informe ao menos uma janela a-b"
 os.makedirs("assets/cut", exist_ok=True)

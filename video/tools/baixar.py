@@ -64,6 +64,13 @@ def main():
     api, pedido, token = opt("--api"), opt("--pedido"), opt("--token")
     if t == "drive":
         r = subprocess.run(["gdown", "--fuzzy", url, "-O", saida])
+        m = re.search(r"/d/([\w-]+)|[?&]id=([\w-]+)", url)
+        if (r.returncode or not os.path.exists(saida)) and m:
+            # gdown novo não tem --fuzzy e o proxy do ambiente bloqueia *.googleusercontent.com: baixa direto pelo drive.usercontent
+            fid = m.group(1) or m.group(2)
+            r = subprocess.run(["curl", "-fsSL", "-o", saida, f"https://drive.usercontent.google.com/download?id={fid}&export=download&confirm=t"])
+            if not r.returncode and open(saida, "rb").read(15).lstrip().lower().startswith(b"<!doctype html"):
+                os.remove(saida)
         if r.returncode or not os.path.exists(saida):
             falha('O Drive não liberou o vídeo: deixe o link como "qualquer pessoa com o link".')
     elif t == "direto":
