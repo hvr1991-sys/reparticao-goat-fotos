@@ -97,7 +97,7 @@ details.newref{border-top:1px solid var(--hl)}details.newref summary{cursor:poin
 .estudio{grid-template-columns:84px 360px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;height:calc(100dvh - 53px - env(safe-area-inset-top))}
 .stage{grid-area:1/3/3/4;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:10px;padding:20px;background:#0a0a0a;min-height:0}
 .prev{position:relative;height:100%;aspect-ratio:9/16;max-width:100%;border-radius:10px;overflow:hidden;background:#111 repeating-linear-gradient(45deg,#141414 0 12px,#191919 12px 24px)}
-.pv{position:absolute;left:0;width:100%;overflow:hidden}.pv video,.pv img{width:100%;height:100%;object-fit:cover;display:block}
+.pv{position:absolute;left:0;width:100%;overflow:hidden}#pvTop{background:#000}.pv video,.pv img{width:100%;height:100%;object-fit:cover;display:block}
 #pvCv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 /* 16:9 (YouTube): prévia deitada; vídeo em pé aparece inteiro (o rapido.py preenche as laterais com o próprio vídeo desfocado); sem tela dividida */
 #vRapida[data-fmt="16:9"] .prev{height:auto;width:100%;max-height:100%;aspect-ratio:16/9;align-self:center}
@@ -335,6 +335,7 @@ body[data-v=rapida] #topInfo{display:block}
         <span class="lbl soNovo">Vídeo bruto</span><div class="grp soNovo" data-slot="pBruto"></div>
         <span class="lbl soNovo">Formato</span><div class="grp soNovo" data-slot="pFmt"></div>
         <p class="nota soNovo">Cole o link do Drive (compartilhado como "qualquer pessoa com o link") ou escolha o arquivo do aparelho: os dois já abrem a prévia e o corte. Arquivo até 50 MB sobe sozinho; maior que isso, use o link do Drive.</p>
+        <div class="sls" id="slVideo"></div><button type="button" class="lnk" id="vReset" style="margin:6px 0 10px">Voltar ao tamanho normal</button>
         <p class="nota">Como num editor: <b>Dividir</b> corta o vídeo na agulha e já seleciona o pedaço da direita; <b>Apagar</b> tira o pedaço selecionado (toque num pedaço para selecionar; num apagado, vira Restaurar). Arraste as alças amarelas do pedaço selecionado para aparar, ou use <b>Tirar antes / Tirar depois</b> para cortar até a agulha. No computador: espaço toca, S divide, Delete apaga, Q/W aparam, Ctrl+Z desfaz, ←/→ andam um quadro. A legenda é feita depois dos cortes.</p>
       </div>
       <div class="pan" data-pan="tarja">

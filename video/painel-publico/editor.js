@@ -23,7 +23,7 @@ const ED = (() => {
     modelo: m, tx: (F === "16:9" && MOD16[m] || MOD[m]).x, ty: (F === "16:9" && MOD16[m] || MOD[m]).y, ts: 100,
     textos: MOD[m].t.map(([dx, dy, tam], i) => ({ t: velho?.textos?.[i]?.t ?? "", dx, dy, tam, cor: velho?.textos?.[i]?.cor ?? (i ? "amarelo" : "branco") })),
     mx: velho?.mx ?? (F === "16:9" ? POS16[moscaSel()][0] : 874), my: velho?.my ?? (F === "16:9" ? POS16[moscaSel()][1] : 150), mw: velho?.mw ?? (F === "16:9" ? POS16[moscaSel()][2] : 150),
-    legY: MOD[m].div ? 780 : velho?.legY ?? (F === "16:9" ? 960 : 1090), legTam: velho?.legTam ?? 64, legEstilo: velho?.legEstilo ?? "palavra", legCor: MOD[m].div ? "amarelo" : velho?.legCor ?? "branco",
+    legY: MOD[m].div ? 780 : velho?.legY ?? (F === "16:9" ? 960 : 1090), legTam: velho?.legTam ?? 64, legEstilo: velho?.legEstilo ?? "palavra", vz: velho?.vz ?? 100, vx: velho?.vx ?? 0, vy: velho?.vy ?? 0, legCor: MOD[m].div ? "amarelo" : velho?.legCor ?? "branco",
     inicio: MOD[m].div ? 0 : velho?.inicio ?? 0, duracao: MOD[m].div ? 0 : velho?.duracao || 6, camada: velho?.camada, fixo: velho?.fixo, foto: velho?.foto,
   });
   const div = () => !!MOD[C.modelo].div;
@@ -120,6 +120,9 @@ const ED = (() => {
     const ctx = $("#pvCv").getContext("2d");
     ctx.clearRect(0, 0, W, H);
     fundo();
+    // escala do vídeo: 100% = preenche o quadro; menos mostra fundo preto; X/Y em pixels do quadro final (mesmo que o rapido.py)
+    const k = $("#prev").clientWidth / W;
+    $("#pvVid").style.transform = C.vz === 100 && !C.vx && !C.vy ? "" : `translate(${C.vx * k}px,${C.vy * k}px) scale(${C.vz / 100})`;
     if ($("#comLeg").checked) legendaExemplo(ctx);
     tarja(ctx, true); mosca(ctx);
     TL.render(); renderSum();
@@ -127,6 +130,7 @@ const ED = (() => {
 
   // ---------- controles ----------
   const GRUPOS = () => [ // [lugar, título, seletor de cor, sliders]; limites conforme o quadro (9:16 ou 16:9)
+    ["slVideo", "Escala do vídeo", null, [["vz", "Escala %", 50, 250], ["vx", "X", -W / 2, W / 2], ["vy", "Y", -H / 2, H / 2]]],
     ["slTarja", "Posição", null, [["tx", "X", -540, W], ["ty", "Y", 0, H - 20], ["ts", "Tamanho %", 40, 180]]],
     ["slTx0", "Posição", "0.cor", [["0.dx", "X", -300, 1300], ["0.dy", "Y", -700, 900], ["0.tam", "Tamanho", 20, 240]]],
     ["slTx1", "Posição", "1.cor", [["1.dx", "X", -300, 1300], ["1.dy", "Y", -700, 900], ["1.tam", "Tamanho", 14, 200]]],
@@ -160,6 +164,7 @@ const ED = (() => {
   $("#tx1").addEventListener("input", (e) => { C.textos[1].t = e.target.value; desenhar(); });
   document.querySelectorAll("input[name=tModelo]").forEach((r) => r.addEventListener("change", () => { C = padrao(r.value); sincronizar(); }));
   $("#tReset").onclick = () => { C = padrao(C.modelo); sincronizar(); };
+  $("#vReset").onclick = () => { Object.assign(C, { vz: 100, vx: 0, vy: 0 }); sincronizar(); };
   $("#tIni").oninput = () => { C.inicio = Math.max(0, +$("#tIni").value || 0); TL.render(); };
   $("#tDur").oninput = () => { C.duracao = Math.max(0.5, +$("#tDur").value || 6); TL.render(); };
   $("#tTodo").onchange = () => { C.duracao = $("#tTodo").checked ? 0 : Math.max(0.5, +$("#tDur").value || 6); $("#tDur").disabled = $("#tTodo").checked; TL.render(); };

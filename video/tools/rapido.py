@@ -3,6 +3,7 @@ Uso: python3 rapido.py bruto.mp4 --slug nome --cfg tarja.json [--camada camada.p
      [--foto foto.jpg] [--sem-legenda] [--nome arquivo.mp4] [--saida pasta] [--traducao traducao.json]
      python3 rapido.py bruto.mp4 --proxy proxy.mp4   (cópia leve 540p do original, para o painel reeditar os cortes)
 tarja.json é o campo `tarja` do pedido (formato, inicio, duracao, corte, legY, legTam, legCor, cortes, durFonte).
+vz/vx/vy: escala do vídeo em % (100 = preenche o quadro; menos = fundo preto) e deslocamento em pixels do quadro final.
 legEstilo "caixa": cada grupo da legenda ganha uma caixa preta de cantos arredondados do tamanho do texto, centrada em legY.
 formato "9:16" (Reel, 1080×1920, padrão) ou "16:9" (YouTube, 1920×1080; vídeo em pé ganha as laterais desfocadas).
 cortes = trechos que ficam, em segundos do original ([[a,b],…], feitos na linha do tempo do painel): são aplicados
@@ -233,14 +234,24 @@ def main():
             quadro_cmd(kf, cfg.get("cortes"), dur, fps, iw, ow, f"quadro-{h}.cmd")
             return f"sendcmd=f=quadro-{h}.cmd,crop={ow}:{ih}:0:0,scale={W}:{h},setsar=1,format=yuv420p"
 
+    vz, vx, vy = float(cfg.get("vz", 100)) / 100, int(cfg.get("vx", 0)), int(cfg.get("vy", 0))
+
+    def escala(h):
+        """Escala/posição do vídeo pedidas no painel, sobre fundo preto (o que sai do quadro é cortado)."""
+        if vz == 1 and not vx and not vy:
+            return ""
+        sw, sh_ = max(2, int(W * vz) // 2 * 2), max(2, int(h * vz) // 2 * 2)
+        return (f",scale={sw}:{sh_}[zs];color=c=black:s={W}x{h}:r={fps}[zb];"
+                f"[zb][zs]overlay=x={(W - sw) // 2 + vx}:y={(h - sh_) // 2 + vy}:shortest=1,format=yuv420p")
+
     # entradas na ordem: 0 bruto, [foto], [camada], [fixo]
     entradas = ["-i", bruto]
     if foto:  # tela dividida: vídeo em cima, foto embaixo, emenda escondida atrás da tarja
         corte = int(cfg.get("corte", 960)) // 2 * 2
         entradas += ["-loop", "1", "-framerate", fps, "-i", foto]
-        fc = f"[0:v]{hdr}{cobrir(corte)}[t];[1:v]{cobrir(H - corte)}[f];[t][f]vstack=inputs=2:shortest=1[b0]"
+        fc = f"[0:v]{hdr}{cobrir(corte)}{escala(corte)}[t];[1:v]{cobrir(H - corte)}[f];[t][f]vstack=inputs=2:shortest=1[b0]"
     else:
-        fc = f"[0:v]{hdr}{cobrir(H)}[b0]"
+        fc = f"[0:v]{hdr}{cobrir(H)}{escala(H)}[b0]"
     ult, k = "b0", 1 + bool(foto)
 
     # camada da tarja: aparece seca no início pedido (sem animação de entrada, pedido do dono);
