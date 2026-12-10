@@ -23,9 +23,12 @@ for a, b, ws in GANCHOS:
         s(t, "hit", 0.55)
 
 # cartões e fotos
+s(3.3, "whoosh-curto", 0.35); s(7.5, "tick", 0.3); s(9.1, "whoosh-fino", 0.3); s(10.85, "tick", 0.3)
+s(12.4, "whoosh-fino", 0.3); s(12.74, "tick", 0.3); s(15.3, "whoosh-fino", 0.25)
+s(80.2, "whoosh-curto", 0.35); s(84.7, "tick", 0.3)
 s(21.9, "whoosh-curto", 0.35); s(22.44, "tick", 0.3); s(24.3, "tick", 0.3); s(26.55, "whoosh-fino", 0.3)
 for t in (28.8, 30.12, 32.04): s(t, "tick", 0.35)
-s(41.2, "whoosh-curto", 0.35)
+s(41.2, "whoosh-fino", 0.3)
 for t in (43.3, 45.54, 46.96, 48.7, 49.92): s(t, "tick", 0.38)
 s(52.5, "acerto", 0.35)
 s(57.55, "whoosh-curto", 0.4); s(61.26, "hit", 0.45)
@@ -100,6 +103,15 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: #0b0b
 #barfill {{ height: 100%; width: 0%; background: #ffd318; }}
 #barlb {{ display: flex; justify-content: space-between; font-size: 70px; color: #fff; margin-top: 8px; }}
 #barlb b {{ color: #ffd318; }}
+.fc {{ position: absolute; left: 772px; width: 262px; height: 150px; z-index: 12; opacity: 0; background: rgba(24,24,24,.94); border-radius: 22px; box-shadow: 0 16px 40px rgba(0,0,0,.45); padding: 14px 20px 0; font-family: "Barlow Condensed"; font-weight: 700; text-transform: uppercase; }}
+.fc .lb {{ font-size: 30px; letter-spacing: .12em; color: rgba(255,255,255,.7); line-height: 1; }}
+.fc .nm {{ font-family: "Barlow Semi Condensed"; font-weight: 800; font-size: 80px; color: #fff; line-height: 1; margin-top: 4px; }}
+.fc .tg {{ position: absolute; right: 18px; bottom: 16px; font-size: 24px; color: #0b0b0b; background: #ffd318; border-radius: 8px; padding: 4px 9px 1px; }}
+#fc-h {{ left: 46px; width: auto; height: auto; padding: 16px 24px 12px; white-space: nowrap; }}
+#fc-h .nm {{ font-family: "Barlow Condensed"; font-weight: 700; font-size: 46px; color: #ffd318; }}
+.bw img {{ filter: grayscale(1) contrast(1.15) brightness(.92); }}
+.tj {{ position: absolute; left: 50px; z-index: 3; font-family: "Barlow Condensed"; font-weight: 700; text-transform: uppercase; line-height: 1; color: #0b0b0b; background: #ffd318; padding: 14px 30px 6px; transform: rotate(-4deg); opacity: 0; }}
+.dt {{ position: absolute; left: 60px; font-family: "EB Garamond", "DejaVu Serif", serif; font-style: italic; font-size: 64px; color: rgba(255,255,255,.92); opacity: 0; }}
 #fim {{ position: absolute; left: 0; width: 1080px; top: 1280px; text-align: center; z-index: 12; opacity: 0; font-family: "Barlow Condensed"; font-weight: 700; text-transform: uppercase; }}
 #fim .a {{ display: inline-block; font-size: 64px; color: #fff; background: rgba(11,11,11,.9); padding: 12px 30px 6px; }}
 #fim .b {{ display: block; margin: 12px auto 0; width: 900px; font-size: 120px; line-height: .95; color: #0b0b0b; background: #ffd318; padding: 20px 20px 10px; }}
@@ -115,6 +127,15 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: #0b0b
   </div>
   <div id="vig"></div>
 
+  <div class="foto" id="b-sorri"><video id="v-sorri" class="clip" src="assets/video/x-cr7-sorri.mp4" data-start="3.3" data-media-start="0" data-duration="6.1" data-track-index="5" muted playsinline style="position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover"></video><div class="sh"></div>
+    <div class="tj" id="t-fav" style="top:1420px;font-size:112px">ADVERSÁRIO FAVORITO</div></div>
+  <div class="foto" id="b-foto1"><img src="assets/img/x-cr7-1.jpg" alt="Cristiano Ronaldo comemora gol contra o Al-Shabab" /><div class="sh"></div>
+    <div class="tj" id="t-arabia" style="top:1440px;font-size:96px">NA ARÁBIA DESDE 2023</div></div>
+  <div class="foto" id="b-corre"><video id="v-corre" class="clip" src="assets/video/x-cr7-corre.mp4" data-start="12.4" data-media-start="0" data-duration="3.0" data-track-index="5" muted playsinline style="position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover"></video><div class="sh"></div>
+    <div class="tj" id="t-ingr" style="top:1440px;font-size:104px">1º INGREDIENTE</div></div>
+  <div class="foto" id="b-foto2"><img src="assets/img/x-cr7-2.jpg" alt="Cristiano Ronaldo comemora com companheiro" /><div class="sh"></div>
+    <div class="tj" id="t-grande" style="top:1440px;font-size:104px">MAIS UM JOGO GRANDE</div></div>
+
   <div class="foto" id="f-shabab">
     <img src="assets/img/shabab.jpg" alt="Jogador do Al-Shabab segurando figurinha rasgada do Al-Hilal" />
     <div class="sh"></div>
@@ -122,11 +143,11 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: #0b0b
     <div class="tag sm" id="t-riyadh" style="top:1560px">TAMBÉM É DE <span style="color:#ffd318">RIYADH</span></div>
   </div>
 
-  <div class="foto" id="f-cr7">
+  <div class="foto bw" id="f-cr7">
     <img src="assets/img/cr7-comemora.jpg" alt="Cristiano Ronaldo comemora contra o Al-Shabab" />
     <div class="sh"></div>
-    <div class="tag sm" id="t-raro" style="top:1330px">UM RARO</div>
-    <div class="tag big" id="t-hat" style="top:1430px;font-size:128px">HAT-TRICK DE PÊNALTI</div>
+    <div class="dt" id="t-raro" style="top:1300px">um raro…</div>
+    <div class="tj" id="t-hat" style="top:1400px;font-size:122px">HAT-TRICK DE PÊNALTI</div>
   </div>
 
   <div class="card" id="c-ingr" style="top:1330px">
@@ -135,24 +156,19 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: #0b0b
     <div class="chip" id="ch3"><b>✔</b> GRANDEZA</div>
   </div>
 
-  <div class="card" id="c-stats" style="top:1225px">
-    <div class="ttl">CR7 x AL-SHABAB · SAUDI PRO LEAGUE</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;column-gap:12px">
-      <div class="row" id="r1"><span class="num">7</span><span class="lb">JOGOS</span></div>
-      <div class="row" id="r2"><span class="num">0</span><span class="lb">DERROTAS</span></div>
-      <div class="row" id="r3"><span class="num">6</span><span class="lb">VITÓRIAS</span></div>
-      <div class="row" id="r4"><span class="num">7</span><span class="lb">GOLS</span></div>
-    </div>
-    <div class="row" id="r5"><span class="num">1</span><span class="lb">ASSISTÊNCIA</span></div>
-  </div>
-
+  <div class="fc" id="fc-h" style="top:330px"><div class="lb">NA SAUDI PRO LEAGUE</div><div class="nm">CR7 x AL-SHABAB</div></div>
+  <div class="fc" id="fc0" style="top:330px"><div class="lb">JOGOS</div><div class="nm" id="fcn0">0</div><div class="tg">SPL</div></div>
+  <div class="fc" id="fc1" style="top:500px"><div class="lb">DERROTAS</div><div class="nm" id="fcn1">0</div><div class="tg">INVICTO</div></div>
+  <div class="fc" id="fc2" style="top:670px"><div class="lb">VITÓRIAS</div><div class="nm" id="fcn2">0</div></div>
+  <div class="fc" id="fc3" style="top:840px"><div class="lb">GOLS</div><div class="nm" id="fcn3">0</div><div class="tg">ARTILHEIRO</div></div>
+  <div class="fc" id="fc4" style="top:1010px"><div class="lb">ASSISTÊNCIA</div><div class="nm" id="fcn4">0</div></div>
   <div class="card" id="c-art" style="top:1330px">
     <div class="ttl">NA ERA SAUDI PRO LEAGUE</div>
     <div class="row" style="opacity:1"><span class="num">⚽</span><span class="lb">MAIOR ARTILHEIRO<br>DO CONFRONTO</span></div>
   </div>
 
   <div class="card" id="c-pen" style="top:1250px">
-    <div class="ttl">AL-NASSR x AL-SHABAB · 2023</div>
+    <div class="dt" id="pen-dt" style="position:relative;left:0;font-size:56px;opacity:1">agosto de 2023</div><div class="ttl" style="transform:rotate(-2deg)">AL-NASSR x AL-SHABAB</div>
     <div id="stamp">PENALDO?</div>
     <div class="row" id="p1"><span class="num">1º</span><span class="lb">CR7 · GOL ✔</span><span class="min">13'</span></div>
     <div class="row" id="p2"><span class="num">2º</span><span class="lb">CR7 · GOL ✔</span><span class="min">38'</span></div>
@@ -207,10 +223,11 @@ function scrim(a, b) {{
 }}
 {chr(10).join(word_js)}
 // cortina de foto (borda definida, sem fade)
-function foto(sel, a, b) {{
+function foto(sel, a, b, sai = true) {{
   tl.fromTo(sel, {{ clipPath: "inset(0 0 100% 0)" }}, {{ clipPath: "inset(0 0 0% 0)", duration: 0.35, ease: "power3.inOut", immediateRender: false }}, a);
   tl.fromTo(sel + " img", {{ scale: 1.12 }}, {{ scale: 1.0, duration: b - a, ease: "none", immediateRender: false }}, a);
-  tl.to(sel, {{ clipPath: "inset(100% 0 0% 0)", duration: 0.3, ease: "power3.in" }}, b - 0.3);
+  if (sai) tl.to(sel, {{ clipPath: "inset(100% 0 0% 0)", duration: 0.3, ease: "power3.in" }}, b - 0.3);
+  else tl.set(sel, {{ clipPath: "inset(100% 0 0% 0)" }}, b);
 }}
 function pop(sel, t, from) {{
   tl.fromTo(sel, from || {{ opacity: 0, x: -60 }}, {{ opacity: 1, x: 0, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.8)", immediateRender: false }}, t);
@@ -219,15 +236,33 @@ function card(sel, a, b) {{
   tl.fromTo(sel, {{ opacity: 0, y: 60 }}, {{ opacity: 1, y: 0, duration: 0.3, ease: "power3.out", immediateRender: false }}, a);
   tl.to(sel, {{ opacity: 0, y: 40, duration: 0.2, ease: "power2.in" }}, b - 0.2);
 }}
+foto("#b-sorri", 3.3, 9.4, false);
+tl.fromTo("#t-fav", {{ opacity: 0, x: -80 }}, {{ opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.6)", immediateRender: false }}, 7.5);
+foto("#b-foto1", 9.1, 12.5, false);
+tl.fromTo("#t-arabia", {{ opacity: 0, x: -80 }}, {{ opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.6)", immediateRender: false }}, 10.85);
+foto("#b-corre", 12.4, 15.4);
+tl.fromTo("#t-ingr", {{ opacity: 0, x: -80 }}, {{ opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.6)", immediateRender: false }}, 12.74);
+foto("#b-foto2", 80.2, 85.9);
+tl.fromTo("#t-grande", {{ opacity: 0, x: -80 }}, {{ opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.6)", immediateRender: false }}, 84.7);
 foto("#f-shabab", 21.95, 26.75);
 pop("#t-shabab", 22.4); pop("#t-riyadh", 24.25);
 card("#c-ingr", 28.7, 38.35);
 pop("#ch1", 28.75, {{ opacity: 0, y: 40 }}); pop("#ch2", 30.07, {{ opacity: 0, y: 40 }}); pop("#ch3", 31.99, {{ opacity: 0, y: 40 }});
-card("#c-stats", 41.25, 51.2);
-["#r1", "#r2", "#r3", "#r4", "#r5"].forEach((r, i) => pop(r, [43.25, 45.5, 46.92, 48.66, 49.88][i]));
+// floating cards (referência do dono): entram flutuando, número conta até o valor, balançam de leve
+function fcard(sel, t, end) {{
+  tl.fromTo(sel, {{ opacity: 0, x: 60, scale: 0.85 }}, {{ opacity: 1, x: 0, scale: 1, duration: 0.4, ease: "back.out(1.7)", immediateRender: false }}, t);
+  tl.fromTo(sel, {{ y: 0 }}, {{ y: -8, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: Math.max(0, Math.floor((end - t - 0.4) / 1.2) - 1), immediateRender: false }}, t + 0.4);
+  tl.to(sel, {{ opacity: 0, x: 60, duration: 0.2, ease: "power2.in" }}, end - 0.2);
+}}
+fcard("#fc-h", 41.3, 51.2);
+[[43.25, 7], [45.5, 0], [46.92, 6], [48.66, 7], [49.88, 1]].forEach(([t, n], i) => {{
+  fcard("#fc" + i, t, 51.2);
+  const o = {{ v: 0 }};
+  tl.fromTo(o, {{ v: 0 }}, {{ v: n, duration: 0.5, ease: "power2.out", immediateRender: false, onUpdate: () => {{ document.querySelector("#fcn" + i).textContent = Math.round(o.v); }} }}, t + 0.05);
+}});
 card("#c-art", 52.45, 55.8);
 foto("#f-cr7", 57.6, 62.45);
-pop("#t-raro", 61.1); tl.fromTo("#t-hat", {{ opacity: 0, scale: 1.4 }}, {{ opacity: 1, scale: 1, duration: 0.22, ease: "power4.out", immediateRender: false }}, 61.26);
+tl.fromTo("#t-raro", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3, immediateRender: false }}, 61.0); tl.fromTo("#t-hat", {{ opacity: 0, scale: 1.4 }}, {{ opacity: 1, scale: 1, duration: 0.22, ease: "power4.out", immediateRender: false }}, 61.26);
 card("#c-pen", 62.3, 75.1);
 pop("#p1", 62.55); pop("#p2", 63.15);
 tl.fromTo("#stamp", {{ opacity: 0, scale: 2 }}, {{ opacity: 1, scale: 1, duration: 0.2, ease: "power4.out", immediateRender: false }}, 68.3);
