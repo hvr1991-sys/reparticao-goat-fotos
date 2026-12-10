@@ -20,7 +20,7 @@ def opt(nome):
     return sys.argv[sys.argv.index(nome) + 1] if nome in sys.argv else os.environ.get("GOAT_" + nome[2:].upper())
 
 
-def via_funcao(url, saida, api, pedido, token):
+def via_funcao(url, saida, api, pedido, token, acao="w_buscar", campo="pedido"):
     """Instagram: metadados pelo yt-dlp (www.instagram.com é liberado); os bytes vêm pela função do painel."""
     for espera in (0, 30, 90):  # "muitas requisições": o Instagram costuma liberar depois de uma pausa
         time.sleep(espera)
@@ -33,7 +33,7 @@ def via_funcao(url, saida, api, pedido, token):
     info = json.loads(r.stdout)
     partes = []
     for i, f in enumerate(info.get("requested_formats") or [info]):  # vídeo e áudio separados (ou um só)
-        req = urllib.request.Request(api, json.dumps({"acao": "w_buscar", "pedido": pedido, "token": token, "url": f["url"],
+        req = urllib.request.Request(api, json.dumps({"acao": acao, campo: pedido, "token": token, "url": f["url"],
                                                       "nome": f"{i}.{f.get('ext') or 'mp4'}"}).encode(), {"Content-Type": "application/json"})
         try:
             resp = json.load(urllib.request.urlopen(req, timeout=300))

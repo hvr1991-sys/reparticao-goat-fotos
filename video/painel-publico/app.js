@@ -63,8 +63,26 @@ $("#brutoAdd").onclick = () => { addLink("bruto"); driveVer(); };
 // edição rápida só com link do Drive: a função repassa o vídeo para a prévia e a linha do tempo
 async function driveVer() {
   const l = S.bruto.find((i) => /drive\.google\.com/.test(i.url || ""));
-  if (rapida() && !l && !S.pvVideo && S.bruto.some((i) => /instagram\.com|instagr\.am/.test(i.url || ""))) { // o navegador não abre vídeo do Instagram
-    $("#goMsg").className = "msg"; $("#goMsg").textContent = "Link do Instagram: o Claude tenta baixar na hora de editar (se o Instagram recusar, o pedido avisa). Para ver a prévia e cortar aqui, escolha também o arquivo do aparelho."; return;
+  const ig = !l && S.bruto.find((i) => /instagram\.com|instagr\.am/.test(i.url || ""));
+  if (rapida() && ig && !S.pvVideo && !S.reedita) { // o navegador não abre vídeo do Instagram: uma sessão do Claude baixa e o arquivo vira o bruto
+    if (S.igPrevia === ig) return;
+    S.igPrevia = ig;
+    const msg = $("#goMsg"); msg.className = "msg"; msg.textContent = "Baixando o vídeo do Instagram para a prévia (leva de 1 a 3 minutos; pode ir escrevendo a tarja)…";
+    try {
+      const { id } = await api("igPrevia", { url: ig.url });
+      for (;;) {
+        await new Promise((ok) => setTimeout(ok, 5000));
+        if (S.igPrevia !== ig || !S.bruto.includes(ig)) return; // link removido ou formulário enviado/limpo
+        const r = await api("igPreviaVer", { id });
+        if (r.status === "baixando") continue;
+        if (r.status === "erro") throw new Error(r.erro);
+        Object.assign(ig, { path: r.path, tipo: "video/mp4", url: undefined }); // o pedido usa o arquivo já baixado
+        renderList("bruto");
+        if (!S.pvVideo) { S.pvVideo = r.src; TL.carregar(r.src); ED.desenhar(); }
+        msg.textContent = ""; return;
+      }
+    } catch (e) { msg.className = "msg err"; msg.textContent = e.message + " Para ver a prévia, escolha o arquivo do aparelho (o pedido segue com o link)."; }
+    return;
   }
   const x = !l && S.bruto.find((i) => /(^|[/.])(x|twitter)\.com\/[^/]+\/status/.test(i.url || ""));
   if (rapida() && x && !S.pvVideo && !S.reedita) { // post do X: a função acha o vídeo e repassa para a prévia

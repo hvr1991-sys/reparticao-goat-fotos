@@ -127,6 +127,22 @@ async function midiaVideo(req: Request) {
   return new Response(r.body, { status: r.status, headers: h });
 }
 
+// Instagram/X: o ambiente do Claude não alcança os servidores de mídia (nomes variam), a função busca e guarda no bucket
+async function buscarMidia(b: any, path: string) {
+  let u: URL;
+  try { u = new URL(String(b.url ?? "")); } catch { return fail("Link inválido."); }
+  if (u.protocol !== "https:" || !/(^|\.)(cdninstagram\.com|fbcdn\.net|twimg\.com)$/.test(u.hostname)) return fail("Só servidores de mídia do Instagram e do X.");
+  const r = await fetch(u, { headers: { "User-Agent": "Mozilla/5.0", Referer: "https://www.instagram.com/" } });
+  if (!r.ok || !r.body) return fail(`O servidor do vídeo respondeu ${r.status}.`, 502);
+  const tam = Number(r.headers.get("content-length") ?? 0);
+  if (tam > 48 * 2 ** 20) { await r.body.cancel(); return fail("Vídeo grande demais para buscar por aqui (> 48 MB)."); }
+  const { data: up, error } = await sb.storage.from(BUCKET).createSignedUploadUrl(path, { upsert: true });
+  if (error) return fail(error.message, 500);
+  const put = await fetch(up.signedUrl, { method: "PUT", body: await r.arrayBuffer(), headers: { "Content-Type": r.headers.get("content-type") ?? "video/mp4" } });
+  if (!put.ok) return fail(`Não deu para guardar o vídeo (${put.status}).`, 502);
+  return json({ path, url: await assinar(path, 3600) });
+}
+
 async function assinar(path: string, segundos: number) {
   const { data } = await sb.storage.from(BUCKET).createSignedUrl(path, segundos);
   return data?.signedUrl ?? null;
@@ -155,9 +171,11 @@ async function avisar(payload: { title: string; body: string; tag: string }, usu
 }
 
 async function dispararClaude(id: string, token: string, titulo: string, extra = "") {
+  return rotina(`${extra ? "AJUSTE de pedido entregue" : "Novo pedido"} do painel GOAT.\npedido=${id}\ntoken=${token}\napi=${FN_URL}\ntitulo=${titulo}${extra}`);
+}
+async function rotina(text: string) {
   const url = Deno.env.get("CLAUDE_ROUTINE_URL") ?? "https://api.anthropic.com/v1/claude_code/routines/trig_011ECL5ETGdDRZAAsZq693it/fire", key = Deno.env.get("CLAUDE_ROUTINE_TOKEN");
   if (!url || !key) return { ok: false, motivo: "A rotina do Claude ainda não foi conectada (falta o segredo CLAUDE_ROUTINE_TOKEN na função)." };
-  const text = `${extra ? "AJUSTE de pedido entregue" : "Novo pedido"} do painel GOAT.\npedido=${id}\ntoken=${token}\napi=${FN_URL}\ntitulo=${titulo}${extra}`;
   const r = await fetch(url, {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "anthropic-version": "2023-06-01", "anthropic-beta": "experimental-cc-routine-2026-04-01", "Content-Type": "application/json" },
@@ -178,6 +196,27 @@ Deno.serve(async (req) => {
   const acao = String(b?.acao ?? "");
 
   try {
+    // ---------- sessão do Claude que baixa a prévia do Instagram (só baixar, sem pedido) ----------
+    if (acao.startsWith("wp_")) {
+      const { data: pv } = await sb.from("goat_previas").select("*").eq("id", String(b.previa ?? "")).maybeSingle();
+      if (!pv || typeof b.token !== "string" || b.token !== pv.worker_token || pv.status !== "baixando") return fail("Prévia ou token inválido.", 403);
+      if (acao === "wp_buscar") return buscarMidia(b, `uploads/${pv.id}/_fonte-${safeName(b.nome)}`);
+      if (acao === "wp_upload") {
+        const path = `uploads/${pv.id}/instagram.mp4`; // vira o vídeo bruto do pedido (o itens() aceita uploads/<uuid>/...)
+        const { data, error } = await sb.storage.from(BUCKET).createSignedUploadUrl(path, { upsert: true });
+        if (error) return fail(error.message, 500);
+        return json({ path, signedUrl: data.signedUrl });
+      }
+      if (acao === "wp_fim") {
+        const { data: fs } = await sb.storage.from(BUCKET).list(`uploads/${pv.id}`, { limit: 100 });
+        const sobra = (fs ?? []).map((o) => `uploads/${pv.id}/${o.name}`).filter((x) => b.ok !== true || !x.endsWith("/instagram.mp4"));
+        if (sobra.length) await sb.storage.from(BUCKET).remove(sobra); // partes de vídeo/áudio já juntadas
+        await sb.from("goat_previas").update(b.ok === true ? { status: "pronto", path: `uploads/${pv.id}/instagram.mp4` } : { status: "erro", erro: txt(b.erro, 500) || "O Instagram não liberou o vídeo." }).eq("id", pv.id);
+        return json({ ok: true });
+      }
+      return fail("Ação desconhecida.");
+    }
+
     // ---------- ações da sessão do Claude ----------
     if (acao.startsWith("w_")) {
       const { data: p } = await sb.from("goat_pedidos").select("*").eq("id", String(b.pedido ?? "")).maybeSingle();
@@ -218,21 +257,7 @@ Deno.serve(async (req) => {
         if (error) return fail(error.message, 500);
         return json({ path, signedUrl: data.signedUrl });
       }
-      if (acao === "w_buscar") { // vídeo do Instagram/X: o ambiente do Claude não alcança os servidores de mídia (nomes variam), a função busca e guarda
-        let u: URL;
-        try { u = new URL(String(b.url ?? "")); } catch { return fail("Link inválido."); }
-        if (u.protocol !== "https:" || !/(^|\.)(cdninstagram\.com|fbcdn\.net|twimg\.com)$/.test(u.hostname)) return fail("Só servidores de mídia do Instagram e do X.");
-        const r = await fetch(u, { headers: { "User-Agent": "Mozilla/5.0", Referer: "https://www.instagram.com/" } });
-        if (!r.ok || !r.body) return fail(`O servidor do vídeo respondeu ${r.status}.`, 502);
-        const tam = Number(r.headers.get("content-length") ?? 0);
-        if (tam > 48 * 2 ** 20) { await r.body.cancel(); return fail("Vídeo grande demais para buscar por aqui (> 48 MB)."); }
-        const path = `entregas/${p.id}/_fonte-${safeName(b.nome)}`; // pasta do pedido: o arquivar apaga junto
-        const { data: up, error } = await sb.storage.from(BUCKET).createSignedUploadUrl(path, { upsert: true });
-        if (error) return fail(error.message, 500);
-        const put = await fetch(up.signedUrl, { method: "PUT", body: await r.arrayBuffer(), headers: { "Content-Type": r.headers.get("content-type") ?? "video/mp4" } });
-        if (!put.ok) return fail(`Não deu para guardar o vídeo (${put.status}).`, 502);
-        return json({ path, url: await assinar(path, 3600) });
-      }
+      if (acao === "w_buscar") return buscarMidia(b, `entregas/${p.id}/_fonte-${safeName(b.nome)}`); // pasta do pedido: o arquivar apaga junto
       if (acao === "w_entregue") {
         const path = String(b.path ?? "");
         if (!path.startsWith(`entregas/${p.id}/`)) return fail("Caminho inválido.");
@@ -297,6 +322,24 @@ Deno.serve(async (req) => {
       const src = await xSrc(b.url);
       if (!src) return fail("Não achei vídeo nesse post do X (apagado, privado ou sem vídeo).");
       return json({ src });
+    }
+
+    if (acao === "igPrevia") { // prévia de reel/post do Instagram: uma sessão do Claude baixa (1–2 min) e o arquivo vira o bruto
+      const url = https(b.url);
+      if (!url || !/(^|[/.])instagram\.com\/(reels?|p|tv)\/[\w-]+/.test(url)) return fail("Use o link de um post ou reel do Instagram.");
+      const { count } = await sb.from("goat_previas").select("id", { count: "exact", head: true }).eq("dono", quem.id).gte("criado_em", new Date(Date.now() - 864e5).toISOString());
+      if ((count ?? 0) >= 30) return fail("Limite de prévias do Instagram do dia atingido: escolha o arquivo do aparelho.");
+      const { data: pv, error } = await sb.from("goat_previas").insert({ url, dono: quem.id }).select("id,worker_token").single();
+      if (error) return fail("Não deu para pedir a prévia.", 500);
+      const r = await rotina(`PRÉVIA do Instagram para o painel GOAT (só baixar o vídeo, sem editar nada).\nprevia=${pv.id}\ntoken=${pv.worker_token}\napi=${FN_URL}\nurl=${url}`);
+      if (!r.ok) { await sb.from("goat_previas").update({ status: "erro", erro: r.motivo }).eq("id", pv.id); return fail(r.motivo!, 502); }
+      return json({ id: pv.id });
+    }
+    if (acao === "igPreviaVer") {
+      const { data: pv } = await sb.from("goat_previas").select("id,status,path,erro,dono,criado_em").eq("id", String(b.id ?? "")).maybeSingle();
+      if (!pv || (pv.dono !== quem.id && !quem.admin)) return fail("Prévia não encontrada.", 404);
+      if (pv.status === "baixando" && Date.now() - Date.parse(pv.criado_em) > 10 * 60e3) return json({ status: "erro", erro: "A prévia do Instagram demorou demais." });
+      return json({ status: pv.status, erro: pv.erro, path: pv.path, src: pv.path ? await assinar(pv.path, 12 * 3600) : null });
     }
 
     if (acao === "apagarLicao") {
