@@ -63,8 +63,18 @@ def main():
     t = tipo(url)
     api, pedido, token = opt("--api"), opt("--pedido"), opt("--token")
     if t == "drive":
-        r = subprocess.run(["gdown", "--fuzzy", url, "-O", saida])
-        if r.returncode or not os.path.exists(saida):
+        # direto pelo drive.usercontent.google.com (liberado na rede); o gdown às vezes é redirecionado para
+        # *.googleusercontent.com, que a rede do ambiente bloqueia: fica só como segunda tentativa
+        did = re.search(r"/file/d/([\w-]{10,})|[?&]id=([\w-]{10,})", url)
+        did = did and (did.group(1) or did.group(2))
+        ok = did and not subprocess.run(["curl", "-fsSL", "--retry", "4", "-o", saida,
+                                         f"https://drive.usercontent.google.com/download?id={did}&export=download&confirm=t"]).returncode
+        if ok and open(saida, "rb").read(512).lstrip()[:1] == b"<":  # página HTML (sem permissão) em vez do vídeo
+            ok = False
+        if not ok:
+            r = subprocess.run(["gdown", "--fuzzy", url, "-O", saida])
+            ok = not r.returncode
+        if not ok or not os.path.exists(saida):
             falha('O Drive não liberou o vídeo: deixe o link como "qualquer pessoa com o link".')
     elif t == "direto":
         if subprocess.run(["curl", "-fsSL", "-o", saida, url]).returncode:
