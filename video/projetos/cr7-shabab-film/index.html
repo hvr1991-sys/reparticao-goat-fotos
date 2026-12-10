@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("assets/fonts/BarlowCondensed-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 500; src: url("assets/fonts/BarlowCondensed-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 800; src: url("assets/fonts/BarlowSemiCondensed-800.woff2") format("woff2"); }
+@font-face { font-family: "Six Caps"; src: url("assets/fonts/SixCaps.woff2") format("woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0b; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+#cam { position: absolute; inset: 0; transform-origin: 50% 36%; }
+#pres { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
+#scrim { position: absolute; inset: 0; z-index: 1; opacity: 0; background: linear-gradient(180deg, rgba(8,8,8,.88) 0%, rgba(8,8,8,.72) 38%, rgba(8,8,8,0) 58%); }
+.gw { position: absolute; left: 0; width: 1080px; text-align: center; z-index: 2; opacity: 0; color: #ffd318; white-space: nowrap; text-shadow: 0 8px 30px rgba(0,0,0,.55); }
+.gw.w { top: 465px; font-family: "Barlow Condensed"; font-weight: 700; font-size: 250px; line-height: 1; letter-spacing: .01em; }
+.gw.n { top: 255px; font-family: "Six Caps"; font-size: 480px; line-height: 1; }
+#flash { position: absolute; inset: 0; z-index: 60; background: #fff; opacity: 0; pointer-events: none; }
+#vig { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 60%, rgba(0,0,0,.4) 100%); }
+/* fotos de tela cheia */
+.foto { position: absolute; inset: 0; z-index: 10; overflow: hidden; clip-path: inset(0 0 100% 0); }
+.foto img { position: absolute; left: -50px; top: -90px; width: 1180px; height: 2100px; object-fit: cover; }
+.foto .sh { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.85) 100%); }
+.tag { position: absolute; left: 70px; font-family: "Barlow Condensed"; font-weight: 700; text-transform: uppercase; line-height: 1; opacity: 0; }
+.tag.big { font-size: 150px; color: #0b0b0b; background: #ffd318; padding: 14px 30px 6px; }
+.tag.sm { font-size: 82px; color: #fff; }
+/* cartões na metade de baixo (abaixo do queixo) */
+.card { position: absolute; left: 60px; width: 960px; z-index: 12; opacity: 0; font-family: "Barlow Condensed"; font-weight: 700; text-transform: uppercase; }
+.ttl { display: inline-block; background: #ffd318; color: #0b0b0b; font-size: 58px; line-height: 1; padding: 12px 24px 6px; margin-bottom: 14px; }
+.row { display: flex; align-items: center; gap: 26px; background: rgba(11,11,11,.9); border-left: 10px solid #ffd318; margin-bottom: 12px; padding: 8px 28px; opacity: 0; }
+.row .num { font-family: "Barlow Semi Condensed"; font-weight: 800; font-size: 92px; color: #ffd318; min-width: 90px; text-align: center; line-height: 1.05; }
+.row .lb { font-size: 64px; color: #fff; line-height: 1.05; }
+.row .min { margin-left: auto; font-size: 54px; color: #ffd318; }
+.row .x { margin-left: auto; font-size: 54px; color: #ff4d4d; opacity: 0; }
+.chip { display: inline-block; background: rgba(11,11,11,.9); color: #fff; font-size: 70px; line-height: 1; padding: 16px 30px 10px; margin: 0 10px 14px 0; border-bottom: 8px solid #ffd318; opacity: 0; }
+.chip b { color: #ffd318; }
+#stamp { position: absolute; right: 0px; top: -118px; font-size: 92px; color: #0b0b0b; background: #ffd318; padding: 10px 26px 2px; transform: rotate(-7deg); opacity: 0; }
+#bar { height: 46px; background: rgba(255,255,255,.18); margin-top: 10px; }
+#barfill { height: 100%; width: 0%; background: #ffd318; }
+#barlb { display: flex; justify-content: space-between; font-size: 70px; color: #fff; margin-top: 8px; }
+#barlb b { color: #ffd318; }
+.fc { position: absolute; left: 772px; width: 262px; height: 150px; z-index: 12; opacity: 0; background: rgba(24,24,24,.94); border-radius: 22px; box-shadow: 0 16px 40px rgba(0,0,0,.45); padding: 14px 20px 0; font-family: "Barlow Condensed"; font-weight: 700; text-transform: uppercase; }
+.fc .lb { font-size: 30px; letter-spacing: .12em; color: rgba(255,255,255,.7); line-height: 1; }
+.fc .nm { font-family: "Barlow Semi Condensed"; font-weight: 800; font-size: 80px; color: #fff; line-height: 1; margin-top: 4px; }
+.fc .tg { position: absolute; right: 18px; bottom: 16px; font-size: 24px; color: #0b0b0b; background: #ffd318; border-radius: 8px; padding: 4px 9px 1px; }
+#fc-h { left: 46px; width: auto; height: auto; padding: 16px 24px 12px; white-space: nowrap; }
+#fc-h .nm { font-family: "Barlow Condensed"; font-weight: 700; font-size: 46px; color: #ffd318; }
+.bw img { filter: grayscale(1) contrast(1.15) brightness(.92); }
+.tj { position: absolute; left: 50px; z-index: 3; font-family: "Barlow Condensed"; font-weight: 700; text-transform: uppercase; line-height: 1; color: #0b0b0b; background: #ffd318; padding: 14px 30px 6px; transform: rotate(-4deg); opacity: 0; }
+.dt { position: absolute; left: 60px; font-family: "EB Garamond", "DejaVu Serif", serif; font-style: italic; font-size: 64px; color: rgba(255,255,255,.92); opacity: 0; }
+#fim { position: absolute; left: 0; width: 1080px; top: 1280px; text-align: center; z-index: 12; opacity: 0; font-family: "Barlow Condensed"; font-weight: 700; text-transform: uppercase; }
+#fim .a { display: inline-block; font-size: 64px; color: #fff; background: rgba(11,11,11,.9); padding: 12px 30px 6px; }
+#fim .b { display: block; margin: 12px auto 0; width: 900px; font-size: 120px; line-height: .95; color: #0b0b0b; background: #ffd318; padding: 20px 20px 10px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="115.49" data-width="1080" data-height="1920">
+  <div id="cam">
+    <video id="pres" class="clip" src="assets/video/apresentador.mp4" data-start="0" data-duration="115.49" data-track-index="0" data-has-audio="true" playsinline></video>
+    <div id="scrim"></div>
+    <div class="gw w" id="g00" data-layout-allow-occlusion>FALTAM</div><div class="gw n" id="g01" data-layout-allow-occlusion>12</div><div class="gw w" id="g10" data-layout-allow-occlusion>CLÁSSICO</div><div class="gw w" id="g20" data-layout-allow-occlusion>DÉRBI</div><div class="gw n" id="g30" data-layout-allow-occlusion>988</div><div class="gw w" id="g40" data-layout-allow-occlusion>MILÉSIMO</div>
+    <video id="cut-00" class="clip" src="assets/cut/gancho-00.webm" data-start="0.0" data-media-start="0" data-duration="3.4" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:3"></video>
+<video id="cut-01" class="clip" src="assets/cut/gancho-01.webm" data-start="16.9" data-media-start="0" data-duration="2.1" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:3"></video>
+<video id="cut-02" class="clip" src="assets/cut/gancho-02.webm" data-start="26.7" data-media-start="0" data-duration="2.0" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:3"></video>
+<video id="cut-03" class="clip" src="assets/cut/gancho-03.webm" data-start="75.2" data-media-start="0" data-duration="3.4" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:3"></video>
+<video id="cut-04" class="clip" src="assets/cut/gancho-04.webm" data-start="88.0" data-media-start="0" data-duration="1.7" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:3"></video>
+  </div>
+  <div id="vig"></div>
+
+  <div class="foto" id="b-sorri"><video id="v-sorri" class="clip" src="assets/video/x-cr7-sorri.mp4" data-start="3.3" data-media-start="0" data-duration="6.1" data-track-index="5" muted playsinline style="position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover"></video><div class="sh"></div>
+    <div class="tj" id="t-fav" style="top:1420px;font-size:112px">ADVERSÁRIO FAVORITO</div></div>
+  <div class="foto" id="b-foto1"><img src="assets/img/x-cr7-1.jpg" alt="Cristiano Ronaldo comemora gol contra o Al-Shabab" /><div class="sh"></div>
+    <div class="tj" id="t-arabia" style="top:1440px;font-size:96px">NA ARÁBIA DESDE 2023</div></div>
+  <div class="foto" id="b-corre"><video id="v-corre" class="clip" src="assets/video/x-cr7-corre.mp4" data-start="12.4" data-media-start="0" data-duration="3.0" data-track-index="5" muted playsinline style="position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover"></video><div class="sh"></div>
+    <div class="tj" id="t-ingr" style="top:1440px;font-size:104px">1º INGREDIENTE</div></div>
+  <div class="foto" id="b-foto2"><img src="assets/img/x-cr7-2.jpg" alt="Cristiano Ronaldo comemora com companheiro" /><div class="sh"></div>
+    <div class="tj" id="t-grande" style="top:1440px;font-size:104px">MAIS UM JOGO GRANDE</div></div>
+
+  <div class="foto" id="f-shabab">
+    <img src="assets/img/shabab.jpg" alt="Jogador do Al-Shabab segurando figurinha rasgada do Al-Hilal" />
+    <div class="sh"></div>
+    <div class="tag big" id="t-shabab" style="top:1380px">AL-SHABAB</div>
+    <div class="tag sm" id="t-riyadh" style="top:1560px">TAMBÉM É DE <span style="color:#ffd318">RIYADH</span></div>
+  </div>
+
+  <div class="foto bw" id="f-cr7">
+    <img src="assets/img/cr7-comemora.jpg" alt="Cristiano Ronaldo comemora contra o Al-Shabab" />
+    <div class="sh"></div>
+    <div class="dt" id="t-raro" style="top:1300px">um raro…</div>
+    <div class="tj" id="t-hat" style="top:1400px;font-size:122px">HAT-TRICK DE PÊNALTI</div>
+  </div>
+
+  <div class="card" id="c-ingr" style="top:1330px">
+    <div class="chip" id="ch1"><b>✔</b> HISTÓRIA</div>
+    <div class="chip" id="ch2"><b>✔</b> RIVALIDADE</div>
+    <div class="chip" id="ch3"><b>✔</b> GRANDEZA</div>
+  </div>
+
+  <div class="fc" id="fc-h" style="top:330px"><div class="lb">NA SAUDI PRO LEAGUE</div><div class="nm">CR7 x AL-SHABAB</div></div>
+  <div class="fc" id="fc0" style="top:330px"><div class="lb">JOGOS</div><div class="nm" id="fcn0">0</div><div class="tg">SPL</div></div>
+  <div class="fc" id="fc1" style="top:500px"><div class="lb">DERROTAS</div><div class="nm" id="fcn1">0</div><div class="tg">INVICTO</div></div>
+  <div class="fc" id="fc2" style="top:670px"><div class="lb">VITÓRIAS</div><div class="nm" id="fcn2">0</div></div>
+  <div class="fc" id="fc3" style="top:840px"><div class="lb">GOLS</div><div class="nm" id="fcn3">0</div><div class="tg">ARTILHEIRO</div></div>
+  <div class="fc" id="fc4" style="top:1010px"><div class="lb">ASSISTÊNCIA</div><div class="nm" id="fcn4">0</div></div>
+  <div class="card" id="c-art" style="top:1330px">
+    <div class="ttl">NA ERA SAUDI PRO LEAGUE</div>
+    <div class="row" style="opacity:1"><span class="num">⚽</span><span class="lb">MAIOR ARTILHEIRO<br>DO CONFRONTO</span></div>
+  </div>
+
+  <div class="card" id="c-pen" style="top:1250px">
+    <div class="dt" id="pen-dt" style="position:relative;left:0;font-size:56px;opacity:1">agosto de 2023</div><div class="ttl" style="transform:rotate(-2deg)">AL-NASSR x AL-SHABAB</div>
+    <div id="stamp">PENALDO?</div>
+    <div class="row" id="p1"><span class="num">1º</span><span class="lb">CR7 · GOL ✔</span><span class="min">13'</span></div>
+    <div class="row" id="p2"><span class="num">2º</span><span class="lb">CR7 · GOL ✔</span><span class="min">38'</span></div>
+    <div class="row" id="p3"><span class="num">3º</span><span class="lb" id="p3lb">CR7 DÁ A BOLA</span><span class="x" id="p3x">GHAREEB PERDEU ✘</span></div>
+  </div>
+
+  <div class="card" id="c-bar" style="top:1330px">
+    <div class="ttl">RUMO AO MILÉSIMO</div>
+    <div id="bar"><div id="barfill"></div></div>
+    <div id="barlb"><span><b>988</b> GOLS</span><span>FALTAM <b>12</b></span></div>
+  </div>
+
+  <div class="card" id="c-poll" style="top:1250px">
+    <div class="ttl">QUANDO SAI O MILÉSIMO?</div>
+    <div class="row" id="o1"><span class="num">A</span><span class="lb">AINDA EM 2026</span></div>
+    <div class="row" id="o2"><span class="num">B</span><span class="lb">PERTO DO ANIVERSÁRIO (FEV)</span></div>
+    <div class="row" id="o3"><span class="num">C</span><span class="lb">NO FIM DA TEMPORADA</span></div>
+  </div>
+
+  <div class="card" id="c-cta" style="top:1350px;text-align:center">
+    <div class="chip" id="k1">💬 COMENTA</div>
+    <div class="chip" id="k2">👍 CURTE</div>
+    <div class="chip" id="k3">SEGUE O <b>GOAT</b></div>
+  </div>
+
+  <div id="fim"><span class="a">O GOAT É A VERDADEIRA</span><span class="b">CASA DO FUTEBOL SAUDITA</span></div>
+
+  <div id="flash"></div>
+  <img id="logo" class="clip" data-layout-ignore src="assets/img/mosca-goat.png" data-start="0" data-duration="115.49" data-track-index="3" alt="Canal GOAT" style="position:absolute;top:150px;right:56px;width:150px;z-index:100" />
+  <div id="grain" class="clip" data-start="0" data-duration="115.49" data-track-index="11" style="position:absolute;inset:0;overflow:hidden;z-index:50;pointer-events:none"><img id="grain-img" src="assets/img/grain.png" alt="" style="position:absolute;left:-180px;top:-320px;width:1440px;height:2560px;opacity:.07;mix-blend-mode:overlay" /></div>
+
+  <audio id="music" class="clip" src="assets/music/trilha.mp3" data-start="0" data-duration="115.49" data-media-start="0" data-track-index="10" data-volume="0.035" data-fade-in="0.5" data-fade-out="2"></audio>
+<audio id="sfx-00-hit" class="clip" src="assets/sfx-limpo/hit.wav" data-start="0.12" data-duration="1.6" data-track-index="20" data-volume="0.55"></audio>
+<audio id="sfx-01-hit" class="clip" src="assets/sfx-limpo/hit.wav" data-start="1.06" data-duration="1.6" data-track-index="21" data-volume="0.55"></audio>
+<audio id="sfx-02-hit" class="clip" src="assets/sfx-limpo/hit.wav" data-start="17.78" data-duration="1.6" data-track-index="22" data-volume="0.55"></audio>
+<audio id="sfx-03-hit" class="clip" src="assets/sfx-limpo/hit.wav" data-start="27.18" data-duration="1.6" data-track-index="23" data-volume="0.55"></audio>
+<audio id="sfx-04-hit" class="clip" src="assets/sfx-limpo/hit.wav" data-start="75.9" data-duration="1.6" data-track-index="20" data-volume="0.55"></audio>
+<audio id="sfx-05-hit" class="clip" src="assets/sfx-limpo/hit.wav" data-start="88.78" data-duration="1.6" data-track-index="21" data-volume="0.55"></audio>
+<audio id="sfx-06-whoosh-curto" class="clip" src="assets/sfx-limpo/whoosh-curto.wav" data-start="3.3" data-duration="1.0" data-track-index="22" data-volume="0.35"></audio>
+<audio id="sfx-07-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="7.5" data-duration="0.5" data-track-index="23" data-volume="0.3"></audio>
+<audio id="sfx-08-whoosh-fino" class="clip" src="assets/sfx-limpo/whoosh-fino.wav" data-start="9.1" data-duration="0.9" data-track-index="20" data-volume="0.3"></audio>
+<audio id="sfx-09-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="10.85" data-duration="0.5" data-track-index="21" data-volume="0.3"></audio>
+<audio id="sfx-10-whoosh-fino" class="clip" src="assets/sfx-limpo/whoosh-fino.wav" data-start="12.4" data-duration="0.9" data-track-index="22" data-volume="0.3"></audio>
+<audio id="sfx-11-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="12.74" data-duration="0.5" data-track-index="23" data-volume="0.3"></audio>
+<audio id="sfx-12-whoosh-fino" class="clip" src="assets/sfx-limpo/whoosh-fino.wav" data-start="15.3" data-duration="0.9" data-track-index="20" data-volume="0.25"></audio>
+<audio id="sfx-13-whoosh-curto" class="clip" src="assets/sfx-limpo/whoosh-curto.wav" data-start="80.2" data-duration="1.0" data-track-index="21" data-volume="0.35"></audio>
+<audio id="sfx-14-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="84.7" data-duration="0.5" data-track-index="22" data-volume="0.3"></audio>
+<audio id="sfx-15-whoosh-curto" class="clip" src="assets/sfx-limpo/whoosh-curto.wav" data-start="21.9" data-duration="1.0" data-track-index="23" data-volume="0.35"></audio>
+<audio id="sfx-16-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="22.44" data-duration="0.5" data-track-index="20" data-volume="0.3"></audio>
+<audio id="sfx-17-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="24.3" data-duration="0.5" data-track-index="21" data-volume="0.3"></audio>
+<audio id="sfx-18-whoosh-fino" class="clip" src="assets/sfx-limpo/whoosh-fino.wav" data-start="26.55" data-duration="0.9" data-track-index="22" data-volume="0.3"></audio>
+<audio id="sfx-19-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="28.8" data-duration="0.5" data-track-index="23" data-volume="0.35"></audio>
+<audio id="sfx-20-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="30.12" data-duration="0.5" data-track-index="20" data-volume="0.35"></audio>
+<audio id="sfx-21-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="32.04" data-duration="0.5" data-track-index="21" data-volume="0.35"></audio>
+<audio id="sfx-22-whoosh-fino" class="clip" src="assets/sfx-limpo/whoosh-fino.wav" data-start="41.2" data-duration="0.9" data-track-index="22" data-volume="0.3"></audio>
+<audio id="sfx-23-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="43.3" data-duration="0.5" data-track-index="23" data-volume="0.38"></audio>
+<audio id="sfx-24-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="45.54" data-duration="0.5" data-track-index="20" data-volume="0.38"></audio>
+<audio id="sfx-25-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="46.96" data-duration="0.5" data-track-index="21" data-volume="0.38"></audio>
+<audio id="sfx-26-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="48.7" data-duration="0.5" data-track-index="22" data-volume="0.38"></audio>
+<audio id="sfx-27-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="49.92" data-duration="0.5" data-track-index="23" data-volume="0.38"></audio>
+<audio id="sfx-28-acerto" class="clip" src="assets/sfx-limpo/acerto.wav" data-start="52.5" data-duration="0.8" data-track-index="20" data-volume="0.35"></audio>
+<audio id="sfx-29-whoosh-curto" class="clip" src="assets/sfx-limpo/whoosh-curto.wav" data-start="57.55" data-duration="1.0" data-track-index="21" data-volume="0.4"></audio>
+<audio id="sfx-30-hit" class="clip" src="assets/sfx-limpo/hit.wav" data-start="61.26" data-duration="1.6" data-track-index="22" data-volume="0.45"></audio>
+<audio id="sfx-31-whoosh-fino" class="clip" src="assets/sfx-limpo/whoosh-fino.wav" data-start="62.3" data-duration="0.9" data-track-index="23" data-volume="0.3"></audio>
+<audio id="sfx-32-acerto" class="clip" src="assets/sfx-limpo/acerto.wav" data-start="62.6" data-duration="0.8" data-track-index="20" data-volume="0.3"></audio>
+<audio id="sfx-33-acerto" class="clip" src="assets/sfx-limpo/acerto.wav" data-start="63.2" data-duration="0.8" data-track-index="21" data-volume="0.3"></audio>
+<audio id="sfx-34-hit" class="clip" src="assets/sfx-limpo/hit.wav" data-start="68.3" data-duration="1.6" data-track-index="22" data-volume="0.4"></audio>
+<audio id="sfx-35-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="69.72" data-duration="0.5" data-track-index="23" data-volume="0.35"></audio>
+<audio id="sfx-36-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="71.98" data-duration="0.5" data-track-index="20" data-volume="0.35"></audio>
+<audio id="sfx-37-erro" class="clip" src="assets/sfx-limpo/erro.wav" data-start="73.86" data-duration="1.0" data-track-index="21" data-volume="0.4"></audio>
+<audio id="sfx-38-whoosh-fino" class="clip" src="assets/sfx-limpo/whoosh-fino.wav" data-start="85.9" data-duration="0.9" data-track-index="22" data-volume="0.3"></audio>
+<audio id="sfx-39-whoosh-curto" class="clip" src="assets/sfx-limpo/whoosh-curto.wav" data-start="90.6" data-duration="1.0" data-track-index="23" data-volume="0.35"></audio>
+<audio id="sfx-40-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="92.82" data-duration="0.5" data-track-index="20" data-volume="0.35"></audio>
+<audio id="sfx-41-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="94.06" data-duration="0.5" data-track-index="21" data-volume="0.35"></audio>
+<audio id="sfx-42-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="96.84" data-duration="0.5" data-track-index="22" data-volume="0.35"></audio>
+<audio id="sfx-43-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="99.62" data-duration="0.5" data-track-index="23" data-volume="0.35"></audio>
+<audio id="sfx-44-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="101.52" data-duration="0.5" data-track-index="20" data-volume="0.35"></audio>
+<audio id="sfx-45-tick" class="clip" src="assets/sfx-limpo/tick.wav" data-start="102.2" data-duration="0.5" data-track-index="21" data-volume="0.35"></audio>
+<audio id="sfx-46-hit" class="clip" src="assets/sfx-limpo/hit.wav" data-start="112.6" data-duration="1.6" data-track-index="22" data-volume="0.45"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+tl.set("#cam", { scale: 1 }, 0);
+tl.to("#cam", { scale: 1.08, duration: 0.45, ease: "power2.out" }, 12.5);
+tl.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 19.08);
+tl.to("#cam", { scale: 1.08, duration: 0.45, ease: "power2.out" }, 38.4);
+tl.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 51.24);
+tl.to("#cam", { scale: 1.08, duration: 0.45, ease: "power2.out" }, 55.82);
+tl.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 69.2);
+tl.to("#cam", { scale: 1.08, duration: 0.45, ease: "power2.out" }, 75.14);
+tl.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 89.78);
+tl.to("#cam", { scale: 1.08, duration: 0.45, ease: "power2.out" }, 93.96);
+tl.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 96.74);
+tl.to("#cam", { scale: 1.08, duration: 0.45, ease: "power2.out" }, 99.52);
+tl.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 111.48);
+function shake(t) {
+  tl.fromTo("#cam", { x: 0, rotation: 0 }, { keyframes: { x: [0, -16, 12, -6, 3, 0], rotation: [0, -0.5, 0.4, -0.2, 0, 0] }, duration: 0.3, ease: "none", immediateRender: false }, t + 0.02);
+  tl.fromTo("#flash", { opacity: 0.45 }, { opacity: 0, duration: 0.16, ease: "power2.out", immediateRender: false }, t);
+}
+function gancho(sel, a, b) {
+  tl.fromTo(sel, { opacity: 0, scale: 1.45, y: -30 }, { opacity: 1, scale: 1, y: 0, duration: 0.22, ease: "power4.out", immediateRender: false }, a);
+  tl.to(sel, { opacity: 0, duration: 0.08 }, b);
+  shake(a);
+}
+function scrim(a, b) {
+  tl.fromTo("#scrim", { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, a);
+  tl.to("#scrim", { opacity: 0, duration: 0.12 }, b - 0.12);
+}
+gancho("#g00", 0.12, 1.06);
+gancho("#g01", 1.06, 3.35);
+scrim(0.0, 3.4);
+gancho("#g10", 17.78, 18.95);
+scrim(16.9, 19.0);
+gancho("#g20", 27.18, 28.65);
+scrim(26.7, 28.7);
+gancho("#g30", 75.9, 78.55);
+scrim(75.2, 78.6);
+gancho("#g40", 88.78, 89.65);
+scrim(88.0, 89.7);
+// cortina de foto (borda definida, sem fade)
+function foto(sel, a, b, sai = true) {
+  tl.fromTo(sel, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.35, ease: "power3.inOut", immediateRender: false }, a);
+  tl.fromTo(sel + " img", { scale: 1.12 }, { scale: 1.0, duration: b - a, ease: "none", immediateRender: false }, a);
+  if (sai) tl.to(sel, { clipPath: "inset(100% 0 0% 0)", duration: 0.3, ease: "power3.in" }, b - 0.3);
+  else tl.set(sel, { clipPath: "inset(100% 0 0% 0)" }, b);
+}
+function pop(sel, t, from) {
+  tl.fromTo(sel, from || { opacity: 0, x: -60 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.8)", immediateRender: false }, t);
+}
+function card(sel, a, b) {
+  tl.fromTo(sel, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, a);
+  tl.to(sel, { opacity: 0, y: 40, duration: 0.2, ease: "power2.in" }, b - 0.2);
+}
+foto("#b-sorri", 3.3, 9.4, false);
+tl.fromTo("#t-fav", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.6)", immediateRender: false }, 7.5);
+foto("#b-foto1", 9.1, 12.5, false);
+tl.fromTo("#t-arabia", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.6)", immediateRender: false }, 10.85);
+foto("#b-corre", 12.4, 15.4);
+tl.fromTo("#t-ingr", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.6)", immediateRender: false }, 12.74);
+foto("#b-foto2", 80.2, 85.9);
+tl.fromTo("#t-grande", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.6)", immediateRender: false }, 84.7);
+foto("#f-shabab", 21.95, 26.75);
+pop("#t-shabab", 22.4); pop("#t-riyadh", 24.25);
+card("#c-ingr", 28.7, 38.35);
+pop("#ch1", 28.75, { opacity: 0, y: 40 }); pop("#ch2", 30.07, { opacity: 0, y: 40 }); pop("#ch3", 31.99, { opacity: 0, y: 40 });
+// floating cards (referência do dono): entram flutuando, número conta até o valor, balançam de leve
+function fcard(sel, t, end) {
+  tl.fromTo(sel, { opacity: 0, x: 60, scale: 0.85 }, { opacity: 1, x: 0, scale: 1, duration: 0.4, ease: "back.out(1.7)", immediateRender: false }, t);
+  tl.fromTo(sel, { y: 0 }, { y: -8, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: Math.max(0, Math.floor((end - t - 0.4) / 1.2) - 1), immediateRender: false }, t + 0.4);
+  tl.to(sel, { opacity: 0, x: 60, duration: 0.2, ease: "power2.in" }, end - 0.2);
+}
+fcard("#fc-h", 41.3, 51.2);
+[[43.25, 7], [45.5, 0], [46.92, 6], [48.66, 7], [49.88, 1]].forEach(([t, n], i) => {
+  fcard("#fc" + i, t, 51.2);
+  const o = { v: 0 };
+  tl.fromTo(o, { v: 0 }, { v: n, duration: 0.5, ease: "power2.out", immediateRender: false, onUpdate: () => { document.querySelector("#fcn" + i).textContent = Math.round(o.v); } }, t + 0.05);
+});
+card("#c-art", 52.45, 55.8);
+foto("#f-cr7", 57.6, 62.45);
+tl.fromTo("#t-raro", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 61.0); tl.fromTo("#t-hat", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power4.out", immediateRender: false }, 61.26);
+card("#c-pen", 62.3, 75.1);
+pop("#p1", 62.55); pop("#p2", 63.15);
+tl.fromTo("#stamp", { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.out", immediateRender: false }, 68.3);
+pop("#p3", 69.68);
+tl.to("#p3lb", { opacity: 0, duration: 0.15 }, 73.7);
+tl.fromTo("#p3x", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.25, ease: "back.out(2)", immediateRender: false }, 73.82);
+tl.fromTo("#p3x", { x: 0 }, { keyframes: { x: [0, -10, 8, -5, 0] }, duration: 0.3, immediateRender: false }, 74.1);
+card("#c-bar", 85.95, 89.75);
+tl.fromTo("#barfill", { width: "0%" }, { width: "98.8%", duration: 1.4, ease: "power3.out", immediateRender: false }, 86.1);
+card("#c-poll", 90.6, 99.5);
+pop("#o1", 92.78); pop("#o2", 94.02); pop("#o3", 96.8);
+card("#c-cta", 99.55, 109.6);
+pop("#k1", 99.58, { opacity: 0, y: 40 }); pop("#k2", 101.48, { opacity: 0, y: 40 }); pop("#k3", 102.16, { opacity: 0, y: 40 });
+tl.fromTo("#fim", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, 111.55);
+tl.fromTo("#fim .b", { scale: 1.25, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "power4.out", immediateRender: false }, 112.6);
+tl.fromTo("#grain-img", { x: 0, y: 0 }, { keyframes: { x: [0, -90, 60, -140, 110, 0], y: [0, 70, -110, 40, -60, 0] }, duration: 0.4, ease: "steps(6)", repeat: Math.floor(115.49 / 0.4) - 1 }, 0);
+tl.set({}, {}, 115.49);
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
