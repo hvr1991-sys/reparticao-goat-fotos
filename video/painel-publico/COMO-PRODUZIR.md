@@ -30,6 +30,14 @@ composição; legenda, efeitos sonoros e trilha acompanham, nenhum som cortado n
 naquele instante. Só sem projeto disponível, cortar o MP4 entregue (`video/tools/rapido.py` `filtro_cortes`, que já faz
 fade de 20 ms no áudio) e renormalizar em −14 LUFS.
 
+**Padrão de toda edição completa em 9:16** (pedido do dono, vale sempre, mesmo sem estar no briefing; o briefing
+do pedido manda quando contradisser): "Corte as pausas de fala, porém, aplique efeito de ampliar e diminuir o quadro nos
+cortes para não dar a sensação de quicar a imagem e além disso aplique fade no áudio de emenda. Deixe o vídeo dinâmico,
+com leves sound effects, agradável e com cara de rede social, use como gancho apenas em partes importantes, palavra por
+palavra. Pode ajustar o enquadramento do vídeo para ficar agradável." Na prática: cortar as pausas; em cada emenda
+alternar o zoom do quadro (ex.: 100% ↔ 108%) para o corte parecer troca de câmera e não pulo; fade curtinho de áudio em
+cada emenda (sem estalo); SFX leves do banco `video/sfx/`; ganchos (uma palavra por vez) só nos trechos importantes.
+
 **Trilha pedida** (edição completa): o painel acrescenta ao fim do briefing uma linha `Trilha: <estilo> — <detalhe>`. Escolha a música por esse estilo (só com licença segura); "Sem trilha" = só voz e efeitos; sem a linha, o editor escolhe.
 
 **Edição rápida** (pedido com `tarja` preenchido): não é HyperFrames nem criação; o dono montou tudo no editor do

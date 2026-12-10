@@ -91,3 +91,5 @@ fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já est
 2. Nenhum texto sobre outro texto, sobre o logo ou cortado na borda; nada cobrindo o rosto.
 3. Som: todo movimento com efeito; nenhum efeito cortado no meio; −14 LUFS no final.
 4. Créditos de música e fotos em `CREDITOS.md` e nas notas da entrega (Kevin MacLeod exige crédito no post).
+
+- **Toda edição completa 9:16** segue o padrão do dono descrito em `painel-publico/COMO-PRODUZIR.md` (cortar pausas com zoom alternado nas emendas, fade de áudio nas emendas, SFX leves, ganchos só nos trechos importantes, enquadramento livre).
