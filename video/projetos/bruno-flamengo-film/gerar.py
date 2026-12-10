@@ -94,7 +94,7 @@ def tela_cheia(id_, foto, a, b, conteudo, foco="50% 50%", filtro=""):
 
 # ---------------- cenas ----------------
 # 1) A pergunta do momento: temporada 2026 acabou, 2027 começa (tela cheia do Maracanã)
-tela_cheia("fs1", "flatorcida", 3.1, 8.5, '''
+tela_cheia("fs1", "torcida", 3.1, 8.5, '''
 <div class="fs-title" id="t1">A PERGUNTA<br><b>DO MOMENTO</b></div>
 <div class="temp" id="tp26"><small>TEMPORADA</small><span>2026</span><em>ENCERRADA</em></div>
 <div class="seta" id="seta1"></div>
@@ -126,7 +126,7 @@ stamp("#saiu", 15.5)
 card_out("#jardim", 17.1)
 
 # 4) Nomes na mídia (tela cheia da torcida)
-tela_cheia("fs2", "festa", 17.15, 20.55, '''
+tela_cheia("fs2", "torcida", 17.15, 20.55, '''
 <div class="fs-title" id="t2">NOMES<br><b>NA MÍDIA</b></div>
 <div class="chip" id="ch1" style="left:110px;top:760px">NOVO TÉCNICO?</div>
 <div class="chip" id="ch2" style="left:470px;top:880px">SONDAGEM</div>
@@ -216,11 +216,11 @@ floaty("#ges", 84.6, 87.6)
 card_out("#ges", 87.95)
 
 # 11) Elenco estrelado (tela cheia)
-tela_cheia("fs3", "taca", 87.95, 93.55, '''
+tela_cheia("fs3", "titulo", 87.95, 93.55, '''
 <div class="fs-title" id="t3">O ELENCO<br><b>DO FLAMENGO</b></div>
 <div class="selo grande" id="e1" style="top:560px">ESTRELADO</div>
 <div class="selo grande" id="e2" style="top:760px">VENCEDOR</div>
-<div class="selo grande" id="e3" style="top:1220px">VEM DE TÍTULO</div>''')
+<div class="selo grande" id="e3" style="top:1220px">VEM DE TÍTULO</div>''', foco="46% 50%")
 pop("#t3", 88.2, "ui", .35)
 stamp("#e1", 89.52, "impacto", .3)
 stamp("#e2", 90.6, "impacto", .3)
