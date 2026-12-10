@@ -396,7 +396,7 @@ $("#go").onclick = async () => {
   if (S.ajusta) return ED.enviarAjuste();
   msg.className = "msg err";
   if (!titulo) { msg.textContent = "Dê um título ao vídeo."; $("#titulo").focus(); return; }
-  if (rapida() && !$("#tx0").value.trim()) { msg.textContent = "Escreva o texto da tarja."; $("#tx0").focus(); return; }
+  if (rapida() && !ED.semTarja() && !$("#tx0").value.trim()) { msg.textContent = "Escreva o texto da tarja."; $("#tx0").focus(); return; }
   if (rapida() && ED.dividida() && !ED.temFoto()) { msg.textContent = "Envie a foto da parte de baixo (tela dividida)."; return; }
   if (rapida() && !S.bruto.length) { msg.textContent = "Envie o vídeo bruto (link ou arquivo)."; return; }
   if (!rapida() && !briefing && !roteiro) { msg.textContent = "Escreva o briefing ou cole o roteiro."; $("#briefing").focus(); return; }

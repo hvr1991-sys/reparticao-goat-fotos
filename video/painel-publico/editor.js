@@ -8,6 +8,7 @@ const ED = (() => {
     simples: { x: 167, y: 1227, t: [[373, 118, 82], [373, 196, 36]] },
     dividida: { x: 0, y: 878, t: [[555, 139, 82], [555, 202, 38]], div: true },
     "dividida-sem": { x: 0, y: 906, t: [[555, 111, 82], [555, 174, 38]], div: true },
+    sem: { x: 0, y: 0, t: [[0, 0, 82], [0, 0, 36]], sem: true }, // vídeo limpo: só mosca e legenda
   };
   const MOD16 = { aspas: { x: 588, y: 714 }, simples: { x: 588, y: 759 } }; // 16:9 (1920×1080): tarja centrada no terço de baixo
   const MOSCA = { unifor: "tarjas/mosca-goat-unifor.png", goat: "tarjas/mosca-goat.png", amarelo: "tarjas/logo-amarelo.png" };
@@ -26,13 +27,15 @@ const ED = (() => {
     inicio: MOD[m].div ? 0 : velho?.inicio ?? 0, duracao: MOD[m].div ? 0 : velho?.duracao || 6, camada: velho?.camada, fixo: velho?.fixo, foto: velho?.foto,
   });
   const div = () => !!MOD[C.modelo].div;
+  const sem = () => !!MOD[C.modelo].sem;
   const moscaSrc = () => (moscaSel() === "sem" ? null : moscaSel() === "propria" ? S.moscaPrev : F === "16:9" && MOSCA16[moscaSel()] || MOSCA[moscaSel()]);
   const altTarja = () => (IM[`tarjas/${C.modelo}.png`]?.height || 230) * C.ts / 100;
   // faixa ocupada pela tarja (com as aspas) e meia altura da legenda (uma linha: rapido.py quebra grupos largos)
-  const faixa = () => [Math.round(C.ty) - 10, Math.round(C.ty + altTarja()) + 10];
+  const faixa = () => sem() ? null : [Math.round(C.ty) - 10, Math.round(C.ty + altTarja()) + 10];
   const meiaLeg = () => Math.round(C.legTam * 0.62);
   // a legenda nunca encosta na tarja: se entrar na faixa, pula para o lado mais perto (acima ou abaixo)
   function afastaLegenda() {
+    if (sem()) return false;
     const [a, b] = faixa(), m = meiaLeg();
     if (C.legY + m <= a || C.legY - m >= b) return false;
     const acima = a - m, abaixo = b + m, cabeAcima = acima - m >= 0, cabeAbaixo = abaixo + m <= H;
@@ -49,7 +52,7 @@ const ED = (() => {
       i.onload = () => { IM[src] = i; ok(); }; i.onerror = () => ok(); i.src = src;
     });
   }
-  const prontas = () => Promise.all([carregaImg(`tarjas/${C.modelo}.png`), carregaImg(moscaSrc()), document.fonts.load('700 80px "GOAT Barlow"')]);
+  const prontas = () => Promise.all([carregaImg(sem() ? null : `tarjas/${C.modelo}.png`), carregaImg(moscaSrc()), document.fonts.load('700 80px "GOAT Barlow"')]);
 
   function linhas(ctx, txt, x, y, px, cor, alfa = 1) {
     const ls = txt.split("\n"), lh = px * 0.98;
@@ -60,6 +63,7 @@ const ED = (() => {
     ctx.restore();
   }
   function tarja(ctx, previa = false) {
+    if (sem()) return;
     const im = IM[`tarjas/${C.modelo}.png`], s = C.ts / 100;
     if (im) ctx.drawImage(im, C.tx, C.ty, im.width * s, im.height * s);
     C.textos.forEach((t, i) => {
@@ -135,6 +139,7 @@ const ED = (() => {
     $("#tx0").value = C.textos[0].t; $("#tx1").value = C.textos[1].t;
     document.querySelector(`input[name=tModelo][value="${C.modelo}"]`).checked = true;
     $("#fotoDrop").hidden = !div();
+    $("#slTarja").hidden = $("#tTempo").hidden = $("#tReset").hidden = sem(); $("#vRapida").dataset.sem = sem() ? "1" : "";
     // tela dividida: a tarja esconde a emenda do 1º ao último quadro
     $("#tIni").value = div() ? 0 : C.inicio; $("#tIni").disabled = div();
     $("#tTodo").checked = div() || !C.duracao; $("#tTodo").disabled = div();
@@ -290,9 +295,9 @@ const ED = (() => {
   }
   C = padrao("aspas");
   sincronizar();
-  const NOME = { aspas: "Aspas", simples: "Simples", dividida: "Tela dividida", "dividida-sem": "Dividida sem aspas" };
+  const NOME = { aspas: "Aspas", simples: "Simples", dividida: "Tela dividida", "dividida-sem": "Dividida sem aspas", sem: "Sem tarja" };
   // tarja na linha do tempo, em segundos do vídeo já cortado (b = null: até o fim)
-  const tempoTarja = () => C && { a: div() ? 0 : C.inicio, b: div() || !C.duracao ? null : C.inicio + C.duracao, rotulo: `${NOME[C.modelo]}${C.textos[0].t ? ` · “${C.textos[0].t.replace(/\n/g, " ").slice(0, 40)}”` : ""}` };
+  const tempoTarja = () => C && !sem() && { a: div() ? 0 : C.inicio, b: div() || !C.duracao ? null : C.inicio + C.duracao, rotulo: `${NOME[C.modelo]}${C.textos[0].t ? ` · “${C.textos[0].t.replace(/\n/g, " ").slice(0, 40)}”` : ""}` };
   Object.assign(TL.G, { tarja: tempoTarja, cortou: renderSum });
-  return { exportar, reenviar, enviarAjuste, limpar, desenhar, local, dividida: div, temFoto: () => !!(S.foto?.path || C.foto) };
+  return { exportar, reenviar, enviarAjuste, limpar, desenhar, local, dividida: div, semTarja: sem, temFoto: () => !!(S.foto?.path || C.foto) };
 })();

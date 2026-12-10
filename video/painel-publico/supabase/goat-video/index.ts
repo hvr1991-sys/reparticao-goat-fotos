@@ -52,7 +52,7 @@ function cortesCfg(v: unknown) {
 }
 function tarjaCfg(t: any) {
   if (!t || typeof t !== "object") return null;
-  const modelo = ["aspas", "simples", "dividida", "dividida-sem"].includes(t.modelo) ? t.modelo : "simples";
+  const modelo = ["aspas", "simples", "dividida", "dividida-sem", "sem"].includes(t.modelo) ? t.modelo : "simples";
   const textos = (Array.isArray(t.textos) ? t.textos : []).slice(0, 2).map((x: any) => ({
     t: txt(x?.t, 300), dx: num(x?.dx, -2000, 3000, 0), dy: num(x?.dy, -2000, 3000, 0), tam: num(x?.tam, 8, 400, 80), cor: x?.cor === "amarelo" ? "amarelo" : "branco",
   }));

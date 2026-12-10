@@ -102,7 +102,7 @@ details.newref{border-top:1px solid var(--hl)}details.newref summary{cursor:poin
 /* 16:9 (YouTube): prévia deitada; vídeo em pé aparece inteiro (o rapido.py preenche as laterais com o próprio vídeo desfocado); sem tela dividida */
 #vRapida[data-fmt="16:9"] .prev{height:auto;width:100%;max-height:100%;aspect-ratio:16/9;align-self:center}
 #vRapida[data-fmt="16:9"] .pv video{object-fit:contain;background:#000}
-#vRapida[data-fmt="16:9"] .mods label:nth-child(n+3){display:none}
+#vRapida[data-fmt="16:9"] .mods label:has([value^=dividida]){display:none}#vRapida[data-sem="1"] [data-tab=textos]{display:none}
 body[data-v=rapida] .soCompleta{display:none}
 .vazioV{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:20px;color:var(--mute);background:rgba(0,0,0,.55)}
 .vazioV .go{width:auto;padding:0 22px;min-height:40px;font-size:15px;display:inline-grid;place-items:center}
@@ -333,11 +333,12 @@ body[data-v=rapida] #topInfo{display:block}
           <label><input type="radio" name="tModelo" value="simples"><span style="background-image:url(tarjas/simples.png)"></span>Simples</label>
           <label><input type="radio" name="tModelo" value="dividida"><span style="background-image:url(tarjas/dividida.png);background-size:100% auto"></span>Tela dividida</label>
           <label><input type="radio" name="tModelo" value="dividida-sem"><span style="background-image:url(tarjas/dividida-sem.png);background-size:100% auto"></span>Dividida sem aspas</label>
+          <label><input type="radio" name="tModelo" value="sem"><span style="display:grid;place-items:center;color:#8a8a8a;font-size:12px">sem tarja</span>Sem tarja</label>
         </div>
         <div class="grp" id="fotoDrop" hidden style="margin-top:10px"><div class="cell"><span class="k">Foto de baixo</span><span style="flex:1"></span><label class="acao addf">Escolher foto<input type="file" id="fotoFile" accept="image/jpeg,image/png,image/webp"></label></div></div>
         <p class="msg" id="fotoMsg" role="status"></p>
         <div class="sls" id="slTarja"></div>
-        <div class="slg"><h4>Tempo <small>no vídeo já cortado</small></h4>
+        <div class="slg" id="tTempo"><h4>Tempo <small>no vídeo já cortado</small></h4>
           <div class="tempo"><label>Entra aos (s)<input class="campo" type="number" id="tIni" min="0" step="0.1" value="0.3"></label><label>Dura (s)<input class="campo" type="number" id="tDur" min="0.5" step="0.5" value="6"></label></div>
           <label class="opt"><input type="checkbox" id="tTodo"> Até o fim do vídeo</label>
           <button type="button" class="lnkY" id="tAqui" style="margin-top:6px">Entrar no ponto da agulha</button>
