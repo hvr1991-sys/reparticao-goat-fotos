@@ -4,6 +4,7 @@ Uso: python3 rapido.py bruto.mp4 --slug nome --cfg tarja.json [--camada camada.p
      python3 rapido.py bruto.mp4 --proxy proxy.mp4   (cópia leve 540p do original, para o painel reeditar os cortes)
 tarja.json é o campo `tarja` do pedido (formato, inicio, duracao, corte, legY, legTam, legCor, cortes, durFonte).
 vz/vx/vy: escala do vídeo em % (100 = preenche o quadro; menos = fundo preto) e deslocamento em pixels do quadro final.
+vinheta true (só 16:9): a vinheta GOAT entra no fim (tools/vinheta.py).
 legEstilo "caixa": cada grupo da legenda ganha uma caixa preta de cantos arredondados do tamanho do texto, centrada em legY.
 formato "9:16" (Reel, 1080×1920, padrão) ou "16:9" (YouTube, 1920×1080; vídeo em pé ganha as laterais desfocadas).
 cortes = trechos que ficam, em segundos do original ([[a,b],…], feitos na linha do tempo do painel): são aplicados
@@ -318,6 +319,13 @@ def main():
     sh("ffmpeg", "-y", *entradas, *comum, "-pass", "1", "-an", "-f", "null", "/dev/null")
     sh("ffmpeg", "-y", *entradas, "-i", "mix.wav", *comum, "-map", f"{k}:a", "-af", ln, "-ar", "48000",
        "-pass", "2", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", final)
+
+    if cfg.get("vinheta") and W > H:  # vinheta GOAT no fim, opção do painel no 16:9
+        import vinheta
+        sem_vinheta = final + ".sem-vinheta.mp4"
+        os.replace(final, sem_vinheta)
+        vinheta.aplicar(sem_vinheta, final)
+        os.remove(sem_vinheta)
 
     capa = os.path.join(saida, nome.rsplit(".", 1)[0].replace("-com-legenda", "") + "-capa.jpg")
     sh("ffmpeg", "-y", "-ss", f"{min(t0 + 1.2, dur / 2)}", "-i", final, "-frames:v", "1", "-q:v", "3", capa)

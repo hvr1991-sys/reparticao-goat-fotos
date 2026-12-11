@@ -434,8 +434,9 @@ body[data-v=rapida] #topInfo{display:block}
       <label><input type="radio" name="mosca" value="unifor" form="f"> GOAT + Unifor</label><label><input type="radio" name="mosca" value="goat" checked form="f"> GOAT</label><label><input type="radio" name="mosca" value="amarelo" form="f"> GOAT amarelo</label><label><input type="radio" name="mosca" value="propria" form="f"> Própria</label><label><input type="radio" name="mosca" value="sem" form="f"> Sem mosca</label></div></div>
     <div class="cell" id="moscaDrop" hidden><span class="k">Arquivo</span><span class="msg" id="moscaMsg" role="status" style="flex:1">PNG com fundo transparente</span><label class="acao addf">Escolher<input type="file" id="moscaFile" accept="image/png,image/webp" form="f"></label></div>
   </div>
-  <div class="cell" id="pFmt"><span class="k">Formato</span><div class="seg" role="radiogroup" aria-label="Formato">
+  <div id="pFmt"><div class="cell"><span class="k">Formato</span><div class="seg" role="radiogroup" aria-label="Formato">
     <label><input type="radio" name="fmt" value="9:16" checked form="f"> 9:16</label><label class="soCompleta"><input type="radio" name="fmt" value="4:5" form="f"> 4:5</label><label class="soCompleta"><input type="radio" name="fmt" value="1:1" form="f"> 1:1</label><label><input type="radio" name="fmt" value="16:9" form="f"> 16:9</label></div></div>
+    <label class="cell" id="vinCell" hidden>Vinheta GOAT no final<input type="checkbox" class="sw" id="vinheta" form="f"></label></div>
   <div id="pVers">
     <label class="cell">Versão com legenda<input type="checkbox" class="sw" id="comLeg" checked form="f"></label>
     <label class="cell">Versão sem legenda<input type="checkbox" class="sw" id="semLeg" form="f"></label>

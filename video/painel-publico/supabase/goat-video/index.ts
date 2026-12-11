@@ -69,7 +69,7 @@ function tarjaCfg(t: any) {
     inicio: num(t.inicio, 0, 3600, 0), duracao: num(t.duracao, 0, 3600, 6), corte: num(t.corte, 200, 1720, 960),
     faixa: Array.isArray(t.faixa) ? [num(t.faixa[0], -2000, 3000, 0), num(t.faixa[1], -2000, 3000, 0)] : null,
     camada, fixo: arq(t.fixo), foto: modelo.startsWith("dividida") ? arq(t.foto) : null,
-    cortes, durFonte: cortes ? num(t.durFonte, 0, 36000, 0) : null, formato: t.formato === "16:9" ? "16:9" : "9:16", quadro: t.formato === "16:9" ? null : quadroCfg(t.quadro),
+    cortes, durFonte: cortes ? num(t.durFonte, 0, 36000, 0) : null, formato: t.formato === "16:9" ? "16:9" : "9:16", vinheta: t.formato === "16:9" && t.vinheta === true, quadro: t.formato === "16:9" ? null : quadroCfg(t.quadro),
   };
 }
 // enquadramento 9:16 de vídeo deitado: [[segundo da fonte, centro 0–1, modo s|l|c]], em ordem
@@ -385,6 +385,7 @@ Deno.serve(async (req) => {
         mosca: ["unifor", "goat", "amarelo", "propria", "sem"].includes(b.mosca) ? b.mosca : "goat",
         mosca_arquivo: b.mosca === "propria" ? (itens([b.moscaArquivo]) as any[])[0] ?? null : null,
         tarja, dono: quem.id, formato: tarja ? tarja.formato : (["9:16", "4:5", "1:1", "16:9"].includes(b.formato) ? b.formato : "9:16"),
+        vinheta: b.vinheta === true && (tarja ? tarja.formato : b.formato) === "16:9",
       }).select("id,worker_token").single();
       if (error) return fail("Não deu para salvar o pedido.", 500);
       const r = await dispararClaude(p.id, p.worker_token, titulo);

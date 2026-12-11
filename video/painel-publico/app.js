@@ -197,11 +197,12 @@ document.addEventListener("click", (e) => { const b = e.target.closest("[data-vi
 // ---------- resumo e pedidos ----------
 const fmt = () => { const v = document.querySelector("input[name=fmt]:checked").value; return rapida() && !["9:16", "16:9"].includes(v) ? "9:16" : v; }; // a rápida só faz Reel ou YouTube
 function renderSum() {
+  $("#vinCell").hidden = fmt() !== "16:9"; // vinheta GOAT no final: só no 16:9
   const refs = S.refs.filter((r) => S.sel.has(r.id)).map((r) => r.nome);
   const vers = [$("#comLeg").checked && "com legenda", $("#semLeg").checked && "sem legenda"].filter(Boolean);
   const mosca = { unifor: "GOAT + Unifor", goat: "GOAT", amarelo: "GOAT amarelo", propria: S.mosca?.nome || "própria (envie o arquivo)", sem: "sem mosca" }[moscaSel()];
   const mat = [S.bruto.length && S.bruto.length + " bruto", S.apoio.length && S.apoio.length + " apoio"].filter(Boolean).join(" · ");
-  const rows = [["Título", $("#titulo").value.trim() || "—"], ["Material", mat || "—"], ["Estilo", refs.join(", ") || "—"], ["Entrega", [fmt(), ...vers, mosca].join(" · ")]];
+  const rows = [["Título", $("#titulo").value.trim() || "—"], ["Material", mat || "—"], ["Estilo", refs.join(", ") || "—"], ["Entrega", [fmt(), ...vers, mosca, fmt() === "16:9" && $("#vinheta").checked && "vinheta no final"].filter(Boolean).join(" · ")]];
   $("#sum").innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
   $("#sumLinha").textContent = rapida() ? [$("#titulo").value.trim() || "Sem título", typeof TL !== "undefined" && TL.total() ? TL.tc(TL.total()).slice(0, 7) + " após cortes" : ""].filter(Boolean).join(" · ") : [$("#titulo").value.trim() || "Sem título", mat, fmt()].filter(Boolean).join(" · ");
   $("#topInfo").innerHTML = rapida() && typeof TL !== "undefined" && TL.total() ? `${esc($("#titulo").value.trim())}${$("#titulo").value.trim() ? " · " : ""}<b>${TL.tc(TL.total()).slice(0, 7)}</b> após cortes` : "";
@@ -402,7 +403,7 @@ $("#go").onclick = async () => {
   try {
     const r = await api("criarPedido", { titulo, roteiro,
       // estilo de trilha vai junto do briefing: a sessão do Claude já lê o briefing inteiro
-      briefing: [briefing, !rapida() && ($("#trilha").value || $("#trilhaObs").value.trim()) ? `Trilha: ${$("#trilha").value || "o editor escolhe"}${$("#trilhaObs").value.trim() ? " — " + $("#trilhaObs").value.trim() : ""}` : ""].filter(Boolean).join("\n\n"), bruto: S.bruto, apoio: S.apoio, referencias: [...S.sel], formato: fmt(), mosca: moscaSel(), moscaArquivo: S.mosca, comLegenda: $("#comLeg").checked, semLegenda: $("#semLeg").checked, tarja: rapida() ? await ED.exportar() : null });
+      briefing: [briefing, !rapida() && ($("#trilha").value || $("#trilhaObs").value.trim()) ? `Trilha: ${$("#trilha").value || "o editor escolhe"}${$("#trilhaObs").value.trim() ? " — " + $("#trilhaObs").value.trim() : ""}` : ""].filter(Boolean).join("\n\n"), bruto: S.bruto, apoio: S.apoio, referencias: [...S.sel], formato: fmt(), mosca: moscaSel(), moscaArquivo: S.mosca, vinheta: fmt() === "16:9" && $("#vinheta").checked, comLegenda: $("#comLeg").checked, semLegenda: $("#semLeg").checked, tarja: rapida() ? await ED.exportar() : null });
     msg.className = r.disparado ? "msg ok" : "msg err";
     msg.textContent = r.disparado ? "Pedido enviado. O Claude já começou: acompanhe em Pedidos." : `Pedido salvo, mas ${r.motivo}`;
     if (r.disparado) { const tipo = rapida() ? "rapida" : "completa"; $("#f").reset(); document.querySelector(`input[name=tipo][value=${tipo}]`).checked = true; S.bruto = []; S.apoio = []; S.sel.clear(); S.mosca = null; $("#moscaDrop").hidden = true; $("#moscaMsg").textContent = "PNG com fundo transparente"; mostrarTipo(); ED.limpar(); renderList("bruto"); renderList("apoio"); }

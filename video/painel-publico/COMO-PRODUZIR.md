@@ -38,6 +38,11 @@ palavra. Pode ajustar o enquadramento do vídeo para ficar agradável." Na prát
 alternar o zoom do quadro (ex.: 100% ↔ 108%) para o corte parecer troca de câmera e não pulo; fade curtinho de áudio em
 cada emenda (sem estalo); SFX leves do banco `video/sfx/`; ganchos (uma palavra por vez) só nos trechos importantes.
 
+**Vinheta GOAT no final** (campo `vinheta` do pedido, só em 16:9; na rápida vem também em `tarja.vinheta` e o
+`rapido.py` já aplica): na edição completa, depois de renderizar cada versão (com e sem legenda), rode
+`python3 video/tools/vinheta.py final.mp4 final-com-vinheta.mp4` e entregue a com vinheta. A varredura de 0,4 s da
+vinheta passa por cima do fim do vídeo; não precisa de fade nem de tela preta antes dela.
+
 **Trilha pedida** (edição completa): o painel acrescenta ao fim do briefing uma linha `Trilha: <estilo> — <detalhe>`. Escolha a música por esse estilo (só com licença segura); "Sem trilha" = só voz e efeitos; sem a linha, o editor escolhe.
 
 **Edição rápida** (pedido com `tarja` preenchido): não é HyperFrames nem criação; o dono montou tudo no editor do
