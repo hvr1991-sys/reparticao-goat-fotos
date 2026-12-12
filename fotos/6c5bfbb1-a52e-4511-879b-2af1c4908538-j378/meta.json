@@ -1,0 +1,27 @@
+{
+  "id": "6c5bfbb1-a52e-4511-879b-2af1c4908538-j378",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1024,
+      "altura": 512,
+      "url_imagem": "https://gol-cdn.conmebol.com/sites/default/files/styles/og_image_style_2_1/public/2026-11/AFP__20261128__D8XF64G__v1__HighRes__FblLibertadoresPalmeirasEstudiantes.jpg?h=8c1344d8&itok=t2xKo0-z",
+      "pagina": "https://gol.conmebol.com/libertadores/en/news/palmeiras-beat-estudiantes-montevideo-and-were-crowned-2026-conmebol-libertadores-champions",
+      "credito": "Foto: CONMEBOL",
+      "rotulo": "Taça CONMEBOL Libertadores / Palmeiras campeão",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1024,
+      "altura": 512,
+      "url_imagem": "https://gol-cdn.conmebol.com/sites/default/files/styles/og_image_style_2_1/public/2026-03/Copa%20Libertadores%20-%20Trofeo.jpg?h=8f7880f1&itok=tyIZ89L4",
+      "pagina": "https://gol.conmebol.com/libertadores/en/news/teams-qualified-conmebol-libertadores-2027",
+      "credito": "Foto: CONMEBOL",
+      "rotulo": "Taça Libertadores 2027",
+      "baixa_resolucao": true
+    }
+  ]
+}
