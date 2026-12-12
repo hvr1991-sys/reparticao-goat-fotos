@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("assets/fonts/BarlowCondensed-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 500; src: url("assets/fonts/BarlowCondensed-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 800; src: url("assets/fonts/BarlowSemiCondensed-800.woff2") format("woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0b; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0b; }
+#cam { position: absolute; inset: 0; transform-origin: 50% 36%; }
+#pres { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
+.desf { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; filter: blur(14px); }
+.gw { position: absolute; left: 0; top: 245px; width: 1080px; text-align: center; z-index: 2; opacity: 0; color: #ffd318; white-space: nowrap; font-family: "Barlow Condensed"; font-weight: 700; font-size: 205px; line-height: 1; -webkit-text-stroke: 10px #0b0b0b; paint-order: stroke fill; text-shadow: 0 6px 18px rgba(0,0,0,.28); }
+#flash { position: absolute; inset: 0; z-index: 60; background: #fff; opacity: 0; pointer-events: none; }
+#vig { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 60%, rgba(0,0,0,.4) 100%); }
+.foto { position: absolute; inset: 0; z-index: 10; overflow: hidden; clip-path: inset(0 0 100% 0); }
+.foto .bg { position: absolute; left: -120px; top: -120px; width: 1320px; height: 2160px; object-fit: cover; filter: blur(34px) brightness(.42) saturate(.9); }
+.foto .cd { position: absolute; left: 50%; overflow: hidden; border: 8px solid #ffd318; border-radius: 18px; box-shadow: 0 30px 70px rgba(0,0,0,.55); }
+.foto .cd img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.foto .sh { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.6) 100%); }
+.foto::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: #ffd318; }
+.tj { position: absolute; left: 50px; z-index: 3; font-family: "Barlow Condensed"; font-weight: 700; text-transform: uppercase; line-height: 1; color: #0b0b0b; background: #ffd318; padding: 14px 30px 6px; transform: rotate(-4deg); opacity: 0; white-space: nowrap; }
+.card { position: absolute; left: 60px; width: 960px; z-index: 12; opacity: 0; font-family: "Barlow Condensed"; font-weight: 700; text-transform: uppercase; }
+.ttl { display: inline-block; background: #ffd318; color: #0b0b0b; font-size: 58px; line-height: 1; padding: 12px 24px 6px; margin-bottom: 14px; }
+.chip { display: inline-block; background: rgba(11,11,11,.9); color: #fff; font-size: 70px; line-height: 1; padding: 16px 30px 10px; margin: 0 10px 14px 0; border-bottom: 8px solid #ffd318; opacity: 0; }
+.chip b { color: #ffd318; }
+#bar { height: 46px; background: rgba(255,255,255,.18); margin-top: 10px; }
+#barfill { height: 100%; width: 0%; background: #ffd318; }
+#barlb { display: flex; justify-content: space-between; font-size: 70px; color: #fff; margin-top: 8px; text-shadow: 0 3px 12px rgba(0,0,0,.6); }
+#barlb b { color: #ffd318; }
+.fc { position: absolute; left: 60px; z-index: 12; opacity: 0; background: rgba(24,24,24,.94); border-radius: 22px; box-shadow: 0 16px 40px rgba(0,0,0,.45); padding: 16px 28px 12px; font-family: "Barlow Condensed"; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+.fc .lb { font-size: 34px; letter-spacing: .12em; color: rgba(255,255,255,.7); line-height: 1; }
+.fc .nm { font-family: "Barlow Semi Condensed"; font-weight: 800; font-size: 76px; color: #fff; line-height: 1.05; margin-top: 6px; }
+.fc .nm b { color: #ffd318; }
+#frame { position: absolute; left: 34px; top: 324px; width: 1012px; height: 1262px; border: 6px solid #ffd318; border-radius: 4px; z-index: 11; opacity: 0; }
+#exc { position: absolute; left: 34px; top: 262px; z-index: 12; opacity: 0; font-family: "Barlow Condensed"; font-weight: 700; font-size: 44px; line-height: 1; color: #0b0b0b; background: #ffd318; padding: 10px 20px 4px; text-transform: uppercase; }
+#nome { position: absolute; left: 34px; top: 1612px; z-index: 12; opacity: 0; font-family: "Barlow Condensed"; font-weight: 700; text-transform: uppercase; }
+#nome .a { display: block; font-size: 96px; color: #fff; line-height: 1; }
+#nome .b { display: inline-block; font-size: 46px; color: #0b0b0b; background: #ffd318; padding: 8px 18px 2px; margin-top: 10px; }
+.q { position: absolute; left: 0; width: 1080px; top: 1640px; text-align: center; z-index: 12; opacity: 0; font-family: "Barlow Condensed"; font-weight: 700; font-size: 96px; line-height: 1; color: #ffd318; text-transform: uppercase; text-shadow: 0 6px 24px rgba(0,0,0,.7); white-space: nowrap; }
+#arroba { position: absolute; left: 0; width: 1080px; top: 1640px; text-align: center; z-index: 12; opacity: 0; }
+#arroba span { display: inline-block; font-family: "Barlow Condensed"; font-weight: 700; font-size: 124px; line-height: 1; color: #0b0b0b; background: #ffd318; padding: 18px 36px 8px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="48.99" data-width="1080" data-height="1920">
+  <div id="cam">
+    <video id="pres" class="clip" src="assets/video/base.mp4" data-start="0" data-duration="48.99" data-track-index="0" data-has-audio="true" playsinline></video>
+    <video id="desf-00" class="clip desf" src="assets/video/base.mp4" data-start="0.0" data-media-start="0.0" data-duration="3.6" data-track-index="5" data-layout-allow-occlusion muted playsinline></video>
+<video id="desf-01" class="clip desf" src="assets/video/base.mp4" data-start="16.4" data-media-start="16.4" data-duration="1.9" data-track-index="5" data-layout-allow-occlusion muted playsinline></video>
+<video id="desf-02" class="clip desf" src="assets/video/base.mp4" data-start="33.7" data-media-start="33.7" data-duration="1.35" data-track-index="5" data-layout-allow-occlusion muted playsinline></video>
+    <div class="gw" id="g00" data-layout-allow-occlusion>CR7</div><div class="gw" id="g01" data-layout-allow-occlusion>OBCECADO?</div><div class="gw" id="g02" data-layout-allow-occlusion>1000</div><div class="gw" id="g10" data-layout-allow-occlusion>OBCECADOS</div><div class="gw" id="g20" data-layout-allow-occlusion>12</div>
+    <video id="cut-00" class="clip" src="assets/cut/gancho-00.webm" data-start="0.0" data-media-start="0" data-duration="3.6" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:3"></video>
+<video id="cut-01" class="clip" src="assets/cut/gancho-01.webm" data-start="16.4" data-media-start="0" data-duration="1.9" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:3"></video>
+<video id="cut-02" class="clip" src="assets/cut/gancho-02.webm" data-start="33.7" data-media-start="0" data-duration="1.35" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:3"></video>
+  </div>
+  <div id="vig"></div>
+
+  <div id="frame"></div>
+  <div id="exc">Entrevista exclusiva · Canal GOAT</div>
+  <div id="nome"><span class="a">Cristiano Ronaldo</span><span class="b">Al-Nassr</span></div>
+  <div class="q" id="q1">"Chegar a mil gols"</div>
+  <div class="q" id="q2">"Mas não com obsessão"</div>
+  <div class="q" id="q3">"Com naturalidade"</div>
+  <div class="q" id="q4">"Vai acontecer"</div>
+
+  <div class="fc" id="fc-ex" style="top:1440px"><div class="lb">Entrevista exclusiva</div><div class="nm">NO CANAL <b>GOAT</b></div></div>
+
+  <div class="fc" id="fc-park" style="top:1440px"><div class="lb">📍 Riyadh · Arábia Saudita</div><div class="nm">AL-AWWAL <b>PARK</b></div></div>
+  <div class="fc" id="fc-casa" style="top:1640px"><div class="nm" style="font-size:60px;margin:0">CASA DO <b>AL-NASSR</b></div></div>
+
+  <div class="card" id="c-spl" style="top:1450px">
+    <div class="chip" id="sp1">TODA <b>RODADA</b></div><br>
+    <div class="chip" id="sp2">SAUDI PRO LEAGUE</div>
+  </div>
+
+  <div class="foto" id="f1"><img class="bg" src="assets/img/cr7-aquecimento.jpg" alt="" /><div class="cd" style="width:840px;height:1050px;top:330px;margin-left:-420px;transform:rotate(-2deg)"><img src="assets/img/cr7-aquecimento.jpg" alt="Cristiano Ronaldo no aquecimento do Al-Nassr" /></div><div class="sh"></div>
+    <div class="tj" id="t-beira" style="top:1440px;font-size:108px">À BEIRA DO GRAMADO</div></div>
+  <div class="foto" id="f2"><img class="bg" src="assets/img/cr7-capitao.jpg" alt="" /><div class="cd" style="width:840px;height:1050px;top:300px;margin-left:-420px;transform:rotate(2deg)"><img src="assets/img/cr7-capitao.jpg" alt="Cristiano Ronaldo de braçadeira de capitão do Al-Nassr" /></div><div class="sh"></div>
+    <div class="tj" id="t-perto" style="top:1380px;font-size:120px">DE PERTO</div>
+    <div class="tj" id="t-det" style="top:1540px;font-size:96px;background:#fff">COM TODOS OS DETALHES</div></div>
+  <div class="foto" id="f3"><img class="bg" src="assets/img/cr7-chute.jpg" alt="" /><div class="cd" style="width:1000px;height:469px;top:640px;margin-left:-500px;transform:rotate(-1.5deg)"><img src="assets/img/cr7-chute.jpg" alt="Cristiano Ronaldo finaliza pelo Al-Nassr" /></div><div class="sh"></div>
+    <div class="tj" id="t-rumo" style="top:1440px;font-size:124px">RUMO AO GOL 1000</div></div>
+  <div class="foto" id="f4"><img class="bg" src="assets/img/cr7-cabecada.jpg" alt="" /><div class="cd" style="width:840px;height:862px;top:420px;margin-left:-420px;transform:rotate(1.5deg)"><img src="assets/img/cr7-cabecada.jpg" alt="Cristiano Ronaldo cabeceia pelo Al-Nassr" /></div><div class="sh"></div>
+    <div class="tj" id="t-nada" style="top:1440px;font-size:108px">NADA PASSA BATIDO</div></div>
+
+  <div class="card" id="c-bar" style="top:1440px">
+    <div class="ttl">RUMO AO MILÉSIMO</div>
+    <div id="bar"><div id="barfill"></div></div>
+    <div id="barlb"><span><b>988</b> GOLS</span><span>FALTAM <b>12</b></span></div>
+  </div>
+
+  <div class="fc" id="fc-rod" style="top:1440px"><div class="lb">📍 Al-Awwal Park</div><div class="nm">PRESENÇA EM <b>TODA RODADA</b></div></div>
+
+  <div class="card" id="c-cta" style="top:1430px;text-align:center">
+    <div class="chip" id="k1">ACOMPANHE</div>
+    <div class="chip" id="k2">A JORNADA</div><br>
+    <div class="chip" id="k3">RUMO AO <b>1000</b></div>
+  </div>
+  <div id="arroba"><span>@CANALGOATBR</span></div>
+
+  <div id="flash"></div>
+  <img id="logo" class="clip" data-layout-ignore src="assets/img/mosca-goat.png" data-start="0" data-duration="48.99" data-track-index="3" alt="Canal GOAT" style="position:absolute;top:150px;right:56px;width:150px;z-index:100" />
+  <div id="grain" class="clip" data-start="0" data-duration="48.99" data-track-index="11" style="position:absolute;inset:0;overflow:hidden;z-index:50;pointer-events:none"><img id="grain-img" src="assets/img/grain.png" alt="" style="position:absolute;left:-180px;top:-320px;width:1440px;height:2560px;opacity:.06;mix-blend-mode:overlay" /></div>
+
+  <audio id="music" class="clip" src="assets/music/trilha.mp3" data-start="0" data-duration="48.99" data-media-start="0" data-track-index="10" data-volume="0.02" data-fade-in="0.5" data-fade-out="1.5"></audio>
+<audio id="sfx-00-impacto-a" class="clip" src="assets/sfx-limpo/impacto-a.wav" data-start="0.15" data-duration="1.5" data-track-index="20" data-volume="0.42"></audio>
+<audio id="sfx-01-impacto-a" class="clip" src="assets/sfx-limpo/impacto-a.wav" data-start="2.12" data-duration="1.5" data-track-index="21" data-volume="0.42"></audio>
+<audio id="sfx-02-impacto-a" class="clip" src="assets/sfx-limpo/impacto-a.wav" data-start="2.88" data-duration="1.5" data-track-index="22" data-volume="0.42"></audio>
+<audio id="sfx-03-impacto-a" class="clip" src="assets/sfx-limpo/impacto-a.wav" data-start="16.5" data-duration="1.5" data-track-index="23" data-volume="0.42"></audio>
+<audio id="sfx-04-impacto-a" class="clip" src="assets/sfx-limpo/impacto-a.wav" data-start="33.97" data-duration="1.5" data-track-index="20" data-volume="0.42"></audio>
+<audio id="sfx-05-swipe-a" class="clip" src="assets/sfx-limpo/swipe-a.wav" data-start="3.62" data-duration="0.889" data-track-index="21" data-volume="0.3"></audio>
+<audio id="sfx-06-swipe-d" class="clip" src="assets/sfx-limpo/swipe-d.wav" data-start="5.72" data-duration="1.2" data-track-index="22" data-volume="0.32"></audio>
+<audio id="sfx-07-ui-a" class="clip" src="assets/sfx-limpo/ui-a.wav" data-start="5.95" data-duration="1.0" data-track-index="23" data-volume="0.26"></audio>
+<audio id="sfx-08-ui-a" class="clip" src="assets/sfx-limpo/ui-a.wav" data-start="8.35" data-duration="1.0" data-track-index="20" data-volume="0.24"></audio>
+<audio id="sfx-09-ui-a" class="clip" src="assets/sfx-limpo/ui-a.wav" data-start="9.17" data-duration="1.0" data-track-index="21" data-volume="0.24"></audio>
+<audio id="sfx-10-ui-a" class="clip" src="assets/sfx-limpo/ui-a.wav" data-start="10.61" data-duration="1.0" data-track-index="22" data-volume="0.24"></audio>
+<audio id="sfx-11-ui-a" class="clip" src="assets/sfx-limpo/ui-a.wav" data-start="13.73" data-duration="1.0" data-track-index="23" data-volume="0.24"></audio>
+<audio id="sfx-12-swipe-a" class="clip" src="assets/sfx-limpo/swipe-a.wav" data-start="14.77" data-duration="0.889" data-track-index="20" data-volume="0.3"></audio>
+<audio id="sfx-13-swipe-a" class="clip" src="assets/sfx-limpo/swipe-a.wav" data-start="19.2" data-duration="0.889" data-track-index="21" data-volume="0.28"></audio>
+<audio id="sfx-14-ui-a" class="clip" src="assets/sfx-limpo/ui-a.wav" data-start="20.71" data-duration="1.0" data-track-index="22" data-volume="0.26"></audio>
+<audio id="sfx-15-swipe-a" class="clip" src="assets/sfx-limpo/swipe-a.wav" data-start="21.85" data-duration="0.889" data-track-index="23" data-volume="0.26"></audio>
+<audio id="sfx-16-ui-a" class="clip" src="assets/sfx-limpo/ui-a.wav" data-start="22.3" data-duration="1.0" data-track-index="20" data-volume="0.26"></audio>
+<audio id="sfx-17-shutter-a" class="clip" src="assets/sfx-limpo/shutter-a.wav" data-start="23.23" data-duration="0.603" data-track-index="21" data-volume="0.4"></audio>
+<audio id="sfx-18-swipe-a" class="clip" src="assets/sfx-limpo/swipe-a.wav" data-start="25.63" data-duration="0.889" data-track-index="22" data-volume="0.26"></audio>
+<audio id="sfx-19-shutter-a" class="clip" src="assets/sfx-limpo/shutter-a.wav" data-start="26.43" data-duration="0.603" data-track-index="23" data-volume="0.4"></audio>
+<audio id="sfx-20-swipe-a" class="clip" src="assets/sfx-limpo/swipe-a.wav" data-start="27.03" data-duration="0.889" data-track-index="20" data-volume="0.24"></audio>
+<audio id="sfx-21-swipe-a" class="clip" src="assets/sfx-limpo/swipe-a.wav" data-start="28.19" data-duration="0.889" data-track-index="21" data-volume="0.24"></audio>
+<audio id="sfx-22-shutter-a" class="clip" src="assets/sfx-limpo/shutter-a.wav" data-start="28.89" data-duration="0.603" data-track-index="22" data-volume="0.4"></audio>
+<audio id="sfx-23-impacto-c" class="clip" src="assets/sfx-limpo/impacto-c.wav" data-start="30.79" data-duration="1.4" data-track-index="23" data-volume="0.36"></audio>
+<audio id="sfx-24-swipe-a" class="clip" src="assets/sfx-limpo/swipe-a.wav" data-start="32.68" data-duration="0.889" data-track-index="20" data-volume="0.28"></audio>
+<audio id="sfx-25-swipe-a" class="clip" src="assets/sfx-limpo/swipe-a.wav" data-start="35.07" data-duration="0.889" data-track-index="21" data-volume="0.28"></audio>
+<audio id="sfx-26-rise-relogio" class="clip" src="assets/sfx-limpo/rise-relogio.wav" data-start="35.2" data-duration="1.6" data-track-index="22" data-volume="0.3"></audio>
+<audio id="sfx-27-shutter-a" class="clip" src="assets/sfx-limpo/shutter-a.wav" data-start="37.48" data-duration="0.603" data-track-index="23" data-volume="0.4"></audio>
+<audio id="sfx-28-swipe-a" class="clip" src="assets/sfx-limpo/swipe-a.wav" data-start="37.97" data-duration="0.889" data-track-index="20" data-volume="0.26"></audio>
+<audio id="sfx-29-swipe-a" class="clip" src="assets/sfx-limpo/swipe-a.wav" data-start="39.98" data-duration="0.889" data-track-index="21" data-volume="0.28"></audio>
+<audio id="sfx-30-ui-a" class="clip" src="assets/sfx-limpo/ui-a.wav" data-start="40.33" data-duration="1.0" data-track-index="22" data-volume="0.24"></audio>
+<audio id="sfx-31-ui-a" class="clip" src="assets/sfx-limpo/ui-a.wav" data-start="44.05" data-duration="1.0" data-track-index="23" data-volume="0.26"></audio>
+<audio id="sfx-32-ui-a" class="clip" src="assets/sfx-limpo/ui-a.wav" data-start="45.37" data-duration="1.0" data-track-index="20" data-volume="0.26"></audio>
+<audio id="sfx-33-ui-a" class="clip" src="assets/sfx-limpo/ui-a.wav" data-start="46.15" data-duration="1.0" data-track-index="21" data-volume="0.26"></audio>
+<audio id="sfx-34-reverso" class="clip" src="assets/sfx-limpo/reverso.wav" data-start="45.84" data-duration="1.6" data-track-index="22" data-volume="0.3"></audio>
+<audio id="sfx-35-impacto-fim" class="clip" src="assets/sfx-limpo/impacto-fim.wav" data-start="47.29" data-duration="2.4" data-track-index="23" data-volume="0.4"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+tl.set("#cam", { scale: 1, y: 0 }, 0);
+tl.set("#cam", { scale: 1, y: 0 }, 5.74);
+tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.08, duration: 0.45, ease: "power2.out", immediateRender: false }, 14.79);
+tl.fromTo("#cam", { scale: 1.08 }, { scale: 1.0, duration: 0.45, ease: "power2.out", immediateRender: false }, 21.77);
+tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.08, duration: 0.45, ease: "power2.out", immediateRender: false }, 26.45);
+tl.fromTo("#cam", { scale: 1.08 }, { scale: 1.0, duration: 0.45, ease: "power2.out", immediateRender: false }, 28.91);
+tl.set("#cam", { scale: 1.1, y: 70 }, 0.0); tl.set("#cam", { scale: 1.0, y: 0 }, 3.6);
+tl.set("#cam", { scale: 1.1, y: 70 }, 16.4); tl.set("#cam", { scale: 1.08, y: 0 }, 18.3);
+tl.set("#cam", { scale: 1.1, y: 70 }, 33.7); tl.set("#cam", { scale: 1.0, y: 0 }, 35.05);
+function shake(t) {
+  tl.fromTo("#cam", { x: 0, rotation: 0 }, { keyframes: { x: [0, -16, 12, -6, 3, 0], rotation: [0, -0.5, 0.4, -0.2, 0, 0] }, duration: 0.3, ease: "none", immediateRender: false }, t + 0.02);
+  tl.fromTo("#flash", { opacity: 0.45 }, { opacity: 0, duration: 0.16, ease: "power2.out", immediateRender: false }, t);
+}
+function gancho(sel, a, b) {
+  tl.fromTo(sel, { opacity: 0, scale: 1.45, y: -30 }, { opacity: 1, scale: 1, y: 0, duration: 0.22, ease: "power4.out", immediateRender: false }, a);
+  tl.to(sel, { opacity: 0, duration: 0.08 }, b);
+  shake(a);
+}
+gancho("#g00", 0.15, 2.12);
+gancho("#g01", 2.12, 2.88);
+gancho("#g02", 2.88, 3.55);
+gancho("#g10", 16.5, 18.25);
+gancho("#g20", 33.97, 35.0);
+// cortina de foto (borda definida + friso amarelo); de uma foto para a outra a nova cobre a anterior
+function foto(sel, a, b, sai = true) {
+  tl.fromTo(sel, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.35, ease: "power3.inOut", immediateRender: false }, a);
+  tl.fromTo(sel + " .bg", { scale: 1.1 }, { scale: 1.0, duration: b - a, ease: "none", immediateRender: false }, a);
+  tl.fromTo(sel + " .cd img", { scale: 1.0 }, { scale: 1.07, duration: b - a, ease: "none", immediateRender: false }, a);
+  tl.fromTo(sel + " .cd", { y: 90, scale: 0.92 }, { y: 0, scale: 1, duration: 0.5, ease: "back.out(1.4)", immediateRender: false }, a + 0.05);
+  tl.fromTo(sel + " .cd", { y: 0 }, { y: -10, duration: 1.0, ease: "sine.inOut", yoyo: true, repeat: Math.max(0, Math.floor((b - a - 0.55) / 1.0) - 1), immediateRender: false }, a + 0.55);
+  if (sai) tl.to(sel, { clipPath: "inset(100% 0 0% 0)", duration: 0.3, ease: "power3.in" }, b - 0.3);
+  else tl.set(sel, { clipPath: "inset(100% 0 0% 0)" }, b);
+}
+function pop(sel, t, from) {
+  tl.fromTo(sel, from || { opacity: 0, x: -60 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.8)", immediateRender: false }, t);
+}
+function out(sel, t) { tl.to(sel, { opacity: 0, duration: 0.15 }, t - 0.15); }
+function card(sel, a, b) {
+  tl.fromTo(sel, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, a);
+  tl.to(sel, { opacity: 0, y: 40, duration: 0.2, ease: "power2.in" }, b - 0.2);
+}
+// floating card: entra flutuando, balança de leve
+function fcard(sel, t, end) {
+  tl.fromTo(sel, { opacity: 0, x: -60, scale: 0.85 }, { opacity: 1, x: 0, scale: 1, duration: 0.4, ease: "back.out(1.7)", immediateRender: false }, t);
+  tl.fromTo(sel, { y: 0 }, { y: -8, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: Math.max(0, Math.floor((end - t - 0.4) / 0.9) - 1), immediateRender: false }, t + 0.4);
+  tl.to(sel, { opacity: 0, x: -60, duration: 0.2, ease: "power2.in" }, end - 0.2);
+}
+fcard("#fc-ex", 3.62, 5.74);
+// entrevista
+tl.set(["#frame", "#exc"], { opacity: 1 }, 5.74); tl.set(["#frame", "#exc"], { opacity: 0 }, 14.79);
+tl.fromTo("#frame", { scale: 1.04 }, { scale: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, 5.74);
+tl.fromTo("#nome", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.6)", immediateRender: false }, 5.95);
+out("#nome", 8.35);
+[["#q1", 8.35, 9.17], ["#q2", 9.17, 10.61], ["#q3", 10.61, 13.73], ["#q4", 13.73, 14.79]].forEach(([q, a, b]) => {
+  tl.fromTo(q, { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power4.out", immediateRender: false }, a);
+  tl.set(q, { opacity: 0 }, b);
+});
+fcard("#fc-park", 19.2, 21.77);
+fcard("#fc-casa", 20.71, 21.77);
+card("#c-spl", 21.85, 23.3);
+pop("#sp1", 21.87, { opacity: 0, y: 40 }); pop("#sp2", 22.3, { opacity: 0, y: 40 });
+foto("#f1", 23.25, 26.8, false);
+pop("#t-beira", 25.63, { opacity: 0, x: -80 });
+foto("#f2", 26.45, 29.25, false);
+pop("#t-perto", 27.03, { opacity: 0, x: -80 }); pop("#t-det", 28.19, { opacity: 0, x: -80 });
+foto("#f3", 28.91, 32.7);
+tl.fromTo("#t-rumo", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power4.out", immediateRender: false }, 30.79);
+card("#c-bar", 35.07, 37.75);
+tl.fromTo("#barfill", { width: "0%" }, { width: "98.8%", duration: 1.2, ease: "power3.out", immediateRender: false }, 35.2);
+foto("#f4", 37.48, 40.0);
+pop("#t-nada", 37.97, { opacity: 0, x: -80 });
+fcard("#fc-rod", 40.05, 42.93);
+card("#c-cta", 43.0, 47.29);
+pop("#k1", 44.05, { opacity: 0, y: 40 }); pop("#k2", 45.37, { opacity: 0, y: 40 }); pop("#k3", 46.15, { opacity: 0, y: 40 });
+tl.fromTo("#arroba", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power4.out", immediateRender: false }, 47.29);
+shake(47.29);
+tl.fromTo("#grain-img", { x: 0, y: 0 }, { keyframes: { x: [0, -90, 60, -140, 110, 0], y: [0, 70, -110, 40, -60, 0] }, duration: 0.4, ease: "steps(6)", repeat: Math.max(0, Math.floor(48.99 / 0.4) - 1) }, 0);
+tl.set({}, {}, 48.99);
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
