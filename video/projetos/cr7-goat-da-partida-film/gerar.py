@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Camada fixa "GOAT DA PARTIDA" (tarja simples padrão do kit, sem animação) + mosca GOAT cobrindo o selo RSL (canto direito).
+"""Camada fixa "GOAT DA PARTIDA" (tarja simples padrão do kit, sem animação) + mosca GOAT no canto, acima do selo RSL do vídeo.
 Uso: python3 gerar.py <saida.png>  -> PNG 1080x1920 transparente, sobreposto ao vídeo do início ao fim."""
 import sys, os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -14,9 +14,9 @@ AMARELO, BRANCO = (255, 211, 24), (255, 255, 255)
 
 # tarja simples na posição original do PNG (x 167-911, y 1227-1458; faixa amarela ~20 px no topo)
 BX0, BX1, BY0, BY1, FAIXA = 167, 911, 1227, 1458, 20
-# v3 (ajuste 2): mosca em cima do selo RSL da direita, cobrindo-o (o selo é apagado no vídeo com
-# delogo=x=576:y=170:w=96:h=88 no bruto 720x1280 antes de escalar); centro (935, 320) em 1080x1920
-MOSCA_W, MOSCA_CX, MOSCA_CY = 150, 935, 320
+# v4 (ajuste 3, igual à referência "gol 989 do Robozão"): logos do vídeo (spl.sa e selo RSL) ficam;
+# mosca GOAT na posição padrão do canto (top 150, right 56, largura 150), logo acima do selo RSL (y 267-372)
+MOSCA_W, MOSCA_X, MOSCA_Y = 150, 1080 - 56 - 150, 150
 
 im = Image.open(TARJA).convert("RGBA")
 fonte = ImageFont.truetype(FONTE, 104)
@@ -33,5 +33,5 @@ im.alpha_composite(sombra, (0, 4)); im.alpha_composite(txt)
 
 m = Image.open(MOSCA).convert("RGBA")
 m = m.resize((MOSCA_W, round(MOSCA_W * m.height / m.width)), Image.LANCZOS)
-im.alpha_composite(m, (MOSCA_CX - MOSCA_W // 2, MOSCA_CY - m.height // 2))
+im.alpha_composite(m, (MOSCA_X, MOSCA_Y))
 im.save(sys.argv[1])
