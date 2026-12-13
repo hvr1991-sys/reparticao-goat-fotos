@@ -1,0 +1,38 @@
+{
+  "id": "5108015f-cb7b-403f-b529-f9608848c719-j381",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 2050,
+      "altura": 1367,
+      "url_imagem": "https://d2m68vyp61dni.cloudfront.net/image/975050198774/image_cnv0g86h7h59p73r3o5k66k933/-FWEBP",
+      "pagina": "https://www.borussia.de/news/bmgsge-mohya-ist-spieler-des-spiels-26-27",
+      "credito": "Borussia Mönchengladbach",
+      "rotulo": "Mohya Spieler des Spiels Frankfurt",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 2050,
+      "altura": 1367,
+      "url_imagem": "https://d2m68vyp61dni.cloudfront.net/image/975050198774/image_rsrprkfc4559d6hvq0to2m1m58/-FWEBP",
+      "pagina": "https://www.borussia.de/news/vfbbmg-mohya-ist-spieler-des-spiels",
+      "credito": "Borussia Mönchengladbach",
+      "rotulo": "Mohya Spieler des Spiels Stuttgart",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.png",
+      "largura": 2050,
+      "altura": 1367,
+      "url_imagem": "https://d2m68vyp61dni.cloudfront.net/image/975050198774/image_te2vrpqjol1mreghl8qn5q172u/-FWEBP",
+      "pagina": "https://www.borussia.de/news/bmgsvd-mohya-ist-spieler-des-spiels",
+      "credito": "Borussia Mönchengladbach",
+      "rotulo": "Mohya Spieler des Spiels Hamburg",
+      "baixa_resolucao": false
+    }
+  ]
+}
