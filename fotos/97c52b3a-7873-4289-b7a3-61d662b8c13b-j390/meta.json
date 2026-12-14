@@ -1,0 +1,15 @@
+{
+  "id": "97c52b3a-7873-4289-b7a3-61d662b8c13b-j390",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://www.tsg-hoffenheim.de/en/news/overview/2026/12/hlozek-in-the-team-of-the-week",
+      "erro": "robô simples: HTTP Error 403: Forbidden · navegador: página sem imagem principal (título: 403 Forbidden)"
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.tsg-hoffenheim.de/en/news/overview/2026/12/a-strong-tsg-earn-deserved-3-1-win-over-bayern",
+      "erro": "robô simples: HTTP Error 403: Forbidden · navegador: página sem imagem principal (título: 403 Forbidden)"
+    }
+  ]
+}
