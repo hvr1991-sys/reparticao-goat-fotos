@@ -1,0 +1,21 @@
+{
+  "id": "97c52b3a-7873-4289-b7a3-61d662b8c13b-j392",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://www.bundesliga.com/de/bundesliga/news/tsg-hoffenheim-fc-bayern-muenchen-spieltag-13-spielbericht-highlights-40409",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x789dd1b5db70>"
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://assets.bundesliga.com/matchteaser/DFL-COM-000001/DFL-SEA-0001KA/DFL-MAT-J043JD_prematch_en.png?fit=1200,630",
+      "pagina": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/13/tsg-hoffenheim-vs-fc-bayern-muenchen",
+      "credito": "Bundesliga",
+      "rotulo": "Hoffenheim x Bayern - rodada 13",
+      "baixa_resolucao": false
+    }
+  ]
+}
