@@ -1,0 +1,37 @@
+{
+  "id": "5cb8cc9c-75c0-47b9-8621-ba570fec8906-j388",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://crboficial.com.br/esportes-olimpicos/time-feminino-do-crb-empata-com-clube-atletico-piauiense-na-estreia-da-copa-maria-bonita",
+      "erro": "robô simples: HTTP Error 404: Not Found · navegador: imagem respondeu HTTP 404"
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1080,
+      "altura": 722,
+      "url_imagem": "https://ne45.com.br/wp-content/uploads/2025/10/crb-x-atletico-pi-copa-maria-bonita.jpg",
+      "pagina": "https://ne45.com.br/2025/10/03/copa-maria-bonita-crb-e-atletico-pi-empatam/",
+      "credito": "NE45",
+      "rotulo": "CRB x Atlético-PI · Copa Maria Bonita 2025",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.gp1.com.br/pe/pernambuco/noticia/2025/10/3/atletico-piauiense-fica-no-empate-com-o-crb-na-estreia-da-copa-maria-bonita-605148.html",
+      "erro": "robô simples: HTTP Error 403: Forbidden · navegador: página sem imagem principal (título: Um momento…)"
+    },
+    {
+      "ok": true,
+      "arquivo": "4.jpg",
+      "largura": 1140,
+      "altura": 640,
+      "url_imagem": "https://crboficial.com.br/images/2025/09/26/d2f07c2c-5210-424e-8e93-16645ca2577d_large.jpeg",
+      "pagina": "https://crboficial.com.br/esportes-olimpicos/crb-goleia-no-campeonato-alagoano-feminino",
+      "credito": "ASCOM CRB",
+      "rotulo": "CRB feminino · Alagoano",
+      "baixa_resolucao": false
+    }
+  ]
+}
