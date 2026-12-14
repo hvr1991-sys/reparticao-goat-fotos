@@ -1,0 +1,32 @@
+{
+  "id": "5cb8cc9c-75c0-47b9-8621-ba570fec8906-j387",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://sportrecife.com.br/futebol-feminino/83139/",
+      "erro": "robô simples: HTTP Error 403: Forbidden · navegador: imagem respondeu HTTP 403"
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1280,
+      "altura": 675,
+      "url_imagem": "https://www.br104.com.br/wp-content/uploads/2026/12/equipe-de-futebol-feminino-do-crb.jpg",
+      "pagina": "https://www.br104.com.br/esporte/cidades/crb-estreia-na-copa-maria-bonita-nesta-segunda-veja-horario-e-onde-assistir",
+      "credito": "André Rodarte / ASCOM CRB",
+      "rotulo": "CRB feminino · Copa Maria Bonita 2026",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.jpg",
+      "largura": 1140,
+      "altura": 640,
+      "url_imagem": "https://crboficial.com.br/images/2025/09/30/IMG_8790_large.jpeg",
+      "pagina": "https://crboficial.com.br/esportes-olimpicos/crb-feminino-confirmado-na-copa-maria-bonita-em-recife",
+      "credito": "André Rodarte / ASCOM CRB",
+      "rotulo": "CRB feminino · Copa Maria Bonita",
+      "baixa_resolucao": false
+    }
+  ]
+}
