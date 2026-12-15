@@ -1,0 +1,38 @@
+{
+  "id": "5cb8cc9c-75c0-47b9-8621-ba570fec8906-j408",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://i0.wp.com/jornalopiniao.net/wp-content/uploads/2026/12/sampaio-feminino-encerra-preparacao-para-estreia-na-copa.jpg?fit=1920%2C1080&quality=76&ssl=1",
+      "pagina": "https://jornalopiniao.net/sampaio-feminino-encerra-preparacao-para-estreia-na-copa-maria-bonita/",
+      "credito": "Sampaio Corrêa",
+      "rotulo": "Sampaio Corrêa feminino 2026",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://jornalopiniao.net/wp-content/uploads/2026/12/piripiri-confirma-participacao-na-copa-maria-bonita-de.jpg",
+      "pagina": "https://jornalopiniao.net/piripiri-confirma-participacao-na-copa-maria-bonita-de-futebol-feminino-2026/",
+      "credito": "Enderson Photos / Piripiri F.C.",
+      "rotulo": "Piripiri feminino 2026",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.jpg",
+      "largura": 896,
+      "altura": 448,
+      "url_imagem": "https://imagens.imirante.com.br/imagens/noticias/2026/12/12/7coGWrBov4QaZ1CjRX6EvK982dlazM9UkwMQETMp.jpg?w=896&h=448&crop=3072%2C+1536%2C+0%2C+1689.6&fit=crop&s=db29440857cfbf2e682fa02b6e7aecf7",
+      "pagina": "https://m.imirante.com/esporte/sao-luis/2026/12/12/sampaio-correa-embarca-disputa-copa-maria-bonita",
+      "credito": "Instagram Sampaio Corrêa Feminino",
+      "rotulo": "Sampaio Corrêa feminino embarque",
+      "baixa_resolucao": true
+    }
+  ]
+}
