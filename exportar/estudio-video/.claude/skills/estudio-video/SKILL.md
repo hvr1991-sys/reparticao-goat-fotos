@@ -59,6 +59,7 @@ Rotina (sessão do Claude, no repositório) ──POST {acao:"w_*", pedido, toke
 - prévias: `wp_buscar`, `wp_upload`, `wp_fim`.
 
 ## Funções do painel
+- **Visual**: vidro fosco sobre fundo desfocado, barra de cima em pílula (Início, Edição completa, Edição rápida, Pedidos + selo "em produção" + menu do usuário com Pessoas, Trocar senha, Sair). A aba **Início** tem o destaque grande em carrossel (contagens reais), as listas Hoje e Últimas entregas e cartões de texto do cardápio de estilos (clicar abre a Edição completa com o estilo escolhido).
 - **Login e cadastro**: o próprio usuário se cadastra e o administrador libera. Tem "lembrar neste aparelho" e troca de senha.
 - **Edição completa**: o Claude cria o vídeo do zero.
   - Campos: título, briefing, roteiro opcional e trilha (o editor escolhe, tensa, épica, leve…).

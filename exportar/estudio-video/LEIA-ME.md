@@ -14,7 +14,7 @@ CLAUDE.md                         regras de edição (o Claude lê em toda sess�
 .claude/settings.json             plugins de vídeo carregados a cada sessão
 .claude/skills/estudio-video/     a skill que explica o sistema inteiro ao Claude
 video/MEMORIA.md                  gosto aprovado, receitas técnicas e checklist
-video/estilos.md                  cardápio com 128 estilos (receita de cada um)
+video/estilos.md                  cardápio com 128 estilos (receita + link do vídeo de exemplo)
 video/README.md                   ferramentas, plugins e dependências
 video/tools/                      scripts de edição (Python + ffmpeg + Whisper)
 video/package.json, setup-kits.sh bibliotecas (HyperFrames, Remotion, GSAP…) e kits extras
@@ -26,7 +26,10 @@ video/painel-publico/supabase/    schema.sql (banco), estilos.sql (cardápio) e 
 - tarjas, logos e moscas: veja `video/painel-publico/tarjas/LEIA.md`;
 - a vinheta de fim: `video/vinheta/vinheta-16x9.webm`;
 - o banco de efeitos sonoros (`video/sfx/` + `video/sfx-catalogo.tsv`). Sem ele, o Claude usa as skills `sound-effect` e `better-sfx`;
-- os vídeos de exemplo de cada estilo: ponha os seus no campo `link` da referência.
+- a foto de fundo do painel: o visual de vidro usa um degradê azul e roxo; para usar uma foto, ponha `fundo.jpg` na pasta do painel, troque o degradê do `body::before` no `index.html` por `url(fundo.jpg) center/cover` e acrescente o arquivo na lista do `publicar.sh`;
+- a fonte de títulos da marca: os títulos usam Barlow Condensed; para trocar, mude `--tit` no `index.html`.
+
+**Links dos exemplos:** `estilos.md` e `estilos.sql` trazem o link do vídeo de exemplo de cada estilo (126 de 128; a maioria no Google Drive). O editor só baixa arquivos do Drive compartilhados como "qualquer pessoa com o link"; se algum não abrir, troque pelo seu próprio exemplo no painel.
 
 ## Passo a passo
 
