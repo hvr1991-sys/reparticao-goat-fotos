@@ -1,0 +1,32 @@
+{
+  "id": "5cb8cc9c-75c0-47b9-8621-ba570fec8906-j410",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1120,
+      "altura": 630,
+      "url_imagem": "https://res.cloudinary.com/chelsea-production/image/upload/c_fit,h_630,w_1200/v1/editorial/news/2026/12/12/SRG12967",
+      "pagina": "https://www.chelseafc.com/en/news/article/match-report-chelsea-5-1-london-city-lionesses",
+      "credito": "Chelsea FC",
+      "rotulo": "Chelsea x London City WSL 12/12",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": false,
+      "pagina": "https://easternherald.com/2026/12/13/chelsea-london-city-lionesses-5-1-wsl-stamford-bridge/",
+      "erro": "robô simples: HTTP Error 403: Forbidden · navegador: página sem imagem principal (título: Um momento…)"
+    },
+    {
+      "ok": true,
+      "arquivo": "3.jpg",
+      "largura": 800,
+      "altura": 545,
+      "url_imagem": "https://apicms.thestar.com.my/uploads/images/2026/12/12/4259937.jpg",
+      "pagina": "https://www.thestar.com.my/sport/football/2026/12/12/soccer-chelsea-crush-london-city-lionesses-to-strengthen-grip-at-top-of-wsl",
+      "credito": "Action Images via Reuters/Matthew Childs",
+      "rotulo": "Chelsea x London City Reuters",
+      "baixa_resolucao": true
+    }
+  ]
+}
