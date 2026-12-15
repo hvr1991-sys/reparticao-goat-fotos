@@ -241,10 +241,105 @@ body[data-v=rapida] #topInfo{display:block}
   .pedv{padding:24px 16px 60px}
 }
 @media(prefers-reduced-motion:no-preference){.go:not(:disabled):active,.bt:not(:disabled):active{transform:scale(.97)}}
+
+/* ========== VISUAL VIDRO (aprovado 15/12): janela de vidro fosco sobre foto desfocada, pílulas, destaques grandes ========== */
+@font-face{font-family:Goatsark;src:url(fonts/Goatsark.woff2) format("woff2");font-display:swap}
+:root{--p1:rgba(255,255,255,.07);--p2:rgba(255,255,255,.08);--p3:rgba(255,255,255,.16);--hl:rgba(255,255,255,.1);--vidro:rgba(255,255,255,.06);--borda:rgba(255,255,255,.13);--brilho:var(--y);--tit:Goatsark,"GOAT Barlow","Barlow Condensed",sans-serif}
+html{background:#060607}
+body::before{content:"";position:fixed;inset:-40px;z-index:-2;background:#060607 url(fundo.jpg) center/cover;filter:blur(28px) brightness(.32) saturate(.8)}
+body::after{content:"";position:fixed;left:50%;top:40%;width:110vw;height:90vh;transform:translate(-50%,-50%);z-index:-1;background:var(--brilho);opacity:.14;transition:background-color .9s;-webkit-mask:radial-gradient(closest-side,#000,transparent);mask:radial-gradient(closest-side,#000,transparent);pointer-events:none}
+.grp,.card,.ped{background:var(--p1);border:1px solid var(--borda);border-radius:22px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.insp .grp{border-radius:16px}
+.seg{border-radius:999px;padding:3px}.seg>label,.seg>button{border-radius:999px}
+.bt{border-radius:999px}
+/* barra de cima: pílula flutuante */
+.top{top:12px;margin:12px auto 0;max-width:1240px;width:calc(100% - 28px);height:58px;border-radius:999px;border:1px solid var(--borda);background:rgba(28,28,32,.55);padding:0 8px 0 22px;grid-template-columns:auto minmax(0,1fr) auto}
+.marca{font:700 18px/1 var(--tit);text-transform:uppercase;color:var(--y);letter-spacing:.02em}
+.abas{justify-self:center;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--hl);overflow-x:auto;scrollbar-width:none;max-width:100%}
+.abas button{border:0;background:none;color:rgba(245,245,247,.7);padding:8px 18px;border-radius:999px;font-weight:500;font-size:14px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:8px;flex:none}
+.abas button:hover{color:var(--ink)}.abas button[aria-current]{background:rgba(255,255,255,.16);color:var(--ink)}
+.eu{display:flex;align-items:center;gap:10px;height:44px;padding:4px 12px 4px 4px;border-radius:999px;border:1px solid var(--hl);background:rgba(255,255,255,.07);cursor:pointer;text-align:left}
+.av{width:36px;height:36px;border-radius:50%;background:var(--y);color:#000;display:grid;place-items:center;font:700 14px "GOAT Barlow",sans-serif;flex:none}
+.euT b{display:block;font-size:13px;font-weight:600;line-height:1.2}.euT small{display:block;font-size:11px;color:var(--mute)}
+.top .dir{position:relative}
+.menuEu{position:absolute;top:54px;right:0;z-index:40;min-width:220px;padding:8px;border-radius:18px;background:rgba(24,24,28,.92);border:1px solid var(--borda);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);display:grid}
+.menuEu button{border:0;background:none;text-align:left;padding:10px 12px;border-radius:10px;color:rgba(245,245,247,.8);cursor:pointer}.menuEu button:hover{background:var(--p2);color:var(--ink)}
+/* janelas de vidro de cada área */
+.cols,.pedv,.iniLay{background:var(--vidro);border:1px solid var(--borda);border-radius:36px;-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);box-shadow:0 40px 120px rgba(0,0,0,.45)}
+.cols{max-width:1240px;margin:18px auto 40px;padding:24px;width:calc(100% - 120px);transform:translateX(30px)}
+.pedv{max-width:980px;margin:18px auto 40px;padding:24px}
+#vCompleta{padding-left:0}
+.lado{top:92px}
+/* barra de ícones flutuante (edição completa) */
+.navc{top:50%;bottom:auto;left:14px;transform:translateY(-50%);width:76px;border-radius:40px;border:1px solid var(--borda);background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);padding:10px 8px}
+.rail :is(button,a).on{background:rgba(255,255,255,.14);color:var(--ink)}
+/* destaques grandes */
+.heroC{position:relative;border-radius:28px;overflow:hidden;padding:30px 28px 26px;margin-bottom:6px;background:radial-gradient(80% 140% at 88% 15%,color-mix(in srgb,var(--hc,var(--y)) 34%,#000),#09090b 72%);border:1px solid var(--hl)}
+.heroC.azul{--hc:#3E63DD}
+.heroC h1{font:clamp(34px,4.4vw,54px)/.9 var(--tit);text-transform:uppercase;color:var(--y);letter-spacing:0;margin:14px 0 10px}
+.heroC .sub{color:rgba(245,245,247,.72);max-width:52ch}
+.selo{display:inline-flex;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,211,24,.45);color:var(--y);font-size:12px;background:rgba(0,0,0,.3)}
+/* início */
+.inicio{padding:18px 14px 40px}
+.iniLay{max-width:1240px;margin:0 auto;padding:18px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px;align-items:start}
+.iniCol{display:grid;gap:18px}
+.iniCol .card .hd{margin-bottom:8px}
+.mini button{grid-template-columns:44px minmax(0,1fr) auto;border-radius:12px;padding:8px 6px}.mini button:hover{background:rgba(255,255,255,.05)}
+.mini .th{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:15px/1 var(--tit);color:var(--y);text-transform:uppercase;background:radial-gradient(120% 90% at 30% 10%,rgba(255,211,24,.35),#0a0a0c)}
+.hero{position:relative;border-radius:28px;overflow:hidden;min-height:340px;display:flex;align-items:flex-end;background:radial-gradient(80% 120% at 85% 30%,color-mix(in srgb,var(--pc,var(--y)) 38%,#000),#08080a 70%);border:1px solid var(--hl);outline:none}
+.hero .selo{position:absolute;top:20px;left:22px}
+.hero .num{position:absolute;top:16px;right:24px;text-align:right;font:300 54px/.9 -apple-system,Inter,sans-serif;letter-spacing:-.04em}
+.hero .num small{display:block;font:600 11px/1.3 "GOAT Barlow",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:rgba(245,245,247,.7);margin-top:6px}
+.hero .in{position:relative;padding:26px 28px;max-width:62%}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap}
+.hero .chip,.est .chip{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.18);color:var(--ink);font-weight:400}
+.hero .nm{font:clamp(34px,4.6vw,60px)/.86 var(--tit);color:var(--y);text-transform:uppercase;margin:14px 0 10px}
+.hero p{color:rgba(245,245,247,.72);font-size:14px;max-width:48ch;margin-bottom:18px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btW,.btO{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:500;font-size:15px;cursor:pointer}
+.btW{background:#f5f5f2;color:#060607;border:0}.btW svg{width:13px;height:13px;stroke:none}
+.btO{background:rgba(0,0,0,.15);border:1px solid rgba(255,255,255,.35);color:var(--ink)}
+.hero .nav{position:absolute;right:20px;bottom:20px;display:flex;gap:8px}
+.hero .nav button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:var(--ink);font-size:20px;cursor:pointer}
+.dots{display:flex;gap:6px;margin:12px 4px 0}
+.dots button{width:7px;height:7px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.3);cursor:pointer;transition:width .4s}
+.dots button.on{width:22px;background:var(--y)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.est{display:flex;flex-direction:column;gap:4px;text-align:left;border-radius:18px;padding:14px;min-height:112px;border:1px solid var(--borda);background:var(--p1);color:var(--ink);cursor:pointer}
+.est:hover{background:rgba(255,255,255,.1)}
+.est .chip{align-self:flex-start;margin-bottom:4px;font-size:11px;padding:3px 10px}
+.est b{font-weight:600;font-size:14px;line-height:1.25}
+.est small{color:var(--mute);font-size:12px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+body[data-v=inicio] #vInicio{display:block}
+body[data-v=inicio] #ordem{display:none}
+/* edição rápida: o estúdio vira uma janela de vidro */
+.estudio{margin:14px auto 14px;max-width:1500px;width:calc(100% - 28px);height:calc(100dvh - 98px - env(safe-area-inset-top));border-radius:30px;overflow:hidden;border:1px solid var(--borda);background:var(--vidro);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px)}
+.estudio>.tabs{background:rgba(0,0,0,.18)}
+.stage{background:rgba(0,0,0,.28)}
+.insp,.estudio>.pe{background:rgba(255,255,255,.03)}
+.tl{background:rgba(255,255,255,.04)}
+/* login: janela de vidro em duas colunas */
+#login{max-width:960px;margin:8vh auto;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:18px;background:var(--vidro);border:1px solid var(--borda);border-radius:36px;-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px)}
+#login[hidden]{display:none}
+.loginHero{border-radius:28px;min-height:460px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:8px;background:radial-gradient(80% 90% at 70% 25%,rgba(255,211,24,.35),#08080a 72%)}
+.loginHero b{font:52px/.86 var(--tit);color:var(--y);text-transform:uppercase}
+.loginHero small{color:rgba(245,245,247,.65);font-size:14px}
+.loginForms{align-self:center}.loginForms .card{background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+@media(max-width:1000px){.iniLay{grid-template-columns:minmax(0,1fr)}.iniCol{order:2}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{width:auto;transform:none;margin:14px 12px 40px 98px}}
+@media(max-width:820px){
+  .top{grid-template-columns:minmax(0,1fr);padding:0 6px;height:52px;top:8px;margin-top:8px}.abas{justify-self:stretch}.abas button{padding:8px 12px;font-size:13px}
+  .cols,.pedv{margin:12px 10px 40px;border-radius:26px;padding:14px;transform:none}
+  .navc{top:auto;bottom:var(--ordemH,74px);left:0;transform:none;width:auto;border-radius:22px 22px 0 0}
+  .estudio{margin:0;width:100%;border-radius:0;border:0;height:auto}
+  body[data-v=rapida] #vRapida{--topo:calc(72px + env(safe-area-inset-top))}body.teclado #vRapida{--topo:0px}
+  .iniLay{padding:12px;border-radius:26px}.inicio{padding:12px 10px 40px}
+  .hero{flex-direction:column;align-items:stretch}.hero .in{max-width:none;padding:120px 18px 20px}.hero .nav{top:14px;bottom:auto;right:14px}.hero .num{top:58px;right:18px;font-size:38px}
+  #login{grid-template-columns:1fr;margin:12px;padding:12px}.loginHero{min-height:200px}.loginHero b{font-size:40px}
+}
 </style>
 </head>
-<body data-v="completa">
-<div id="login"><form id="lf" class="card"><h1 style="font-size:28px">Produção GOAT</h1><p class="sub" style="margin-bottom:18px">Entre para pedir edições.</p>
+<body data-v="inicio">
+<div id="login"><div class="loginHero"><span class="selo">Um original GOAT</span><b>Produção</b><small>Edição completa, edição rápida e o cardápio de estilos do canal</small></div><div class="loginForms"><form id="lf" class="card"><h1 style="font-size:28px">Produção GOAT</h1><p class="sub" style="margin-bottom:18px">Entre para pedir edições.</p>
   <div class="grp" style="background:var(--p2)"><label class="cell"><span class="k" style="width:auto">E-mail</span><input type="email" id="login1" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label class="cell"><span class="k" style="width:auto">Senha</span><input type="password" id="senha" autocomplete="current-password" required></label>
   <label class="cell">Lembrar neste aparelho<input type="checkbox" class="sw" id="lembrar" checked></label></div>
   <button class="go" style="margin-top:16px">Entrar</button><p class="msg err" id="lmsg" role="status" style="margin-top:10px"></p>
@@ -254,17 +349,22 @@ body[data-v=rapida] #topInfo{display:block}
   <label class="cell"><span class="k" style="width:auto">E-mail</span><input type="email" id="cEmail" autocomplete="email" autocapitalize="none" spellcheck="false" required></label>
   <label class="cell"><span class="k" style="width:auto">Senha</span><input type="password" id="cSenha" autocomplete="new-password" minlength="8" placeholder="mínimo 8 caracteres" required></label></div>
   <button class="go" style="margin-top:16px">Pedir acesso</button><p class="msg" id="cmsg" role="status" style="margin-top:10px"></p>
-  <button type="button" class="lnk" id="cadVoltar" style="margin-top:6px">Voltar para entrar</button></form></div>
+  <button type="button" class="lnk" id="cadVoltar" style="margin-top:6px">Voltar para entrar</button></form></div></div>
 
 <div id="app" hidden>
 <header class="top">
   <span class="marca">Produção GOAT</span>
-  <div class="seg" role="radiogroup" aria-label="Tipo de edição">
-    <label><input type="radio" name="tipo" value="completa" checked> Completa</label>
-    <label><input type="radio" name="tipo" value="rapida"> Rápida</label>
-    <button type="button" class="segPed" data-vista="pedidos">Pedidos</button>
+  <nav class="abas" aria-label="Áreas">
+    <button type="button" data-vista="inicio">Início</button>
+    <button type="button" data-vista="completa">Edição completa</button>
+    <button type="button" data-vista="rapida">Edição rápida</button>
+    <button type="button" data-vista="pedidos">Pedidos<span class="chip y" id="emProd" hidden></span></button>
+  </nav>
+  <div class="dir"><span class="tc" id="topInfo"></span>
+    <button type="button" class="eu" id="eu" aria-haspopup="true" aria-expanded="false"><span class="av" id="euAv"></span><span class="euT"><b id="euNome"></b><small id="euPapel"></small></span><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></button>
+    <div class="menuEu" id="menuEu" hidden><button type="button" id="mPessoas" hidden>Pessoas com acesso</button><button type="button" id="mSenha">Trocar a senha</button><button type="button" id="mSair">Sair</button></div>
   </div>
-  <div class="dir"><span class="tc" id="topInfo"></span><button type="button" class="bt" data-vista="pedidos"><svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5 6h6M5 9h6"/></svg>Pedidos<span class="chip y" id="emProd" hidden></span></button></div>
+  <div hidden><input type="radio" name="tipo" value="completa" checked aria-label="Edição completa"><input type="radio" name="tipo" value="rapida" aria-label="Edição rápida"></div>
 </header>
 
 <form id="f" novalidate>
@@ -273,8 +373,8 @@ body[data-v=rapida] #topInfo{display:block}
   <nav class="rail navc" aria-label="Partes do pedido"><a href="#cPedido" class="on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l3 3v13H5z" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M8 9h5M8 12h5M8 15h3" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span>Pedido</span></a><a href="#cBruto"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M8 7.5v5l4.5-2.5z" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span>Bruto</span></a><a href="#cApoio"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 6l-6 6a2 2 0 003 3l7-7a3.5 3.5 0 00-5-5l-7 7a5 5 0 007 7l5-5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span>Apoio</span></a><a href="#cEstilo"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="7" cy="8" r="1.2" fill="currentColor"/><circle cx="11" cy="6.5" r="1.2" fill="currentColor"/><circle cx="13.5" cy="10" r="1.2" fill="currentColor"/></svg><span>Estilo</span></a><a href="#cEntrega"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10l14-7-5 15-3-6z" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span>Entrega</span></a></nav>
 <div class="cols">
   <div>
-    <h1>Edição completa</h1>
-    <p class="sub">O Claude edita do zero seguindo o briefing e a referência. Leva de 20 a 40 minutos.</p>
+    <div class="heroC"><span class="selo">Um original GOAT</span><h1>Edição completa</h1>
+    <p class="sub">O Claude edita do zero seguindo o briefing e a referência. Leva de 20 a 40 minutos.</p></div>
     <span class="lbl" id="cPedido">Pedido</span>
     <div class="grp">
       <div data-slot="pTitulo"></div>
@@ -416,10 +516,26 @@ body[data-v=rapida] #topInfo{display:block}
 </div>
 </form>
 
+<!-- ======================= INÍCIO ======================= -->
+<section class="view inicio" id="vInicio">
+  <div class="iniLay">
+    <div class="iniCol">
+      <div class="card"><div class="hd"><h3>Hoje</h3><small class="tc" id="iniData"></small></div><div class="mini" id="iniHoje"></div></div>
+      <div class="card"><div class="hd"><h3>Últimas entregas</h3><button type="button" class="lnkY" data-vista="pedidos">Ver todos</button></div><div class="mini" id="iniProntos"></div></div>
+    </div>
+    <div>
+      <div class="hero" id="iniHero" tabindex="0" aria-roledescription="carrossel" aria-label="Áreas do painel"></div>
+      <div class="dots" id="iniDots"></div>
+      <div class="hd" style="margin:20px 4px 12px"><h3>Estilos do cardápio</h3><button type="button" class="lnkY" id="iniVerEst">Ver todos</button></div>
+      <div class="cards" id="iniEst"></div>
+    </div>
+  </div>
+</section>
+
 <!-- ======================= PEDIDOS ======================= -->
 <section class="view pedv" id="vPedidos">
-  <div class="hd"><h1>Pedidos</h1><button type="button" class="bt" id="avisos" hidden>Ativar avisos neste aparelho</button></div>
-  <p class="sub">O status muda sozinho enquanto o Claude trabalha.</p>
+  <div class="heroC azul"><div class="hd"><h1>Pedidos</h1><button type="button" class="bt" id="avisos" hidden>Ativar avisos neste aparelho</button></div>
+  <p class="sub">O status muda sozinho enquanto o Claude trabalha.</p></div>
   <p class="msg" id="avMsg" role="status"></p>
   <div class="uso" id="uso" hidden><small id="usoTxt"></small><div class="bar"><i id="usoBar"></i></div></div>
   <div class="peds" id="peds"><div class="empty">Nenhum pedido ainda.</div></div>

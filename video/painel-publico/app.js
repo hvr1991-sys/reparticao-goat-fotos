@@ -190,15 +190,17 @@ $("#rSave").onclick = async () => {
 const rapida = () => document.querySelector("input[name=tipo]:checked").value === "rapida";
 // título, bruto, mosca, versões e a ordem de produção são as mesmas peças nas duas edições: mudam de lugar
 function vista(v) {
-  if (v !== "pedidos") v = rapida() ? "rapida" : "completa";
+  if (v === "completa" || v === "rapida") { const r = document.querySelector(`input[name=tipo][value=${v}]`); if (!r.checked) { r.checked = true; driveVer(); } }
+  if (v !== "pedidos" && v !== "inicio") v = rapida() ? "rapida" : "completa";
   document.body.dataset.v = v;
-  if (v !== "pedidos") document.querySelectorAll(`#${v === "rapida" ? "vRapida" : "vCompleta"} [data-slot]`).forEach((s) => s.append($("#" + s.dataset.slot)));
+  document.querySelectorAll(".abas [data-vista]").forEach((b) => b.toggleAttribute("aria-current", b.dataset.vista === v));
+  if (v === "inicio") { window.scrollTo(0, 0); renderInicio(); }
+  if (v !== "pedidos" && v !== "inicio") document.querySelectorAll(`#${v === "rapida" ? "vRapida" : "vCompleta"} [data-slot]`).forEach((s) => s.append($("#" + s.dataset.slot)));
   if (v === "pedidos") { window.scrollTo(0, 0); renderPeds(S.peds || [], true); }
   if (v === "rapida" && !["9:16", "16:9"].includes(document.querySelector("input[name=fmt]:checked").value)) document.querySelector('input[name=fmt][value="9:16"]').checked = true;
   renderSum(); if (v === "rapida") ED.desenhar();
 }
 const mostrarTipo = () => vista();
-document.querySelectorAll("input[name=tipo]").forEach((r) => r.addEventListener("change", () => { vista(); driveVer(); }));
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-vista]"); if (b) vista(b.dataset.vista); });
 
 // ---------- resumo e pedidos ----------
@@ -254,7 +256,7 @@ function renderMini(list) {
     return `<button type="button" data-ir="${esc(p.id)}">${capa ? `<img src="${esc(capa.url)}" alt="">` : '<span class="th"></span>'}<span><b>${esc(p.titulo)}</b><small>${p.tarja ? "Rápida" : "Completa"} · ${quando(p.criado_em)}</small></span><span class="chip ${st}">${STAT[st]}</span></button>`;
   }).join("") || '<p class="empty" style="padding:8px 0">Nenhum pedido ainda.</p>';
 }
-$("#miniPeds").addEventListener("click", (e) => { const b = e.target.closest("[data-ir]"); if (!b) return; S.aberto.add(b.dataset.ir); assinatura = ""; vista("pedidos"); document.getElementById("ped-" + b.dataset.ir)?.scrollIntoView({ block: "start" }); });
+for (const el of ["#miniPeds", "#iniHoje", "#iniProntos"]) $(el).addEventListener("click", (e) => { const b = e.target.closest("[data-ir]"); if (!b) return; S.aberto.add(b.dataset.ir); assinatura = ""; vista("pedidos"); document.getElementById("ped-" + b.dataset.ir)?.scrollIntoView({ block: "start" }); });
 // lembra quais pedidos estão abertos (a lista é redesenhada quando o status muda); fechar pausa o vídeo
 $("#peds").addEventListener("toggle", (e) => { const d = e.target.closest?.("details.ped"); if (!d) return; if (d.open) S.aberto.add(d.dataset.id); else { S.aberto.delete(d.dataset.id); d.querySelectorAll("video").forEach((v) => v.pause()); } }, true);
 
@@ -383,8 +385,8 @@ async function carregar(forcar = false) {
   const d = await api("listar");
   S.midia ||= {};
   for (const p of d.pedidos) { if (p.midia) S.midia[p.id] ||= p.midia; delete p.midia; } // links assinados mudam a cada consulta
-  if (d.quem && S.quem?.id !== d.quem.id) { S.quem = d.quem; document.body.classList.toggle("adm", d.quem.admin); $("#pessoas").hidden = !d.quem.admin; $("#quemSou").textContent = "Entrou como " + d.quem.nome; if (d.quem.admin) renderPessoas().catch(() => {}); }
-  S.refs = d.referencias; renderRefs(); S.peds = d.pedidos; renderPeds(d.pedidos, forcar);
+  if (d.quem && S.quem?.id !== d.quem.id) { S.quem = d.quem; document.body.classList.toggle("adm", d.quem.admin); $("#pessoas").hidden = !d.quem.admin; $("#quemSou").textContent = "Entrou como " + d.quem.nome; $("#euNome").textContent = d.quem.nome; $("#euPapel").textContent = d.quem.admin ? "Administrador" : "Produção"; $("#euAv").textContent = d.quem.nome.split(/\s+/).map((x) => x[0]).join("").slice(0, 2).toUpperCase(); $("#mPessoas").hidden = !d.quem.admin; if (d.quem.admin) renderPessoas().catch(() => {}); }
+  S.refs = d.referencias; renderRefs(); S.peds = d.pedidos; renderPeds(d.pedidos, forcar); if (document.body.dataset.v === "inicio") renderInicio();
   if (d.limite) {
     const pct = Math.min(100, (d.uso / d.limite) * 100);
     $("#uso").hidden = false; $("#uso").classList.toggle("alto", pct > 80);
@@ -422,12 +424,11 @@ $("#go").onclick = async () => {
 let timer = null;
 async function abrir() {
   $("#login").hidden = true; $("#app").hidden = false;
-  vista();
+  vista("inicio");
   try { await carregar(true); } catch (err) { $("#refs").innerHTML = `<div class="empty">${esc(err.message)}</div>`; }
   clearInterval(timer);
   timer = setInterval(() => { if (!document.hidden && S.senha && !S.baixando && !document.activeElement?.closest?.(".ajform") && !Object.values(S.ajAnexos).flat().some((i) => i.enviando)) carregar().catch(() => {}); }, 20000);
 }
-if (S.senha && S.login) abrir();
 
 // ---------- celular: prévia fixa no topo também com o teclado aberto ----------
 // O teclado do iPhone não encolhe a página, só a área visível (visualViewport): a tela da edição rápida
@@ -467,3 +468,48 @@ new ResizeObserver(([e]) => document.body.style.setProperty("--ordemH", e.target
   links.forEach((a) => io.observe($(a.hash)));
 }
 
+
+// ---------- início: destaque que gira entre as áreas, pedidos de hoje e estilos do cardápio ----------
+const INI = { at: 0, x0: null };
+function renderInicio() {
+  const peds = (S.peds || []).filter((p) => !p.arquivado), hoje = new Date().toDateString();
+  const prontos = (rap) => peds.filter((p) => p.status === "pronto" && !!p.tarja === rap).length;
+  const deHoje = peds.filter((p) => new Date(p.criado_em).toDateString() === hoje);
+  const itens = [
+    { v: "completa", nm: "Edição completa", c: "#FFD318", n: prontos(false), nl: "entregues", ds: "Do bruto ao post: recorte do apresentador nos ganchos, legenda palavra a palavra, trilha e efeitos do banco do canal.", tags: ["Gancho", "Legenda", "Som"] },
+    { v: "rapida", nm: "Edição rápida", c: "#E5484D", n: prontos(true), nl: "entregues", ds: "Você monta a tarja, os cortes e a legenda na hora; o vídeo sai pronto em poucos minutos.", tags: ["Tarja", "Corte", "9:16 e 16:9"] },
+    { v: "pedidos", nm: "Pedidos", c: "#3E63DD", n: deHoje.filter((p) => p.status === "pronto").length, nl: "prontos hoje", ds: "Assista a prévia, baixe o vídeo final ou peça um ajuste sem sair da lista.", tags: ["Prévia", "Download", "Ajuste"] },
+    { v: "estilos", nm: "Estilos", c: "#30A46C", n: (S.refs || []).length, nl: "no cardápio", ds: "Referências com receita e vídeo original para guiar cada pedido.", tags: ["Motion", "Apresentador", "VSL"] },
+  ];
+  const it = itens[INI.at = (INI.at + itens.length) % itens.length];
+  document.body.style.setProperty("--brilho", it.c);
+  $("#iniHero").style.setProperty("--pc", it.c);
+  $("#iniHero").innerHTML = `<span class="selo">Um original GOAT</span><div class="num">${it.n}<small>${it.nl}</small></div>
+    <div class="in"><div class="tags">${it.tags.map((t) => `<span class="chip">${t}</span>`).join("")}</div><div class="nm">${it.nm}</div><p>${it.ds}</p>
+    <div class="acts"><button type="button" class="btW" data-abre="${it.v}"><svg viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg>Abrir</button><button type="button" class="btO" data-vista="pedidos">Ver pedidos</button></div></div>
+    <div class="nav"><button type="button" aria-label="Anterior" data-d="-1">‹</button><button type="button" aria-label="Próximo" data-d="1">›</button></div>`;
+  $("#iniDots").innerHTML = itens.map((x, i) => `<button type="button" class="${i === INI.at ? "on" : ""}" data-i="${i}" aria-label="${x.nm}"></button>`).join("");
+  $("#iniData").textContent = new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+  const linha = (p) => { const st = STAT[p.status] ? p.status : "enviado", d = new Date(p.criado_em);
+    return `<button type="button" data-ir="${esc(p.id)}"><span class="th">${esc((p.titulo || "?").split(/\s+/).filter((w) => /^\p{Lu}/u.test(w)).map((w) => w[0]).join("").slice(0, 3) || "•")}</span><span><b>${esc(p.titulo)}</b><small>${p.tarja ? "Rápida" : "Completa"} · ${d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</small></span><span class="chip ${st}">${STAT[st]}</span></button>`; };
+  $("#iniHoje").innerHTML = deHoje.slice(0, 6).map(linha).join("") || '<p class="empty" style="padding:8px 0">Nenhum pedido hoje.</p>';
+  $("#iniProntos").innerHTML = peds.filter((p) => p.status === "pronto").slice(0, 4).map(linha).join("") || '<p class="empty" style="padding:8px 0">Nada entregue ainda.</p>';
+  $("#iniEst").innerHTML = (S.refs || []).filter((r) => r.notas).slice(0, 4).map((r) => `<button type="button" class="est" data-ref="${esc(r.id)}">${r.tags?.[0] ? `<span class="chip">${esc(r.tags[0])}</span>` : ""}<b>${esc(r.nome)}</b><small>${esc(r.notas)}</small></button>`).join("");
+}
+const abrirEstilos = (id) => { if (id) { S.sel.add(id); renderRefs(); } vista("completa"); $("#refDrop").open = true; $("#cEstilo").scrollIntoView({ block: "start" }); };
+$("#iniHero").addEventListener("click", (e) => { const d = e.target.closest("[data-d]"); if (d) { INI.at += +d.dataset.d; renderInicio(); } const a = e.target.closest("[data-abre]"); if (a) a.dataset.abre === "estilos" ? abrirEstilos() : vista(a.dataset.abre); });
+$("#iniDots").addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (b) { INI.at = +b.dataset.i; renderInicio(); } });
+$("#iniHero").addEventListener("pointerdown", (e) => (INI.x0 = e.clientX));
+$("#iniHero").addEventListener("pointerup", (e) => { if (INI.x0 != null && Math.abs(e.clientX - INI.x0) > 50) { INI.at += e.clientX < INI.x0 ? 1 : -1; renderInicio(); } INI.x0 = null; });
+$("#iniHero").addEventListener("keydown", (e) => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { INI.at += e.key === "ArrowRight" ? 1 : -1; renderInicio(); } });
+$("#iniEst").addEventListener("click", (e) => { const b = e.target.closest("[data-ref]"); if (b) abrirEstilos(b.dataset.ref); });
+$("#iniVerEst").onclick = () => abrirEstilos();
+// menu do usuário (pílula da barra de cima)
+const menuEu = (abre) => { $("#menuEu").hidden = !abre; $("#eu").setAttribute("aria-expanded", abre); };
+$("#eu").onclick = () => menuEu($("#menuEu").hidden);
+document.addEventListener("click", (e) => { if (!e.target.closest("#eu,#menuEu")) menuEu(false); });
+$("#mPessoas").onclick = () => { menuEu(false); vista("pedidos"); $("#pessoas").scrollIntoView({ block: "start" }); };
+$("#mSenha").onclick = () => { menuEu(false); $("#trocar").click(); };
+$("#mSair").onclick = () => { menuEu(false); $("#sair").click(); };
+
+if (S.senha && S.login) abrir();
