@@ -1,4 +1,4 @@
-// Painel público "Produção GOAT": toda ação passa pela função goat-video, que confere login e senha de cada pessoa no servidor.
+// Painel público "EDITOR GOAT": toda ação passa pela função goat-video, que confere login e senha de cada pessoa no servidor.
 const API = "https://llmigqclpddpzcvpeufi.supabase.co/functions/v1/goat-video";
 const KEY = "sb_publishable_sNG09hFDvW_IMm-IHakr2Q_bS3eQe9d"; // chave pública (não dá acesso sem a senha)
 const MAX = 50 * 1024 * 1024;
