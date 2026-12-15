@@ -1,0 +1,47 @@
+{
+  "id": "73420d3a-386b-4bd8-a5a1-feaa0777bea0-j405",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://www.bundesliga.com/en/bundesliga/news/niclas-fullkrug-hits-10-goal-milestone-in-resounding-nordderby-triumph-40104",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x71fc3386dad0>"
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.bundesliga.com/en/bundesliga/news/niclas-fullkrug-equals-werder-bremen-record-miroslav-klose-40171",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x71fc33283d80>"
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.bundesliga.com/en/bundesliga/news/hoffenheim-bayern-munich-match-report-highlights-matchday-13-40410",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x71fc33283c90>"
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.tsg-hoffenheim.de/en/news/overview/2026/12/asllani-i-already-had-a-good-feeling-before-the-match",
+      "erro": "robô simples: HTTP Error 403: Forbidden · navegador: página sem imagem principal (título: 403 Forbidden)"
+    },
+    {
+      "ok": true,
+      "arquivo": "5.jpg",
+      "largura": 1280,
+      "altura": 764,
+      "url_imagem": "https://s7g10.scene7.com/is/image/BORUSSIADORTMUNDGMBHANDCOKGAA/92M-Anton-Kobel",
+      "pagina": "https://www.bvb.de/de/en/news/news-overview/news.html/2026/10/22/Where-the-Foundation-for-Success-Lies.html",
+      "credito": "Borussia Dortmund",
+      "rotulo": "BVB base do sucesso",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "6.jpg",
+      "largura": 500,
+      "altura": 500,
+      "url_imagem": "https://s7g10.scene7.com/is/image/BORUSSIADORTMUNDGMBHANDCOKGAA/bensebaini-slider-1",
+      "pagina": "https://www.bvb.de/de/en/teams/football/player/ramy-bensebaini.html",
+      "credito": "Borussia Dortmund",
+      "rotulo": "Bensebaini",
+      "baixa_resolucao": true
+    }
+  ]
+}
