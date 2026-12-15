@@ -99,6 +99,9 @@ canto superior direito em top 54, right 110, largura 150. Em 16:9 a legenda fica
    vídeo do Instagram vem pela função, ação `w_buscar`, porque o ambiente não alcança os servidores de mídia dele). Código 2 = o site não liberou: `w_status` `erro` com a mensagem que ele
    imprime (o Instagram às vezes nega sem login; o script já tenta 3 vezes).
    Cada referência tem `notas` com o projeto modelo em `video/projetos/<nome>-film/`.
+   As 120 referências de anúncios (capa `refs/NNN.jpg`) têm em `notas` a receita do estilo (formato, paleta, tipografia,
+   elementos, ritmo, fechamento) e em `link` o vídeo original no Drive do dono: baixe com `video/tools/baixar.py <link>` e
+   assista (folha de quadros com ffmpeg) antes de editar, para copiar o estilo de verdade e não só pela descrição.
    Prévia do Instagram: quando o dono cola um link do Instagram, o painel dispara a rotina com "PRÉVIA do Instagram";
    a sessão só roda `python3 video/tools/previa.py --previa <previa> --token <token> --api <api> --url <url>` (ações `wp_*`)
    e o arquivo vira o bruto do pedido (`uploads/<previa>/instagram.mp4`), já com `url` assinada.

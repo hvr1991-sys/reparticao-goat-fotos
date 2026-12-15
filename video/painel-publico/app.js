@@ -144,7 +144,7 @@ $("#moscaFile").onchange = async () => {
 function renderRefs() {
   const q = $("#refBusca").value.trim().toLowerCase();
   const vis = S.refs.filter((r) => !q || [r.nome, r.notas, ...(r.tags || [])].join(" ").toLowerCase().includes(q));
-  const cards = vis.map((r) => `<button type="button" class="ref" data-id="${esc(r.id)}" aria-pressed="${S.sel.has(r.id)}">${/^data:image\//.test(r.capa || "") ? `<img src="${esc(r.capa)}" alt="" loading="lazy">` : `<span class="ph">${esc(r.nome).slice(0, 18)}</span>`}<span class="t"><b>${esc(r.nome)}</b><small>${esc(r.notas || (r.tags || []).join(" · "))}</small>${okUrl(r.link) ? `<small><a href="${esc(r.link)}" target="_blank" rel="noopener">abrir referência</a></small>` : ""}</span></button>`).join("");
+  const cards = vis.map((r) => `<button type="button" class="ref" data-id="${esc(r.id)}" aria-pressed="${S.sel.has(r.id)}">${/^(data:image\/|refs\/\d+\.jpg$)/.test(r.capa || "") ? `<img src="${esc(r.capa)}" alt="" loading="lazy">` : `<span class="ph">${esc(r.nome).slice(0, 18)}</span>`}<span class="t"><b>${esc(r.nome)}</b><small>${esc(r.notas || (r.tags || []).join(" · "))}</small>${okUrl(r.link) ? `<small><a href="${esc(r.link)}" target="_blank" rel="noopener">abrir referência</a></small>` : ""}</span></button>`).join("");
   $("#refs").innerHTML = (cards || `<div class="empty">Nenhum estilo com “${esc(q)}”.</div>`) + `<button type="button" class="ref add" id="refAdd"><span class="ph">+</span><span class="t"><b>Nova referência</b></span></button>`;
   const sel = S.refs.filter((r) => S.sel.has(r.id));
   $("#refChips").innerHTML = sel.map((r) => `<button type="button" data-id="${esc(r.id)}" aria-label="Tirar ${esc(r.nome)}">${esc(r.nome)} ✕</button>`).join("");
