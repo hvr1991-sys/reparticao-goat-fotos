@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produção GOAT · amostra do novo visual</title>
+<meta name="claude:search" content="Amostra navegável do novo visual do painel Produção GOAT no estilo de app de streaming em vidro fosco: janela de vidro sobre foto desfocada de estádio, barra de ícones flutuante, destaque grande e fileiras de cartões. Mostra as telas de entrar, início, edição completa, edição rápida, pedidos, cardápio de estilos e pessoas, em preto com amarelo GOAT.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(fonts/BarlowCondensed-Bold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:500 600;src:url(fonts/BarlowCondensed-SemiBold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Goatsark;src:url(Goatsark.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--bg:#060607;--ink:#F5F5F2;--m1:rgba(245,245,242,.7);--m2:rgba(245,245,242,.55);--y:#FFD318;--red:#E5484D;--blue:#3E63DD;--green:#30A46C;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.12);--g2:rgba(255,255,255,.14);--ease:cubic-bezier(.2,.8,.2,1);--c:#FFD318}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.bc{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.32em}
+#fundo{position:fixed;inset:-40px;background:url(img/estadio.jpg) center/cover;filter:blur(28px) brightness(.32) saturate(.8);z-index:0}
+#glow{position:fixed;left:50%;top:40%;width:110vw;height:90vh;transform:translate(-50%,-50%);background:var(--c);opacity:.2;transition:background-color .9s var(--ease);-webkit-mask:radial-gradient(closest-side,#000,transparent);mask:radial-gradient(closest-side,#000,transparent);pointer-events:none;z-index:0}
+#rail{position:fixed;left:max(14px,calc(50vw - 700px));top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:999px;background:rgba(255,255,255,.09)}
+#rail a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--m1);position:relative}
+#rail a:hover{background:var(--glass);color:var(--ink)}
+#rail a[aria-current]{background:var(--g2);color:var(--ink)}
+#rail svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#rail a::after{content:attr(data-t);position:absolute;left:54px;white-space:nowrap;padding:6px 10px;border-radius:8px;background:rgba(10,10,12,.85);font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s}
+#rail a:hover::after{opacity:1}
+.app{position:relative;z-index:2;max-width:1240px;margin:28px auto;border-radius:36px;padding:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);box-shadow:0 40px 120px rgba(0,0,0,.55)}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.busca{flex:0 1 240px;display:flex;align-items:center;gap:10px;padding:0 16px;height:46px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--m2)}
+.busca input{border:0;background:none;outline:0;flex:1;font-size:15px;color:var(--ink)}
+.busca svg,.sino svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.abas{flex:1;display:flex;gap:2px;justify-content:space-between;padding:5px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.abas a{flex:none;padding:9px 18px;border-radius:999px;text-decoration:none;color:var(--m1);white-space:nowrap;font-weight:500;font-size:14px}
+.abas a[aria-current]{background:var(--g2);color:var(--ink)}
+.sino{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid var(--line);position:relative;cursor:pointer;color:var(--ink)}
+.sino i{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--y)}
+.eu{display:flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;height:46px;flex:none;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);cursor:pointer;color:var(--ink);text-align:left}
+.eu b{display:block;font-size:13px;font-weight:600;line-height:1.2}.eu small{display:block;font-size:11px;color:var(--m2)}
+.av{width:36px;height:36px;flex:none;border-radius:50%;background:var(--y);color:#000;display:grid;place-items:center;font:700 14px "Barlow Condensed";letter-spacing:.04em}
+#menuEu{position:absolute;top:76px;right:18px;z-index:30;border-radius:18px;padding:8px;min-width:210px;display:none;background:rgba(20,20,22,.85)}
+#menuEu.on{display:block}#menuEu a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--m1)}#menuEu a:hover{background:var(--glass);color:var(--ink)}
+#painelSino{position:absolute;top:76px;right:200px;z-index:30;border-radius:22px;padding:10px;width:380px;max-width:calc(100% - 36px);display:none;background:rgba(20,20,22,.88)}
+#painelSino.on{display:block}
+section.v{display:none}
+section.v.on{display:block;animation:entra .45s var(--ease)}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}}
+.cx{border-radius:26px;padding:16px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.tt{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 14px;font:600 16px/1.2 Inter,sans-serif}
+.tt small{font-size:12px;color:var(--m2);font-weight:400}
+.rot{font-size:12px;color:var(--m2)}
+h1{font:700 clamp(32px,4vw,48px)/1 "Barlow Condensed";margin:0;letter-spacing:.005em}
+.btn{border:0;border-radius:999px;padding:12px 22px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:9px;text-decoration:none;min-height:46px;font-size:15px}
+.btn svg{width:14px;height:14px;fill:currentColor}
+.btn.w{background:#F5F5F2;color:#060607}.btn.w:hover{background:#fff}
+.btn.o{background:rgba(0,0,0,.15);border:1px solid rgba(255,255,255,.35);color:var(--ink)}.btn.o:hover{background:rgba(255,255,255,.08)}
+.btn.y{background:var(--y);color:#000;font-weight:600}
+.btn.c{width:46px;padding:0;justify-content:center}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.16);font-size:12px;color:var(--ink);white-space:nowrap;backdrop-filter:blur(10px);letter-spacing:0;text-transform:none;font-weight:400;font-family:Inter,sans-serif}
+.chip.y{color:var(--y);border-color:rgba(255,211,24,.4)}
+.seeall{white-space:nowrap;font-size:12px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:0;color:var(--ink);text-decoration:none;cursor:pointer;font-weight:400}
+.playb{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);border:0;color:var(--ink);cursor:pointer}
+.playb svg{width:12px;height:12px;fill:currentColor;margin-left:2px}
+.inp{width:100%;min-height:46px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.18);padding:12px 14px;font-size:16px;outline:0}
+.inp:focus{border-color:rgba(255,211,24,.6)}
+textarea.inp{min-height:104px;resize:vertical}
+.campo{display:block;margin-top:14px}
+.campo>span{display:block;font-size:12px;color:var(--m2);margin:0 0 6px 4px}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:rgba(0,0,0,.18);border:1px solid var(--line);flex-wrap:wrap}
+.seg button{border:0;background:none;padding:8px 15px;border-radius:999px;color:var(--m1);cursor:pointer;min-height:36px}
+.seg button.a{background:var(--g2);color:var(--ink)}
+.tg2{width:44px;height:26px;border-radius:99px;background:rgba(255,255,255,.15);border:0;position:relative;cursor:pointer;flex:none}
+.tg2::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .3s var(--ease)}
+.tg2[aria-pressed=true]{background:var(--y)}.tg2[aria-pressed=true]::after{transform:translateX(18px);background:#000}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 4px;border-top:1px solid rgba(255,255,255,.07)}
+.x{border:0;background:none;color:var(--m2);cursor:pointer;width:36px;height:36px;border-radius:50%;flex:none}.x:hover{background:var(--glass);color:var(--ink)}
+.lay{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start}
+.col{display:flex;flex-direction:column;gap:18px}
+.tc{position:relative;display:block;border-radius:18px;overflow:hidden;aspect-ratio:16/10;margin-bottom:12px;text-decoration:none;background:#151517}
+.tc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tc::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.85))}
+.tc span{position:absolute;left:12px;right:52px;bottom:12px;z-index:1;font-size:13px;font-weight:500;line-height:1.25}
+.tc .playb{position:absolute;left:auto;right:10px;bottom:10px;z-index:1;width:28px;height:28px}
+.scr{max-height:310px;overflow-y:auto;scrollbar-width:none;margin:0 -4px;padding:0 4px}
+.li{display:flex;gap:12px;align-items:center;padding:8px 4px;border-radius:14px;text-decoration:none;cursor:pointer;border:0;background:none;width:100%;text-align:left;color:var(--ink)}
+.li:hover{background:rgba(255,255,255,.04)}
+.li.a{background:var(--g2)}
+.li .th{width:46px;height:46px;flex:none;border-radius:12px;overflow:hidden;position:relative;display:grid;place-items:center;font:16px/1 Goatsark,"Barlow Condensed";color:var(--y);text-align:center;text-transform:uppercase;background:radial-gradient(120% 90% at 30% 10%,color-mix(in srgb,var(--pc,#FFD318) 55%,#000),#09090a)}
+.li .t{flex:1}.li .t b{display:block;font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.li .t span{font-size:12px;color:var(--m2)}
+.li .h{font:700 17px/1 "Barlow Condensed";color:var(--y);letter-spacing:.03em}
+.hero{position:relative;border-radius:28px;overflow:hidden;min-height:340px;display:flex;align-items:flex-end;background:#0c0c0e}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .tint{position:absolute;inset:0;background:var(--pc,var(--y));mix-blend-mode:color;opacity:.45}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,6,7,.9) 0,rgba(6,6,7,.55) 45%,transparent 75%),linear-gradient(transparent 50%,rgba(6,6,7,.6));pointer-events:none}
+.hero .in{position:relative;z-index:1;padding:26px 28px;max-width:58%}
+.hero .top{position:absolute;z-index:1;top:20px;left:22px}
+.hero .num{text-shadow:0 2px 16px rgba(0,0,0,.7);position:absolute;z-index:1;top:16px;right:24px;text-align:right;font:300 54px/.9 Inter,sans-serif;letter-spacing:-.04em}
+.hero .num small{display:block;font:600 11px/1.3 "Barlow Condensed";letter-spacing:.22em;text-transform:uppercase;color:var(--m1);margin-top:6px}
+.hero .nm{font:clamp(34px,4.4vw,58px)/.86 Goatsark,"Barlow Condensed";color:var(--y);text-transform:uppercase;margin:12px 0 10px}
+.hero p{color:var(--m1);margin:0 0 18px;font-size:14px;max-width:48ch;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hero .nav{position:absolute;z-index:2;right:20px;bottom:20px;display:flex;gap:8px}
+.hero .nav button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.35);backdrop-filter:blur(10px);color:var(--ink);cursor:pointer;font-size:20px}
+.dots{display:flex;gap:6px;margin:12px 4px 0}
+.dots button{width:7px;height:7px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.3);cursor:pointer;transition:width .4s var(--ease)}
+.dots button.a{width:22px;background:var(--y)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mc{position:relative;border-radius:18px;padding:14px;cursor:pointer;border:1px solid var(--line);text-align:left;background:rgba(255,255,255,.06);color:var(--ink);display:flex;flex-direction:column;gap:4px;text-decoration:none;width:100%;min-height:112px}
+.mc:hover{background:rgba(255,255,255,.1)}
+.mc .dd{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:12px}
+.mc .chip{align-self:flex-start;margin-bottom:4px;padding:3px 10px;font-size:11px}
+.mc b{display:block;font-weight:600;font-size:14px;line-height:1.25;padding-right:26px}
+.mc small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;color:var(--m2);line-height:1.35}
+.mc[aria-pressed=true]{border-color:var(--y)}
+.mc[aria-pressed=true] .dd{background:var(--y);color:#000}
+.blk{border-radius:26px;padding:20px;margin-bottom:16px;background:rgba(255,255,255,.07);border:1px solid var(--line);scroll-margin-top:20px}
+.blk>h3{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;font:600 16px/1.2 Inter,sans-serif}
+.drop{border:1.5px dashed rgba(255,255,255,.2);border-radius:18px;padding:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.drop .inp{flex:1;min-width:180px;border:0;background:none}
+.item{display:flex;gap:12px;align-items:center;padding:8px;border-radius:16px;background:rgba(0,0,0,.18);margin-top:10px}
+.item img{width:42px;height:56px;object-fit:cover;border-radius:10px;flex:none}
+.item .t{flex:1}.item .t b{display:block;font-weight:500;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.item .t span{font-size:12px;color:var(--m2)}
+.opc{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.op{border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.18);padding:12px;cursor:pointer;text-align:left;min-height:44px;color:var(--m1)}
+.op.a{border-color:var(--y);color:var(--ink)}
+.op img{display:block;height:26px;margin-bottom:8px;object-fit:contain;max-width:100%}
+.etapa{display:flex;align-items:center;gap:12px;padding:10px 6px;border-radius:14px;text-decoration:none;color:var(--m1)}
+.etapa.a{background:var(--g2);color:var(--ink)}
+.etapa i{width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);display:grid;place-items:center;font:700 12px "Barlow Condensed";font-style:normal}
+.etapa.f i{background:var(--y);border-color:var(--y);color:#000}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:9px 4px;border-top:1px solid rgba(255,255,255,.07);font-size:13px}
+.kv span:first-child{color:var(--m2)}.kv span:last-child{text-align:right}
+.rowp{display:grid;grid-auto-flow:column;grid-auto-columns:210px;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 6px;scrollbar-width:none}
+.rowp>*{scroll-snap-align:start}
+.edm{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.palco{border-radius:28px;padding:22px;background:rgba(0,0,0,.22);border:1px solid var(--line);display:grid;place-items:center}
+.fone{position:relative;width:min(290px,100%);aspect-ratio:9/16;border-radius:30px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.16),0 0 0 8px #0c0c0e,0 0 0 9px rgba(255,255,255,.1);background:#000;container-type:inline-size}
+.fone>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.fone .tj{position:absolute;left:15.5%;top:63.9%;width:68.9%;transform-origin:center}
+.fone .tj img{width:100%;display:block}
+.fone .tj .t1{position:absolute;left:0;right:0;top:34%;text-align:center;font:700 6.2cqw/1 "Barlow Condensed";text-transform:uppercase;color:#fff;white-space:nowrap}
+.fone .tj .t2{position:absolute;left:0;right:0;top:72%;text-align:center;font:600 3.3cqw/1 "Barlow Condensed";letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.fone .tj.aspas .t1{top:40%}
+.fone .msc{position:absolute;right:5%;top:5%;width:15%}
+.fone .lg{position:absolute;left:0;right:0;top:56%;text-align:center;font:700 6cqw/1 "Barlow Condensed";text-transform:uppercase;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.fone .lg em{font-style:normal;color:var(--y)}
+.fone .lg.cx2 span{background:#0b0b0b;padding:.18em .45em;border-radius:.32em;text-shadow:none}
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mods button{aspect-ratio:3/4;border-radius:16px;border:1px solid var(--line);background:#121214 center/cover;cursor:pointer;position:relative;overflow:hidden;padding:0;color:var(--ink)}
+.mods button img{position:absolute;left:12%;width:76%;top:52%}
+.mods button span{position:absolute;left:6px;bottom:6px;font-size:12px;font-weight:500;background:rgba(0,0,0,.65);padding:2px 7px;border-radius:6px}
+.mods button.a{border-color:var(--y);box-shadow:0 0 0 1px var(--y)}
+.tabs{display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(0,0,0,.18);border:1px solid var(--line);margin-bottom:12px;overflow-x:auto;scrollbar-width:none}
+.tabs button{border:0;background:none;padding:8px 10px;flex:1 0 auto;border-radius:999px;color:var(--m1);cursor:pointer;white-space:nowrap;font-size:13px}
+.tabs button.a{background:var(--g2);color:var(--ink)}
+.sl{display:block;margin:12px 4px}
+.sl span{display:flex;justify-content:space-between;font-size:13px;color:var(--m1);margin-bottom:4px}
+input[type=range]{width:100%;accent-color:var(--y);height:28px}
+.tlbar{margin-top:14px;border-radius:999px;padding:8px 14px 8px 8px;display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.tlbar .play{width:46px;height:46px;border-radius:50%;border:0;background:#F5F5F2;color:#000;cursor:pointer;flex:none;display:grid;place-items:center}
+.tlbar .play svg{width:14px;height:14px;fill:currentColor}
+.tlbar .tm{font:600 15px "Barlow Condensed";letter-spacing:.06em;color:var(--m1);flex:none}
+.tlw{flex:1;position:relative;height:44px}
+.tlw .wv{position:absolute;inset:0;display:flex;gap:2px;align-items:center}
+.tlw .wv i{flex:1;background:rgba(255,255,255,.25);border-radius:2px}
+.tlw .cut{position:absolute;top:0;bottom:0;background:rgba(229,72,77,.18);border-left:2px solid var(--red);border-right:2px solid var(--red);border-radius:6px}
+.tlw .tjb{position:absolute;top:-5px;height:8px;background:var(--y);border-radius:4px}
+.tlw .ph{position:absolute;top:-6px;bottom:-6px;width:2px;background:#fff;left:38%}
+.hero .vid{position:absolute;z-index:1;right:12%;top:50%;transform:translateY(-50%);height:84%;aspect-ratio:9/16;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.16);display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 20%,color-mix(in srgb,var(--pc) 45%,#000),#060607)}
+.hero .vid b{padding:14px;text-align:center;font:28px/.9 Goatsark,"Barlow Condensed";color:var(--y);text-transform:uppercase;overflow-wrap:anywhere}
+.hero .vid .playb{position:absolute;bottom:14px;width:46px;height:46px;background:rgba(255,255,255,.2);backdrop-filter:blur(10px)}
+.vers{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
+.ver{border-radius:22px;padding:12px;display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.ver .th{width:46px;height:46px;flex:none;border-radius:12px;display:grid;place-items:center;font:12px Goatsark,"Barlow Condensed";color:var(--y);background:radial-gradient(120% 90% at 30% 10%,color-mix(in srgb,var(--pc,#FFD318) 55%,#000),#09090a)}
+.fil{display:flex;gap:12px;align-items:center;margin:18px 0 14px;flex-wrap:wrap}
+.fil .tabs{margin:0;flex:1;min-width:260px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+#v-entrar .app{max-width:980px;min-height:560px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#v-entrar .lado{position:relative;border-radius:28px;overflow:hidden;min-height:520px}
+#v-entrar .lado img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#v-entrar .lado::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(6,6,7,.9))}
+#v-entrar .lado .in{position:absolute;z-index:1;left:26px;right:26px;bottom:26px}
+#v-entrar .lado .nm{font:52px/.86 Goatsark,"Barlow Condensed";color:var(--y);text-transform:uppercase;margin:10px 0 8px}
+#v-entrar form{align-self:center;padding:20px 30px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,120px);z-index:40;padding:12px 18px;border-radius:999px;transition:transform .4s var(--ease);background:rgba(20,20,22,.88)}
+#toast.on{transform:translate(-50%,0)}
+.nota{font-size:12px;color:var(--m2);text-align:center;margin:16px 0 0}
+@media(max-width:1340px){#rail{left:14px}.app{margin-left:82px;margin-right:14px}#v-entrar .app{margin:28px auto}}
+@media(max-width:1000px){.lay,.edm{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.busca{display:none}.col[style*=sticky]{position:static!important}#v-inicio .lay>.col{order:2}}
+@media(max-width:720px){
+ #rail{top:auto;bottom:12px;left:50%;transform:translateX(-50%);flex-direction:row;padding:6px}#rail a::after{display:none}
+ .app{margin:10px 10px 90px!important;border-radius:28px;padding:12px}
+ .eu b,.eu small,.eu>span:last-child{display:none}.eu{padding:4px;height:46px}.sino{display:none}
+ .bar{gap:8px}.abas{justify-content:flex-start}.abas a{padding:8px 12px;font-size:13px}
+ .hero{min-height:0;flex-direction:column;align-items:stretch}.hero .in{max-width:none!important;padding:150px 18px 20px}.hero .nav{top:14px;bottom:auto;right:14px}.hero .num{text-shadow:0 2px 16px rgba(0,0,0,.7);top:auto;right:18px;bottom:auto;display:none}
+ .hero .vid{position:relative;right:auto;top:auto;transform:none;height:auto;width:56%;margin:64px auto 0}.hero:has(.vid) .in{padding-top:18px}
+ .tlbar{flex-wrap:wrap;border-radius:24px}.tlw{flex-basis:100%;order:3}
+ #v-entrar .app{grid-template-columns:1fr;margin:10px!important}#v-entrar .lado{min-height:280px}#v-entrar form{padding:10px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="fundo"></div><div id="glow"></div>
+
+<nav id="rail" class="glass" aria-label="Atalhos" hidden>
+  <a href="#inicio" data-t="Início" aria-label="Início"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg></a>
+  <a href="#completa" data-t="Edição completa" aria-label="Edição completa"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></a>
+  <a href="#rapida" data-t="Edição rápida" aria-label="Edição rápida"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></a>
+  <a href="#pedidos" data-t="Pedidos" aria-label="Pedidos"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></a>
+  <a href="#estilos" data-t="Estilos" aria-label="Estilos"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></a>
+  <a href="#pessoas" data-t="Pessoas" aria-label="Pessoas"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a>
+</nav>
+
+<section class="v" id="v-entrar">
+  <div class="app">
+    <div class="lado"><div style="position:absolute;inset:0;background:radial-gradient(80% 90% at 70% 25%,color-mix(in srgb,#FFD318 38%,#000),#08080a 72%)"></div><div class="in"><span class="chip y">Um original GOAT</span><div class="nm">Produção</div><span class="rot" style="font-size:14px">Edição completa, edição rápida e o cardápio de estilos do canal</span></div></div>
+    <form id="fLogin">
+      <img src="logo-amarelo.png" alt="GOAT" style="height:30px">
+      <h1 style="margin:22px 0 4px">Bem-vindo de volta</h1>
+      <p class="rot" style="margin:0 0 8px;font-size:14px">Entre para pedir e baixar os vídeos.</p>
+      <label class="campo"><span>E-mail</span><input class="inp" type="email" value="hugo@canalgoat.com.br" autocomplete="username"></label>
+      <label class="campo"><span>Senha</span><input class="inp" type="password" value="12345678" autocomplete="current-password"></label>
+      <div class="sw" style="border:0"><span class="rot" style="font-size:14px">Lembrar neste aparelho</span><button type="button" class="tg2" aria-pressed="true" aria-label="Lembrar"></button></div>
+      <button class="btn w" style="width:100%;justify-content:center;margin-top:6px">Entrar</button>
+      <p class="rot" style="margin:16px 0 0;text-align:center">Ainda não tem acesso? <a href="#entrar" style="color:var(--y)">Pedir cadastro</a></p>
+    </form>
+  </div>
+</section>
+
+<div class="app" id="app" hidden>
+  <header class="bar">
+    <label class="busca"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="busTop" placeholder="Buscar estilos" aria-label="Buscar"></label>
+    <nav class="abas" aria-label="Seções"><a href="#inicio">Início</a><a href="#completa">Edição completa</a><a href="#rapida">Edição rápida</a><a href="#pedidos">Pedidos</a><a href="#estilos">Estilos</a></nav>
+    <button class="sino" id="sino" aria-label="Avisos"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0"/></svg><i></i></button>
+    <button class="eu" id="eu"><span class="av">HR</span><span><b>Hugo Rodrigues</b><small>Administrador</small></span><span style="color:var(--m2)">⌄</span></button>
+  </header>
+  <div id="menuEu" class="glass"><a href="#pessoas">Pessoas</a><a href="#inicio" data-toast="Senha alterada">Trocar senha</a><a href="#inicio" data-toast="Avisos ativados neste aparelho">Ativar avisos neste aparelho</a><a href="#entrar">Sair</a></div>
+  <div id="painelSino" class="glass"><div class="tt" style="margin:6px 8px 8px">Avisos <small>hoje</small></div><div id="lsSino"></div></div>
+
+  <section class="v" id="v-inicio">
+    <div class="lay">
+      <div class="col">
+        <div class="cx"><div class="tt">Últimas produções <small>acervo</small></div><div class="scr" id="ultimas"></div></div>
+        <div class="cx"><div class="tt">Hoje <small>15/12</small></div><div id="hojeL"></div></div>
+      </div>
+      <div>
+        <div class="hero" id="heroI"></div>
+        <div class="dots" id="dotsI"></div>
+        <div class="tt" style="margin:16px 4px 12px">Estilos que combinam com o canal <a class="seeall" href="#estilos">Ver todos</a></div>
+        <div class="cards" id="cardsI"></div>
+      </div>
+    </div>
+    <p class="nota">Amostra para aprovação · números e pedidos reais de 15/12 · nada aqui envia pedido de verdade</p>
+  </section>
+
+  <section class="v" id="v-completa">
+    <div class="lay">
+      <div class="col" style="position:sticky;top:18px">
+        <div class="cx"><div class="tt">Etapas</div><nav id="etC"></nav></div>
+        <div class="cx" style="padding:10px">
+          <div class="hero" style="min-height:200px;--pc:var(--y)"><img src="img/internacional.jpg" alt=""><div class="in" style="max-width:none;padding:16px"><span class="bc" style="font-size:10px;color:var(--y)">Ordem de produção</span><div class="nm" id="oTit" style="font-size:34px;margin:6px 0 0">Ceará 94</div></div></div>
+          <div style="padding:8px 4px 2px">
+            <div class="kv"><span>Material</span><span>1 bruto · 2 apoio</span></div>
+            <div class="kv"><span>Estilo</span><span id="oEst">—</span></div>
+            <div class="kv"><span>Entrega</span><span id="oEnt">9:16 · com legenda · GOAT</span></div>
+            <button class="btn y" style="width:100%;justify-content:center;margin-top:10px" type="button" data-toast="Pedido enviado: o Claude começa a editar e te avisa quando ficar pronto">Produzir</button>
+          </div>
+        </div>
+      </div>
+      <form onsubmit="return false">
+        <div class="hero" style="min-height:210px;margin-bottom:16px"><img src="img/apresentador.jpg" alt="" style="object-position:50% 30%"><div class="in"><span class="chip y">Edição completa</span><div class="nm" style="font-size:46px">Do bruto ao post</div><p style="margin:0">Recorte do apresentador só nos ganchos, legenda palavra a palavra, trilha e efeitos do banco GOAT.</p></div></div>
+        <div class="blk" id="c-pedido"><h3>Pedido</h3>
+          <label class="campo"><span>Título do vídeo</span><input class="inp" id="cTit" value="Ceará 94 · a campanha histórica"></label>
+          <label class="campo"><span>Briefing</span><textarea class="inp">Contar a campanha de 1994 com o apresentador nos ganchos, fotos de arquivo e placar da virada contra o Santos.</textarea></label>
+          <label class="campo"><span>Roteiro (opcional)</span><textarea class="inp" placeholder="Cole aqui o texto que o apresentador fala."></textarea></label>
+          <div class="campo"><span>Trilha</span><div class="seg" id="trilha"><button type="button" class="a">O editor escolhe</button><button type="button">Tensa</button><button type="button">Épica</button><button type="button">Leve</button></div></div>
+        </div>
+        <div class="blk" id="c-bruto"><h3>Vídeo bruto <span class="rot" style="font-weight:400">Drive, X, Instagram ou arquivo</span></h3>
+          <div class="drop"><input class="inp" placeholder="Colar link do Google Drive, X ou Instagram"><button type="button" class="btn o">Adicionar</button><button type="button" class="btn w">+ Arquivo</button></div>
+          <div class="item"><img src="img/apresentador.jpg" alt=""><div class="t"><b>apresentador-ceara94.mov</b><span>Arquivo do aparelho</span></div><button type="button" class="x" aria-label="Remover">✕</button></div>
+        </div>
+        <div class="blk" id="c-apoio"><h3>Material de apoio</h3>
+          <div class="drop"><input class="inp" placeholder="Colar link (fotos, recortes, logos, vídeos)"><button type="button" class="btn o">Adicionar</button><button type="button" class="btn w">+ Arquivo</button></div>
+          <div class="item"><img src="img/internacional.jpg" alt=""><div class="t"><b>quartas-internacional.jpg</b><span>Imagem</span></div><button type="button" class="x" aria-label="Remover">✕</button></div>
+          <div class="item"><img src="img/palmeiras.jpg" alt=""><div class="t"><b>album-1994-palmeiras.jpg</b><span>Imagem</span></div><button type="button" class="x" aria-label="Remover">✕</button></div>
+        </div>
+        <div class="blk" id="c-estilo"><h3>Estilo <a class="seeall" href="#estilos">Cardápio · 128</a></h3><div class="rowp" id="selC" style="margin-top:10px"></div></div>
+        <div class="blk" id="c-entrega"><h3>Entrega</h3>
+          <div class="campo"><span>Formato</span><div class="seg" id="fmtC"><button type="button" class="a">9:16</button><button type="button">4:5</button><button type="button">1:1</button><button type="button">16:9</button></div></div>
+          <div style="margin-top:12px">
+            <div class="sw" style="border:0"><span>Versão com legenda</span><button type="button" class="tg2" aria-pressed="true" aria-label="Com legenda"></button></div>
+            <div class="sw"><span>Versão sem legenda</span><button type="button" class="tg2" aria-pressed="false" aria-label="Sem legenda"></button></div>
+            <div class="sw" id="vinC" hidden><span>Vinheta GOAT no final</span><button type="button" class="tg2" aria-pressed="false" aria-label="Vinheta"></button></div>
+          </div>
+          <div class="campo"><span>Marca d'água</span><div class="opc" id="mosC"></div></div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="v" id="v-rapida">
+    <div class="lay">
+      <div class="col">
+        <div class="cx"><div class="tt">Vídeo bruto</div>
+          <div class="item" style="margin-top:0"><img src="img/bruto.jpg" alt=""><div class="t"><b>alcides-tricolor.mp4</b><span>Drive · 1 min 01 s</span></div></div>
+          <label class="campo"><span>Título do pedido</span><input class="inp" value="Alcides · Tricolor"></label>
+        </div>
+        <div class="cx"><div class="tt">Modelo de tarja</div><div class="mods" id="mods"></div></div>
+      </div>
+      <div class="edm">
+        <div>
+          <div class="palco"><div class="fone" id="fone">
+            <img class="bg" src="img/bruto.jpg" alt="Prévia do vídeo">
+            <div class="lg" id="lgR">AGORA <em>MANDA</em> ESSE</div>
+            <div class="tj simples" id="tjR"><img src="img/simples.png" alt=""><div class="t1" id="t1R">O Fortaleza nasceu gringo</div><div class="t2" id="t2R">Alcides de Castro Santos · 1918</div></div>
+            <img class="msc" src="img/mosca-goat.png" alt="">
+          </div></div>
+          <div class="tlbar">
+            <button class="play" id="playR" aria-label="Tocar"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></button>
+            <div class="tm" id="tmR">00:23 / 01:01</div>
+            <div class="tlw"><div class="wv" id="wv"></div><div class="cut" style="left:6%;width:30%"></div><div class="cut" style="left:44%;width:36%"></div><div class="tjb" style="left:44%;width:14%"></div><div class="ph" id="phR"></div></div>
+            <div class="seg"><button type="button" class="a" id="r916">9:16</button><button type="button" id="r169">16:9</button></div>
+          </div>
+        </div>
+        <div class="cx">
+          <div class="tabs" id="tabR"><button class="a" data-t="tx">Textos</button><button data-t="tj">Tarja</button><button data-t="lg">Legenda</button><button data-t="vd">Vídeo</button><button data-t="mo">Mosca</button></div>
+          <div data-p="tx">
+            <label class="campo" style="margin-top:0"><span>Linha 1</span><input class="inp" id="i1" value="O Fortaleza nasceu gringo"></label>
+            <label class="campo"><span>Linha 2</span><input class="inp" id="i2" value="Alcides de Castro Santos · 1918"></label>
+            <div class="campo"><span>Cor da linha 1</span><div class="seg" id="corR"><button type="button" class="a">Branco</button><button type="button">Amarelo</button></div></div>
+          </div>
+          <div data-p="tj" hidden>
+            <label class="sl"><span>Escala <b id="vEs">100%</b></span><input type="range" min="60" max="140" value="100" id="rEs"></label>
+            <label class="sl"><span>Posição vertical</span><input type="range" min="40" max="80" value="64" id="rY"></label>
+            <label class="sl"><span>Aparece em 00:24 por 6 s</span><input type="range" min="0" max="60" value="24"></label>
+          </div>
+          <div data-p="lg" hidden>
+            <div class="campo" style="margin-top:0"><span>Estilo</span><div class="seg" id="lgE"><button type="button" class="a">Palavra a palavra</button><button type="button">Em caixa</button></div></div>
+            <label class="sl"><span>Altura</span><input type="range" min="40" max="80" value="56" id="rL"></label>
+            <label class="sl"><span>Tamanho</span><input type="range" min="4" max="9" step=".2" value="6" id="rLt"></label>
+            <div class="sw"><span>Versão sem legenda também</span><button type="button" class="tg2" aria-pressed="false" aria-label="Sem legenda"></button></div>
+          </div>
+          <div data-p="vd" hidden>
+            <label class="sl"><span>Escala do vídeo <b id="vVz">100%</b></span><input type="range" min="50" max="250" value="100" id="rVz"></label>
+            <label class="sl"><span>X</span><input type="range" min="-50" max="50" value="0" id="rVx"></label>
+            <label class="sl"><span>Y</span><input type="range" min="-50" max="50" value="0" id="rVy"></label>
+            <div class="sw" id="vinR" hidden><span>Vinheta GOAT no final</span><button type="button" class="tg2" aria-pressed="false" aria-label="Vinheta"></button></div>
+          </div>
+          <div data-p="mo" hidden><div class="opc" id="mosR"></div></div>
+          <button class="btn y" style="width:100%;justify-content:center;margin-top:16px" type="button" data-toast="Pedido enviado: a edição rápida fica pronta em poucos minutos">Produzir</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="v" id="v-pedidos">
+    <div class="lay">
+      <div class="col"><div class="cx"><div class="tt">Prontos <small>hoje · 15/12</small></div><div id="lsP"></div></div></div>
+      <div>
+        <div class="hero" id="heroP" style="min-height:400px"></div>
+        <div class="vers" id="versP"></div>
+        <div class="blk"><h3>Pedir ajuste</h3>
+          <textarea class="inp" style="margin-top:10px" placeholder="Ex.: tirar a tarja do começo e subir a legenda um pouco"></textarea>
+          <div class="acts" style="margin-top:12px"><button class="btn o" type="button">+ Anexo</button><button class="btn w" type="button" data-toast="Ajuste enviado: o pedido volta para produção">Enviar ajuste</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="v" id="v-estilos">
+    <div class="hero" id="featE" style="min-height:340px"></div>
+    <div class="fil"><div class="tabs" id="catE"></div><span class="rot" id="nE"></span></div>
+    <div class="grid" id="gridE"></div>
+  </section>
+
+  <section class="v" id="v-pessoas">
+    <div class="lay">
+      <div class="col"><div class="cx"><div class="tt">Novo acesso</div>
+        <label class="campo" style="margin-top:0"><span>Nome</span><input class="inp"></label>
+        <label class="campo"><span>E-mail</span><input class="inp" type="email"></label>
+        <button class="btn w" style="width:100%;justify-content:center;margin-top:14px" type="button" data-toast="Acesso criado">Criar acesso</button></div></div>
+      <div class="cx"><div class="tt">Pessoas da produção <small>8 acessos</small></div><div id="lsPes"></div></div>
+    </div>
+  </section>
+</div>
+<div id="toast" class="glass" role="status"></div>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const COR = { y: "#FFD318", r: "#E5484D", b: "#3E63DD", g: "#30A46C" };
+const pageCor = { completa: COR.y, rapida: COR.r, pedidos: COR.b, estilos: COR.g, pessoas: COR.y, entrar: COR.y };
+const PLAY = '<svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg>';
+const setC = (c) => document.documentElement.style.setProperty("--c", c);
+
+// início: destaque que gira entre os 4 itens (números reais de 15/12)
+const ITENS = [
+  { id: "completa", nm: "Edição completa", c: COR.y, img: "img/patamar.jpg", pos: "50% 30%", n: "21", nl: "entregues", ds: "Do bruto ao post: recorte do apresentador nos ganchos, legenda palavra a palavra, trilha e efeitos do banco GOAT.", tags: ["Gancho", "Legenda", "Som"] },
+  { id: "rapida", nm: "Edição rápida", c: COR.r, img: "img/tricolor.jpg", pos: "50% 35%", n: "35", nl: "entregues", ds: "Você monta a tarja, os cortes e a legenda na hora; o vídeo sai pronto em poucos minutos.", tags: ["Tarja", "Corte", "9:16 e 16:9"] },
+  { id: "pedidos", nm: "Pedidos", c: COR.b, img: "img/cr7.jpg", pos: "50% 25%", n: "5", nl: "prontos hoje", ds: "Assista a prévia, baixe o vídeo final ou peça um ajuste sem sair da lista.", tags: ["Prévia", "Download", "Ajuste"] },
+  { id: "estilos", nm: "Estilos", c: COR.g, img: "img/panteao.jpg", pos: "50% 30%", n: "128", nl: "no cardápio", ds: "Referências com capa, receita e vídeo original para guiar cada pedido.", tags: ["Motion", "Apresentador", "VSL"] },
+];
+let at = 0;
+function heroI() {
+  const it = ITENS[at];
+  $("#heroI").style.setProperty("--pc", it.c);
+  $("#heroI").innerHTML = `<div style="position:absolute;inset:0;background:radial-gradient(80% 120% at 85% 30%,color-mix(in srgb,${it.c} 38%,#000),#08080a 70%)"></div><div class="top"><span class="chip y">Um original GOAT</span></div><div class="num">${it.n}<small>${it.nl}</small></div>
+    <div class="in"><div class="acts">${it.tags.map((t) => `<span class="chip">${t}</span>`).join("")}</div><div class="nm">${esc(it.nm)}</div><p>${esc(it.ds)}</p>
+    <div class="acts"><a class="btn w" href="#${it.id}" target="_blank" rel="noopener noreferrer">${PLAY} Abrir</a><a class="btn o" href="#pedidos">Ver pedidos</a></div></div>
+    <div class="nav"><button aria-label="Anterior" data-d="-1">‹</button><button aria-label="Próximo" data-d="1">›</button></div>`;
+  $("#dotsI").innerHTML = ITENS.map((x, i) => `<button class="${i === at ? "a" : ""}" data-i="${i}" aria-label="${esc(x.nm)}"></button>`).join("");
+  setC(it.c);
+}
+const vai = (i) => { at = (i + ITENS.length) % ITENS.length; heroI(); };
+$("#heroI").onclick = (e) => { const d = e.target.closest("[data-d]"); if (d) vai(at + +d.dataset.d); };
+$("#dotsI").onclick = (e) => { const b = e.target.closest("button"); if (b) vai(+b.dataset.i); };
+let x0 = null;
+$("#heroI").addEventListener("pointerdown", (e) => (x0 = e.clientX));
+$("#heroI").addEventListener("pointerup", (e) => { if (x0 != null && Math.abs(e.clientX - x0) > 50) vai(at + (e.clientX < x0 ? 1 : -1)); x0 = null; });
+document.addEventListener("keydown", (e) => {
+  if ((location.hash.slice(1) || "inicio") !== "inicio" || e.target.matches("input,textarea,button,a")) return;
+  if (e.key === "ArrowLeft") vai(at - 1); else if (e.key === "ArrowRight") vai(at + 1); else if (e.key === "Enter") location.hash = ITENS[at].id;
+});
+
+const ULT = [["Pelé 1000 · Ceará", "Edição completa · 9:16"], ["Ceará 94 · campanha histórica", "Edição completa · 9:16"], ["CR7 · faltam 12 gols", "Edição completa · 9:16"], ["Alcides · Tricolor", "Edição completa · 9:16"]];
+$("#ultimas").innerHTML = ULT.map(([t, d]) => `<a class="li" href="#pedidos"><span class="t"><b>${esc(t)}</b><span>${d}</span></span><span class="playb">${PLAY}</span></a>`).join("");
+const PEDS = [["Hat Trick Quinones", "13:41", "13:45", COR.b], ["Gol Quinones Certo", "13:07", "13:10", COR.r], ["Gol Quinones", "12:53", "13:01", COR.y], ["Gol Retegui", "12:33", "12:37", COR.g], ["Gol 1 Al Qadsiah", "12:09", "12:14", COR.b]];
+const thumbP = (t, cor) => `<span class="th" style="--pc:${cor}">${esc(t.split(" ").filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join("").slice(0, 3))}</span>`;
+let pa = 0;
+$("#hojeL").innerHTML = PEDS.map(([t, c, p, cor], i) => `<a class="li" href="#pedidos" data-i="${i}">${thumbP(t, cor)}<span class="t"><b>${esc(t)}</b><span>Pronto às ${p}</span></span><span class="playb">${PLAY}</span></a>`).join("");
+$("#hojeL").onclick = (e) => { const a = e.target.closest("[data-i]"); if (a) pa = +a.dataset.i; };
+$("#lsSino").innerHTML = PEDS.map(([t, c, p], i) => `<a class="li" href="#pedidos" data-i="${i}"><span class="h">${p}</span><span class="t"><b>${esc(t)} ficou pronto</b><span>Edição rápida</span></span></a>`).join("");
+$("#lsSino").onclick = (e) => { const a = e.target.closest("[data-i]"); if (a) pa = +a.dataset.i; };
+
+// estilos: cardápio real (128)
+let REFS = [], sel = new Set([1, 0]), cat = "todos", feat = 118;
+const mc = (r, i, marca) => `<button type="button" class="mc" data-i="${i}" ${marca ? `aria-pressed="${sel.has(i)}"` : ""}>${r.g[0] ? `<span class="chip">${esc(r.g[0])}</span>` : ""}<span class="dd">${marca && sel.has(i) ? "✓" : "+"}</span><b>${esc(r.t)}</b><small>${esc(r.d)}</small></button>`;
+function renderSel() {
+  $("#selC").innerHTML = [...sel].map((i) => mc(REFS[i], i, true)).join("") + `<a href="#estilos" class="mc" style="justify-content:center;align-items:center;border-style:dashed;background:none;color:var(--m1);font-size:13px">+ Escolher no cardápio</a>`;
+  $("#oEst").textContent = [...sel].map((i) => REFS[i].t).join(", ") || "—";
+}
+const CATS = [["todos", "Todos"], ["motion", "Motion"], ["apresentador", "Apresentador"], ["vsl", "VSL"], ["16:9", "16:9"], ["institucional", "Institucional"], ["futebol", "Futebol"], ["neon", "Neon"]];
+function renderE() {
+  const q = $("#busTop").value.trim().toLowerCase();
+  const vis = REFS.map((r, i) => [r, i]).filter(([r]) => (cat === "todos" || r.g.some((g) => g.toLowerCase().includes(cat))) && (!q || (r.t + " " + r.d + " " + r.g.join(" ")).toLowerCase().includes(q)));
+  $("#gridE").innerHTML = vis.map(([r, i]) => mc(r, i, true)).join("") || `<p class="rot">Nenhum estilo com “${esc(q)}”.</p>`;
+  $("#nE").textContent = `${vis.length} de ${REFS.length}`;
+  $("#catE").innerHTML = CATS.map(([k, n]) => `<button class="${k === cat ? "a" : ""}" data-k="${k}">${n}</button>`).join("");
+  const r = REFS[feat];
+  $("#featE").style.setProperty("--pc", COR.g);
+  $("#featE").innerHTML = `${r.c ? `<img src="${r.c.startsWith("refs/") ? "../" + r.c : r.c}" alt="" style="object-position:50% 30%">` : ""}<div class="top"><span class="chip y">Cardápio de estilos · ${REFS.length}</span></div><div class="in"><div class="acts">${r.g.slice(0, 4).map((g) => `<span class="chip">${esc(g)}</span>`).join("")}</div><div class="nm" style="font:700 clamp(32px,4vw,52px)/1 'Barlow Condensed';color:var(--ink);text-transform:none">${esc(r.t)}</div><p>${esc(r.d || "Sem descrição.")}</p><div class="acts"><button class="btn w" id="usarE">${sel.has(feat) ? "✓ No pedido" : "+ Usar no pedido"}</button><a class="btn o" href="#estilos" data-toast="Abre o vídeo original no Drive em nova aba">${PLAY} Ver vídeo original</a></div></div>`;
+  $("#usarE").onclick = () => { sel.has(feat) ? sel.delete(feat) : sel.add(feat); renderE(); renderSel(); };
+}
+$("#catE").onclick = (e) => { const b = e.target.closest("button"); if (b) { cat = b.dataset.k; renderE(); } };
+$("#busTop").oninput = () => { if (location.hash !== "#estilos") location.hash = "estilos"; renderE(); };
+$("#gridE").onclick = (e) => { const b = e.target.closest(".mc"); if (!b) return; feat = +b.dataset.i; renderE(); scrollTo({ top: 0, behavior: "smooth" }); };
+$("#selC").onclick = (e) => { const b = e.target.closest(".mc[data-i]"); if (b) { sel.delete(+b.dataset.i); renderSel(); } };
+$("#cardsI").onclick = (e) => { const b = e.target.closest(".mc[data-i]"); if (b) { feat = +b.dataset.i; location.hash = "estilos"; } };
+fetch("refs.json").then((r) => r.json()).then((d) => { REFS = d; renderE(); renderSel(); $("#cardsI").innerHTML = [118, 94, 24, 1].map((i) => mc(REFS[i], i, false)).join(""); });
+
+// completa
+const ETAPAS = [["c-pedido", "Pedido"], ["c-bruto", "Vídeo bruto"], ["c-apoio", "Apoio"], ["c-estilo", "Estilo"], ["c-entrega", "Entrega"]];
+$("#etC").innerHTML = ETAPAS.map(([id, n], i) => `<a href="#${id}" class="etapa${i < 3 ? " f" : ""}${i === 0 ? " a" : ""}" data-id="${id}"><i>${i < 3 ? "✓" : i + 1}</i>${n}</a>`).join("");
+$("#etC").onclick = (e) => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); $$("#etC a").forEach((x) => x.classList.toggle("a", x === a)); document.getElementById(a.dataset.id).scrollIntoView({ behavior: "smooth", block: "start" }); };
+const MOS = [["GOAT", "img/mosca-goat.png"], ["GOAT + Unifor", "img/mosca-goat.png"], ["Amarelo", "logo-amarelo.png"], ["Própria", ""], ["Sem", ""]];
+const opc = (el, cb) => { el.innerHTML = MOS.map(([n, s], i) => `<button type="button" class="op${i ? "" : " a"}">${s ? `<img src="${s}" alt="">` : `<span style="display:block;height:26px;margin-bottom:8px;font-size:18px">${n === "Sem" ? "∅" : "+"}</span>`}${n}</button>`).join(""); el.onclick = (e) => { const b = e.target.closest(".op"); if (!b) return; $$(".op", el).forEach((x) => x.classList.toggle("a", x === b)); cb && cb(b.textContent); }; };
+const segs = (el, cb) => { el.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; $$("button", el).forEach((x) => x.classList.toggle("a", x === b)); cb && cb(b.textContent); }; };
+function ent() {
+  const f = $("#fmtC .a").textContent, v = $$("#c-entrega .tg2"), m = $("#mosC .op.a").textContent, on = (b) => b.getAttribute("aria-pressed") === "true";
+  $("#vinC").hidden = f !== "16:9";
+  $("#oEnt").textContent = [f, on(v[0]) && "com legenda", on(v[1]) && "sem legenda", m, f === "16:9" && on(v[2]) && "vinheta no final"].filter(Boolean).join(" · ");
+}
+opc($("#mosC"), ent); opc($("#mosR")); segs($("#fmtC"), ent); segs($("#trilha"));
+$("#cTit").oninput = (e) => ($("#oTit").textContent = e.target.value.split("·")[0].trim() || "Sem título");
+
+// rápida
+const MODS = [["simples", "Simples", "img/simples.png"], ["aspas", "Aspas", "img/aspas.png"], ["dividida", "Tela dividida", "img/simples.png"], ["sem", "Sem tarja", ""]];
+$("#mods").innerHTML = MODS.map(([k, n, s], i) => `<button type="button" data-k="${k}" class="${i ? "" : "a"}" style="background-image:url(img/bruto.jpg)">${s ? `<img src="${s}" alt="">` : ""}<span>${n}</span></button>`).join("");
+$("#mods").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; $$("#mods button").forEach((x) => x.classList.toggle("a", x === b)); const k = b.dataset.k, tj = $("#tjR"); tj.hidden = k === "sem"; tj.className = "tj " + k; $("img", tj).src = k === "aspas" ? "img/aspas.png" : "img/simples.png"; };
+$("#tabR").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; $$("#tabR button").forEach((x) => x.classList.toggle("a", x === b)); $$("[data-p]", b.closest(".cx")).forEach((p) => (p.hidden = p.dataset.p !== b.dataset.t)); };
+$("#i1").oninput = (e) => ($("#t1R").textContent = e.target.value); $("#i2").oninput = (e) => ($("#t2R").textContent = e.target.value);
+segs($("#corR"), (t) => ($("#t1R").style.color = t === "Amarelo" ? "var(--y)" : "#fff"));
+$("#rEs").oninput = (e) => { $("#tjR").style.transform = `scale(${e.target.value / 100})`; $("#vEs").textContent = e.target.value + "%"; };
+$("#rY").oninput = (e) => ($("#tjR").style.top = e.target.value + "%");
+$("#rL").oninput = (e) => ($("#lgR").style.top = e.target.value + "%");
+$("#rLt").oninput = (e) => ($("#lgR").style.fontSize = e.target.value + "cqw");
+const vid = () => { $("#fone .bg").style.transform = `translate(${$("#rVx").value}%,${$("#rVy").value}%) scale(${$("#rVz").value / 100})`; $("#vVz").textContent = $("#rVz").value + "%"; };
+["rVz", "rVx", "rVy"].forEach((i) => ($("#" + i).oninput = vid));
+segs($("#lgE"), (t) => { const cx = t === "Em caixa"; $("#lgR").classList.toggle("cx2", cx); $("#lgR").innerHTML = cx ? "<span>AGORA <em>MANDA</em> ESSE</span>" : "AGORA <em>MANDA</em> ESSE"; });
+const fmtR = (w) => { $("#fone").style.aspectRatio = w ? "16/9" : "9/16"; $("#fone").style.width = w ? "100%" : ""; $("#vinR").hidden = !w; $("#r169").classList.toggle("a", w); $("#r916").classList.toggle("a", !w); };
+$("#r916").onclick = () => fmtR(false); $("#r169").onclick = () => fmtR(true);
+$("#wv").innerHTML = Array.from({ length: 80 }, (_, i) => `<i style="height:${18 + Math.abs(Math.sin(i * 1.7) * 60 + Math.sin(i * .37) * 22)}%"></i>`).join("");
+let tocando = null;
+$("#playR").onclick = () => {
+  if (tocando) { clearInterval(tocando); tocando = null; $("#playR").innerHTML = PLAY; return; }
+  $("#playR").innerHTML = '<svg viewBox="0 0 12 12"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg>'; let p = parseFloat($("#phR").style.left) || 38;
+  const W = ["AGORA <em>MANDA</em> ESSE", "<em>TRICOLOR</em> QUE NÃO", "TRICOLOR <em>QUE</em> NÃO", "QUE ELE <em>PERDEU</em>"]; let k = 0;
+  tocando = setInterval(() => { p = p >= 99 ? 0 : p + .5; $("#phR").style.left = p + "%"; const s = Math.round(p / 100 * 61); $("#tmR").textContent = `00:${String(s).padStart(2, "0")} / 01:01`; if (p % 8 < .5) { k++; const h = W[k % W.length]; $("#lgR").innerHTML = $("#lgR").classList.contains("cx2") ? `<span>${h}</span>` : h; } }, 60);
+};
+
+// pedidos
+function renderP() {
+  $("#lsP").innerHTML = PEDS.map(([t, c, p, cor], i) => `<button class="li${i === pa ? " a" : ""}" data-i="${i}">${thumbP(t, cor)}<span class="t"><b>${esc(t)}</b><span>Edição rápida · ${c}</span></span><span class="playb">${PLAY}</span></button>`).join("");
+  const [t, c, p, cor] = PEDS[pa];
+  $("#heroP").style.setProperty("--pc", cor);
+  $("#heroP").innerHTML = `<div style="position:absolute;inset:0;background:radial-gradient(90% 120% at 75% 40%,color-mix(in srgb,${cor} 40%,#000),#08080a 70%)"></div><div class="vid"><b>${esc(t)}</b><span class="playb">${PLAY}</span></div><div class="top"><span class="chip y">Pronto às ${p}</span></div>
+    <div class="in" style="max-width:52%"><div class="acts"><span class="chip">Edição rápida</span><span class="chip">9:16</span></div><div class="nm">${esc(t)}</div><p>Pedido às ${c}, pronto às ${p}. Assista a prévia leve antes de baixar.</p>
+    <div class="acts"><button class="btn w" data-toast="Baixando ${esc(t)}…">⤓ Baixar vídeo</button><a class="btn o" href="#rapida">Reeditar tarja</a><button class="btn o c" aria-label="Arquivar" title="Arquivar" data-toast="Pedido arquivado e arquivos apagados">🗄</button></div></div>
+    <div class="nav"><button aria-label="Anterior" data-d="-1">‹</button><button aria-label="Próximo" data-d="1">›</button></div>`;
+  $("#versP").innerHTML = [["Vídeo final", "MP4 · 9:16"], ["Prévia leve", "para assistir no celular"]].map(([n, s]) => `<div class="ver"><span class="th" style="--pc:${cor}">MP4</span><div style="flex:1"><b style="display:block;font-weight:500">${n}</b><span class="rot">${s}</span></div><button class="playb" aria-label="Baixar" data-toast="Baixando ${n.toLowerCase()}…">⤓</button></div>`).join("");
+  setC(cor);
+}
+$("#lsP").onclick = (e) => { const b = e.target.closest(".li"); if (b) { pa = +b.dataset.i; renderP(); } };
+$("#heroP").onclick = (e) => { const d = e.target.closest("[data-d]"); if (d) { pa = (pa + +d.dataset.d + PEDS.length) % PEDS.length; renderP(); } };
+
+// pessoas (acessos reais)
+const PES = [["Hugo Rodrigues", "Administrador", 49], ["Miguel Nabarro", "Produção", 4], ["Adriano Lima", "Produção", 4], ["Carla Soares", "Produção", 1], ["Ricardo Taves", "Produção", 0], ["João Gabriel", "Produção", 0], ["Vini Gonzaga", "Produção", 0], ["Vini Pereira", "Produção", 0]];
+$("#lsPes").innerHTML = PES.map(([n, r, p]) => `<div class="li"><span class="av" style="${r === "Administrador" ? "" : "background:rgba(255,255,255,.12);color:var(--ink)"}">${n.split(" ").map((x) => x[0]).join("").slice(0, 2)}</span><span class="t"><b>${esc(n)}</b><span>${r} · ${p} pedido${p === 1 ? "" : "s"}</span></span>${r === "Administrador" ? '<span class="chip y">Admin</span>' : '<button class="seeall" data-toast="Senha redefinida">Trocar senha</button><button class="x" aria-label="Remover" data-toast="Acesso removido">✕</button>'}</div>`).join("");
+
+// comuns
+let tt;
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2600); }
+document.addEventListener("click", (e) => {
+  const t = e.target.closest(".tg2"); if (t) { t.setAttribute("aria-pressed", t.getAttribute("aria-pressed") !== "true"); ent(); }
+  const d = e.target.closest("[data-toast]"); if (d) { if (d.matches("a")) e.preventDefault(); toast(d.dataset.toast); }
+  if (!e.target.closest("#menuEu,#eu")) $("#menuEu").classList.remove("on");
+  if (!e.target.closest("#painelSino,#sino")) $("#painelSino").classList.remove("on");
+});
+$("#eu").onclick = () => $("#menuEu").classList.toggle("on");
+$("#sino").onclick = () => $("#painelSino").classList.toggle("on");
+$("#fLogin").onsubmit = (e) => { e.preventDefault(); location.hash = "inicio"; };
+
+function rota() {
+  let h = location.hash.slice(1) || "entrar";
+  if (h.startsWith("c-")) return;
+  if (!document.getElementById("v-" + h)) h = "inicio";
+  const login = h === "entrar";
+  $("#v-entrar").classList.toggle("on", login); $("#app").hidden = login; $("#rail").hidden = login;
+  $$("#app section.v").forEach((s) => s.classList.toggle("on", s.id === "v-" + h));
+  $$(".abas a,#rail a").forEach((a) => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + h));
+  $("#menuEu").classList.remove("on"); $("#painelSino").classList.remove("on");
+  if (h === "inicio") heroI(); else if (h === "pedidos") renderP(); else { if (h === "estilos" && REFS.length) renderE(); setC(pageCor[h] || COR.y); }
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", rota); rota();
+}
+</script>
+</body>
+</html>
