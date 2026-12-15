@@ -1,0 +1,5 @@
+*.mp4
+assets/bruto1080.mp4
+.hyperframes/
+!assets/video/fayha.mp4
+!assets/video/hugo-gol.mp4
