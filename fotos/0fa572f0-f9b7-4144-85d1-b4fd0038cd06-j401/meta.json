@@ -1,0 +1,38 @@
+{
+  "id": "0fa572f0-f9b7-4144-85d1-b4fd0038cd06-j401",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/v1796547018/prd/e7ocihdvhdgw3gi8idae",
+      "pagina": "https://www.spl.com.sa/en/news/al-hilal-s-martinelli-making-himself-right-at-home-in-saudi-football",
+      "credito": "Saudi Pro League",
+      "rotulo": "Martinelli em casa",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/n0hdbgaz81qkhemih6rf",
+      "pagina": "https://www.spl.com.sa/en/news/that-s-why-i-m-here-gabriel-martinelli-off-mark-at-al-hilal-with-hat-trick",
+      "credito": "Saudi Pro League",
+      "rotulo": "Martinelli hat-trick",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/bckkoy9yjl9aeyw5fheh",
+      "pagina": "https://www.spl.com.sa/en/news/sealed-with-a-kiss-al-hilal-s-premier-league-trio-clinch-al-clasico-thriller",
+      "credito": "Saudi Pro League",
+      "rotulo": "Clasico Al Hilal",
+      "baixa_resolucao": false
+    }
+  ]
+}
