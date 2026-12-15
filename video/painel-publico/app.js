@@ -513,3 +513,11 @@ $("#mSenha").onclick = () => { menuEu(false); $("#trocar").click(); };
 $("#mSair").onclick = () => { menuEu(false); $("#sair").click(); };
 
 if (S.senha && S.login) abrir();
+
+// rodinha de atualizar os pedidos na hora (o automático pausa enquanto o app fica em segundo plano)
+$("#atualizar").addEventListener("click", async (e) => {
+  const b = e.currentTarget; if (b.classList.contains("gira")) return;
+  b.classList.add("gira");
+  try { await carregar(true); } catch (err) { alert(err.message); } finally { b.classList.remove("gira"); }
+});
+document.addEventListener("visibilitychange", () => { if (!document.hidden && S.senha) carregar().catch(() => {}); });
