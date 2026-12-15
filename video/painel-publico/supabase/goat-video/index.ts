@@ -79,6 +79,14 @@ function quadroCfg(q: any) {
   l.sort((a: any, b: any) => a[0] - b[0]);
   return l.length ? l : null;
 }
+// apaga do bucket o que nenhum pedido ativo usa (prévias do Instagram abandonadas, envios de pedidos não enviados); 24h de folga para quem ainda está montando o pedido
+let ultimaLimpeza = 0;
+const limparOrfaos = async () => {
+  if (Date.now() - ultimaLimpeza < 3600e3) return;
+  ultimaLimpeza = Date.now();
+  const { data } = await sb.rpc("goat_orfaos", { horas: 24 });
+  if (data?.length) await sb.storage.from(BUCKET).remove(data as string[]);
+};
 const arquivosTarja = (t: any) => (t ? [t.camada, t.fixo, t.foto, t.proxy].filter((i: any) => i?.path) : []);
 
 // Vídeo do Drive para a prévia/linha do tempo do painel: o navegador não lê o Drive direto (CORS), então a função
@@ -292,6 +300,7 @@ Deno.serve(async (req) => {
     if (acao === "entrar") return json({ ok: true, nome: quem.nome, admin: quem.admin });
 
     if (acao === "listar") {
+      await limparOrfaos().catch(() => {});
       const [{ data: refs }, { data: peds }] = await Promise.all([
         sb.from("goat_referencias").select("id,nome,link,notas,tags,capa").order("criado_em"),
         (() => { const q = sb.from("goat_pedidos").select("id,titulo,status,notas,entregas,ajustes,mosca,arquivado,criado_em,atualizado_em,tarja,bruto,mosca_arquivo,dono,goat_usuarios(nome)"); return quem.admin ? q : q.eq("dono", quem.id); })().order("criado_em", { ascending: false }).limit(30),
@@ -441,6 +450,7 @@ Deno.serve(async (req) => {
         if (error) return fail("Não deu para apagar os arquivos: " + error.message, 500);
       }
       await sb.from("goat_pedidos").update({ arquivado: true, entregas: [], atualizado_em: new Date().toISOString() }).eq("id", p.id);
+      ultimaLimpeza = 0; await limparOrfaos().catch(() => {}); // prévias e sobras vão junto
       return json({ ok: true, apagados: paths.length });
     }
 
