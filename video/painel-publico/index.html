@@ -65,14 +65,21 @@ input.sw{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-r
 input.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:transform .2s}
 input.sw:checked{background:var(--ok)}input.sw:checked::after{transform:translateX(20px)}
 input.sw:focus-visible{outline:2px solid var(--y);outline-offset:2px}
-.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:16px}
-.ref{position:relative;border:0;background:none;cursor:pointer;text-align:left;color:var(--ink);padding:0;font:inherit}
-.ref img,.ref .ph{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:var(--p2);border:2px solid transparent}
-.ref .ph{display:grid;place-items:center;color:var(--mute);padding:8px;text-align:center}
-.ref .t{display:block;padding:8px 2px 0}.ref .t b{display:block;font-weight:600;line-height:1.2}.ref .t small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
-.ref[aria-pressed=true] img,.ref[aria-pressed=true] .ph{border-color:var(--y)}
-.ref[aria-pressed=true]::after{content:"✓";position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--y);color:#000;display:grid;place-items:center;font-weight:800;font-size:13px}
-.ref.add .ph{border:1.5px dashed var(--p3);background:none}
+.refChips{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px 0}.refChips:empty{display:none}
+.refChips button{border:0;border-radius:99px;background:var(--y);color:#000;font:inherit;font-size:13px;font-weight:600;padding:6px 12px;cursor:pointer}
+.refDrop{margin:12px 16px 16px;border:1px solid var(--p3);border-radius:12px}
+.refDrop>summary{padding:12px 14px;cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}.refDrop>summary::after{content:"▾";color:var(--mute)}.refDrop[open]>summary::after{content:"▴"}
+.refDrop input[type=search]{display:block;box-sizing:border-box;width:calc(100% - 20px);margin:0 10px 10px;padding:10px 12px;border:0;border-radius:8px;background:var(--p2);color:var(--ink);font:inherit}
+.refs{max-height:420px;overflow-y:auto;border-top:1px solid var(--p3)}
+.ref{display:flex;gap:12px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--p2);background:none;cursor:pointer;text-align:left;color:var(--ink);padding:10px 14px;font:inherit}
+.ref:hover{background:var(--p2)}
+.ref img,.ref .ph{flex:none;width:44px;height:56px;object-fit:cover;border-radius:6px;background:var(--p2)}
+.ref .ph{display:grid;place-items:center;color:var(--mute);font-size:10px;text-align:center;overflow:hidden}
+.ref .t{flex:1;min-width:0}.ref .t b{display:block;font-weight:600;line-height:1.2}.ref .t small{display:block;color:var(--mute);font-size:12px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ref::after{content:"";flex:none;width:20px;height:20px;border-radius:5px;border:2px solid var(--p3)}
+.ref[aria-pressed=true]::after{content:"✓";background:var(--y);border-color:var(--y);color:#000;display:grid;place-items:center;font-weight:800;font-size:12px}
+.ref.add::after{display:none}
+.ref.add .ph{border:1.5px dashed var(--p3);background:none;font-size:18px}
 details.newref{border-top:1px solid var(--hl)}details.newref summary{cursor:pointer;padding:12px 16px;color:var(--y);font-weight:500}
 .go{background:var(--y);color:#000;border:0;border-radius:999px;font-weight:600;font-size:17px;min-height:50px;width:100%;cursor:pointer}
 .go:hover:not(:disabled){background:#ffe066}.go:disabled{opacity:.5;cursor:default}
@@ -287,7 +294,11 @@ body[data-v=rapida] #topInfo{display:block}
     </div>
     <span class="lbl" id="cEstilo">Referência de estilo</span>
     <div class="grp">
-      <div class="refs" id="refs"><div class="empty">Carregando o cardápio…</div></div>
+      <div class="refChips" id="refChips"></div>
+      <details class="refDrop" id="refDrop"><summary id="refSum">Escolher estilos</summary>
+        <input type="search" id="refBusca" placeholder="Buscar estilo (nome, descrição ou etiqueta)" aria-label="Buscar estilo">
+        <div class="refs" id="refs"><div class="empty">Carregando o cardápio…</div></div>
+      </details>
       <details class="newref" id="newref">
         <summary>Adicionar referência ao cardápio</summary>
         <label class="cell"><span class="k">Nome</span><input type="text" id="rNome" placeholder="Pôster animado com letreiro gigante"></label>
