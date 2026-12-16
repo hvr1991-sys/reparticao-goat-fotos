@@ -220,6 +220,7 @@ def main():
         bruto = cortar(bruto, cfg["cortes"], float(cfg.get("durFonte") or 0), dur, hdr)
         dur, hdr, fps = sonda(bruto)
     cobrir = lambda h: f"scale={W}:{h}:force_original_aspect_ratio=increase,crop={W}:{h},setsar=1,format=yuv420p"
+    cobrir_foto = cobrir  # a foto de baixo da tela dividida só cobre a área (o enquadramento é do vídeo)
     v0 = json.loads(sh("ffprobe", "-v", "error", "-select_streams", "v:0", "-show_streams", "-of", "json", bruto, saida=True))["streams"][0]
     iw, ih = v0["width"], v0["height"]
     if any(abs(int(d.get("rotation", 0))) == 90 for d in v0.get("side_data_list", [])):  # celular em pé gravado "deitado"
@@ -250,7 +251,7 @@ def main():
     if foto:  # tela dividida: vídeo em cima, foto embaixo, emenda escondida atrás da tarja
         corte = int(cfg.get("corte", 960)) // 2 * 2
         entradas += ["-loop", "1", "-framerate", fps, "-i", foto]
-        fc = f"[0:v]{hdr}{cobrir(corte)}{escala(corte)}[t];[1:v]{cobrir(H - corte)}[f];[t][f]vstack=inputs=2:shortest=1[b0]"
+        fc = f"[0:v]{hdr}{cobrir(corte)}{escala(corte)}[t];[1:v]{cobrir_foto(H - corte)}[f];[t][f]vstack=inputs=2:shortest=1[b0]"
     else:
         fc = f"[0:v]{hdr}{cobrir(H)}{escala(H)}[b0]"
     ult, k = "b0", 1 + bool(foto)
