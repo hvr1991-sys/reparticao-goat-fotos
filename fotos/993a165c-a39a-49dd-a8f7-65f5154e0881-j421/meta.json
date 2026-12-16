@@ -1,0 +1,38 @@
+{
+  "id": "993a165c-a39a-49dd-a8f7-65f5154e0881-j421",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 2000,
+      "altura": 1333,
+      "url_imagem": "https://www.gremionovorizontino.com.br/wp-content/uploads/2026/11/novxcri-rdd38-brb26-10-scaled.webp",
+      "pagina": "https://www.gremionovorizontino.com.br/2026/11/15/campeao-novorizontino-vence-o-criciuma-fecha-a-serie-b-em-primeiro-lugar-e-levanta-a-taca-inedita/",
+      "credito": "Grêmio Novorizontino",
+      "rotulo": "campeão taça",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 4200,
+      "altura": 2800,
+      "url_imagem": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/leopivafoto_4690_jpg_8429f26385.jpeg",
+      "pagina": "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-b/a/novorizontino-e-campeao-da-serie-b",
+      "credito": "CBF",
+      "rotulo": "campeão CBF",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.jpg",
+      "largura": 4200,
+      "altura": 2800,
+      "url_imagem": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/leopivafoto_4814_jpg_c94227011f.jpeg",
+      "pagina": "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-b/a/titulo-inedito-coroa-campanha-do-novorizontino-na-serie-b",
+      "credito": "CBF",
+      "rotulo": "título inédito CBF",
+      "baixa_resolucao": false
+    }
+  ]
+}

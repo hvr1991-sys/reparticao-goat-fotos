@@ -1,0 +1,20 @@
+{
+  "id": "d68b06e7-6b75-47a9-b1fb-211962822e17-j423",
+  "fotos": [
+    {
+      "ok": false,
+      "pagina": "https://www.cearasc.com/noticia/fut-feminino-ceara-goleia-iape-ma-por-5-0-na-estre",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x764d86ad27f0>"
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.cearasc.com/noticia/fut-feminino-ceara-vence-paysandu-na-cidade-vozao-",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x764d861e7ce0>"
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.cearasc.com/noticia/fut-feminino-ceara-vence-udaal-por-3-1-e-alcanca-g",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x764d861e7c90>"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "fa49a9f1-307b-4e90-868e-34f255d289ea-j419",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://b04-ep-media-prod.azureedge.net/pickerimages/crop_20210306_JS_BMG_B04_0800_348716_XL.jpg",
+      "pagina": "https://www.bayer04.de/en-us/news/bundesliga/werkself-back-to-winning-ways-at-gladbach",
+      "credito": "Bayer 04 Leverkusen",
+      "rotulo": "Leverkusen em Gladbach",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.bundesliga.com/en/bundesliga/news/patrik-schick-boosting-bayer-leverkusen-growing-title-challenge-40302",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x794cc9a622f0>"
+    },
+    {
+      "ok": true,
+      "arquivo": "3.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://b04-ep-media-prod.azureedge.net/pickerimages/crop_20250802_FS_VVL_PS2030_178089_798768_XL.jpg",
+      "pagina": "https://www.bayer04.de/en-us/news/bayer04/top-striker-patrik-schick-agrees-new-deal-to-2030",
+      "credito": "Bayer 04 Leverkusen",
+      "rotulo": "Schick perfil",
+      "baixa_resolucao": false
+    }
+  ]
+}

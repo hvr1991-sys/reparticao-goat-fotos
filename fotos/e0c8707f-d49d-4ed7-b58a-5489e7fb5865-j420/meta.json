@@ -1,0 +1,38 @@
+{
+  "id": "e0c8707f-d49d-4ed7-b58a-5489e7fb5865-j420",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1200,
+      "altura": 630,
+      "url_imagem": "https://images.ctfassets.net/nurz7nsnha04/7DFEIPlNLPJ8F2tU8btIK3/9fc522243aa7e3a97c28b3f73c0706b4/261212_MD13_KOERBL-140.jpg?fm=jpg&w=1200&h=630&q=75&fit=fill&f=faces",
+      "pagina": "https://fc.de/en/news/all-news/moore-at-the-double-in-leipzig-win",
+      "credito": "1. FC Köln",
+      "rotulo": "Moore dois gols",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1200,
+      "altura": 630,
+      "url_imagem": "https://images.ctfassets.net/nurz7nsnha04/4twp9DmDR5D176FR4ykOwX/d9ad8f6ff01c9513f7ee980b9a607519/20261213_Moore.jpg?fm=jpg&w=1200&h=630&q=75&fit=fill&f=faces",
+      "pagina": "https://fc.de/aktuelles/news/moore-und-el-mala-ein-duo-verzaubert-muengersdorf",
+      "credito": "1. FC Köln",
+      "rotulo": "Moore e El Mala",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.jpg",
+      "largura": 1200,
+      "altura": 630,
+      "url_imagem": "https://images.ctfassets.net/nurz7nsnha04/4twp9DmDR5D176FR4ykOwX/d9ad8f6ff01c9513f7ee980b9a607519/20261213_Moore.jpg?fm=jpg&w=1200&h=630&q=75&fit=fill&f=faces",
+      "pagina": "https://fc.de/en/news/all-news/mikey-moore-on-special-son-celebration",
+      "credito": "1. FC Köln",
+      "rotulo": "Moore comemora",
+      "baixa_resolucao": false
+    }
+  ]
+}

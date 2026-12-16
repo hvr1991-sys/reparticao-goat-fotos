@@ -1,0 +1,38 @@
+{
+  "id": "0fa572f0-f9b7-4144-85d1-b4fd0038cd06-j422",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/d2hwrskzidclxxr9kdhb",
+      "pagina": "https://www.spl.com.sa/en/videos/youtube/gabriel-martinelli-wins-it-late-for-al-hilal-powered-by-toyota",
+      "credito": "Saudi Pro League",
+      "rotulo": "Martinelli gol no fim",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_ratio16_9-size60-f_webp-c_fill/prd/s0wznmhqhez4phzbem3t",
+      "pagina": "https://www.spl.com.sa/en/videos/youtube/martinelli-nets-hat-trick-watkins-brace-in-big-al-hilal-win-powered-by-toyota",
+      "credito": "Saudi Pro League",
+      "rotulo": "Martinelli hat-trick video",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "3.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://images.spl.com.sa/image/private/t_q-good/prd/assets/site%20image/Slide_16_9_-_1_clou9h.jpg",
+      "pagina": "https://www.spl.com.sa/en/players/gabriel-teodoro-martinelli-silva/statistics",
+      "credito": "Saudi Pro League",
+      "rotulo": "Martinelli perfil",
+      "baixa_resolucao": false
+    }
+  ]
+}
