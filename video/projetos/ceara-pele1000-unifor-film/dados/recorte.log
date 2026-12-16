@@ -1,0 +1,14 @@
+janela 0.0-5.6: topo da cabeça 508px → zoom máximo 0.99
+janela 13.8-16.95: topo da cabeça 552px → zoom máximo 1.02
+janela 17.0-19.95: topo da cabeça 560px → zoom máximo 1.03
+janela 25.2-27.75: topo da cabeça 552px → zoom máximo 1.02
+janela 30.9-34.35: topo da cabeça 528px → zoom máximo 1.01
+janela 37.1-38.5: topo da cabeça 556px → zoom máximo 1.03
+janela 50.4-51.85: topo da cabeça 524px → zoom máximo 1.00
+<video id="cut-00" class="clip" src="assets/cut/gancho-00.webm" data-start="0.0" data-media-start="0" data-duration="5.6" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>
+<video id="cut-01" class="clip" src="assets/cut/gancho-01.webm" data-start="13.8" data-media-start="0" data-duration="3.15" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>
+<video id="cut-02" class="clip" src="assets/cut/gancho-02.webm" data-start="17.0" data-media-start="0" data-duration="2.95" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>
+<video id="cut-03" class="clip" src="assets/cut/gancho-03.webm" data-start="25.2" data-media-start="0" data-duration="2.55" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>
+<video id="cut-04" class="clip" src="assets/cut/gancho-04.webm" data-start="30.9" data-media-start="0" data-duration="3.45" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>
+<video id="cut-05" class="clip" src="assets/cut/gancho-05.webm" data-start="37.1" data-media-start="0" data-duration="1.4" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>
+<video id="cut-06" class="clip" src="assets/cut/gancho-06.webm" data-start="50.4" data-media-start="0" data-duration="1.45" data-track-index="6" data-layout-allow-occlusion muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>

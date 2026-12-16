@@ -1,0 +1,13 @@
+[0:v]trim=0.7:6.79,setpts=PTS-STARTPTS[v0];[0:a]atrim=0.7:6.79,asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st=6.030:d=0.06[a0];
+[0:v]trim=7.09:8.67,setpts=PTS-STARTPTS[v1];[0:a]atrim=7.09:8.67,asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st=1.520:d=0.06[a1];
+[0:v]trim=10.31:16.32,setpts=PTS-STARTPTS[v2];[0:a]atrim=10.31:16.32,asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st=5.950:d=0.06[a2];
+[0:v]trim=16.5:19.8,setpts=PTS-STARTPTS[v3];[0:a]atrim=16.5:19.8,asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st=3.240:d=0.06[a3];
+[0:v]trim=20.42:23.3,setpts=PTS-STARTPTS[v4];[0:a]atrim=20.42:23.3,asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st=2.820:d=0.06[a4];
+[0:v]trim=23.42:28.7,setpts=PTS-STARTPTS[v5];[0:a]atrim=23.42:28.7,asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st=5.220:d=0.06[a5];
+[0:v]trim=28.9:31.34,setpts=PTS-STARTPTS[v6];[0:a]atrim=28.9:31.34,asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st=2.380:d=0.06[a6];
+[0:v]trim=33.2:42.17,setpts=PTS-STARTPTS[v7];[0:a]atrim=33.2:42.17,asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st=8.910:d=0.06[a7];
+[0:v]trim=43.6:51.17,setpts=PTS-STARTPTS[v8];[0:a]atrim=43.6:51.17,asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st=7.510:d=0.06[a8];
+[0:v]trim=51.3:56.19,setpts=PTS-STARTPTS[v9];[0:a]atrim=51.3:56.19,asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st=4.830:d=0.06[a9];
+[0:v]trim=58.34:61.22,setpts=PTS-STARTPTS[v10];[0:a]atrim=58.34:61.22,asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st=2.820:d=0.06[a10];
+[0:v]trim=61.39:67.71,setpts=PTS-STARTPTS[v11];[0:a]atrim=61.39:67.71,asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st=6.260:d=0.06[a11];
+[v0][a0][v1][a1][v2][a2][v3][a3][v4][a4][v5][a5][v6][a6][v7][a7][v8][a8][v9][a9][v10][a10][v11][a11]concat=n=12:v=1:a=1[vc][a];[vc]scale=1080:1920,fps=30,format=yuv420p[v]
