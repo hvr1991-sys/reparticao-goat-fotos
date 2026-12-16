@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("assets/fonts/BarlowCondensed-SemiBold.woff2") format("woff2"); }
+      @font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("assets/fonts/BarlowCondensed-Bold.woff2") format("woff2"); }
+      @font-face { font-family: "Barlow Semi"; font-weight: 800; src: url("assets/fonts/BarlowSemiCondensed-800.woff2") format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0b; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Barlow Condensed", sans-serif; }
+      #cam { position: absolute; inset: 0; }
+      /* apresentador sempre em quadro inteiro (ajuste 2: sem recorte) */
+      #pw { position: absolute; inset: 0; transform-origin: 50% 29%; overflow: hidden; }
+      #pv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .layer { position: absolute; inset: 0; pointer-events: none; }
+      #txt { z-index: 10; } #ins { z-index: 20; } #wipe { z-index: 30; }
+      /* títulos acima da cabeça (faixa y 300–530) */
+      .ttl { position: absolute; left: 0; width: 1080px; text-align: center; font-weight: 700; text-transform: uppercase; line-height: .9; white-space: nowrap; color: #0b0b0b; opacity: 0; }
+      .ttl.y { color: #ffd318; -webkit-text-stroke: 5px #0b0b0b; paint-order: stroke fill; }
+      .ttl .m { display: inline-block; overflow: hidden; padding: 0 10px; vertical-align: top; }
+      .ttl .m > span { display: inline-block; }
+      .ttl .ch { display: inline-block; }
+      .bar { position: absolute; height: 16px; background: #ffd318; transform-origin: 0 50%; box-shadow: 0 0 0 4px #0b0b0b; }
+      .stampbox { display: inline-block; border: 10px solid #0b0b0b; padding: 6px 28px 0; background: #ffd318; }
+      /* etiqueta no peito (y >= 1430) */
+      .tag { position: absolute; display: flex; align-items: stretch; height: 118px; opacity: 0; }
+      .tag .acc { width: 18px; background: #ffd318; }
+      .tag .bx { background: #0b0b0b; color: #fff; font-weight: 700; font-size: 84px; line-height: 118px; padding: 0 32px 0 26px; text-transform: uppercase; white-space: nowrap; }
+      .tag .bx b { color: #ffd318; font-weight: 700; }
+      .tag.yl .bx { background: #ffd318; color: #0b0b0b; } .tag.yl .acc { background: #0b0b0b; }
+      .typ { position: absolute; left: 60px; width: 960px; text-align: center; font-weight: 700; font-size: 66px; line-height: 1.05; text-transform: uppercase; color: #fff; opacity: 0; }
+      .typ span.h { background: #0b0b0b; padding: 2px 14px 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+      .cur { display: inline-block; width: 26px; height: 62px; background: #ffd318; vertical-align: -6px; margin-left: 4px; }
+      /* telas cheias */
+      .ins { position: absolute; inset: 0; visibility: hidden; overflow: hidden; }
+      .blk { background: #0b0b0b; } .yel { background: #ffd318; }
+      .grid { position: absolute; inset: -60px; background-image: linear-gradient(rgba(255,211,24,.07) 2px, transparent 2px), linear-gradient(90deg, rgba(255,211,24,.07) 2px, transparent 2px); background-size: 90px 90px; }
+      .yel .grid { background-image: linear-gradient(rgba(11,11,11,.07) 2px, transparent 2px), linear-gradient(90deg, rgba(11,11,11,.07) 2px, transparent 2px); }
+      .big { position: absolute; left: 0; width: 1080px; text-align: center; font-weight: 700; text-transform: uppercase; line-height: .86; white-space: nowrap; }
+      .panel { position: absolute; overflow: hidden; border: 8px solid #ffd318; background-size: cover; background-position: center; }
+      .row { position: absolute; left: 60px; width: 960px; height: 150px; display: flex; align-items: center; background: #0b0b0b; }
+      .row .ph { width: 150px; height: 150px; background-size: cover; flex: none; filter: grayscale(.15) contrast(1.05); }
+      .row .nm { flex: 1; color: #fff; font-weight: 700; font-size: 84px; line-height: 1; padding-left: 34px; text-transform: uppercase; white-space: nowrap; }
+      .row .nr { width: 130px; text-align: center; color: #0b0b0b; background: #ffd318; align-self: stretch; font-weight: 700; font-size: 74px; line-height: 150px; }
+      .score { position: absolute; left: 60px; width: 960px; display: flex; height: 230px; font-weight: 700; text-transform: uppercase; }
+      .score .tm { flex: 1; background: #0b0b0b; color: #fff; font-size: 104px; line-height: 230px; text-align: center; }
+      .score .pl { width: 290px; background: #ffd318; color: #0b0b0b; font-size: 170px; line-height: 230px; text-align: center; font-family: "Barlow Semi"; font-weight: 800; }
+      .digit { display: inline-block; }
+      .card { position: absolute; width: 170px; height: 240px; border-radius: 14px; background: linear-gradient(135deg, #e8222b, #a80f16); border: 6px solid #0b0b0b; box-shadow: 0 18px 30px rgba(0,0,0,.35); }
+      .cmt { position: absolute; left: 90px; width: 900px; background: #fff; border-radius: 26px; padding: 26px 32px; display: flex; gap: 24px; align-items: center; box-shadow: 0 16px 34px rgba(0,0,0,.3); opacity: 0; }
+      .cmt .av { width: 90px; height: 90px; border-radius: 50%; background: #ffd318; border: 5px solid #0b0b0b; flex: none; }
+      .cmt .tx { font-weight: 600; font-size: 54px; line-height: 1.1; color: #0b0b0b; }
+      .cmt .tx b { display: block; font-weight: 700; font-size: 40px; color: #777; }
+      .btn { position: absolute; height: 130px; border-radius: 65px; display: flex; align-items: center; padding: 0 50px; font-weight: 700; font-size: 80px; text-transform: uppercase; white-space: nowrap; opacity: 0; }
+      .slat { position: absolute; left: -40px; width: 1160px; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 35; pointer-events: none; }
+      #mosca { position: absolute; top: 150px; right: 56px; width: 150px; z-index: 40; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="83.55" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-occlusion>
+      <div id="cam">
+        <div id="pw"><video id="pv" class="clip" src="assets/presenter.mp4" data-start="0" data-duration="83.55" data-track-index="1" muted playsinline></video></div>
+        <div id="txt" class="layer"></div>
+        <div id="ins" class="layer"></div>
+      </div>
+      <div id="wipe" class="layer"></div>
+      <div id="flash"></div>
+      <img id="mosca" src="assets/img/mosca.png" alt="Canal GOAT · Unifor" />
+
+      <audio id="voz" class="clip" src="assets/voz.wav" data-start="0" data-duration="83.55" data-track-index="2" data-volume="1"></audio>
+      <!-- Trilha: "Hyperfun" — Kevin MacLeod (incompetech.com), CC BY 4.0 — bem baixinha sob a voz -->
+      <audio id="music" class="clip" src="assets/music/trilha.mp3" data-start="0" data-duration="83.55" data-media-start="0" data-track-index="3" data-volume="0.03" data-fade-in="0.6" data-fade-out="2.0"></audio>
+      <div id="sfx"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const mk = (parent, cls, html, css) => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; Object.assign(d.style, css || {}); (typeof parent === "string" ? $(parent) : parent).appendChild(d); return d; };
+
+      // ---------- som (pico de cada efeito, para bater no movimento) ----------
+      const SFX = { n_sw9: [.16, .63], n_sw12: [.084, .44], n_sw7: [.146, .97], n_sw10: [.265, .8], n_fino: [.789, 1.2], n_imp1: [.482, 1.6], n_imp2: [.158, 1.8], n_imp3: [.12, 1.6], n_imp4: [.122, 1.6],
+        n_shut: [.178, .56], n_click: [.184, .6], n_ui: [.17, 1.0], n_lens: [.28, .56], n_type: [.05, 1.6], n_rev: [.472, 2.2], n_hud: [.423, 1.1], crowd: [1.186, 4.0], riser: [.146, 2.7] };
+      let nS = 0;
+      const sfx = (name, t, vol = .45) => { const [pk, d] = SFX[name]; const a = document.createElement("audio"); a.id = "s" + (nS++); a.className = "clip"; a.src = `assets/sfx-limpo/${name}.wav`;
+        a.dataset.start = Math.max(0, +(t - pk).toFixed(3)); a.dataset.duration = d; a.dataset.trackIndex = 10 + (nS % 6); a.dataset.volume = vol; $("#sfx").appendChild(a); };
+      const IMP = ["n_imp1", "n_imp3", "n_imp2", "n_imp4"], SW = ["n_sw9", "n_sw12", "n_sw10", "n_sw7"];
+      let ii = 0, iw = 0;
+      const imp = (t, v = .42) => sfx(IMP[ii++ % IMP.length], t, v);
+      const sw = (t, v = .3) => sfx(SW[iw++ % SW.length], t, v);
+      const flash = (t, o = .45) => tl.fromTo("#flash", { opacity: o }, { opacity: 0, duration: .2, ease: "power2.out", immediateRender: false }, t);
+      const shake = (t, a = 12) => tl.fromTo("#cam", { x: 0, y: 0 }, { keyframes: { x: [0, -a, a * .7, -a * .4, a * .15, 0], y: [0, a * .5, -a * .4, a * .2, 0, 0] }, duration: .28, ease: "none", immediateRender: false }, t);
+      const show = (el, a, b) => { tl.set(el, { opacity: 1 }, a); if (b != null) tl.set(el, { opacity: 0 }, b); };
+
+      // ---------- câmera: enquadramento aberto (A) / fechado (B) alternando nas emendas ----------
+      const FR = { A: { scale: 1.0, x: 0 }, B: { scale: 1.17, x: -18 }, C: { scale: 1.1, x: 22 } };
+      function frame(t, k, o = {}) {
+        const f = FR[k];
+        if (o.snap) tl.set("#pw", { scale: f.scale, x: f.x }, t);
+        else tl.fromTo("#pw", { scale: f.scale * 1.06 }, { scale: f.scale, x: f.x, duration: .32, ease: "expo.out", immediateRender: false }, t);
+        if (o.push) tl.to("#pw", { scale: f.scale * (1 + o.push), duration: o.dur, ease: "sine.inOut" }, t + .32);
+        if (o.look) tl.set("#pv", { filter: o.look }, t);
+      }
+      // deriva de câmera na mão contínua (sutil)
+      tl.to("#pv", { keyframes: { x: [0, 5, -4, 6, -3, 0], y: [0, -4, 3, -2, 4, 0] }, duration: 83.55, ease: "sine.inOut" }, 0);
+
+      // ---------- transições: persiana de faixas (borda marcada) e empurrão com friso ----------
+      let wd = 0;
+      function slats(t, n = 6) {        // faixas amarelas/pretas cobrem o quadro e abrem; a troca acontece no meio
+        const dir = wd++ % 2 ? 1 : -1, h = 1920 / n + 2;
+        const S = [];
+        for (let i = 0; i < n; i++) S.push(mk("#wipe", "slat", "", { top: (i * 1920 / n - 1) + "px", height: h + "px", background: i % 2 ? "#0b0b0b" : "#ffd318", transform: `translateX(${dir * 110}%)` }));
+        tl.to(S, { xPercent: 0, x: 0, duration: .16, ease: "power3.in", stagger: .025 }, t - .16 - .025 * (n - 1));
+        tl.set(S, { xPercent: 0 }, t);
+        tl.fromTo(S, { xPercent: 0 }, { xPercent: -dir * 110, duration: .2, ease: "power3.out", stagger: .025, immediateRender: false }, t + .02);
+        sfx(iw % 2 ? "n_sw10" : "n_sw7", t, .4); iw++;
+      }
+      function push(el, t, from = "up") {   // tela cheia entra empurrando, com friso amarelo na borda
+        const ax = from === "up" || from === "down" ? "yPercent" : "xPercent", s = from === "up" || from === "left" ? 1 : -1;
+        const edge = mk(el, "", "", ax === "yPercent" ? { position: "absolute", left: 0, width: "1080px", height: "22px", background: "#ffd318", [s > 0 ? "top" : "bottom"]: "-11px" } : { position: "absolute", top: 0, height: "1920px", width: "22px", background: "#ffd318", [s > 0 ? "left" : "right"]: "-11px" });
+        tl.set(el, { visibility: "visible" }, t - .24);
+        tl.fromTo(el, { [ax]: s * 100 }, { [ax]: 0, duration: .26, ease: "power3.inOut", immediateRender: false }, t - .24);
+        tl.to("#pw", { [ax === "yPercent" ? "y" : "x"]: -s * 260, duration: .26, ease: "power3.inOut" }, t - .24);
+        tl.set("#pw", { y: 0 }, t + .05);
+        sfx("n_sw9", t - .08, .35);
+      }
+      const ins = (cls) => mk("#ins", "ins " + cls, "", {});
+      const hide = (el, t) => tl.set(el, { visibility: "hidden" }, t);
+
+      // ---------- títulos acima da cabeça: cada um com uma entrada diferente ----------
+      function ttl(t, text, o = {}) {
+        const size = o.size || Math.min(240, Math.floor(1900 / Math.max(4, text.length)));
+        const top = o.top || (520 - size * .9);
+        const el = mk("#txt", "ttl" + (o.y ? " y" : ""), "", { top: top + "px", fontSize: size + "px" });
+        const kind = o.k;
+        if (kind === "mask") {                           // sobe de dentro de uma máscara + barra amarela embaixo
+          el.innerHTML = text.split(" ").map((w) => `<span class="m"><span>${w}</span></span>`).join(" ");
+          show(el, t, o.out);
+          tl.fromTo(el.querySelectorAll(".m > span"), { yPercent: 115 }, { yPercent: 0, duration: .34, ease: "expo.out", stagger: .07 }, t);
+          const b = mk("#txt", "bar", "", { left: "190px", width: "700px", top: (top + size * .93) + "px", opacity: 0 });
+          show(b, t, o.out); tl.fromTo(b, { scaleX: 0 }, { scaleX: 1, duration: .3, ease: "power3.out" }, t + .1);
+          sw(t, .3);
+        } else if (kind === "slice") {                    // metade de cima vem da esquerda, metade de baixo da direita
+          el.innerHTML = `<div style="clip-path:inset(0 0 50% 0)">${text}</div><div style="position:absolute;left:0;top:0;width:100%;clip-path:inset(50% 0 0 0)">${text}</div>`;
+          show(el, t, o.out);
+          const [a, b] = el.children;
+          tl.fromTo(a, { x: -700 }, { x: 0, duration: .3, ease: "expo.out" }, t);
+          tl.fromTo(b, { x: 700 }, { x: 0, duration: .3, ease: "expo.out" }, t);
+          sfx("n_sw12", t, .35); imp(t + .22, .32);
+        } else if (kind === "stamp") {                    // carimbo: bate grande e assenta torto, com tremor
+          el.innerHTML = `<span class="stampbox">${text}</span>`;
+          show(el, t, o.out);
+          tl.fromTo(el.firstChild, { scale: 2.4, rotation: -14 }, { scale: 1, rotation: o.rot || -4, duration: .22, ease: "power4.in" }, t - .18);
+          imp(t + .04, .5); shake(t + .04, 16); flash(t + .04, .3);
+        } else if (kind === "fill") {                     // contorno vazio que se enche da esquerda para a direita
+          el.innerHTML = `<div style="color:transparent;-webkit-text-stroke:5px ${o.stroke || "#0b0b0b"}">${text}</div><div class="fl" style="position:absolute;left:0;top:0;width:100%;color:${o.fillc || "#0b0b0b"}">${text}</div>`;
+          show(el, t, o.out);
+          tl.fromTo(el.firstChild, { scale: .7, opacity: 0 }, { scale: 1, opacity: 1, duration: .25, ease: "back.out(2)" }, t);
+          tl.fromTo(el.querySelector(".fl"), { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: .55, ease: "power2.inOut" }, t + .2);
+          sfx("n_fino", t + .6, .3);
+        } else if (kind === "type") {                      // letra a letra com cursor amarelo
+          el.innerHTML = text.split("").map((c) => `<span class="ch">${c === " " ? "&nbsp;" : c}</span>`).join("") + `<span class="cur"></span>`;
+          show(el, t, o.out);
+          const C = el.querySelectorAll(".ch"), step = Math.min(.05, .45 / C.length);
+          C.forEach((c, i) => tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: .01 }, t + i * step));
+          const cu = el.querySelector(".cur"); tl.fromTo(cu, { opacity: 1 }, { keyframes: { opacity: [1, 0, 1, 0, 1, 0] }, duration: 1.2, ease: "steps(6)" }, t + C.length * step);
+          sfx("n_type", t, .3);
+        } else if (kind === "drop") {                      // letras caem de cima e quicam (só nos títulos curtos)
+          el.innerHTML = text.split("").map((c) => `<span class="ch">${c === " " ? "&nbsp;" : c}</span>`).join("");
+          show(el, t, o.out);
+          tl.fromTo(el.querySelectorAll(".ch"), { y: -340, opacity: 0 }, { y: 0, opacity: 1, duration: .42, ease: "bounce.out", stagger: .045 }, t);
+          imp(t + .3, .38); shake(t + .3, 9);
+        } else if (kind === "zoom") {                      // vem de longe (bem grande e borrado) e trava
+          el.innerHTML = text;
+          show(el, t, o.out);
+          tl.fromTo(el, { scale: 3.2, filter: "blur(18px)" }, { scale: 1, filter: "blur(0px)", duration: .3, ease: "expo.out" }, t);
+          imp(t + .1, .45); shake(t + .12, 12);
+        }
+        if (o.out) tl.fromTo(el, { yPercent: 0 }, { yPercent: -40, opacity: 0, duration: .16, ease: "power2.in", immediateRender: false }, o.out - .16);
+        return el;
+      }
+      // ---------- etiqueta no peito ----------
+      let tg = 0;
+      function tag(t, html, o = {}) {
+        const right = o.right != null ? o.right : tg++ % 2 === 1;
+        const el = mk("#txt", "tag" + (o.yl ? " yl" : ""), `<div class="acc"></div><div class="bx">${html}</div>`, Object.assign({ top: (o.top || 1460) + "px" }, right ? { right: "60px", flexDirection: "row-reverse" } : { left: "60px" }));
+        show(el, t, o.out != null ? o.out + .2 : null);
+        tl.fromTo(el.querySelector(".acc"), { scaleY: 0 }, { scaleY: 1, duration: .14, ease: "power2.out" }, t);
+        tl.fromTo(el.querySelector(".bx"), { clipPath: right ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0%)", duration: .3, ease: "expo.out" }, t + .08);
+        if (o.out != null) tl.to(el.querySelector(".bx"), { clipPath: right ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)", duration: .2, ease: "power2.in" }, o.out);
+        if (o.out != null) tl.to(el.querySelector(".acc"), { scaleY: 0, duration: .1 }, o.out + .12);
+        sfx(o.snd || "n_click", t + .08, .28);
+        return el;
+      }
+      // frase digitada no peito
+      function typ(t, text, o = {}) {
+        const el = mk("#txt", "typ", `<span class="h">${text.split("").map((c) => `<span class="c" style="opacity:0">${c}</span>`).join("")}</span>`, { top: (o.top || 1470) + "px", fontSize: (o.fs || 66) + "px" });
+        show(el, t, o.out);
+        const C = el.querySelectorAll(".c"), step = Math.min(.035, (o.d || .7) / C.length);
+        C.forEach((c, i) => tl.set(c, { opacity: 1 }, t + i * step));
+        sfx("n_type", t, .26);
+        if (o.out) tl.to(el, { opacity: 0, y: 30, duration: .15 }, o.out - .15);
+        return el;
+      }
+      // contador que rola até o número
+      function counter(el, t, from, to, d = .5) { const o = { v: from }; tl.fromTo(o, { v: from }, { v: to, duration: d, ease: "power3.out", onUpdate: () => { el.textContent = Math.round(o.v); } }, t); }
+
+      // =============== ROTEIRO (tempos do vídeo já sem pausas; emendas: 8.115 11.07 17.135 24.635 35.06 37.345 39.49 47.375 48.55 60.995 65.765 74.24 79.975) ===============
+      tl.set("#mosca", { filter: "brightness(0)" }, 0);
+
+      // P1 — "Em 1994": número rola e bate acima da cabeça já em 0,15 s
+      frame(0, "A", { snap: true, push: .04, dur: 1.7 });
+      {
+        const el = mk("#txt", "ttl y", `<span class="n">1900</span>`, { top: "300px", fontSize: "250px" });
+        show(el, .1, 1.95);
+        tl.fromTo(el, { scale: 2.6, filter: "blur(16px)" }, { scale: 1, filter: "blur(0px)", duration: .25, ease: "expo.out" }, .1);
+        counter(el.querySelector(".n"), .15, 1900, 1994, .55);
+        imp(.16, .55); shake(.18, 16); flash(.16, .5);
+        sfx("n_hud", .3, .25);
+        tl.to(el, { scale: 1.08, duration: 1.4, ease: "none" }, .7);
+      }
+
+      // F0 — tela cheia preta: frase empilhada, cada linha revelada por uma barra amarela que passa
+      const f0 = ins("blk"); mk(f0, "grid", "", {});
+      slats(2.02); tl.set(f0, { visibility: "visible" }, 2.02); tl.set("#mosca", { filter: "none" }, 2.02);
+      {
+        const L = [[2.2, "O CEARÁ", 200, "#ffd318", 470], [2.55, "IMPRESSIONOU", 150, "#fff", 680], [3.2, "TODO O PAÍS", 170, "#fff", 840], [4.28, "CAMPANHA", 150, "#0b0b0b", 1090], [4.68, "HISTÓRICA", 190, "#ffd318", 1240]];
+        L.forEach(([t, w, fs, c, y], i) => {
+          if (c === "#0b0b0b") { const bg = mk(f0, "", "", { position: "absolute", left: "120px", width: "840px", top: (y - 6) + "px", height: (fs * .92) + "px", background: "#ffd318", transformOrigin: "0 50%" }); tl.fromTo(bg, { scaleX: 0 }, { scaleX: 1, duration: .22, ease: "power3.out" }, t - .06); }
+          const el = mk(f0, "big", w, { top: y + "px", fontSize: fs + "px", color: c, clipPath: "inset(0 100% 0 0)" });
+          const sweep = mk(f0, "", "", { position: "absolute", top: (y - 6) + "px", height: (fs * .92) + "px", width: "60px", background: "#ffd318", left: "60px", opacity: 0 });
+          tl.fromTo(sweep, { x: 0, opacity: 1 }, { x: 900, duration: .26, ease: "power2.inOut" }, t);
+          tl.to(sweep, { opacity: 0, duration: .05 }, t + .26);
+          tl.fromTo(el, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: .26, ease: "power2.inOut" }, t);
+          sfx(i % 2 ? "n_sw12" : "n_sw9", t, .28);
+        });
+        imp(4.7, .38);
+        tl.fromTo(f0, { scale: 1 }, { scale: 1.06, duration: 3, ease: "none" }, 2.02);
+      }
+      // P2 — volta ao apresentador fechado: DECISÃO DA COPA DO BRASIL
+      slats(4.95); hide(f0, 4.95); tl.set("#mosca", { filter: "brightness(0)" }, 4.95);
+      frame(4.95, "B", { snap: true, push: .03, dur: 3 });
+      tag(5.36, "até a <b>decisão</b>", { out: 6.5, right: false });
+      ttl(6.72, "COPA DO BRASIL", { k: "mask", size: 140, out: 8.1 });
+
+      // P3 — emenda 8.115: aberto; pergunta digitada no peito; VEM COMIGO em fatias
+      frame(8.115, "A", { push: .05, dur: 2.6 });
+      typ(8.28, "Você conhece essa história?", { out: 9.55 });
+      ttl(9.64, "VEM COMIGO", { k: "slice", size: 210, y: true, out: 11.05 });
+
+      // P4 — emenda 11.07: fechado; nomes como placa de TV no peito
+      frame(11.07, "B", { push: .03, dur: 2.6 });
+      ttl(11.5, "O ÍDOLO", { k: "fill", size: 220, out: 13.85 });
+      tag(11.86, "Dimas <b>Filgueiras</b>", { out: 13.7, right: false });
+      // movimento de câmera no meio da fala (sem corte): aproxima devagar
+      tl.to("#pw", { scale: FR.C.scale, x: FR.C.x, duration: .5, ease: "power2.inOut" }, 13.9);
+      ttl(14.44, "SÉRGIO ALVES", { k: "zoom", size: 190, y: true, out: 16.95 });
+      tag(15.5, "a principal <b>estrela</b>", { out: 16.95, right: true, yl: false });
+
+      // P5 — emenda 17.135: aberto; VOZÃO carimbado; talentos da base; GIGANTES quebra ao meio
+      frame(17.135, "A", { push: .05, dur: 4 });
+      ttl(17.46, "VOZÃO", { k: "stamp", size: 220, out: 19.7 });
+      tag(19.8, "talentos da <b>base</b>", { out: 21.4, right: false });
+      tl.to("#pw", { scale: FR.B.scale, x: FR.B.x, duration: .45, ease: "power2.inOut" }, 21.5);
+      {
+        const g = ttl(22.82, "GIGANTES", { k: "drop", size: 230, y: true });
+        // derrubando: a palavra racha e cada metade cai para um lado
+        const html = g.innerHTML; g.innerHTML = `<div class="hA" style="clip-path:polygon(0 0,100% 0,100% 45%,0 60%)">${html}</div><div class="hB" style="position:absolute;left:0;top:0;width:100%;clip-path:polygon(0 60%,100% 45%,100% 100%,0 100%)">${html}</div>`;
+        tl.fromTo(g.querySelectorAll(".ch"), { y: -340, opacity: 0 }, { y: 0, opacity: 1, duration: .42, ease: "bounce.out", stagger: .045 }, 22.82);
+        tl.to(g.querySelector(".hA"), { x: -160, y: -60, rotation: -10, opacity: 0, duration: .45, ease: "power3.in" }, 24.0);
+        tl.to(g.querySelector(".hB"), { x: 160, y: 80, rotation: 8, opacity: 0, duration: .45, ease: "power3.in" }, 24.0);
+        sfx("n_imp4", 24.08, .4); shake(24.08, 10);
+        tag(24.0, "pelo caminho", { out: 24.45, right: true, snd: "n_shut" });
+      }
+
+      // F1 — tela cheia (cobre a emenda 24.635): INTERNACIONAL riscado, PALMEIRAS bicampeão
+      const f1 = ins("blk"); mk(f1, "grid", "", {});
+      push(f1, 24.635, "up"); tl.set("#mosca", { filter: "none" }, 24.5);
+      {
+        const p = mk(f1, "panel", "", { left: "60px", top: "1210px", width: "960px", height: "560px", backgroundImage: "url(assets/img/castelao.jpg)", filter: "grayscale(.2) brightness(.9)" });
+        tl.fromTo(p, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: .4, ease: "power3.out" }, 24.7);
+        tl.fromTo(p, { backgroundPosition: "40% 50%" }, { backgroundPosition: "60% 50%", duration: 6, ease: "none" }, 24.7);
+        const cap = mk(f1, "", "COMO O PODEROSO", { position: "absolute", left: "60px", top: "330px", fontWeight: 700, fontSize: "70px", color: "#ffd318", letterSpacing: "4px" });
+        tl.fromTo(cap, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: .25, ease: "expo.out" }, 24.85); sfx("n_click", 24.9, .25);
+        const inter = mk(f1, "big", "INTERNACIONAL", { top: "440px", fontSize: "150px", color: "#fff" });
+        tl.fromTo(inter, { x: -1100 }, { x: 0, duration: .32, ease: "expo.out" }, 25.62); sw(25.62, .35); shake(25.9, 8);
+        const strike = mk(f1, "", "", { position: "absolute", left: "50px", top: "490px", width: "980px", height: "26px", background: "#ffd318", transformOrigin: "0 50%", transform: "rotate(-4deg)" });
+        tl.fromTo(strike, { scaleX: 0 }, { scaleX: 1, duration: .2, ease: "power3.out" }, 26.35); imp(26.4, .35);
+        tl.to(inter, { opacity: .4, duration: .2 }, 26.5);
+        const pal = mk(f1, "big", "PALMEIRAS", { top: "640px", fontSize: "220px", color: "#ffd318" });
+        tl.fromTo(pal, { x: 1100 }, { x: 0, duration: .32, ease: "expo.out" }, 27.06); imp(27.2, .45); shake(27.2, 12);
+        const b1 = mk(f1, "", `<span class="n">0</span>× CAMPEÃO`, { position: "absolute", left: "60px", top: "880px", height: "130px", padding: "0 30px", background: "#ffd318", color: "#0b0b0b", fontWeight: 700, fontSize: "100px", lineHeight: "130px", opacity: 0 });
+        tl.fromTo(b1, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .25, ease: "back.out(2)" }, 28.5); counter(b1.querySelector(".n"), 28.55, 0, 2, .4); sfx("n_ui", 28.5, .3);
+        const b2 = mk(f1, "", "PAULISTA", { position: "absolute", right: "60px", top: "880px", height: "130px", padding: "0 30px", background: "#fff", color: "#0b0b0b", fontWeight: 700, fontSize: "100px", lineHeight: "130px" });
+        tl.fromTo(b2, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .25, ease: "expo.out" }, 29.2); sfx("n_click", 29.25, .28);
+        const b3 = mk(f1, "", "+ BRASILEIRO", { position: "absolute", left: "270px", top: "1035px", height: "130px", padding: "0 30px", background: "#0b0b0b", color: "#ffd318", fontWeight: 700, fontSize: "100px", lineHeight: "130px", border: "6px solid #ffd318", transform: "rotate(-3deg)" });
+        tl.fromTo(b3, { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: .2, ease: "power4.in" }, 29.95); imp(30.15, .4); shake(30.15, 10);
+      }
+      // P6 — volta ao apresentador (fechado): "contava com nomes como…"
+      slats(30.92); hide(f1, 30.92); tl.set("#mosca", { filter: "brightness(0)" }, 30.92);
+      frame(30.92, "B", { snap: true, push: .03, dur: 1.4 });
+      typ(31.15, "e contava com nomes como…", { out: 32.4 });
+
+      // F2 — escalação (cobre as emendas 35.06 e 37.345): fundo amarelo, linhas com foto entrando uma a uma
+      const f2 = ins("yel"); mk(f2, "grid", "", {});
+      push(f2, 32.45, "left");
+      {
+        const hd = mk(f2, "", "PALMEIRAS · 1994", { position: "absolute", left: "60px", top: "320px", fontWeight: 700, fontSize: "96px", color: "#0b0b0b", letterSpacing: "2px" });
+        tl.fromTo(hd, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: .3, ease: "power2.out" }, 32.4);
+        const P = [["velloso", "Velloso", 32.54, "50% 30%", 1], ["robertocarlos", "Roberto Carlos", 33.12, "50% 15%", 6], ["sampaio", "César Sampaio", 34.08, "50% 25%", 5],
+          ["zinho", "Zinho", 35.38, "50% 20%", 10], ["rivaldo", "Rivaldo", 35.74, "50% 25%", 11], ["edmundo", "Edmundo", 36.3, "60% 25%", 7], ["evair", "Evair", 36.84, "50% 30%", 9]];
+        P.forEach(([f, n, t, pos, nr], i) => {
+          const r = mk(f2, "row", `<div class="nr">${nr}</div><div class="ph" style="background-image:url(assets/img/${f}.jpg);background-position:${pos}"></div><div class="nm">${n}</div>`, { top: (450 + i * 168) + "px" });
+          tl.fromTo(r, { x: i % 2 ? -1100 : 1100 }, { x: 0, duration: .3, ease: "expo.out" }, t - .05);
+          tl.fromTo(r.querySelector(".ph"), { filter: "grayscale(1) brightness(2)" }, { filter: "grayscale(.15) brightness(1)", duration: .35 }, t + .15);
+          sfx(i % 2 ? "n_shut" : "n_sw12", t, .3);
+        });
+        const mo = mk(f2, "", "E MUITOS OUTROS CRAQUES", { position: "absolute", left: "60px", top: "1660px", padding: "0 26px", height: "110px", lineHeight: "110px", background: "#0b0b0b", color: "#ffd318", fontWeight: 700, fontSize: "84px", transformOrigin: "0 50%", opacity: 0 });
+        tl.fromTo(mo, { opacity: 1, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: .5, ease: "power2.inOut" }, 37.62); sfx("n_fino", 38.2, .3);
+        tl.fromTo(f2, { y: 0 }, { y: -40, duration: 7, ease: "none" }, 32.45);
+      }
+
+      // P7 — emenda 39.49: aberto; FINAL contra o Grêmio, FAÇANHA
+      slats(39.49); hide(f2, 39.49);
+      frame(39.49, "A", { snap: true, push: .05, dur: 3.8 });
+      ttl(40.5, "A GRANDE FINAL", { k: "mask", size: 140, out: 42.2 });
+      tag(41.4, "diante do <b>Grêmio</b>", { out: 43.4, right: true });
+      ttl(42.28, "FAÇANHA!", { k: "stamp", size: 200, rot: 3, out: 43.55 });
+
+      // P8 — emenda 43.6 (não é emenda: movimento de câmera) — fechado; ALVINEGROS digitado
+      tl.to("#pw", { scale: FR.B.scale, x: FR.B.x, duration: .4, ease: "power2.inOut" }, 43.6);
+      ttl(44.78, "ALVINEGROS", { k: "type", size: 200, out: 47.2 });
+      tag(45.6, "que nem eram <b>nascidos</b>", { out: 47.1, right: false });
+
+      // F3 — tela cheia (cobre a emenda 47.375 e o trecho em que ele se inclina): CONHECEM A HISTÓRIA → placar 0×0
+      const f3 = ins("yel"); mk(f3, "grid", "", {});
+      push(f3, 47.375, "down");
+      {
+        const a = mk(f3, "big", "CONHECEM", { top: "600px", fontSize: "200px", color: "#0b0b0b" });
+        const b = mk(f3, "big", "A HISTÓRIA", { top: "800px", fontSize: "230px", color: "#fff", WebkitTextStroke: "6px #0b0b0b", paintOrder: "stroke fill" });
+        tl.fromTo(a, { x: -1100 }, { x: 0, duration: .28, ease: "expo.out" }, 47.66); sw(47.66, .3);
+        tl.fromTo(b, { x: 1100 }, { x: 0, duration: .28, ease: "expo.out" }, 48.1); imp(48.2, .45); shake(48.2, 12);
+        tl.to([a, b], { yPercent: -260, duration: .3, ease: "power3.in" }, 49.05);
+      }
+      const f4 = ins("blk"); mk(f4, "grid", "", {});
+      push(f4, 49.25, "up"); tl.set("#mosca", { filter: "none" }, 49.1);
+      hide(f3, 49.3);
+      {
+        const p = mk(f4, "panel", "", { left: "60px", top: "330px", width: "960px", height: "640px", backgroundImage: "url(assets/img/castelao.jpg)" });
+        tl.fromTo(p, { scale: 1.15 }, { scale: 1, duration: 3.1, ease: "none" }, 49.25);
+        const hd = mk(f4, "", "JOGO DE IDA", { position: "absolute", left: "60px", top: "1030px", height: "100px", lineHeight: "100px", padding: "0 26px", background: "#ffd318", color: "#0b0b0b", fontWeight: 700, fontSize: "76px" });
+        tl.fromTo(hd, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: .25, ease: "power2.out" }, 50.5); sfx("n_click", 50.55, .3);
+        const sc = mk(f4, "score", `<div class="tm">Ceará</div><div class="pl"><span class="digit">0</span>×<span class="digit">0</span></div><div class="tm">Grêmio</div>`, { top: "1150px" });
+        tl.fromTo(sc, { scaleX: 0 }, { scaleX: 1, duration: .3, ease: "expo.out" }, 49.6); sfx("n_ui", 49.62, .3);
+        tl.fromTo(sc.querySelectorAll(".digit"), { rotationX: 90, opacity: 0 }, { rotationX: 0, opacity: 1, duration: .25, ease: "back.out(2)", stagger: .26 }, 50.98);
+        imp(51.0, .4); sfx("n_imp3", 51.3, .3);
+        const loc = mk(f4, "", "NO CASTELÃO", { position: "absolute", right: "60px", top: "1410px", fontWeight: 700, fontSize: "96px", color: "#fff", letterSpacing: "3px" });
+        tl.fromTo(loc, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: .25, ease: "expo.out" }, 51.6); sfx("n_sw12", 51.6, .26);
+      }
+
+      // P9 — volta (aberto): A TAÇA… jogo de volta
+      slats(52.4); hide(f4, 52.4); tl.set("#mosca", { filter: "brightness(0)" }, 52.4);
+      frame(52.4, "A", { snap: true, push: .04, dur: 3.3 });
+      ttl(52.56, "A TAÇA", { k: "drop", size: 230, y: true, out: 55.8 });
+      tag(53.66, "nas mãos do <b>Vozão</b>", { out: 54.6, right: false });
+      tag(54.78, "jogo de volta", { out: 55.8, right: true, yl: true });
+      // P10 — fechando devagar no "não fosse…"
+      tl.to("#pw", { scale: FR.B.scale, x: FR.B.x, duration: 1.2, ease: "sine.inOut" }, 55.9);
+      typ(55.94, "não fosse a não marcação de um…", { out: 57.5 });
+
+      // F5 — tela cheia: PÊNALTI no Olímpico (foto P&B), carimbo CLARÍSSIMO
+      const f5 = ins("blk");
+      slats(57.62);
+      tl.set(f5, { visibility: "visible" }, 57.62); tl.set("#mosca", { filter: "none" }, 57.62);
+      {
+        const p = mk(f5, "", "", { position: "absolute", inset: "0", backgroundImage: "url(assets/img/olimpico.jpg)", backgroundSize: "auto 1920px", backgroundPosition: "50% 50%", filter: "grayscale(1) brightness(.42) contrast(1.1)" });
+        tl.fromTo(p, { scale: 1.12 }, { scale: 1, duration: 2.3, ease: "none" }, 57.62);
+        const pe = mk(f5, "big", "PÊNALTI", { top: "620px", fontSize: "290px", color: "#fff" });
+        tl.fromTo(pe, { scale: 3, filter: "blur(18px)", opacity: 0 }, { scale: 1, filter: "blur(0px)", opacity: 1, duration: .3, ease: "expo.out" }, 57.72);
+        imp(57.8, .5); shake(57.8, 14);
+        const st = mk(f5, "big", `<span class="stampbox" style="background:transparent;color:#ffd318;border-color:#ffd318">CLARÍSSIMO</span>`, { top: "930px", fontSize: "150px" });
+        tl.fromTo(st.firstChild, { scale: 2.4, rotation: -16, opacity: 0 }, { scale: 1, rotation: -6, opacity: 1, duration: .2, ease: "power4.in" }, 58.0);
+        sfx("n_imp2", 58.22, .45); shake(58.22, 16); flash(58.22, .3);
+        const nm = mk(f5, "", "EM SÉRGIO ALVES", { position: "absolute", left: "0", width: "1080px", textAlign: "center", top: "1250px", fontWeight: 700, fontSize: "90px", color: "#fff", letterSpacing: "3px" });
+        tl.fromTo(nm, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .25, ease: "expo.out" }, 58.86); sfx("n_click", 58.9, .25);
+      }
+      // P11 — volta (fechado, levemente escuro): Estádio Olímpico; emenda 60.995: EXPULSÃO + cartão vermelho
+      slats(59.92); hide(f5, 59.92); tl.set("#mosca", { filter: "brightness(0)" }, 59.92);
+      frame(59.92, "B", { snap: true, look: "saturate(.75) brightness(.9)" });
+      tag(60.3, "Estádio <b>Olímpico</b>", { out: 61.0, right: false });
+      frame(60.995, "A", { push: .05, dur: 4.4 });
+      ttl(62.16, "EXPULSÃO", { k: "zoom", size: 220, y: true, out: 65.6 });
+      {
+        const card = mk("#txt", "card", "", { left: "830px", top: "1450px", opacity: 0 });
+        show(card, 62.9, 65.6);
+        tl.fromTo(card, { y: -900, rotation: -30, rotationY: 180 }, { y: 0, rotation: 10, rotationY: 0, duration: .45, ease: "expo.out" }, 62.9);
+        sfx("n_sw7", 62.95, .4); imp(63.3, .32);
+        tag(64.0, "por reclamação", { out: 64.6, right: false });
+        const clk = mk("#txt", "tag yl", `<div class="acc"></div><div class="bx"><span class="n">80</span>' · minutos finais</div>`, { left: "60px", top: "1460px" });
+        show(clk, 64.86, 65.75);
+        tl.fromTo(clk.querySelector(".bx"), { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: .25, ease: "expo.out" }, 64.86);
+        counter(clk.querySelector(".n"), 64.9, 80, 90, .6); sfx("n_hud", 64.9, .28);
+      }
+
+      // P12 — emenda 65.765: fechado em preto e branco: DOLOROSO
+      frame(65.765, "B", { look: "grayscale(1) contrast(1.08)", push: .04, dur: 3.5 });
+      typ(65.86, "perder o título daquela maneira", { out: 68.7 });
+      ttl(68.9, "DOLOROSO", { k: "fill", size: 220, stroke: "#0b0b0b", fillc: "#2a2a2a", out: 69.45 });
+      sfx("n_rev", 68.6, .3);
+
+      // P13 — volta a cor (aberto) no ORGULHO: valentia, ninguém apaga
+      tl.set("#pv", { filter: "none" }, 69.5);
+      tl.to("#pw", { scale: FR.A.scale, x: FR.A.x, duration: .35, ease: "expo.out" }, 69.5);
+      flash(69.5, .35);
+      ttl(70.1, "ORGULHO", { k: "slice", size: 230, y: true, out: 72.0 });
+      sfx("crowd", 70.6, .18);
+      tag(70.6, "da torcida do <b>Vozão</b>", { out: 71.9, right: false });
+      ttl(72.08, "VALENTIA", { k: "mask", size: 220, out: 74.1 });
+      tag(73.34, "ninguém apaga", { out: 74.1, right: true, yl: true, snd: "n_shut" });
+
+      // P14 — emenda 74.24: fechado; COMENTÁRIOS + caixa de comentário sendo digitada
+      frame(74.24, "B", { push: .04, dur: 5.4 });
+      ttl(75.24, "COMENTÁRIOS", { k: "type", size: 180, out: 79.9 });
+      {
+        const c = mk("#txt", "cmt", `<div class="av"></div><div class="tx"><b>você</b><span class="q"></span></div>`, { top: "1470px" });
+        show(c, 76.0, 79.9);
+        tl.fromTo(c, { y: 120, scale: .9 }, { y: 0, scale: 1, duration: .3, ease: "back.out(1.6)" }, 76.0); sfx("n_ui", 76.05, .3);
+        const q = "Qual foi o grande momento?", sp = c.querySelector(".q");
+        sp.innerHTML = q.split("").map((ch) => `<span style="opacity:0">${ch}</span>`).join("");
+        sp.querySelectorAll("span").forEach((s, i) => tl.set(s, { opacity: 1 }, 76.3 + i * .04));
+        sfx("n_type", 76.3, .24);
+        tl.to(c, { y: -10, duration: 2.5, ease: "sine.inOut" }, 77.4);
+      }
+
+      // P15 — emenda 79.975: aberto; SEGUE + botão seguir que vira "seguindo" + Unifor
+      frame(79.975, "A", { push: .04, dur: 3.3 });
+      ttl(80.6, "SEGUE O GOAT", { k: "zoom", size: 170, y: true });
+      {
+        const b = mk("#txt", "btn", `<span class="lb">+ @canalgoatbr</span><span class="ok" style="position:absolute;left:0;width:100%;text-align:center;opacity:0">SEGUINDO</span>`, { left: "50%", top: "1460px", background: "#ffd318", color: "#0b0b0b", border: "6px solid #0b0b0b", transform: "translateX(-50%)" });
+        show(b, 81.1);
+        tl.fromTo(b, { scale: 0 }, { scale: 1, xPercent: -50, x: 0, duration: .3, ease: "back.out(2)" }, 81.1); sfx("n_click", 81.15, .3);
+        tl.to(b, { scale: .9, duration: .08, yoyo: true, repeat: 1 }, 81.8);
+        tl.set(b, { background: "#0b0b0b", color: "#ffd318" }, 81.88);
+        tl.set(b.querySelector(".lb"), { opacity: 0 }, 81.88); tl.set(b.querySelector(".ok"), { opacity: 1 }, 81.88); sfx("n_ui", 81.88, .3);
+        const u = mk("#txt", "tag", `<div class="acc"></div><div class="bx">e a <b>Unifor</b></div>`, { left: "50%", top: "1620px", transform: "translateX(-50%)" });
+        show(u, 82.08);
+        tl.fromTo(u.querySelector(".bx"), { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: .3, ease: "expo.out" }, 82.08); sfx("n_sw12", 82.08, .26);
+      }
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
