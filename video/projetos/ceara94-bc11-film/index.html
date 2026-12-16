@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Barlow Condensed"; font-weight: 500; src: url("assets/fonts/BarlowCondensed-Medium.woff2") format("woff2"); }
+      @font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("assets/fonts/BarlowCondensed-SemiBold.woff2") format("woff2"); }
+      @font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("assets/fonts/BarlowCondensed-Bold.woff2") format("woff2"); }
+      @font-face { font-family: "Caveat"; font-weight: 700; src: url("assets/fonts/Caveat-700-latin.woff2") format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0b; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Barlow Condensed", sans-serif; background: #0b0b0b; }
+      #world { position: absolute; inset: 0; transform-origin: 50% 40%; }
+      /* câmera: o apresentador em quadro inteiro; recortes só em 3 trechos, alinhados pixel a pixel com o próprio vídeo */
+      #cam { position: absolute; inset: 0; transform-origin: 50% 30%; }
+      #pv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .cut { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; opacity: 0; filter: drop-shadow(0 24px 40px rgba(0,0,0,.30)); }
+      #grade { position: absolute; inset: 0; opacity: 0; pointer-events: none;
+        background: radial-gradient(ellipse 60% 45% at 50% 34%, rgba(0,0,0,0) 0%, rgba(0,0,0,.55) 70%, rgba(0,0,0,.85) 100%); }
+      #cone { position: absolute; left: 190px; top: -60px; width: 700px; height: 1300px; opacity: 0; pointer-events: none;
+        background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(255,240,205,.28), rgba(255,240,205,0) 70%); mix-blend-mode: screen; }
+      .layer { position: absolute; inset: 0; pointer-events: none; }
+      #back { z-index: 1; } #cuts { z-index: 2; }
+      #front { z-index: 15; } #full { z-index: 20; }
+      .scene { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
+      .g3d { position: absolute; left: 0; width: 1080px; text-align: center; font-family: "Barlow Condensed"; font-weight: 700; color: #ffd318; line-height: .86; text-transform: uppercase; white-space: nowrap; letter-spacing: -.01em; -webkit-text-stroke: 3px #0b0b0b; }
+      .g3d span { display: inline-block; }
+      .pill { position: absolute; padding: 6px 30px 10px; background: #0b0b0b; color: #ffd318; border-radius: 999px; font-weight: 700; font-size: 74px; line-height: 1; text-transform: uppercase; white-space: nowrap; box-shadow: 0 14px 30px rgba(0,0,0,.35); }
+      .pill.y { background: #ffd318; color: #0b0b0b; }
+      .scr { position: absolute; font-family: "Caveat"; font-weight: 700; font-size: 96px; line-height: 1; color: #0b0b0b; white-space: nowrap; }
+      .scr.w { color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,.7); }
+      .scr.y { color: #ffd318; text-shadow: 0 4px 18px rgba(0,0,0,.6); }
+      .lbl { position: absolute; font-weight: 700; font-size: 64px; line-height: 1; color: #0b0b0b; text-transform: uppercase; white-space: nowrap; }
+      .lbl.w { color: #fff; text-shadow: 0 6px 20px rgba(0,0,0,.6); }
+      .card { position: absolute; width: 300px; height: 380px; background: rgba(255,255,255,.94); border-radius: 26px; padding: 14px; box-shadow: 0 24px 50px rgba(0,0,0,.45); }
+      .card .ph { width: 272px; height: 290px; border-radius: 16px; background-size: cover; }
+      .card .nm { margin-top: 10px; text-align: center; font-weight: 700; font-size: 44px; line-height: 1; color: #0b0b0b; text-transform: uppercase; white-space: nowrap; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 30; pointer-events: none; }
+      #mosca { position: absolute; top: 150px; right: 56px; width: 150px; z-index: 40; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="83.55" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-occlusion>
+      <div id="world">
+        <div id="cam">
+          <video id="pv" class="clip" src="assets/presenter.mp4" data-start="0" data-duration="83.55" data-track-index="1" muted playsinline></video>
+          <div id="grade"></div><div id="cone"></div>
+          <div id="back" class="layer"></div>
+          <div id="cuts" class="layer">
+            <video id="r0" class="clip cut" src="assets/cut/r0.webm" data-start="0" data-duration="2.1" data-track-index="4" muted playsinline></video>
+            <video id="r1" class="clip cut" src="assets/cut/r1.webm" data-start="17.2" data-duration="4.05" data-track-index="5" muted playsinline></video>
+            <video id="r2" class="clip cut" src="assets/cut/r2.webm" data-start="69.45" data-duration="4.85" data-track-index="6" muted playsinline></video>
+          </div>
+        </div>
+        <div id="front" class="layer"></div>
+        <div id="full" class="layer"></div>
+        <div id="flash"></div>
+      </div>
+      <img id="mosca" src="assets/img/mosca.png" alt="Canal GOAT · Unifor" />
+
+      <audio id="voz" class="clip" src="assets/voz.wav" data-start="0" data-duration="83.55" data-track-index="2" data-volume="1"></audio>
+      <!-- Trilha: "Hyperfun" — Kevin MacLeod (incompetech.com), CC BY 4.0 — quase imperceptível sob a voz -->
+      <audio id="music" class="clip" src="assets/music/trilha.mp3" data-start="0" data-duration="83.55" data-media-start="0" data-track-index="3" data-volume="0.015" data-fade-in="0.6" data-fade-out="2.0"></audio>
+      <div id="sfx"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const mk = (parent, cls, html, css) => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; Object.assign(d.style, css || {}); $(parent).appendChild(d); return d; };
+      const SFX = { hit1: .336, hit2: .576, hit3: .065, hit4: .431, boom: .104, wf1: .271, wf3: .438, wf5: .449, wf7: .46, sw9: .064, sw12: .036, sw7: .085, wvib: .541, wrev: .389, riser: .146, shutter: .076, zoom: .222, click: .231, glitch: .7, crowd: 1.186, heart: .02, lapis: 0.05 };
+      const DUR = {boom: 1.49, click: 0.59, crowd: 3.99, glitch: 0.92, heart: 2.99, hit1: 1.19, hit2: 1.39, hit3: 1.79, hit4: 1.19, lapis: 1.19, riser: 2.54, shutter: 0.44, sw12: 0.37, sw7: 0.89, sw9: 0.52, wf1: 0.87, wf3: 1.01, wf5: 1.09, wf7: 1.06, wrev: 2.16, wvib: 1.59, zoom: 0.48};
+      let nS = 0;
+      const sfx = (name, t, vol = 0.5) => { const a = document.createElement("audio"); a.id = "s" + (nS++); a.className = "clip"; a.src = `assets/sfx-limpo/${name}.wav`;
+        const st = Math.max(0, +(t - SFX[name]).toFixed(3)); a.dataset.start = st; a.dataset.duration = DUR[name]; a.dataset.trackIndex = 10 + (nS % 6); a.dataset.volume = vol; $("#sfx").appendChild(a); };
+      const HITS = ["hit1", "hit2", "hit4", "hit3"], WH = ["wf1", "wf3", "wf5", "wf7", "sw7", "wvib"];
+      let ih = 0, iw = 0;
+      const hit = (t, v = .5) => sfx(HITS[ih++ % HITS.length], t, v);
+      const wh = (t, v = .4) => sfx(WH[iw++ % WH.length], t, v);
+
+      // ---------- cenas ----------
+      // mode: "full" = apresentador em quadro inteiro | "cut" = recorte (só 3 trechos) sobre o próprio vídeo desfocado | "gfx" = tela cheia de grafismo sobre o bruto escurecido
+      const scenes = [];
+      function scene(t0, t1, mode, o = {}) {
+        const id = "sc" + scenes.length;
+        const back = mk("#back", "scene", "", {}); back.id = id + "b";
+        const front = mk("#front", "scene", "", {}); front.id = id + "f";
+        const full = mk("#full", "scene", "", {}); full.id = id + "x";
+        const s = { t0, t1, back, front, full, id, mode };
+        scenes.push(s);
+        [back, front, full].forEach((el) => { tl.set(el, { autoAlpha: 1 }, t0); tl.set(el, { autoAlpha: 0 }, t1); });
+        const z = o.z || [1, 1.04];
+        tl.set("#cam", { scale: z[0] }, t0);
+        tl.to("#cam", { scale: z[1], duration: t1 - t0, ease: "none" }, t0);
+        let f = "none";
+        if (mode === "gfx") f = `blur(26px) brightness(${o.bright || .3}) saturate(.7)`;
+        else if (o.grade) f = o.grade;
+        if (mode === "cut") {
+          tl.set("#pv", { filter: "blur(0px) brightness(1)" }, t0);
+          tl.to("#pv", { filter: "blur(14px) brightness(.92)", duration: .5, ease: "sine.inOut" }, t0 + .05);   // desfoque leve, entra devagar
+          tl.set("#r" + o.cut, { opacity: 1 }, t0);
+          tl.set("#r" + o.cut, { opacity: 0 }, t1);
+        } else tl.set("#pv", { filter: f }, t0);
+        tl.set("#grade", { opacity: o.dark ? 1 : 0 }, t0);
+        tl.set("#cone", { opacity: o.dark ? 1 : 0 }, t0);
+        tl.set("#mosca", { filter: (mode === "gfx" || o.dark) ? "brightness(1)" : "brightness(0)" }, t0);
+        return s;
+      }
+      // emenda de fala dentro da cena: câmera aproxima/afasta suave (~0,45 s)
+      function step(t, sc) { tl.to("#cam", { scale: sc, duration: .45, ease: "power2.out", overwrite: false }, t); }
+
+      // ---------- transições (variadas, sem mostrar vídeo bruto por baixo) ----------
+      function blurCut(t, v = .45) {
+        tl.fromTo("#world", { filter: "blur(0px)", scale: 1 }, { filter: "blur(30px)", scale: 1.07, duration: .12, ease: "power2.in", immediateRender: false }, t - .12);
+        tl.fromTo("#world", { filter: "blur(30px)", scale: 1.12 }, { filter: "blur(0px)", scale: 1, duration: .28, ease: "expo.out", immediateRender: false }, t);
+        wh(t, v);
+      }
+      function whip(t, dir = 1) {
+        tl.fromTo("#world", { x: 0, filter: "blur(0px)" }, { x: -380 * dir, filter: "blur(22px)", duration: .12, ease: "power2.in", immediateRender: false }, t - .12);
+        tl.fromTo("#world", { x: 380 * dir, filter: "blur(22px)" }, { x: 0, filter: "blur(0px)", duration: .26, ease: "expo.out", immediateRender: false }, t);
+        sfx(dir > 0 ? "sw7" : "wf5", t, .42);
+      }
+      function punch(t) {
+        tl.fromTo("#world", { scale: 1.3, filter: "brightness(1.6)" }, { scale: 1, filter: "brightness(1)", duration: .32, ease: "expo.out", immediateRender: false }, t);
+        flash(t, .35); sfx("zoom", t, .4);
+      }
+      function spin(t, dir = 1) {
+        tl.fromTo("#world", { rotation: 0, scale: 1, filter: "blur(0px)" }, { rotation: 10 * dir, scale: 1.15, filter: "blur(18px)", duration: .12, ease: "power2.in", immediateRender: false }, t - .12);
+        tl.fromTo("#world", { rotation: -10 * dir, scale: 1.15, filter: "blur(18px)" }, { rotation: 0, scale: 1, filter: "blur(0px)", duration: .3, ease: "expo.out", immediateRender: false }, t);
+        sfx("wvib", t, .38);
+      }
+      function vdrop(t) {
+        tl.fromTo("#world", { y: 0, filter: "blur(0px)" }, { y: 420, filter: "blur(20px)", duration: .12, ease: "power2.in", immediateRender: false }, t - .12);
+        tl.fromTo("#world", { y: -420, filter: "blur(20px)" }, { y: 0, filter: "blur(0px)", duration: .28, ease: "expo.out", immediateRender: false }, t);
+        sfx("wf3", t, .4);
+      }
+      function shake(t, a = 14) { tl.fromTo("#world", { x: 0, rotation: 0 }, { keyframes: { x: [0, -a, a * .8, -a * .45, a * .2, 0], rotation: [0, -.35, .28, -.12, 0, 0] }, duration: .3, ease: "none", immediateRender: false }, t); }
+      function flash(t, o = .55) { tl.fromTo("#flash", { opacity: o }, { opacity: 0, duration: .22, ease: "power2.out", immediateRender: false }, t); }
+      const out = (el, t, k = 0) => tl.to(el, [{ opacity: 0, y: -40, duration: .16 }, { opacity: 0, scale: .6, duration: .16 }, { opacity: 0, x: 200, duration: .16 }][k % 3], t);
+
+      // ---------- palavra-gancho (8 entradas diferentes) ----------
+      const EXT = (() => { const a = []; for (let i = 1; i <= 14; i++) a.push(`${(i * .55).toFixed(2)}px ${i}px 0 #0b0b0b`); a.push("0 30px 46px rgba(0,0,0,.35)"); return a.join(","); })();
+      let gi = 0;
+      // no quadro inteiro: sempre acima da cabeça (faixa 330–560), nunca no rosto; no recorte: maior e atrás da cabeça
+      function giant(s, t, text, o = {}) {
+        const behind = s.mode === "cut" || o.behind;
+        const max = o.size || (behind ? 360 : 225);
+        const size = Math.min(max, Math.floor(1000 / (text.length * .47)));
+        const top = o.top != null ? o.top : (behind ? 330 : Math.max(330, 545 - size * .86));
+        const el = mk("#" + (behind ? s.back.id : o.full ? s.full.id : s.front.id), "g3d", text.split("").map((c) => `<span>${c === " " ? "&nbsp;" : c}</span>`).join(""), { top: top + "px", fontSize: size + "px", textShadow: EXT, color: o.color || "#ffd318" });
+        const L = el.querySelectorAll("span"), mode = (o.mode != null ? o.mode : gi++) % 8, n = L.length;
+        const st = Math.min(.06, .3 / n);
+        const E = { duration: .38, ease: "expo.out", stagger: st };
+        const end = { y: 0, x: 0, scale: 1, scaleY: 1, scaleX: 1, rotation: 0, rotationX: 0, skewX: 0, opacity: 1, filter: "blur(0px)" };
+        if (mode === 0) tl.fromTo(L, { y: -260, opacity: 0, rotation: -12 }, Object.assign({}, end, E), t);
+        if (mode === 1) tl.fromTo(L, { scale: 0, opacity: 0 }, Object.assign({}, end, E, { ease: "back.out(2.2)" }), t);
+        if (mode === 2) tl.fromTo(L, { x: 160, opacity: 0, skewX: -25, filter: "blur(14px)" }, Object.assign({}, end, E), t);
+        if (mode === 3) tl.fromTo(L, { y: 220, opacity: 0, scaleY: 1.8 }, Object.assign({}, end, E), t);
+        if (mode === 4) { L.forEach((l, i) => { gsap.set(l, { opacity: 0 }); tl.set(l, { opacity: 1 }, t + i * Math.min(.05, .35 / n)); }); sfx("click", t, .3); }
+        if (mode === 5) tl.fromTo(L, { rotationX: -95, opacity: 0, transformPerspective: 600, transformOrigin: "50% 100%" }, Object.assign({}, end, E, { duration: .45 }), t);
+        if (mode === 6) tl.fromTo(el, { scale: 3, opacity: 0, filter: "blur(20px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: .34, ease: "expo.out" }, t);
+        if (mode === 7) tl.fromTo(L, { y: (i) => (i % 2 ? 240 : -240), opacity: 0 }, Object.assign({}, end, E), t);
+        if (mode !== 6) tl.fromTo(el, { scale: 1.1 }, { scale: 1, duration: Math.max(.3, s.t1 - t), ease: "power1.out" }, t);
+        if (o.sound !== false) hit(t + .04, o.vol || .5);
+        if (o.shake !== false) shake(t + .04, 12);
+        if (o.out) out(L, o.out, mode);
+        return el;
+      }
+      let pi = 0;
+      function pill(s, t, text, css, o = {}) {
+        const el = mk("#" + (o.full ? s.full.id : s.front.id), "pill" + (o.y ? " y" : ""), text, css);
+        const m = pi++ % 4;
+        tl.fromTo(el, [{ scale: 0, opacity: 0, rotation: -8 }, { x: -220, opacity: 0 }, { y: 90, opacity: 0 }, { scaleX: 0, opacity: 0 }][m], { scale: 1, scaleX: 1, x: 0, y: 0, opacity: 1, rotation: o.rot || 0, duration: .34, ease: m === 3 ? "expo.out" : "back.out(1.9)" }, t);
+        if (o.out) out(el, o.out, m);
+        if (o.sound !== false) sfx(["sw9", "sw12", "click", "sw9"][m], t, .32);
+        return el;
+      }
+      let si = 0;
+      function scr(s, t, text, css, o = {}) {
+        if (!o.c && !o.full && parseInt(css.top) >= 1250) o.c = "w";
+        const el = mk("#" + (o.full ? s.full.id : s.front.id), "scr" + (o.c ? " " + o.c : ""), text, css);
+        if (si++ % 2 === 0) {
+          tl.fromTo(el, { clipPath: "inset(-20% 100% -20% 0)", rotation: o.rot || -4 }, { clipPath: "inset(-20% 0% -20% 0)", duration: o.d || .4, ease: "power2.out" }, t);
+        } else {
+          gsap.set(el, { rotation: o.rot || -4 });
+          tl.fromTo(el, { opacity: 0, y: 50, scale: .8 }, { opacity: 1, y: 0, scale: 1, duration: .3, ease: "back.out(2)" }, t);
+        }
+        if (o.out) out(el, o.out, si);
+        return el;
+      }
+
+      // ================= ROTEIRO (tempos do vídeo já sem pausas, palavra a palavra pela transcrição) =================
+      // S1 — "Em 1994," : recorte refinado, 1994 gigante atrás da cabeça
+      let s = scene(0, 2.0, "cut", { cut: 0, z: [1.0, 1.05] });
+      giant(s, .6, "1994", { size: 380, mode: 0, vol: .6 }); flash(.62, .45); sfx("boom", .6, .45);
+      scr(s, .08, "em", { left: "110px", top: "1330px", fontSize: "120px" }, { rot: -10, d: .2 });
+
+      // S2 — o Ceará impressionou todo o país (quadro inteiro, palavras batendo na fala)
+      whip(2.0, 1);
+      s = scene(2.0, 8.12, "full", { z: [1.08, 1.1] });
+      giant(s, 2.26, "CEARÁ", { mode: 1, out: 3.05 });
+      scr(s, 2.5, "impressionou", { left: "80px", top: "1300px" }, { rot: -5, out: 4.2 });
+      step(3.16, 1.18);
+      giant(s, 3.16, "TODO O PAÍS", { mode: 5, out: 4.2 });
+      scr(s, 4.28, "uma campanha", { left: "0", width: "1080px", textAlign: "center", top: "350px", fontSize: "92px" }, { rot: -3, out: 5.9 });
+      pill(s, 4.68, "histórica", { left: "330px", top: "1360px", fontSize: "96px" }, { y: true, rot: -3, out: 5.9 });
+      step(4.68, 1.06);
+      scr(s, 6.04, "até a decisão da", { left: "0", width: "1080px", textAlign: "center", top: "1330px", fontSize: "88px" }, { rot: -2 });
+      step(6.72, 1.16);
+      giant(s, 6.72, "COPA DO BRASIL", { mode: 6, vol: .55 }); flash(6.74, .3);
+
+      // S3 — texto em arco em volta da cabeça + VEM COMIGO
+      blurCut(8.12);
+      s = scene(8.12, 11.07, "full", { z: [1.0, 1.03] });
+      {
+        const svg = mk("#" + s.front.id, "", `<svg width="1080" height="1920" viewBox="0 0 1080 1920"><defs><path id="arc" d="M 110 900 A 430 430 0 0 1 970 900"/></defs><text font-family="Barlow Condensed" font-weight="700" font-size="70" fill="#0b0b0b" letter-spacing="4"><textPath href="#arc" startOffset="50%" text-anchor="middle">VOCÊ CONHECE ESSA HISTÓRIA?</textPath></text></svg>`, { position: "absolute", inset: "0", transformOrigin: "540px 900px" });
+        tl.fromTo(svg, { opacity: 0, rotation: -40, scale: .7 }, { opacity: 1, rotation: 0, scale: 1, duration: .45, ease: "back.out(1.6)" }, 8.28);
+        tl.to(svg, { rotation: 6, duration: 1.0, ease: "none" }, 8.73);
+        tl.to(svg, { opacity: 0, scale: 1.3, duration: .2, ease: "power2.in" }, 9.5);
+        sfx("wrev", 8.3, .35);
+      }
+      step(9.64, 1.12);
+      giant(s, 9.64, "VEM COMIGO", { mode: 2 });
+
+      // S4a — Dimas Filgueiras no comando
+      spin(11.07, 1);
+      s = scene(11.07, 13.9, "full", { z: [1.14, 1.17] });
+      scr(s, 11.5, "o ídolo", { left: "90px", top: "1300px" }, { rot: -8 });
+      giant(s, 11.86, "DIMAS", { mode: 3 });
+      pill(s, 12.2, "Filgueiras", { left: "330px", top: "1440px" }, { y: true, rot: -3 });
+      scr(s, 12.94, "no comando", { left: "540px", top: "1600px", fontSize: "88px" }, { rot: -6 });
+
+      // S4b — Sérgio Alves, a estrela
+      punch(13.9);
+      s = scene(13.9, 17.2, "full", { z: [1.02, 1.06] });
+      scr(s, 13.96, "o atacante", { left: "80px", top: "1300px" }, { rot: -6 });
+      giant(s, 14.44, "SÉRGIO", { mode: 4 });
+      pill(s, 14.92, "Alves", { left: "560px", top: "1300px" }, { rot: 3 });
+      step(15.68, 1.12);
+      {
+        const st = mk("#" + s.front.id, "", `<svg width="1080" height="1920"><g fill="#ffd318" stroke="#0b0b0b" stroke-width="8" stroke-linejoin="round">${[[110, 1500, .8], [970, 1480, .75], [985, 1820, .55], [80, 1830, .55]].map(([x, y, k]) => `<path transform="translate(${x} ${y}) scale(${k})" d="M0,-90 L26,-28 92,-28 40,12 60,78 0,38 -60,78 -40,12 -92,-28 -26,-28Z"/>`).join("")}</g></svg>`, { position: "absolute", inset: "0" });
+        tl.fromTo(st.querySelectorAll("path"), { opacity: 0, scale: 0, rotation: -90, transformOrigin: "50% 50%" }, { opacity: 1, scale: (i) => [.8, .75, .55, .55][i], rotation: 0, duration: .45, ease: "back.out(2)", stagger: .08 }, 16.04);
+        scr(s, 15.68, "a principal", { left: "0", width: "1080px", textAlign: "center", top: "1470px", fontSize: "92px" }, { c: "w", rot: -4 });
+        pill(s, 16.04, "estrela", { left: "390px", top: "1610px", fontSize: "90px" }, { y: true, rot: -3 });
+        sfx("riser", 15.6, .28);
+      }
+
+      // S5a — VOZÃO: recorte refinado com a palavra gigante atrás da cabeça
+      blurCut(17.2);
+      s = scene(17.2, 21.2, "cut", { cut: 1, z: [1.0, 1.05] });
+      giant(s, 17.46, "VOZÃO", { mode: 7, vol: .6 }); flash(17.48, .35);
+      scr(s, 17.8, "montou um time", { left: "90px", top: "1330px" }, { rot: -5 });
+      scr(s, 19.8, "talentos", { left: "120px", top: "1500px", fontSize: "92px" }, { c: "y", rot: -7 });
+      pill(s, 20.66, "da base", { left: "520px", top: "1510px" }, { y: true, rot: -3 });
+
+      // S5b — derrubando GIGANTES (as letras tombam)
+      vdrop(21.2);
+      s = scene(21.2, 24.64, "full", { z: [1.12, 1.16] });
+      scr(s, 21.48, "foi derrubando", { left: "0", width: "1080px", textAlign: "center", top: "1320px" }, { rot: -4 });
+      {
+        const g = giant(s, 22.82, "GIGANTES", { mode: 1 });
+        const L = g.querySelectorAll("span");
+        tl.to(L, { rotation: 96, y: 60, transformOrigin: "100% 100%", duration: .5, ease: "bounce.out", stagger: .07 }, 23.94);
+        sfx("boom", 23.95, .4); sfx("hit3", 24.25, .35);
+      }
+      step(23.94, 1.04);
+      scr(s, 24.18, "pelo caminho", { left: "500px", top: "1600px", fontSize: "86px" }, { rot: -4 });
+
+      // S6 — tela cheia sobre o bruto escurecido: Internacional e Palmeiras (sem foto: nenhum lugar é citado)
+      whip(24.64, -1);
+      s = scene(24.64, 31.0, "gfx", { z: [1.25, 1.3] });
+      scr(s, 24.85, "como o poderoso", { left: "0", width: "1080px", textAlign: "center", top: "380px", fontSize: "100px" }, { c: "w", full: true, rot: -3 });
+      {
+        const inter = mk("#" + s.full.id, "g3d", "INTERNACIONAL", { top: "560px", fontSize: "190px", textShadow: EXT, color: "#fff" });
+        tl.fromTo(inter, { scale: 2.2, opacity: 0, filter: "blur(20px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: .35, ease: "expo.out" }, 25.64);
+        hit(25.66, .5); shake(25.68, 12);
+        const x1 = mk("#" + s.full.id, "", "", { position: "absolute", left: "70px", top: "640px", width: "940px", height: "22px", background: "#ffd318", border: "4px solid #0b0b0b", transform: "rotate(-8deg)", transformOrigin: "0 50%" });
+        tl.fromTo(x1, { scaleX: 0 }, { scaleX: 1, duration: .22, ease: "power3.out" }, 26.3); sfx("sw7", 26.3, .4);
+        tl.to(inter, { opacity: .45, duration: .3 }, 26.5);
+        const pal = mk("#" + s.full.id, "g3d", "PALMEIRAS", { top: "880px", fontSize: "250px", textShadow: EXT });
+        tl.fromTo(pal.querySelectorAll("span"), { rotationY: 90, opacity: 0, transformPerspective: 700 }, { rotationY: 0, opacity: 1, duration: .38, ease: "expo.out", stagger: .03 }, 27.1);
+        hit(27.14, .55); shake(27.16, 14); flash(27.12, .3);
+        scr(s, 27.86, "que vinha de um", { left: "0", width: "1080px", textAlign: "center", top: "1170px", fontSize: "86px" }, { c: "w", full: true, rot: -2 });
+        pill(s, 28.56, "Bicampeonato", { left: "275px", top: "1290px", fontSize: "84px" }, { full: true, y: true, rot: -2 });
+        pill(s, 29.24, "Paulista", { left: "170px", top: "1430px" }, { full: true, rot: -4 });
+        pill(s, 30.12, "Brasileiro", { left: "560px", top: "1430px" }, { full: true, rot: 3 });
+        hit(30.14, .35);
+      }
+
+      // S7 — elenco do Palmeiras: cartões com foto entrando no nome dito
+      spin(31.0, -1);
+      s = scene(31.0, 39.49, "gfx", { z: [1.3, 1.22], bright: .42 });
+      scr(s, 31.18, "e contava com nomes como", { left: "0", width: "1080px", textAlign: "center", top: "335px", fontSize: "84px" }, { c: "w", full: true, rot: -2 });
+      {
+        const P = [["velloso", "Velloso", 32.54, 70, 470, -7, "50% 30%"], ["robertocarlos", "Roberto Carlos", 33.12, 390, 450, 4, "50% 15%"], ["sampaio", "César Sampaio", 34.08, 710, 480, -3, "50% 30%"],
+          ["zinho", "Zinho", 35.38, 90, 900, 5, "50% 20%"], ["rivaldo", "Rivaldo", 35.74, 400, 880, -4, "50% 25%"], ["edmundo", "Edmundo", 36.3, 710, 910, 6, "60% 25%"], ["evair", "Evair", 36.84, 390, 1300, -3, "50% 30%"]];
+        const IN = [{ scale: 2.6, opacity: 0, y: 200, filter: "blur(16px)" }, { x: -700, opacity: 0, rotation: -40 }, { y: -900, opacity: 0 }, { rotationY: 90, opacity: 0, transformPerspective: 800 }];
+        P.forEach(([f, n, t, x, y, r, pos], i) => {
+          const c = mk("#" + s.full.id, "card", `<div class="ph" style="background-image:url(assets/img/${f}.jpg);background-position:${pos}"></div><div class="nm" style="font-size:${n.length > 10 ? 36 : 44}px">${n}</div>`, { left: x + "px", top: y + "px" });
+          tl.fromTo(c, IN[i % 4], { scale: 1, x: 0, y: 0, opacity: 1, rotation: r, rotationY: 0, filter: "blur(0px)", duration: .42, ease: "expo.out" }, t);
+          tl.to(c, { y: (i % 2 ? -14 : 14), rotation: r + (i % 2 ? 2 : -2), duration: 39.49 - t - .4, ease: "sine.inOut" }, t + .42);
+          sfx(i % 2 ? "shutter" : "zoom", t, .4);
+        });
+        scr(s, 37.62, "e muitos outros", { left: "90px", top: "1720px", fontSize: "84px" }, { c: "w", full: true, rot: -4 });
+        pill(s, 38.44, "craques!", { left: "620px", top: "1720px" }, { full: true, y: true, rot: -4 });
+      }
+
+      // S8 — a grande FINAL diante do Grêmio
+      punch(39.49);
+      s = scene(39.49, 43.6, "full", { z: [1.0, 1.04] });
+      scr(s, 39.7, "alcançar a grande", { left: "0", width: "1080px", textAlign: "center", top: "1320px" }, { rot: -4 });
+      step(40.62, 1.14);
+      giant(s, 40.62, "FINAL", { mode: 0, vol: .6, size: 260 }); flash(40.64, .35);
+      scr(s, 40.96, "diante do", { left: "110px", top: "1480px", fontSize: "88px" }, { rot: -5 });
+      pill(s, 41.5, "Grêmio", { left: "440px", top: "1480px" });
+      pill(s, 42.28, "façanha!", { left: "370px", top: "1630px", fontSize: "80px" }, { y: true, rot: -3 });
+
+      // S9 — palavras entrando em lugares diferentes da tela (ref. 2), só na faixa de cima e no peito
+      whip(43.6, 1);
+      s = scene(43.6, 49.2, "full", { z: [1.1, 1.12] });
+      {
+        const W = [[43.8, "mesmo os", "lbl", { left: "90px", top: "340px", fontSize: "70px" }, 45.4], [44.3, "torcedores", "lbl", { left: "90px", top: "410px", fontSize: "110px" }, 45.4],
+          [44.8, "ALVINEGROS", "alv", { left: "0", width: "1080px", textAlign: "center", top: "1560px" }, 47.6], [45.46, "que não eram", "scr w", { left: "80px", top: "1340px", fontSize: "84px" }, 47.6],
+          [46.16, "nascidos", "lbl", { left: "0", width: "1080px", textAlign: "center", top: "380px", fontSize: "130px" }, 47.6], [46.6, "nessa época", "scr w", { left: "560px", top: "1730px", fontSize: "80px" }, 47.6],
+          [47.72, "conhecem", "lbl w", { left: "0", width: "1080px", textAlign: "center", top: "1400px", fontSize: "110px" }, 49.3]];
+        W.forEach(([t, txt, k, css, tOut], i) => {
+          let el;
+          if (k === "alv") { el = mk("#" + s.front.id, "lbl", txt.split("").map((c, j) => `<span style="display:inline-block;padding:0 6px;background:${j % 2 ? "#fff" : "#0b0b0b"};color:${j % 2 ? "#0b0b0b" : "#fff"}">${c}</span>`).join(""), Object.assign({ fontSize: "120px" }, css)); }
+          else el = mk("#" + s.front.id, k, txt, css);
+          tl.fromTo(el, [{ opacity: 0, y: 40 }, { opacity: 0, scale: 1.8 }, { opacity: 0, x: -60, filter: "blur(10px)" }][i % 3], { opacity: 1, y: 0, x: 0, scale: 1, filter: "blur(0px)", duration: .25, ease: "power3.out" }, t);
+          sfx(["sw12", "sw9", "click"][i % 3], t, .28);
+          if (tOut < 49) tl.to(el, { opacity: 0, duration: .15 }, tOut);
+        });
+        hit(44.82, .4);
+      }
+      step(47.375, 1.2);
+      step(48.55, 1.08);
+      giant(s, 48.16, "A HISTÓRIA", { mode: 5 });
+
+      // S10a — empate de ida 0 x 0 no Castelão (foto do estádio citado, entra pixelada)
+      blurCut(49.2);
+      s = scene(49.2, 52.4, "gfx", { z: [1.25, 1.28] });
+      {
+        const px = mk("#" + s.full.id, "", "", { position: "absolute", inset: "0" });
+        const imgs = [12, 24, 48, 0].map((w) => { const d = document.createElement("div"); Object.assign(d.style, { position: "absolute", inset: "0", opacity: 0, backgroundImage: `url(assets/img/castelao.jpg)`, backgroundSize: "cover", backgroundPosition: "50% 50%", imageRendering: "pixelated", filter: "brightness(.55)" }); if (w) { d.style.backgroundImage = `url(assets/img/castelao-${w}.png)`; } px.appendChild(d); return d; });
+        imgs.forEach((d, i) => { tl.set(d, { opacity: 1 }, 49.2 + i * .08); if (i < 3) tl.set(d, { opacity: 0 }, 49.2 + (i + 1) * .08); });
+        tl.fromTo(imgs[3], { scale: 1.12 }, { scale: 1, duration: 3.2, ease: "none" }, 49.2);
+        sfx("glitch", 49.2, .35);
+        scr(s, 49.3, "depois de empatar o jogo de", { left: "0", width: "1080px", textAlign: "center", top: "430px", fontSize: "84px" }, { c: "w", full: true, rot: -2 });
+        pill(s, 50.6, "ida", { left: "468px", top: "560px" }, { full: true, y: true });
+        const sc = mk("#" + s.full.id, "g3d", "0 × 0", { top: "740px", fontSize: "380px", textShadow: EXT });
+        tl.fromTo(sc.querySelectorAll("span"), { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .3, ease: "back.out(2.4)", stagger: .1 }, 50.98);
+        hit(51.0, .55); shake(51.0, 14); flash(51.0, .3);
+        pill(s, 51.62, "no Castelão", { left: "335px", top: "1150px" }, { full: true });
+      }
+
+      // S10b — TAÇA nas mãos do Vozão
+      vdrop(52.4);
+      s = scene(52.4, 55.9, "full", { z: [1.16, 1.2] });
+      giant(s, 52.56, "TAÇA", { mode: 6, vol: .55, size: 250 });
+      scr(s, 53.66, "nas mãos do Vozão", { left: "0", width: "1080px", textAlign: "center", top: "1330px" }, { c: "y", rot: -4 });
+      step(54.6, 1.04);
+      pill(s, 54.78, "jogo de volta", { left: "330px", top: "1500px" }, { y: true, rot: -3 });
+
+      // S11 — luz baixa de "autoridade" sobre o próprio quadro: o pênalti no Olímpico
+      blurCut(55.9, .5);
+      s = scene(55.9, 61.0, "full", { z: [1.0, 1.05], dark: true, grade: "brightness(.62) contrast(1.15) saturate(.55)" });
+      tl.fromTo("#cone", { opacity: .3 }, { opacity: 1, duration: .5, ease: "steps(4)" }, 55.9);
+      scr(s, 55.94, "não fosse a não marcação de um", { left: "0", width: "1080px", textAlign: "center", top: "350px", fontSize: "78px" }, { c: "w", rot: -2, out: 57.6 });
+      step(57.72, 1.12);
+      giant(s, 57.72, "PÊNALTI", { mode: 2, vol: .6, color: "#fff" }); flash(57.74, .3);
+      pill(s, 58.18, "claríssimo", { left: "120px", top: "1330px" }, { y: true, rot: -4 });
+      scr(s, 59.08, "em Sérgio Alves", { left: "330px", top: "1470px", fontSize: "88px" }, { c: "y", rot: -4 });
+      sfx("heart", 58.9, .3);
+      {
+        const pol = mk("#" + s.front.id, "", `<div style="width:300px;height:220px;background:url(assets/img/olimpico.jpg) center/cover"></div>`, { position: "absolute", left: "690px", top: "1600px", padding: "12px 12px 40px", background: "#fff", boxShadow: "0 20px 40px rgba(0,0,0,.5)" });
+        tl.fromTo(pol, { y: 500, rotation: 30, opacity: 0 }, { y: 0, rotation: 6, opacity: 1, duration: .4, ease: "back.out(1.6)" }, 60.44);
+        sfx("shutter", 60.44, .45);
+        pill(s, 60.44, "Estádio Olímpico", { left: "90px", top: "1740px", fontSize: "60px" });
+      }
+
+      // S11b — EXPULSÃO + cartão vermelho + minutos finais
+      whip(61.0, -1);
+      s = scene(61.0, 65.77, "full", { z: [1.14, 1.18], dark: true, grade: "brightness(.62) contrast(1.15) saturate(.55)" });
+      scr(s, 61.24, "e ainda resultou na", { left: "0", width: "1080px", textAlign: "center", top: "1320px", fontSize: "84px" }, { c: "w", rot: -4 });
+      giant(s, 62.16, "EXPULSÃO", { mode: 7, vol: .6, color: "#fff" });
+      {
+        const card = mk("#" + s.front.id, "", "", { position: "absolute", left: "800px", top: "1430px", width: "170px", height: "240px", background: "linear-gradient(135deg,#e8222b,#a80f16)", borderRadius: "16px", border: "5px solid #0b0b0b", boxShadow: "0 20px 40px rgba(0,0,0,.5)" });
+        tl.fromTo(card, { x: 400, y: -300, rotation: 140, scale: 2 }, { x: 0, y: 0, rotation: 12, scale: 1, duration: .45, ease: "expo.out" }, 62.5);
+        sfx("sw7", 62.47, .45); hit(62.9, .35);
+        step(64.86, 1.06);
+        const clk = mk("#" + s.front.id, "lbl", "90'", { left: "110px", top: "1440px", fontSize: "170px", color: "#ffd318", WebkitTextStroke: "3px #0b0b0b", textShadow: EXT });
+        tl.fromTo(clk, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .35, ease: "back.out(2)" }, 64.86);
+        scr(s, 65.02, "minutos finais", { left: "90px", top: "1640px", fontSize: "84px" }, { c: "w", rot: -4 });
+        sfx("click", 64.9, .35);
+      }
+
+      // S12a — DOLOROSO (quadro em preto e branco)
+      spin(65.77, 1);
+      s = scene(65.77, 69.5, "full", { z: [1.0, 1.08], grade: "grayscale(1) contrast(1.1)" });
+      scr(s, 65.86, "perder o título", { left: "0", width: "1080px", textAlign: "center", top: "1320px", fontSize: "86px" }, { c: "w", rot: -2 });
+      pill(s, 66.74, "daquela maneira", { left: "250px", top: "1460px" }, { rot: -2 });
+      step(68.9, 1.15);
+      giant(s, 68.9, "DOLOROSO", { mode: 3, color: "#e6e6e6", vol: .5 });
+
+      // S12b — ORGULHO: terceiro e último recorte, palavra gigante atrás da cabeça
+      punch(69.5);
+      s = scene(69.5, 74.24, "cut", { cut: 2, z: [1.0, 1.06] });
+      scr(s, 69.58, "mas o", { left: "90px", top: "1330px" }, { rot: -6 });
+      giant(s, 70.1, "ORGULHO", { mode: 4, vol: .6 }); flash(70.12, .4);
+      sfx("crowd", 70.4, .22);
+      scr(s, 70.6, "da torcida do Vozão", { left: "70px", top: "1460px", fontSize: "86px" }, { c: "y", rot: -4 });
+      pill(s, 72.08, "valentia", { left: "600px", top: "1610px" }, { y: true, rot: 3 });
+      pill(s, 73.34, "ninguém apaga", { left: "160px", top: "1740px" }, { rot: -2 });
+
+      // S13 — final da referência: título acima e setas desenhadas
+      blurCut(74.24);
+      s = scene(74.24, 79.98, "full", { z: [1.08, 1.12] });
+      scr(s, 74.38, "agora diz aí nos", { left: "0", width: "1080px", textAlign: "center", top: "1320px", fontSize: "86px" }, { c: "w", rot: -3, out: 75.9 });
+      giant(s, 75.24, "COMENTÁRIOS", { mode: 1 });
+      {
+        const ar = mk("#" + s.front.id, "", `<svg width="1080" height="1920" fill="none" stroke="#ffd318" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))"><path d="M120 1380 C 80 1510, 130 1610, 220 1700"/><path d="M170 1690 L 225 1705 L 220 1645"/><path d="M960 1380 C 1000 1510, 950 1610, 860 1700"/><path d="M910 1690 L 855 1705 L 860 1645"/></svg>`, { position: "absolute", inset: "0" });
+        const ps = ar.querySelectorAll("path");
+        ps.forEach((p) => { p.style.strokeDasharray = 600; });
+        tl.fromTo(ps, { strokeDashoffset: 600 }, { strokeDashoffset: 0, duration: .35, ease: "power2.out", stagger: .12 }, 76.02);
+        sfx("lapis", 76.02, .35);
+        step(76.02, 1.16);
+        scr(s, 76.02, "qual foi o grande", { left: "0", width: "1080px", textAlign: "center", top: "1500px", fontSize: "88px" }, { c: "w", rot: -2 });
+        pill(s, 77.18, "momento?", { left: "380px", top: "1640px", fontSize: "80px" }, { y: true, rot: -2 });
+      }
+
+      // S14 — SEGUE @canalgoatbr + Unifor
+      whip(79.98, 1);
+      s = scene(79.98, 83.55, "full", { z: [1.0, 1.05] });
+      scr(s, 80.14, "não esqueça de", { left: "0", width: "1080px", textAlign: "center", top: "1320px" }, { c: "w", rot: -5 });
+      giant(s, 80.74, "SEGUE", { mode: 0, vol: .6, size: 250 }); flash(80.76, .4);
+      step(81.14, 1.1);
+      pill(s, 81.14, "@canalgoatbr", { left: "235px", top: "1460px", fontSize: "100px" }, { y: true, rot: -3 });
+      pill(s, 82.08, "+ Unifor", { left: "390px", top: "1640px", fontSize: "70px" }, { rot: 2 });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
