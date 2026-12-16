@@ -1,0 +1,71 @@
+{
+  "id": "c8c9d243-b8a1-4c2a-87d8-f6a6291a6c7c-j445",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 600,
+      "altura": 600,
+      "url_imagem": "https://img.fcbayern.com/image/upload/f_png/q_auto/ar_1:1,c_fill,w_600/v1605774230/cms/public/images/fcbayern-com/logos/bundesliga/1x1/hsv-1x1.png",
+      "pagina": "https://img.fcbayern.com/image/upload/f_png/q_auto/ar_1:1,c_fill,w_600/v1605774230/cms/public/images/fcbayern-com/logos/bundesliga/1x1/hsv-1x1.png",
+      "credito": "fcbayern.com (site oficial de clube da liga)",
+      "rotulo": "escudo HSV png",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "2.png",
+      "largura": 198,
+      "altura": 198,
+      "url_imagem": "https://sv07elversberg.de/wp-content/uploads/2021/05/logo_sve.png",
+      "pagina": "https://sv07elversberg.de/wp-content/uploads/2021/05/logo_sve.png",
+      "credito": "SV 07 Elversberg",
+      "rotulo": "escudo Elversberg png",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "3.png",
+      "largura": 2560,
+      "altura": 1093,
+      "url_imagem": "https://sv07elversberg.de/wp-content/uploads/2026/12/DSC00375-hp-scaled.jpg",
+      "pagina": "https://sv07elversberg.de/wp-content/uploads/2026/12/DSC00375-hp-scaled.jpg",
+      "credito": "SV 07 Elversberg",
+      "rotulo": "Elversberg 4x1 Paderborn",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "4.jpg",
+      "largura": 1920,
+      "altura": 1080,
+      "url_imagem": "https://a.storyblok.com/f/291215624286909/1920x1080/409dce2ec1/mannschaft_schalke_1080.jpg",
+      "pagina": "https://a.storyblok.com/f/291215624286909/1920x1080/409dce2ec1/mannschaft_schalke_1080.jpg",
+      "credito": "Hamburger SV",
+      "rotulo": "HSV elenco x Schalke",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "5.png",
+      "largura": 2560,
+      "altura": 1229,
+      "url_imagem": "https://sv07elversberg.de/wp-content/uploads/2026/12/DSC03381-hp-scaled.jpg",
+      "pagina": "https://sv07elversberg.de/wp-content/uploads/2026/12/DSC03381-hp-scaled.jpg",
+      "credito": "SV 07 Elversberg",
+      "rotulo": "Elversberg previa Paderborn",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "6.jpg",
+      "largura": 2560,
+      "altura": 1237,
+      "url_imagem": "https://sv07elversberg.de/wp-content/uploads/2026/12/DSC06428-hp-scaled.jpg",
+      "pagina": "https://sv07elversberg.de/wp-content/uploads/2026/12/DSC06428-hp-scaled.jpg",
+      "credito": "SV 07 Elversberg",
+      "rotulo": "Elversberg torcida/equipe",
+      "baixa_resolucao": false
+    }
+  ]
+}
