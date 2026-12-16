@@ -6,6 +6,11 @@ Pedidos chegam pelo painel público "Produção GOAT" (Vercel + Supabase): ver `
 
 **Antes de editar, leia `video/MEMORIA.md`** (gosto do dono, estilos aprovados, receitas e checklist; acrescente o que aprender). Ferramentas e plugins: ver `video/README.md`. Projeto de referência de estilo aprovado: `video/projetos/alcides-film/` (HyperFrames, 9:16).
 
+**Quando o pedido tem referência, ela manda no estilo** (legenda, gancho, transições, câmera, recorte, ritmo): decupar com
+`python3 video/tools/decupar_ref.py`, aplicar toda a "assinatura do estilo" e comparar lado a lado antes de entregar
+(passo a passo em `video/painel-publico/COMO-PRODUZIR.md`, passo 2). As regras abaixo são o padrão SEM referência; com
+referência continuam valendo só identidade (cores/logo), som e efeitos sonoros, transições sem vídeo bruto aparecendo e HDR.
+
 Regras do canal para toda edição de vídeo:
 
 - **Recorte do apresentador só nos trechos de gancho**, nunca no vídeo inteiro: `python3 video/tools/recorte_ganchos.py assets/presenter.mp4 a-b c-d ...` (rodar dentro do projeto HyperFrames). Ela também mede o topo da cabeça e diz o zoom máximo para a palavra caber inteira acima dela.

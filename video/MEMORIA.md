@@ -27,6 +27,10 @@ no painel em Pedidos → "O que o Claude já aprendeu"): valem tanto quanto esta
   licença livre (Wikimedia Commons, com crédito em `CREDITOS.md` do projeto) ou enviadas pelo dono.
 - **Fidelidade à referência**: quando o dono manda uma referência, copiar luz, textura, cor e animação,
   trocando só as cores para a identidade GOAT.
+- **"Com referência ficou tudo igual" (dez/2026)**: o dono reclamou que os vídeos com referências diferentes saíam
+  parecidos (legenda amarela + gancho acima da cabeça em tudo). Com referência, ela manda em legenda, gancho, transição,
+  câmera, recorte e ritmo; o padrão do canal só vale sem referência. Sempre decupar (`video/tools/decupar_ref.py`),
+  preencher a assinatura do estilo e comparar lado a lado no fim (ver COMO-PRODUZIR, passo 2).
 - **Entrega em até 45 MB** (H.264 duas passadas) é indistinguível no celular do arquivo de 300 MB.
 
 - **Tarjas do canal** (`kit/artes-goat/tarjas/`, PNG 1080×1920 sem fundo, feitos pelo dono): aspas, simples,

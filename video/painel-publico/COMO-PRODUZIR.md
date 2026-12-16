@@ -100,8 +100,21 @@ canto superior direito em top 54, right 110, largura 150. Em 16:9 a legenda fica
    imprime (o Instagram às vezes nega sem login; o script já tenta 3 vezes).
    Cada referência tem `notas` com o projeto modelo em `video/projetos/<nome>-film/`.
    As 120 referências de anúncios (capa `refs/NNN.jpg`) têm em `notas` a receita do estilo (formato, paleta, tipografia,
-   elementos, ritmo, fechamento) e em `link` o vídeo original no Drive do dono: baixe com `video/tools/baixar.py <link>` e
-   assista (folha de quadros com ffmpeg) antes de editar, para copiar o estilo de verdade e não só pela descrição.
+   elementos, ritmo, fechamento) e em `link` o vídeo original (Drive ou Instagram): baixe com `video/tools/baixar.py <link>`
+   (com `--pedido/--token/--api` para o Instagram vir pela função).
+   **Referência é obrigatória de estudar, não de ler** (o dono reclamou que com referência tudo saía igual):
+   a) `python3 video/tools/decupar_ref.py ref.mp4 ref-decup/` e abrir TODAS as `planos-NN.jpg` (cada linha = início, meio e
+      fim do trecho: a diferença mostra zoom, pan, giro, tremor, recorte e como o texto entra);
+   b) preencher a `ref-decup/decupagem.md` inteira (câmera, recorte, texto, elementos, transição, som de cada trecho) e a
+      "assinatura do estilo": as 3 a 6 coisas que fazem aquele vídeo ser ele (ex.: pessoa recortada na frente de palavra 3D
+      gigante; fita que passa na frente e atrás do corpo; legenda que muda de fonte a cada frase; desfoque total como transição);
+   c) escrever o "plano de aplicação": cada item da assinatura → em que momento do nosso vídeo entra. Toda a assinatura
+      tem de aparecer; se algum item for impossível com o material (ex.: sem pessoa para recortar), dizer qual e o substituto;
+   d) a referência MANDA no estilo: tipo de legenda, gancho, transições, câmera, recorte e ritmo (plano médio igual ao dela,
+      ±30%) vêm dela, não do padrão do canal. Do canal ficam só cores/fonte da identidade (quando a referência não pede
+      outra fonte), som (−14 LUFS, SFX limpos) e mosca/tarja. Não reaproveitar o projeto anterior como molde;
+   e) antes de entregar: `python3 video/tools/decupar_ref.py --comparar ref.mp4 final.mp4 comparacao.jpg`, olhar e corrigir
+      o que não lembra a referência; nas notas da entrega, listar "Da referência apliquei: …" (item por item).
    Prévia do Instagram: quando o dono cola um link do Instagram, o painel dispara a rotina com "PRÉVIA do Instagram";
    a sessão só roda `python3 video/tools/previa.py --previa <previa> --token <token> --api <api> --url <url>` (ações `wp_*`)
    e o arquivo vira o bruto do pedido (`uploads/<previa>/instagram.mp4`), já com `url` assinada.

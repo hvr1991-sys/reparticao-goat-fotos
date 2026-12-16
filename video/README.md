@@ -31,4 +31,6 @@ Precisa de `ffmpeg` (já presente no ambiente de nuvem). O ambiente `reparticao-
 
 Recorte do apresentador (só trechos de gancho): `python3 video/tools/recorte_ganchos.py assets/presenter.mp4 0-2.15 14.45-15.15 ...` gera `assets/cut/gancho-NN.webm`, mede o topo da cabeça e imprime as tags `<video>` para o `index.html`. Regras completas do canal: `CLAUDE.md`.
 
+Decupagem de referência: `python3 video/tools/decupar_ref.py ref.mp4 ref-decup/` divide o vídeo em trechos e gera `planos-NN.jpg` (início, meio e fim de cada trecho, para ver câmera, recorte e animação) e a ficha `decupagem.md` para preencher; `--comparar ref.mp4 final.mp4 comparacao.jpg` põe referência e edição lado a lado. Obrigatório em todo pedido com referência (ver `video/painel-publico/COMO-PRODUZIR.md`, passo 2).
+
 HeyGen (catálogo de música e efeitos do HyperFrames): login com `NODE_USE_ENV_PROXY=1 hyperframes auth login --device`; comandos que acessam a HeyGen precisam de `NODE_USE_ENV_PROXY=1` neste ambiente.
