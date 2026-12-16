@@ -1,0 +1,27 @@
+{
+  "id": "fd99be57-4d23-4849-a6d8-f66022a6bf18-j431",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 800,
+      "altura": 450,
+      "url_imagem": "https://images.gc.avfcservices.co.uk/fit-in/800x800/cc13bc70-f717-11f1-a9c4-ef2240288d7a.jpg",
+      "pagina": "https://www.avfc.co.uk/news/2026/december/13/women-aston-villa-west-ham-wsl-gallery/",
+      "credito": "Aston Villa FC",
+      "rotulo": "Aston Villa feminino galeria",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 800,
+      "altura": 450,
+      "url_imagem": "https://images.gc.avfcservices.co.uk/fit-in/800x800/6b2ac150-e10b-11f1-9e02-4dcd6387e7e4.jpg",
+      "pagina": "https://www.avfc.co.uk/news/2026/november/15/women-aston-villa-birmingham-city-wsl-match-report/",
+      "credito": "Aston Villa FC",
+      "rotulo": "Aston Villa feminino x Birmingham",
+      "baixa_resolucao": true
+    }
+  ]
+}

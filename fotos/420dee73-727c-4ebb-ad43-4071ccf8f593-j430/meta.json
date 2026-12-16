@@ -1,0 +1,27 @@
+{
+  "id": "420dee73-727c-4ebb-ad43-4071ccf8f593-j430",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 1200,
+      "altura": 675,
+      "url_imagem": "https://www.hannover96.de/fileadmin/_processed_/3/e/csm_sb-hertha-hd-1_1d165382f8.jpg",
+      "pagina": "https://www.hannover96.de/newscenter/news/details/spielbericht-hertha.html",
+      "credito": "Hannover 96",
+      "rotulo": "Weinkauf 3x3 Hertha",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 1200,
+      "altura": 675,
+      "url_imagem": "https://www.hannover96.de/fileadmin/_processed_/5/7/csm_Torwarttore-Dez2026-HD_a630fb8e09.jpg",
+      "pagina": "https://www.hannover96.de/newscenter/news/details/37827-nach-dem-weinkauf-wahnsinn-gegen-hertha-als-96-torhueter-zu-torschuetzen-wurden.html",
+      "credito": "Hannover 96",
+      "rotulo": "Weinkauf torwarttor",
+      "baixa_resolucao": false
+    }
+  ]
+}
