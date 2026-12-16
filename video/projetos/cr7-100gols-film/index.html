@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("assets/fonts/BarlowCondensed-Bold.woff2") format("woff2"); }
+      @font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("assets/fonts/BarlowCondensed-SemiBold.woff2") format("woff2"); }
+      @font-face { font-family: "Barlow Condensed"; font-weight: 500; src: url("assets/fonts/BarlowCondensed-Medium.woff2") format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      /* Fundo transparente: o lettering vai por cima das imagens do dono (render MOV/PNG com alfa) */
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      #lt { position: absolute; inset: 0; transform-origin: 50% 50%; }
+      #shade { position: absolute; left: 160px; top: 150px; width: 1600px; height: 900px; background: radial-gradient(ellipse 50% 45% at 50% 50%, rgba(0,0,0,.72) 0%, rgba(0,0,0,.5) 55%, rgba(0,0,0,0) 100%); opacity: 0; }
+      .ln { position: absolute; left: 960px; width: 0; height: 6px; background: #ffd318; transform: translateX(-50%); box-shadow: 0 2px 14px rgba(0,0,0,.45); }
+      #ln1 { top: 302px; } #ln2 { top: 760px; }
+      #kick { position: absolute; left: 0; top: 318px; width: 1920px; text-align: center; font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 70px; line-height: 1; letter-spacing: .24em; text-indent: .24em; color: #fff; text-shadow: 0 3px 18px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.6); }
+      #kick span { display: inline-block; }
+      #bigm { position: absolute; left: 0; top: 396px; width: 1920px; height: 310px; overflow: hidden; }
+      #big { position: absolute; left: 0; top: 0; width: 1920px; text-align: center; white-space: nowrap; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 330px; line-height: 300px; letter-spacing: .01em; color: #ffd318; text-shadow: 0 6px 30px rgba(0,0,0,.6), 0 0 3px rgba(0,0,0,.5); }
+      #num { display: inline-block; width: 560px; text-align: right; font-variant-numeric: tabular-nums; }
+      #gols { display: inline-block; margin-left: 56px; }
+      #tagm { position: absolute; left: 560px; top: 790px; width: 800px; height: 112px; overflow: hidden; }
+      #tag { position: absolute; left: 0; top: 0; width: 800px; height: 112px; background: #ffd318; display: flex; align-items: center; justify-content: center; gap: 28px; box-shadow: 0 8px 30px rgba(0,0,0,.45); }
+      #tagtx { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 80px; line-height: 1; letter-spacing: .06em; color: #0b0b0b; padding-top: 4px; }
+      #tag img { height: 92px; }
+      #shine { position: absolute; top: -20px; left: -200px; width: 120px; height: 160px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.65), rgba(255,255,255,0)); transform: skewX(-20deg); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5.6" data-width="1920" data-height="1080" data-motion-blur="on">
+      <div id="shade"></div>
+      <div id="lt">
+        <div class="ln" id="ln1"></div>
+        <div class="ln" id="ln2"></div>
+        <div id="kick" data-layout-allow-overlap></div>
+        <div id="bigm"><div id="big"><span id="num">100</span><span id="gols">GOLS</span></div></div>
+        <div id="tagm"><div id="tag"><span id="tagtx">NO CANAL</span><img src="assets/img/logo-preto.png" alt="Canal GOAT" /><div id="shine"></div></div></div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      // Letreiro de cima letra a letra
+      const kick = document.getElementById("kick");
+      "CRISTIANO RONALDO".split("").forEach((c) => { const s = document.createElement("span"); s.textContent = c === " " ? "\u00a0" : c; kick.appendChild(s); });
+      const num = document.getElementById("num");
+      const cnt = { v: 0 };
+      const tl = gsap.timeline({ paused: true });
+
+      // 0) Sombra suave entra e sai devagar (legibilidade sobre qualquer imagem)
+      tl.to("#shade", { opacity: 1, duration: 0.5, ease: "sine.out" }, 0);
+      tl.to("#shade", { opacity: 0, duration: 0.5, ease: "sine.in" }, 4.95);
+      // 1) Frisos amarelos abrem do centro
+      tl.to(["#ln1", "#ln2"], { width: 1180, duration: 0.6, ease: "expo.out", stagger: 0.06 }, 0.1);
+      // 2) Nome entra letra a letra (sobe e foca)
+      tl.fromTo("#kick span", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out", stagger: 0.025 }, 0.2);
+      // 3) "100 GOLS" sobe de dentro da máscara, com o contador correndo até 100
+      tl.fromTo("#big", { y: 320 }, { y: 0, duration: 0.55, ease: "expo.out" }, 0.4);
+      tl.fromTo(cnt, { v: 0 }, { v: 100, duration: 1.0, ease: "power2.out", onUpdate: () => { num.textContent = String(Math.round(cnt.v)); } }, 0.4);
+      // batida no 100: pulso de escala + leve tremor
+      tl.fromTo("#lt", { scale: 1 }, { scale: 1.045, duration: 0.08, ease: "power2.out" }, 1.4);
+      tl.to("#lt", { scale: 1, duration: 0.6, ease: "elastic.out(1, 0.5)" }, 1.48);
+      tl.fromTo("#lt", { x: 0, y: 0 }, { keyframes: [{ x: -7, y: 4 }, { x: 6, y: -5 }, { x: -4, y: 3 }, { x: 2, y: -1 }, { x: 0, y: 0 }], duration: 0.3, ease: "none" }, 1.4);
+      // 4) Selo "NO CANAL GOAT" desliza da esquerda + brilho
+      tl.fromTo("#tag", { x: -820 }, { x: 0, duration: 0.55, ease: "expo.out" }, 1.55);
+      tl.fromTo("#shine", { x: 0 }, { x: 1100, duration: 0.7, ease: "power2.inOut" }, 2.15);
+      // respiração lenta enquanto segura
+      tl.fromTo("#lt", { scale: 1 }, { scale: 1.025, duration: 2.5, ease: "none", immediateRender: false }, 2.1);
+      // 5) Saída limpa (nada de fade com o fundo aparecendo pela metade): tudo recolhe por máscara
+      tl.to("#tag", { x: 820, duration: 0.45, ease: "expo.in" }, 4.6);
+      tl.to("#big", { y: -320, duration: 0.5, ease: "expo.in" }, 4.7);
+      tl.to("#kick span", { opacity: 0, y: -26, filter: "blur(8px)", duration: 0.3, ease: "power2.in", stagger: 0.015 }, 4.65);
+      tl.to(["#ln1", "#ln2"], { width: 0, duration: 0.45, ease: "expo.in" }, 4.9);
+      tl.set({}, {}, 5.6);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
