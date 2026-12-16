@@ -1,0 +1,54 @@
+{
+  "id": "c8c9d243-b8a1-4c2a-87d8-f6a6291a6c7c-j433",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.jpg",
+      "largura": 500,
+      "altura": 500,
+      "url_imagem": "https://assets.dfb.de/uploads/000/321/766/original_SV_Elversberg.jpg?1750937583",
+      "pagina": "https://assets.dfb.de/uploads/000/321/766/original_SV_Elversberg.jpg?1750937583",
+      "credito": "DFB Datencenter",
+      "rotulo": "escudo Elversberg",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 500,
+      "altura": 500,
+      "url_imagem": "https://assets.dfb.de/uploads/000/295/395/original_Hamburger_SV_500x500.jpg?1701963206",
+      "pagina": "https://assets.dfb.de/uploads/000/295/395/original_Hamburger_SV_500x500.jpg?1701963206",
+      "credito": "DFB Datencenter",
+      "rotulo": "escudo Hamburger SV",
+      "baixa_resolucao": true
+    },
+    {
+      "ok": false,
+      "pagina": "https://www.bundesliga.com/en/bundesliga/clubs/hamburger-sv",
+      "erro": "cannot identify image file <_io.BytesIO object at 0x754349e496c0>"
+    },
+    {
+      "ok": true,
+      "arquivo": "4.png",
+      "largura": 3840,
+      "altura": 3552,
+      "url_imagem": "https://a.storyblok.com/f/291215624286909/2362x2185/e25cb71c80/shell.png/m/3840x0/filters:quality(70)",
+      "pagina": "https://www.hsv.de/news",
+      "credito": "Hamburger SV",
+      "rotulo": "foto HSV",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "5.jpg",
+      "largura": 1920,
+      "altura": 600,
+      "url_imagem": "https://sv07elversberg.de/wp-content/uploads/2026/11/hp-DSC03536-1920x600.jpg",
+      "pagina": "https://sv07elversberg.de/",
+      "credito": "SV Elversberg",
+      "rotulo": "foto Elversberg",
+      "baixa_resolucao": false
+    }
+  ]
+}
