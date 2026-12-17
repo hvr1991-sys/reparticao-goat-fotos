@@ -113,7 +113,9 @@ JOBS_URL = "https://llmigqclpddpzcvpeufi.supabase.co/functions/v1/rg-jobs"
 
 def chamar(method, body=None):
     data = json.dumps(body).encode() if body is not None else None
-    req = urllib.request.Request(JOBS_URL, data=data, method=method,
+    # "caps": o que este robô sabe fazer (a fila só entrega busca de atletas a quem sabe)
+    url = JOBS_URL + ("?caps=busca-atletas" if method == "GET" else "")
+    req = urllib.request.Request(url, data=data, method=method,
                                  headers={"Authorization": "Bearer " + oidc(), "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=60) as r:
         return json.load(r)
