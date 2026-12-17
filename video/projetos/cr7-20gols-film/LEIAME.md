@@ -1,0 +1,9 @@
+# 20 primeiros gols do CR7 (vertical 9:16)
+
+Bruto: link do Drive do ajuste 1 do pedido (compilado 16:9, 12min35s, 15 jogos da Saudi Pro League).
+- `cortes.json`: para cada gol, o lance ao vivo (com a narração) e até 1 replay; `jogo` = letreiro no início do jogo.
+- `rastrear.py bruto.mp4 cortes.json track.json yolov8m.pt`: posição da bola (YOLO, 4 qps) em cada trecho.
+- `montar.py bruto.mp4 track.json trab/`: recorte 9:16 seguindo a bola (suavizado), tira o logo original (delogo)
+  e, nos trechos com a tarja original, aproxima (altura 840) para ela ficar fora do quadro.
+- `letreiro.py`: letreiro GOAT animado (barra amarela + aba "SAUDI PRO LEAGUE").
+Sem trilha e sem efeitos sonoros (pedido). Áudio original em −14 LUFS.
