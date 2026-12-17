@@ -6,6 +6,8 @@ A rodada agendada grava pedidos na tabela rg_jobs do Supabase; este script busca
 
 - kind "fotos": payload {"fotos": [{url, credito, rotulo}, ...]}
   Baixa com tools/baixar.py para fotos/<card>-j<id>/ (meta.json com origem e tamanho).
+- kind "busca-atletas": payload {"lista": "Clube: Atleta\n..."} — tools/busca_atletas.py busca nos sites oficiais,
+  recorta o fundo e entrega busca/<id>.zip.
 - kind "arte":  payload {"n": 1, "spec": {...}}
   Artes novas: spec do gerador Artes GOAT ({"gerador": "artes-goat", "modelo": ..., "campos": ..., "imagens": ...}),
   montado por kit/render_goat.py (skill artes-goat). É o caminho oficial de produção.
@@ -18,6 +20,8 @@ informados ao Supabase depois do git push, para a rodada já achar os arquivos a
 """
 import io, json, os, re, subprocess, sys, time, urllib.parse, urllib.request
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 ROOT = Path(__file__).resolve().parent.parent
 UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
@@ -253,6 +257,9 @@ def processar(jobs):
                 status, result = equipe_nova(job)
             elif job["kind"] == "referencia":
                 status, result = referencia(job)
+            elif job["kind"] == "busca-atletas":
+                from busca_atletas import processar as busca_atletas
+                status, result = busca_atletas(job, ROOT)
             else:
                 if not UUID.match(str(job.get("card_id", ""))):
                     raise ValueError("card_id inválido")
@@ -266,7 +273,7 @@ def processar(jobs):
 
 def salvar_no_repo():
     run = lambda *a: subprocess.run(list(a), cwd=ROOT, check=False)
-    run("git", "add", "fotos", "arts", "jobs", "modelos", "equipe/enc")
+    run("git", "add", "fotos", "arts", "jobs", "modelos", "equipe/enc", "busca", "tools/clubes_oficiais.json")
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode == 0:
         return True
     run("git", "commit", "-q", "-m", "pedidos processados")
