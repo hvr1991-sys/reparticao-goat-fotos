@@ -21,7 +21,33 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from baixar import get, og_image, via_navegador  # noqa: E402
+from baixar import UA, og_image  # noqa: E402
+
+# limites de tempo: a busca inteira cabe num plantão e nenhum atleta trava a fila
+TEMPO_TOTAL = 18 * 60      # segundos por pedido; o que sobrar vai para "não encontrados"
+TEMPO_ATLETA = 70          # segundos por atleta
+TIMEOUT = 12               # segundos por página ou imagem
+
+
+def get(url, tentativas=1):
+    """Download rápido (sem navegador): 12 s por tentativa."""
+    import urllib.request
+    ultimo = None
+    for _ in range(max(1, tentativas)):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+                                                       "Accept": "text/html,image/avif,image/webp,image/*,*/*;q=0.5"})
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                ctype = (r.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+                data = r.read(25 * 1024 * 1024 + 1)
+                if len(data) > 25 * 1024 * 1024:
+                    raise ValueError("arquivo maior que 25 MB")
+                return ctype, data, r.geturl()
+        except ValueError:
+            raise
+        except Exception as e:
+            ultimo = e
+    raise ultimo
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = Path(__file__).resolve().parent / "clubes_oficiais.json"
@@ -162,21 +188,23 @@ def recortar(im):
 
 
 # ---------- busca de um atleta ----------
-def fotos_do_atleta(clube, atleta, dom, quantas):
+def fotos_do_atleta(clube, atleta, dom, quantas, prazo=None):
     """Até `quantas` imagens diferentes (bytes, origem, página) com rosto, do site do clube e depois da liga."""
     achadas, vistas = [], set()
     dominios = ([dom] if dom else []) + LIGAS
+    limite = min(time.time() + TEMPO_ATLETA, prazo or 1e18)
     for d in dominios:
-        for pagina in buscar(f"site:{d} {atleta}", 10):
+        if time.time() > limite:
+            break
+        for pagina in buscar(f"site:{d} {atleta}", 6):
+            if time.time() > limite:
+                break
             if dominio(pagina) != d and not dominio(pagina).endswith("." + d):
                 continue
             try:
                 data, origem = imagem_da_pagina(pagina)
             except Exception:
-                try:
-                    _, data, origem = via_navegador(pagina)
-                except Exception:
-                    continue
+                continue
             if origem in vistas:
                 continue
             vistas.add(origem)
@@ -190,7 +218,6 @@ def fotos_do_atleta(clube, atleta, dom, quantas):
             achadas.append((im, origem, pagina, d))
             if len(achadas) >= quantas:
                 return achadas
-            time.sleep(1)
         if achadas and len(achadas) >= quantas:
             break
     return achadas
@@ -215,14 +242,19 @@ def processar(job, root=ROOT):
         precisa[k] = max(precisa.get(k, 0), it["n"])
     banco = {}
     ok, faltou, creditos = 0, [], []
+    prazo = time.time() + TEMPO_TOTAL
     for it in itens:
         k = (chave(it["clube"]), chave(it["atleta"]))
         rotulo = f'{it["clube"]}: {it["atleta"]}' + (f' (foto {it["n"]})' if it["n"] > 1 or precisa[k] > 1 else "")
         try:
+            if k not in banco and time.time() > prazo:
+                faltou.append({"pedido": rotulo, "motivo": "tempo da busca esgotou; peça de novo só este atleta"})
+                continue
             if k not in banco:
                 dom = site_oficial(it["clube"], cache)
                 print(f"  {it['atleta']} ({it['clube']}) → {dom or 'site não achado'}", flush=True)
-                banco[k] = fotos_do_atleta(it["clube"], it["atleta"], dom, precisa[k])
+                banco[k] = fotos_do_atleta(it["clube"], it["atleta"], dom, precisa[k], prazo)
+                print(f"    {len(banco[k])} foto(s)", flush=True)
             lista = banco[k]
             if len(lista) < it["n"]:
                 faltou.append({"pedido": rotulo, "motivo": "não achei foto com rosto no site oficial do clube nem no da liga"})
