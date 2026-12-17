@@ -9,7 +9,7 @@ Modelo: https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/
 import subprocess, sys, os
 OFF = [0.801, 1.123, 3.631375, 3.774625, 3.968625, 4.103625, 4.225625, 6.067625, 6.177625, 7.567625, 7.883375, 9.937375, 12.38425, 12.523249999999999]   # deslocamento bruto - voz de cada trecho (s)
 CUTS = [8.115, 11.07, 17.135, 24.635, 35.06, 37.345, 39.49, 47.375, 48.55, 60.995, 65.765, 74.24, 79.975]  # emendas no tempo do vídeo editado (s)
-RECORTE = [(0, 2.05), (17.2, 21.25), (39.49, 43.65), (57.5, 61.05), (69.45, 74.3)]   # ajuste 5: palavra gigante atrás da cabeça (referência), recorte só nesses 5 ganchos
+RECORTE = [(0, 2.05), (17.135, 21.25), (39.49, 43.65), (57.5, 61.05), (69.45, 74.3)]   # ajuste 6: VOZÃO começa na emenda 17,135; ajuste 5: palavra gigante atrás da cabeça (referência), recorte só nesses 5 ganchos
 bruto, modelo = sys.argv[1], sys.argv[2]
 c = [0] + CUTS + [83.55]
 f = [f"[0:v]trim={c[k] + OFF[k]:.4f}:{c[k + 1] + OFF[k]:.4f},setpts=PTS-STARTPTS[v{k}]" for k in range(len(OFF))]
