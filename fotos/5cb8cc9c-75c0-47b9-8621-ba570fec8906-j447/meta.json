@@ -1,0 +1,27 @@
+{
+  "id": "5cb8cc9c-75c0-47b9-8621-ba570fec8906-j447",
+  "fotos": [
+    {
+      "ok": true,
+      "arquivo": "1.png",
+      "largura": 1280,
+      "altura": 720,
+      "url_imagem": "https://diariodonordeste.verdesmares.com.br/image/contentid/policy:1.3802118:1794514138/IMG_4292_Easy-Resize.com.webp?f=16x9&h=720&w=1280&$p$f$h$w=c113dd8",
+      "pagina": "https://diariodonordeste.verdesmares.com.br/jogada/ceara-desiste-da-copa-maria-bonita-2026-apos-adiamento-da-competicao-para-dezembro-1.3805272",
+      "credito": "Gabriel Silva / Ceará SC",
+      "rotulo": "Ceará feminino 2026",
+      "baixa_resolucao": false
+    },
+    {
+      "ok": true,
+      "arquivo": "2.jpg",
+      "largura": 800,
+      "altura": 600,
+      "url_imagem": "https://www.opovo.com.br/_midias/jpg/2026/07/24/800x600/1_ceara_feminino_a2-41756133.jpg?20260724165244?20260724165244",
+      "pagina": "https://www.opovo.com.br/esportes/futebol/times/ceara/2026/07/24/amp/ceara-enfrenta-minas-brasilia-por-segunda-vitoria-como-visitante-no-brasileirao-a2.html",
+      "credito": "Gabriel Silva / Ceará SC",
+      "rotulo": "Ceará feminino A2 2026",
+      "baixa_resolucao": true
+    }
+  ]
+}
