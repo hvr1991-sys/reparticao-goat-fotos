@@ -87,33 +87,16 @@ def ler_lista(texto):
     return itens[:MAX_LINHAS]
 
 
-# ---------- busca na web (páginas públicas de resultado) ----------
-def buscar(q, n=10):
-    """Devolve até n URLs de resultado. Tenta DuckDuckGo (HTML) e, se falhar, Bing."""
-    urls = []
-    try:
-        _, data, _ = get("https://html.duckduckgo.com/html/?q=" + urllib.parse.quote(q), tentativas=2)
-        html = data.decode("utf-8", "ignore")
-        for m in re.finditer(r'class="result__a"[^>]+href="([^"]+)"', html):
-            u = m.group(1).replace("&amp;", "&")
-            if "uddg=" in u:
-                u = urllib.parse.unquote(re.search(r"uddg=([^&]+)", u).group(1))
-            urls.append(u)
-    except Exception as e:
-        print("  busca ddg falhou:", e, flush=True)
-    if not urls:
-        try:
-            _, data, _ = get("https://www.bing.com/search?setlang=pt-BR&q=" + urllib.parse.quote(q), tentativas=2)
-            html = data.decode("utf-8", "ignore")
-            urls = [u.replace("&amp;", "&") for u in re.findall(r'<li class="b_algo".*?<a[^>]+href="(https?://[^"]+)"', html, re.S)]
-        except Exception as e:
-            print("  busca bing falhou:", e, flush=True)
-    vistos, out = set(), []
-    for u in urls:
-        if u.startswith("http") and u not in vistos:
-            vistos.add(u)
-            out.append(u)
-    return out[:n]
+# ---------- onde procurar (sem buscador: Google/Bing/DuckDuckGo bloqueiam robôs) ----------
+WIKI_UA = "ReparticaoGOAT/1.0 (https://github.com/hvr1991-sys/reparticao-goat-fotos)"
+APELIDOS = {"cr7": "Cristiano Ronaldo"}
+
+
+def get_json(url):
+    import urllib.request
+    req = urllib.request.Request(url, headers={"User-Agent": WIKI_UA, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        return json.loads(r.read().decode("utf-8"))
 
 
 def dominio(u):
@@ -122,20 +105,99 @@ def dominio(u):
 
 
 def site_oficial(clube, cache):
+    """Site oficial do clube pelo Wikidata (propriedade 'site oficial', P856). Só guarda no cache o que achou."""
     k = chave(clube)
-    if k in cache:
+    if cache.get(k):
         return cache[k]
     dom = None
-    for q in (f"{clube} football club official website", f"{clube} site oficial clube futebol"):
-        for u in buscar(q, 8):
-            d = dominio(u)
-            if d and not NAO_OFICIAL.search(d):
-                dom = d
-                break
+    for termo in (f"{clube} FC", f"{clube} Saudi Club", clube):
+        try:
+            r = get_json("https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&language=en&type=item&limit=8&search="
+                         + urllib.parse.quote(termo))
+            ids = [e["id"] for e in r.get("search", [])]
+            if not ids:
+                continue
+            ents = get_json("https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=claims|descriptions&languages=en&ids="
+                            + "|".join(ids)).get("entities", {})
+            for i in ids:
+                e = ents.get(i, {})
+                desc = (e.get("descriptions", {}).get("en", {}) or {}).get("value", "").lower()
+                if not re.search(r"football|soccer|sports club", desc) or re.search(r"women|youth|under-|basketball|volleyball|handball", desc):
+                    continue
+                for c in e.get("claims", {}).get("P856", []):
+                    u = (((c.get("mainsnak") or {}).get("datavalue") or {}).get("value")) or ""
+                    if u.startswith("http") and not NAO_OFICIAL.search(u):
+                        dom = dominio(u)
+                        break
+                if dom:
+                    break
+        except Exception as e:
+            print("  wikidata falhou:", e, flush=True)
         if dom:
             break
-    cache[k] = dom
+    if dom:
+        cache[k] = dom
     return dom
+
+
+_mapas = {}
+
+
+def paginas_do_site(dom, prazo):
+    """Endereços públicos do site, pelos sitemaps (robots.txt → sitemap.xml). Guardado por pedido."""
+    if dom in _mapas:
+        return _mapas[dom]
+    urls, fila, vistos = [], [], set()
+    try:
+        _, data, _ = get(f"https://{dom}/robots.txt")
+        fila += re.findall(r"(?im)^sitemap:\s*(\S+)", data.decode("utf-8", "ignore"))
+    except Exception:
+        pass
+    fila += [f"https://{dom}/sitemap.xml", f"https://{dom}/sitemap_index.xml"]
+    while fila and len(vistos) < 40 and len(urls) < 60000 and time.time() < prazo:
+        sm = fila.pop(0)
+        if sm in vistos:
+            continue
+        vistos.add(sm)
+        try:
+            _, data, _ = get(sm)
+            if sm.endswith(".gz") or data[:2] == b"\x1f\x8b":
+                import gzip
+                data = gzip.decompress(data)
+        except Exception:
+            continue
+        xml = data.decode("utf-8", "ignore")
+        locs = [l.strip().replace("&amp;", "&") for l in re.findall(r"<loc>\s*([^<]+)</loc>", xml)]
+        if "<sitemapindex" in xml:
+            # primeiro os mapas de jogadores, elenco e notícias
+            locs.sort(key=lambda u: 0 if re.search(r"player|squad|team|jogador|elenco|news|noticia|post", u, re.I) else 1)
+            fila = locs + fila
+        else:
+            urls += locs
+    print(f"    {dom}: {len(urls)} páginas no sitemap", flush=True)
+    _mapas[dom] = urls
+    return urls
+
+
+def nome_busca(atleta):
+    return APELIDOS.get(chave(atleta), atleta)
+
+
+def paginas_do_atleta(dom, atleta, prazo, n=8):
+    """Páginas do site cujo endereço tem o sobrenome do atleta; páginas de jogador primeiro."""
+    nome = chave(nome_busca(atleta))
+    partes = [p for p in re.split(r"[^a-z0-9]+", nome) if len(p) >= 3]
+    if not partes:
+        return []
+    sobrenome = partes[-1]
+    achou = []
+    for u in paginas_do_site(dom, prazo):
+        cu = chave(urllib.parse.unquote(u))
+        if sobrenome in cu:
+            peso = sum(p in cu for p in partes) * 2 + (3 if re.search(r"player|squad|jogador|elenco", cu) else 0)
+            achou.append((peso, u))
+    achou.sort(key=lambda x: -x[0])
+    return [u for _, u in achou[:n]]
 
 
 # ---------- conferência da imagem ----------
@@ -196,11 +258,9 @@ def fotos_do_atleta(clube, atleta, dom, quantas, prazo=None):
     for d in dominios:
         if time.time() > limite:
             break
-        for pagina in buscar(f"site:{d} {atleta}", 6):
+        for pagina in paginas_do_atleta(d, atleta, limite):
             if time.time() > limite:
                 break
-            if dominio(pagina) != d and not dominio(pagina).endswith("." + d):
-                continue
             try:
                 data, origem = imagem_da_pagina(pagina)
             except Exception:
