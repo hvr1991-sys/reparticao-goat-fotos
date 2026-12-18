@@ -1,0 +1,17 @@
+{
+ "fonte": "bruto/take_04.mp4",
+ "idioma": "pt",
+ "prob": 1,
+ "trechos": [
+  {
+   "a": 2.67,
+   "b": 4.97,
+   "texto": "Há um rapaz que começou tudo isto."
+  },
+  {
+   "a": 7.32,
+   "b": 7.78,
+   "texto": "Como se chama?"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "fonte": "bruto/take_02.mp4",
+ "idioma": "pt",
+ "prob": 1,
+ "trechos": [
+  {
+   "a": 4.46,
+   "b": 7.8,
+   "texto": "Treino miúdos aqui. Eles querem mostrar-te uma coisa."
+  },
+  {
+   "a": 8.7,
+   "b": 9.16,
+   "texto": "Mostre-me."
+  }
+ ]
+}

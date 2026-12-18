@@ -1,0 +1,8 @@
+1
+00:00:04,460 --> 00:00:07,800
+Treino miúdos aqui. Eles querem mostrar-te uma coisa.
+
+2
+00:00:08,700 --> 00:00:09,160
+Mostre-me.
+

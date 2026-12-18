@@ -1,0 +1,4 @@
+1
+00:00:03,510 --> 00:00:05,330
+Cristiano, isto não vai só da madeira.
+
