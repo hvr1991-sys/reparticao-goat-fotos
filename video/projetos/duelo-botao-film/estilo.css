@@ -67,3 +67,28 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0
 #rank .rv { font-size: 100px; }
 #rank .rsub { position: absolute; left: 0; width: 1080px; top: 1300px; text-align: center; font-family: "Caveat"; font-weight: 700; font-size: 80px; color: #F3EBDD; text-transform: none; }
 #rank .rbt { position: absolute; left: 140px; width: 800px; top: 1480px; height: 130px; line-height: 136px; text-align: center; border-radius: 70px; background: #FFD318; color: #0b0b0b; font-size: 84px; }
+
+/* placar fixo (ajuste 1): canto superior esquerdo, na linha da mosca */
+#pfix { position: absolute; left: 56px; top: 150px; z-index: 40; opacity: 0; display: flex; align-items: center; gap: 14px; padding: 10px 26px 4px;
+  background: rgba(11,11,11,.92); border: 4px solid #FFD318; border-radius: 22px; font-family: "League Gothic"; text-transform: uppercase;
+  box-shadow: 0 12px 30px rgba(0,0,0,.45); transform-perspective: 800px; transform-origin: 0 50%; }
+#pfix .pfn { font-size: 58px; color: #F3EBDD; line-height: 1; }
+#pfix .pfv { position: relative; width: 74px; height: 96px; }
+#pfix .pv { position: absolute; left: 0; top: 0; width: 74px; text-align: center; font-size: 104px; line-height: .92; color: #FFD318; opacity: 0; }
+#pfix .pfx { font-size: 60px; color: #F3EBDD; opacity: .7; }
+#pfix .pmais { position: absolute; left: 50%; top: 104px; transform: translateX(-50%); font-family: "Barlow Condensed"; font-weight: 700; font-size: 44px;
+  color: #0b0b0b; background: #FFD318; padding: 2px 12px 0; border-radius: 20px; opacity: 0; white-space: nowrap; }
+
+/* regras na abertura */
+#regras { position: absolute; inset: 0; z-index: 60; opacity: 0; background: #0b0b0b; font-family: "League Gothic"; text-transform: uppercase; }
+#regras .rg-vs { position: absolute; left: 0; width: 1080px; top: 330px; text-align: center; font-size: 110px; line-height: 1; color: #F3EBDD; }
+#regras .rg-vs b { color: #FFD318; font-weight: 400; }
+#regras .rg-pil { position: absolute; left: 380px; top: 480px; width: 320px; text-align: center; font-family: "Barlow Condensed"; font-weight: 700; font-size: 52px;
+  letter-spacing: .08em; color: #0b0b0b; background: #FFD318; padding: 8px 0 4px; border-radius: 40px; }
+#regras .rg { position: absolute; left: 70px; width: 940px; display: flex; align-items: center; gap: 30px; opacity: 0; }
+#regras #rg0 { top: 640px; } #regras #rg1 { top: 860px; } #regras #rg2 { top: 1080px; } #regras #rg3 { top: 1300px; }
+#regras .rgn { flex: 0 0 120px; height: 120px; border-radius: 60px; background: #FFD318; color: #0b0b0b; font-size: 100px; line-height: 128px; text-align: center; }
+#regras .rgt { font-size: 78px; line-height: .98; color: #F3EBDD; }
+#regras .rgt b { display: block; color: #FFD318; font-weight: 400; }
+.pmais2 { position: absolute; top: 272px; width: 140px; text-align: center; z-index: 41; opacity: 0; font-family: "League Gothic"; font-size: 64px; line-height: 1;
+  color: #0b0b0b; background: #FFD318; padding: 6px 0 2px; border-radius: 30px; box-shadow: 0 8px 20px rgba(0,0,0,.4); }

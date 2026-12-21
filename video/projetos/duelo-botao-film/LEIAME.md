@@ -18,3 +18,10 @@ Capa: `capa.html` (screenshot 1080×1920).
 |---|---|---|---|
 | 1º | João Monteiro | 1 | 1 |
 | 2º | Vini | 0 | 1 |
+
+## Ajuste 1 (v2)
+- Abertura de 7,6 s antes da fala: nome do quadro + as regras que eles falam (apertou responde; errou = ponto do adversário;
+  rodada 1/2/3 vale 1/2/3; pode pedir pra trocar). A fala e as animações entram em `tm`, deslocadas por `O`.
+- Pergunta 1 (Zidane/cabeçada) inteira na tela, com "JOÃO APERTOU!" no instante do botão.
+- Respostas sem círculo no rosto, entrando só depois de a palavra ser dita (tempos tirados da transcrição do `base.wav`).
+- Placar fixo no canto superior esquerdo o vídeo todo (VINI × JOÃO): 1×0, 2×0, 3×0, 5×0, 5×2 (falado), 7×2, 7×8 (falado), 7×11.

@@ -1,12 +1,13 @@
 """Mixa voz (base.wav) + efeitos (dados/sfx.json) + trilha (Funkorama, bem baixa) -> mix.wav, -14 LUFS em duas passadas.
 Uso: python3 dados/mixar.py saida.wav"""
 import json, subprocess, sys, re
-FIM = 133.2
+O = 7.6      # abertura (nome do quadro + regras) antes da fala
+FIM = 140.8
 S = json.load(open("dados/sfx.json"))
 ins = ["-i", "assets/video/base.wav", "-stream_loop", "-1", "-i", "assets/music/trilha.mp3"]
-fc = ["[0:a]apad=whole_dur=%s[v]" % FIM,
-      # trilha: ~-30 dB sob a voz; sobe no ranking final e sai com fade
-      f"[1:a]atrim=0:{FIM},asetpts=PTS-STARTPTS,volume='if(lt(t,126.8),0.045,0.045+min((t-126.8)/0.6,1)*0.2)':eval=frame,"
+fc = [f"[0:a]adelay={int(O*1000)}|{int(O*1000)},apad=whole_dur={FIM}[v]",
+      # trilha: mais alta na abertura sem fala, ~-30 dB sob a voz; sobe no ranking final e sai com fade
+      f"[1:a]atrim=0:{FIM},asetpts=PTS-STARTPTS,volume='if(lt(t,{O}-0.4),0.22,if(lt(t,{O}+0.2),0.22-(t-{O}+0.4)/0.6*0.175,if(lt(t,{O}+128.8),0.045,0.045+min((t-{O}-128.8)/0.6,1)*0.2)))':eval=frame,"
       f"afade=t=in:d=0.4,afade=t=out:st={FIM-1.6}:d=1.6[m]"]
 lab = ["[v]", "[m]"]
 for k, (nome, t, g) in enumerate(S):

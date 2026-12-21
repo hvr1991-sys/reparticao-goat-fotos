@@ -75,22 +75,46 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0
 #rank .rsub { position: absolute; left: 0; width: 1080px; top: 1300px; text-align: center; font-family: "Caveat"; font-weight: 700; font-size: 80px; color: #F3EBDD; text-transform: none; }
 #rank .rbt { position: absolute; left: 140px; width: 800px; top: 1480px; height: 130px; line-height: 136px; text-align: center; border-radius: 70px; background: #FFD318; color: #0b0b0b; font-size: 84px; }
 
+/* placar fixo (ajuste 1): canto superior esquerdo, na linha da mosca */
+#pfix { position: absolute; left: 56px; top: 150px; z-index: 40; opacity: 0; display: flex; align-items: center; gap: 14px; padding: 10px 26px 4px;
+  background: rgba(11,11,11,.92); border: 4px solid #FFD318; border-radius: 22px; font-family: "League Gothic"; text-transform: uppercase;
+  box-shadow: 0 12px 30px rgba(0,0,0,.45); transform-perspective: 800px; transform-origin: 0 50%; }
+#pfix .pfn { font-size: 58px; color: #F3EBDD; line-height: 1; }
+#pfix .pfv { position: relative; width: 74px; height: 96px; }
+#pfix .pv { position: absolute; left: 0; top: 0; width: 74px; text-align: center; font-size: 104px; line-height: .92; color: #FFD318; opacity: 0; }
+#pfix .pfx { font-size: 60px; color: #F3EBDD; opacity: .7; }
+#pfix .pmais { position: absolute; left: 50%; top: 104px; transform: translateX(-50%); font-family: "Barlow Condensed"; font-weight: 700; font-size: 44px;
+  color: #0b0b0b; background: #FFD318; padding: 2px 12px 0; border-radius: 20px; opacity: 0; white-space: nowrap; }
+
+/* regras na abertura */
+#regras { position: absolute; inset: 0; z-index: 60; opacity: 0; background: #0b0b0b; font-family: "League Gothic"; text-transform: uppercase; }
+#regras .rg-vs { position: absolute; left: 0; width: 1080px; top: 330px; text-align: center; font-size: 110px; line-height: 1; color: #F3EBDD; }
+#regras .rg-vs b { color: #FFD318; font-weight: 400; }
+#regras .rg-pil { position: absolute; left: 380px; top: 480px; width: 320px; text-align: center; font-family: "Barlow Condensed"; font-weight: 700; font-size: 52px;
+  letter-spacing: .08em; color: #0b0b0b; background: #FFD318; padding: 8px 0 4px; border-radius: 40px; }
+#regras .rg { position: absolute; left: 70px; width: 940px; display: flex; align-items: center; gap: 30px; opacity: 0; }
+#regras #rg0 { top: 640px; } #regras #rg1 { top: 860px; } #regras #rg2 { top: 1080px; } #regras #rg3 { top: 1300px; }
+#regras .rgn { flex: 0 0 120px; height: 120px; border-radius: 60px; background: #FFD318; color: #0b0b0b; font-size: 100px; line-height: 128px; text-align: center; }
+#regras .rgt { font-size: 78px; line-height: .98; color: #F3EBDD; }
+#regras .rgt b { display: block; color: #FFD318; font-weight: 400; }
+.pmais2 { position: absolute; top: 272px; width: 140px; text-align: center; z-index: 41; opacity: 0; font-family: "League Gothic"; font-size: 64px; line-height: 1;
+  color: #0b0b0b; background: #FFD318; padding: 6px 0 2px; border-radius: 30px; box-shadow: 0 8px 20px rgba(0,0,0,.4); }
+
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="133.2" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="140.8" data-width="1080" data-height="1920">
   <div id="shk">
   <div id="cam">
-    <video id="pres" class="clip" src="assets/video/base.mp4" data-start="0" data-duration="128.98" data-track-index="0" muted playsinline></video>
-    <svg class="circ" id="r10c" viewBox="0 0 1080 1920"><path d="M 1045 885 C 1055 725, 705 745, 745 915 C 755 1085, 1075 1045, 1040 865 C 1030 765, 855 720, 805 735" stroke="#FFD318" stroke-width="13" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><svg class="circ" id="r11c" viewBox="0 0 1080 1920"><path d="M 705 -920 C 715 -1095, 335 -1075, 375 -890 C 385 -705, 735 -745, 700 -940 C 690 -1055, 500 -1100, 450 -1085" stroke="#FFD318" stroke-width="13" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><svg class="circ" id="r14c" viewBox="0 0 1080 1920"><path d="M 417 910 C 427 735, 47 755, 87 940 C 97 1125, 447 1085, 412 890 C 402 775, 212 730, 162 745" stroke="#FFD318" stroke-width="13" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><svg class="circ" id="r17c" viewBox="0 0 1080 1920"><path d="M 1045 885 C 1055 725, 705 745, 745 915 C 755 1085, 1075 1045, 1040 865 C 1030 765, 855 720, 805 735" stroke="#FFD318" stroke-width="13" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><svg class="circ" id="r22c" viewBox="0 0 1080 1920"><path d="M 705 -920 C 715 -1095, 335 -1075, 375 -890 C 385 -705, 735 -745, 700 -940 C 690 -1055, 500 -1100, 450 -1085" stroke="#FFD318" stroke-width="13" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><svg class="circ" id="r27c" viewBox="0 0 1080 1920"><path d="M 1045 885 C 1055 725, 705 745, 745 915 C 755 1085, 1075 1045, 1040 865 C 1030 765, 855 720, 805 735" stroke="#FFD318" stroke-width="13" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><svg class="circ" id="r33c" viewBox="0 0 1080 1920"><path d="M 1045 885 C 1055 725, 705 745, 745 915 C 755 1085, 1075 1045, 1040 865 C 1030 765, 855 720, 805 735" stroke="#FFD318" stroke-width="13" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+    <video id="pres" class="clip" src="assets/video/base.mp4" data-start="7.6" data-duration="128.98" data-track-index="0" muted playsinline></video>
   </div>
-  <div class="tela" id="tl1" style="background:#0b0b0b"><div class="tx" style="font-size:250px"><div style="color:#F3EBDD"><span class="lt tl1a">D</span><span class="lt tl1a">U</span><span class="lt tl1a">E</span><span class="lt tl1a">L</span><span class="lt tl1a">O</span></div><div style="color:#FFD318"><span class="lt tl1b">N</span><span class="lt tl1b">O</span><span class="lt tl1b">&nbsp;</span><span class="lt tl1b">B</span><span class="lt tl1b">O</span><span class="lt tl1b">T</span><span class="lt tl1b">Ã</span><span class="lt tl1b">O</span></div></div></div><div class="tira" id="tr2"></div><div class="hand" id="p3" style="left:120px;top:520px;font-size:110px">Vini</div><svg class="circ" id="p3s" viewBox="0 0 1080 1920"><path d="M 230 600 Q 286 658 250 730 M 248 692 L 250 730 L 281 708" stroke="#FFFFFF" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><div class="hand" id="p4" style="left:560px;top:470px;font-size:100px">João Monteiro</div><svg class="circ" id="p4s" viewBox="0 0 1080 1920"><path d="M 860 590 Q 935 649 905 740 M 898 703 L 905 740 L 933 714" stroke="#FFFFFF" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><div class="selo" id="s5" style="left:330px;top:300px;font-size:84px;background:#FFD318;color:#0b0b0b">VALENDO!</div><div class="selo" id="s6" style="left:330px;top:330px;font-size:74px;background:#FFD318;color:#0b0b0b">+1 PONTO</div><div class="perg" id="q7"><div class="pil">PERGUNTA 1</div><div class="l1" style="font-size:102px">CAMPEÃO DA CHAMPIONS</div><div class="l2" style="font-size:124px">EM 2025 E 2026?</div></div><div class="hand" id="p8" style="left:210px;top:470px;font-size:96px">aperta e depois pensa</div><svg class="circ" id="p8s" viewBox="0 0 1080 1920"><path d="M 560 590 Q 580 672 510 720 M 527 686 L 510 720 L 548 716" stroke="#FFFFFF" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><div class="perg" id="q9"><div class="pil">PERGUNTA 2</div><div class="l1" style="font-size:78px">QUEM VENCEU A COPA AMÉRICA</div><div class="l2" style="font-size:102px">DE 2021 NO MARACANÃ?</div></div><div class="hand" id="r10w" style="left:380px;top:520px">Chile?<div class="risco"></div></div><div class="hand" id="r11w" style="left:330px;top:500px">Argentina<div class="subl"></div></div><div class="placar" id="pl12"><div class="pn">VINI</div><div class="pp" id="pl12a">3</div><div class="px">×</div><div class="pp" id="pl12b">0</div><div class="pn">JOÃO</div></div><div class="perg" id="q13"><div class="pil">PERGUNTA 3</div><div class="l1" style="font-size:120px">CHAMPIONS DE 2012</div><div class="l2" style="font-size:85px">NOS PÊNALTIS EM MUNIQUE?</div></div><div class="hand" id="r14w" style="left:420px;top:520px">Chelsea<div class="subl"></div></div><div class="hand" id="p15" style="left:300px;top:500px;font-size:96px">a pressão pega</div><svg class="circ" id="p15s" viewBox="0 0 1080 1920"><path d="M 430 600 Q 414 716 300 740 M 329 715 L 300 740 L 336 751" stroke="#FFFFFF" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><div class="perg" id="q16"><div class="pil">PERGUNTA 4</div><div class="l1" style="font-size:102px">QUEM SOU EU? GOLEIRO</div><div class="l2" style="font-size:124px">ÍDOLO DO GALO</div></div><div class="hand" id="r17w" style="left:360px;top:500px">Victor<div class="subl"></div></div><div class="placar" id="pl18"><div class="pn">VINI</div><div class="pp" id="pl18a">5</div><div class="px">×</div><div class="pp" id="pl18b">2</div><div class="pn">JOÃO</div></div><div class="selo" id="s19" style="left:120px;top:300px;font-size:70px;background:#FFD318;color:#0b0b0b">RODADA 2 = 2 PONTOS</div><div class="selo" id="s20" style="left:330px;top:430px;font-size:70px;background:#F3EBDD;color:#0b0b0b">RODADA 3 = 3 PONTOS</div><div class="perg" id="q21"><div class="pil">PERGUNTA 5</div><div class="l1" style="font-size:102px">3 CHAMPIONS SEGUIDAS</div><div class="l2" style="font-size:113px">COM O REAL MADRID?</div></div><div class="hand" id="r22w" style="left:380px;top:520px">Zidane<div class="subl"></div></div><div class="perg" id="q23"><div class="pil">PERGUNTA 6</div><div class="l1" style="font-size:85px">QUEM A ISLÂNDIA ELIMINOU</div><div class="l2" style="font-size:124px">NA EURO 2016?</div></div><div class="selo" id="s24" style="left:210px;top:330px;font-size:72px;background:#FFD318;color:#0b0b0b">PEDIU PRA TROCAR</div><div class="perg" id="q25"><div class="pil">PERGUNTA 7</div><div class="l1" style="font-size:85px">GOL DO TÍTULO DA ESPANHA</div><div class="l2" style="font-size:124px">NA COPA DE 2026?</div></div><div class="perg" id="q26"><div class="pil">PERGUNTA 8</div><div class="l1" style="font-size:78px">ATACANTE INGLÊS ARTILHEIRO</div><div class="l2" style="font-size:107px">NA ARÁBIA EM 25/26?</div></div><div class="hand" id="r27w" style="left:380px;top:520px">Toney<div class="subl"></div></div><div class="tela" id="tl28" style="background:#0b0b0b"><div class="tx" style="font-size:260px"><div style="color:#F3EBDD"><span class="lt tl28a">V</span><span class="lt tl28a">I</span><span class="lt tl28a">R</span><span class="lt tl28a">O</span><span class="lt tl28a">U</span><span class="lt tl28a">!</span></div><div style="color:#FFD318"><span class="lt tl28b">8</span><span class="lt tl28b">&nbsp;</span><span class="lt tl28b">×</span><span class="lt tl28b">&nbsp;</span><span class="lt tl28b">7</span></div></div></div><div class="tira" id="tr29"></div><div class="placar" id="pl30"><div class="pn">JOÃO</div><div class="pp" id="pl30a">8</div><div class="px">×</div><div class="pp" id="pl30b">7</div><div class="pn">VINI</div></div><div class="selo" id="s31" style="left:150px;top:470px;font-size:66px;background:#FFD318;color:#0b0b0b">RODADA FINAL · VALE 3</div><div class="perg" id="q32"><div class="pil">PERGUNTA 9</div><div class="l1" style="font-size:107px">5 GOLS EM 9 MINUTOS</div><div class="l2" style="font-size:107px">CONTRA O WOLFSBURG?</div></div><div class="hand" id="r33w" style="left:300px;top:520px">Lewandowski<div class="subl"></div></div><div class="pola-bg" id="polbg"></div><div class="pola" id="pola"><img src="assets/img/vitoria.jpg" alt="João Monteiro comemora a vitória" /><div class="pt"><span style="color:#0b0b0b">JOÃO</span> <span style="color:#c99a00">VENCEU</span></div></div><div class="tela" id="tl34" style="background:#0b0b0b"><div class="tx" style="font-size:300px"><div style="color:#F3EBDD"><span class="lt tl34a">D</span><span class="lt tl34a">E</span></div><div style="color:#FFD318"><span class="lt tl34b">V</span><span class="lt tl34b">I</span><span class="lt tl34b">R</span><span class="lt tl34b">A</span><span class="lt tl34b">D</span><span class="lt tl34b">A</span><span class="lt tl34b">!</span></div></div></div><div class="hand" id="p35" style="left:140px;top:480px;font-size:96px">o dono do jogo perdeu</div><svg class="circ" id="p35s" viewBox="0 0 1080 1920"><path d="M 330 600 Q 336 693 250 730 M 273 700 L 250 730 L 288 733" stroke="#FFFFFF" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><div id="rank">
+  <div id="pfix"><div class="pfn">VINI</div><div class="pfv" id="pfV"><span class="pv" id="pfV0">0</span><span class="pv" id="pfV1">1</span><span class="pv" id="pfV2">2</span><span class="pv" id="pfV3">3</span><span class="pv" id="pfV5">5</span><span class="pv" id="pfV7">7</span><div class="pmais" id="pmV"></div></div><div class="pfx">×</div><div class="pfv" id="pfJ"><span class="pv" id="pfJ0">0</span><span class="pv" id="pfJ2">2</span><span class="pv" id="pfJ8">8</span><span class="pv" id="pfJ11">11</span><div class="pmais" id="pmJ"></div></div><div class="pfn">JOÃO</div></div><div class="perg" id="q1"><div class="pil">PERGUNTA 1</div><div class="l1" style="font-size:62px">ZIDANE, EXPULSO NA FINAL DE 2006,</div><div class="l2" style="font-size:68px">DEU CABEÇADA EM QUAL ITALIANO?</div></div><div class="selo" id="s2" style="left:290px;top:1240px;font-size:84px;background:#FFD318;color:#0b0b0b">JOÃO APERTOU!</div><div class="pmais2" id="pm3" style="left:136px">+1</div><div class="perg" id="q4"><div class="pil">PERGUNTA 2</div><div class="l1" style="font-size:102px">CAMPEÃO DA CHAMPIONS</div><div class="l2" style="font-size:124px">EM 2025 E 2026?</div></div><div class="hand" id="p5" style="left:210px;top:470px;font-size:96px">aperta e depois pensa</div><svg class="circ" id="p5s" viewBox="0 0 1080 1920"><path d="M 560 590 Q 580 672 510 720 M 527 686 L 510 720 L 548 716" stroke="#FFFFFF" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><div class="hand" id="r6w" style="left:440px;top:520px">PSG<div class="subl"></div></div><div class="pmais2" id="pm7" style="left:136px">+1</div><div class="perg" id="q8"><div class="pil">PERGUNTA 3</div><div class="l1" style="font-size:78px">QUEM VENCEU A COPA AMÉRICA</div><div class="l2" style="font-size:102px">DE 2021 NO MARACANÃ?</div></div><div class="hand" id="r9w" style="left:400px;top:520px">Chile?<div class="risco"></div></div><div class="hand" id="r10w" style="left:330px;top:500px">Argentina<div class="subl"></div></div><div class="pmais2" id="pm11" style="left:136px">+1</div><div class="perg" id="q12"><div class="pil">PERGUNTA 4</div><div class="l1" style="font-size:120px">CHAMPIONS DE 2012</div><div class="l2" style="font-size:85px">NOS PÊNALTIS EM MUNIQUE?</div></div><div class="hand" id="r13w" style="left:400px;top:520px">Chelsea<div class="subl"></div></div><div class="pmais2" id="pm14" style="left:136px">+2</div><div class="hand" id="p15" style="left:300px;top:500px;font-size:96px">a pressão pega</div><svg class="circ" id="p15s" viewBox="0 0 1080 1920"><path d="M 430 600 Q 414 716 300 740 M 329 715 L 300 740 L 336 751" stroke="#FFFFFF" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><div class="perg" id="q16"><div class="pil">PERGUNTA 5</div><div class="l1" style="font-size:102px">QUEM SOU EU? GOLEIRO</div><div class="l2" style="font-size:124px">ÍDOLO DO GALO</div></div><div class="hand" id="r17w" style="left:380px;top:500px">Victor<div class="subl"></div></div><div class="pmais2" id="pm18" style="left:268px">+2</div><div class="selo" id="s19" style="left:120px;top:330px;font-size:70px;background:#FFD318;color:#0b0b0b">RODADA 2 = 2 PONTOS</div><div class="selo" id="s20" style="left:330px;top:460px;font-size:70px;background:#F3EBDD;color:#0b0b0b">RODADA 3 = 3 PONTOS</div><div class="perg" id="q21"><div class="pil">PERGUNTA 6</div><div class="l1" style="font-size:102px">3 CHAMPIONS SEGUIDAS</div><div class="l2" style="font-size:113px">COM O REAL MADRID?</div></div><div class="hand" id="r22w" style="left:380px;top:520px">Zidane<div class="subl"></div></div><div class="pmais2" id="pm23" style="left:136px">+2</div><div class="perg" id="q24"><div class="pil">PERGUNTA 7</div><div class="l1" style="font-size:85px">QUEM A ISLÂNDIA ELIMINOU</div><div class="l2" style="font-size:124px">NA EURO 2016?</div></div><div class="selo" id="s25" style="left:210px;top:330px;font-size:72px;background:#FFD318;color:#0b0b0b">PEDIU PRA TROCAR</div><div class="perg" id="q26"><div class="pil">PERGUNTA 8</div><div class="l1" style="font-size:85px">GOL DO TÍTULO DA ESPANHA</div><div class="l2" style="font-size:124px">NA COPA DE 2026?</div></div><div class="perg" id="q27"><div class="pil">PERGUNTA 9</div><div class="l1" style="font-size:78px">ATACANTE INGLÊS ARTILHEIRO</div><div class="l2" style="font-size:107px">NA ARÁBIA EM 25/26?</div></div><div class="hand" id="r28w" style="left:380px;top:520px">Toney<div class="subl"></div></div><div class="tela" id="tl29" style="background:#0b0b0b"><div class="tx" style="font-size:260px"><div style="color:#F3EBDD"><span class="lt tl29a">V</span><span class="lt tl29a">I</span><span class="lt tl29a">R</span><span class="lt tl29a">O</span><span class="lt tl29a">U</span><span class="lt tl29a">!</span></div><div style="color:#FFD318"><span class="lt tl29b">8</span><span class="lt tl29b">&nbsp;</span><span class="lt tl29b">×</span><span class="lt tl29b">&nbsp;</span><span class="lt tl29b">7</span></div></div></div><div class="tira" id="tr30"></div><div class="selo" id="s31" style="left:150px;top:330px;font-size:66px;background:#FFD318;color:#0b0b0b">RODADA FINAL · VALE 3</div><div class="perg" id="q32"><div class="pil">PERGUNTA 10</div><div class="l1" style="font-size:107px">5 GOLS EM 9 MINUTOS</div><div class="l2" style="font-size:107px">CONTRA O WOLFSBURG?</div></div><div class="hand" id="r33w" style="left:300px;top:520px">Lewandowski<div class="subl"></div></div><div class="pmais2" id="pm34" style="left:268px">+3</div><div class="pola-bg" id="polbg"></div><div class="pola" id="pola"><img src="assets/img/vitoria.jpg" alt="João Monteiro comemora a vitória" /><div class="pt"><span style="color:#0b0b0b">JOÃO</span> <span style="color:#c99a00">VENCEU</span></div></div><div class="tela" id="tl35" style="background:#0b0b0b"><div class="tx" style="font-size:300px"><div style="color:#F3EBDD"><span class="lt tl35a">D</span><span class="lt tl35a">E</span></div><div style="color:#FFD318"><span class="lt tl35b">V</span><span class="lt tl35b">I</span><span class="lt tl35b">R</span><span class="lt tl35b">A</span><span class="lt tl35b">D</span><span class="lt tl35b">A</span><span class="lt tl35b">!</span></div></div></div><div class="hand" id="p36" style="left:140px;top:480px;font-size:96px">o dono do jogo perdeu</div><svg class="circ" id="p36s" viewBox="0 0 1080 1920"><path d="M 330 600 Q 336 693 250 730 M 273 700 L 250 730 L 288 733" stroke="#FFFFFF" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><div id="rank">
   <div class="rt1">RANKING</div><div class="rt2">DUELO NO BOTÃO</div>
   <div class="rl" id="rl1"><span class="rp">1º</span><span class="rn">JOÃO MONTEIRO</span><span class="rv">1 V</span></div>
   <div class="rl" id="rl2"><span class="rp">2º</span><span class="rn">VINI</span><span class="rv">0 V</span></div>
   <div class="rsub">atualizado a cada duelo</div>
   <div class="rbt">QUEM ENCARA O PRÓXIMO? →</div>
-</div><div class="tira" id="tr36"></div>
+</div><div class="tira" id="tr37"></div><div class="tela" id="tl38" style="background:#0b0b0b"><div class="tx" style="font-size:250px"><div style="color:#F3EBDD"><span class="lt tl38a">D</span><span class="lt tl38a">U</span><span class="lt tl38a">E</span><span class="lt tl38a">L</span><span class="lt tl38a">O</span></div><div style="color:#FFD318"><span class="lt tl38b">N</span><span class="lt tl38b">O</span><span class="lt tl38b">&nbsp;</span><span class="lt tl38b">B</span><span class="lt tl38b">O</span><span class="lt tl38b">T</span><span class="lt tl38b">Ã</span><span class="lt tl38b">O</span></div></div></div><div id="regras"><div class="rg-vs"><span>VINI</span> <b>×</b> <span>JOÃO MONTEIRO</span></div><div class="rg-pil">AS REGRAS</div><div class="rg" id="rg0"><div class="rgn">1</div><div class="rgt"><span>APERTOU O BOTÃO,</span> <b>RESPONDE NA HORA</b></div></div><div class="rg" id="rg1"><div class="rgn">2</div><div class="rgt"><span>ERROU?</span> <b>O PONTO VAI PRO ADVERSÁRIO</b></div></div><div class="rg" id="rg2"><div class="rgn">3</div><div class="rgt"><span>RODADA 1 VALE 1 PONTO,</span> <b>A 2 VALE 2 E A 3 VALE 3</b></div></div><div class="rg" id="rg3"><div class="rgn">4</div><div class="rgt"><span>NÃO SABE?</span> <b>PODE PEDIR PRA TROCAR</b></div></div></div><div class="tira" id="tr39"></div>
   </div>
   <div id="grain"></div>
   <img id="mosca" src="assets/img/mosca-goat.png" alt="Canal GOAT" />
@@ -99,194 +123,224 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0
 <script>
 window.__timelines = window.__timelines || {};
 const tl = gsap.timeline({ paused: true });
-tl.set("#cam", { scale: 1 }, 0);
-tl.to("#cam", { scale: 1.1, duration: 0.45, ease: "power2.out" }, 12.21);
-tl.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 14.92);
-tl.to("#cam", { scale: 1.1, duration: 0.45, ease: "power2.out" }, 18.89);
-tl.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 23.98);
-tl.to("#cam", { scale: 1.1, duration: 0.45, ease: "power2.out" }, 27.45);
-tl.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 41.42);
-tl.to("#cam", { scale: 1.1, duration: 0.45, ease: "power2.out" }, 43.53);
-tl.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 45.35);
-tl.to("#cam", { scale: 1.1, duration: 0.45, ease: "power2.out" }, 62.92);
-tl.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 88.13);
-tl.to("#cam", { scale: 1.1, duration: 0.45, ease: "power2.out" }, 96.26);
-tl.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 96.92);
-tl.to("#cam", { scale: 1.1, duration: 0.45, ease: "power2.out" }, 103.42);
-tl.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 109.94);
-tl.to("#cam", { scale: 1.1, duration: 0.45, ease: "power2.out" }, 110.65);
-tl.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 115.01);
-tl.to("#cam", { scale: 1.1, duration: 0.45, ease: "power2.out" }, 120.88);
-tl.set("#tl1", { opacity: 1 }, 0.0);
-tl.fromTo(".tl1a", { opacity: 0, x: -90, filter: "blur(18px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.22, stagger: 0.035, ease: "power3.out", immediateRender: false }, 0.02);
-tl.fromTo(".tl1b", { opacity: 0, x: 90, filter: "blur(18px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.22, stagger: 0.035, ease: "power3.out", immediateRender: false }, 0.14);
-tl.fromTo("#tl1 .tx", { scale: 1.0 }, { scale: 1.06, duration: 1.25, ease: "none", immediateRender: false }, 0.0);
+tl.set("#tl38", { opacity: 1 }, 0.0);
+tl.fromTo(".tl38a", { opacity: 0, x: -90, filter: "blur(18px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.22, stagger: 0.035, ease: "power3.out", immediateRender: false }, 0.02);
+tl.fromTo(".tl38b", { opacity: 0, x: 90, filter: "blur(18px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.22, stagger: 0.035, ease: "power3.out", immediateRender: false }, 0.14);
+tl.fromTo("#tl38 .tx", { scale: 1.0 }, { scale: 1.06, duration: 1.35, ease: "none", immediateRender: false }, 0.0);
 tl.fromTo("#flash", { opacity: 0.35 }, { opacity: 0, duration: 0.18, ease: "power2.out", immediateRender: false }, 0.0);
-tl.fromTo("#tr2", { x: -1500, opacity: 1 }, { x: 1500, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 1.07);
-tl.set("#tr2", { opacity: 0 }, 1.5);
-tl.set("#tl1", { opacity: 0 }, 1.25);
-tl.fromTo("#p3", { opacity: 0, scale: 0.5, rotation: -16 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.25, ease: "back.out(2.2)", immediateRender: false }, 1.4);
-tl.to("#p3", { opacity: 0, duration: 0.15 }, 5.05);
-tl.set("#p3s", { opacity: 1 }, 1.4);
-tl.fromTo("#p3s path", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 1.5);
-tl.to("#p3s", { opacity: 0, duration: 0.15 }, 5.05);
-tl.fromTo("#p4", { opacity: 0, scale: 0.5, rotation: -5 }, { opacity: 1, scale: 1, rotation: 5, duration: 0.25, ease: "back.out(2.2)", immediateRender: false }, 1.75);
-tl.to("#p4", { opacity: 0, duration: 0.15 }, 5.05);
-tl.set("#p4s", { opacity: 1 }, 1.75);
-tl.fromTo("#p4s path", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 1.85);
-tl.to("#p4s", { opacity: 0, duration: 0.15 }, 5.05);
-tl.fromTo("#s5", { opacity: 0, scale: 2.2, rotation: 3 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.2, ease: "power4.out", immediateRender: false }, 1.55);
-tl.to("#s5", { opacity: 0, scale: 0.8, duration: 0.15, ease: "power2.in" }, 3.25);
-tl.fromTo("#shk", { x: 0, rotation: 0 }, { keyframes: { x: [0, -11, 8, -4, 3, 0], rotation: [0, -0.5, 0.4, -0.2, 0, 0] }, duration: 0.32, ease: "none", immediateRender: false }, 1.57);
-tl.fromTo("#s6", { opacity: 0, scale: 2.2, rotation: 2 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.2, ease: "power4.out", immediateRender: false }, 8.5);
-tl.to("#s6", { opacity: 0, scale: 0.8, duration: 0.15, ease: "power2.in" }, 11.15);
-tl.fromTo("#shk", { x: 0, rotation: 0 }, { keyframes: { x: [0, -11, 8, -4, 3, 0], rotation: [0, -0.5, 0.4, -0.2, 0, 0] }, duration: 0.32, ease: "none", immediateRender: false }, 8.52);
-tl.fromTo("#q7", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, 14.3);
-tl.fromTo("#q7 .pil", { scale: 0, rotation: -12 }, { scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 14.3);
-tl.fromTo("#q7 .l1", { x: -70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 14.38);
-tl.fromTo("#q7 .l2", { x: 70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 14.5);
-tl.to("#q7", { opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }, 18.67);
-tl.fromTo("#p8", { opacity: 0, scale: 0.5, rotation: -14 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.25, ease: "back.out(2.2)", immediateRender: false }, 19.0);
-tl.to("#p8", { opacity: 0, duration: 0.15 }, 22.25);
-tl.set("#p8s", { opacity: 1 }, 19.0);
-tl.fromTo("#p8s path", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 19.1);
-tl.to("#p8s", { opacity: 0, duration: 0.15 }, 22.25);
-tl.fromTo("#q9", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, 24.2);
-tl.fromTo("#q9 .pil", { scale: 0, rotation: -12 }, { scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 24.2);
-tl.fromTo("#q9 .l1", { x: 70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 24.279999999999998);
-tl.fromTo("#q9 .l2", { x: -70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 24.4);
-tl.to("#q9", { opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }, 30.72);
-tl.set("#r10c", { opacity: 1 }, 31.04);
-tl.fromTo("#r10c path", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.38, ease: "power2.out", immediateRender: false }, 31.04);
-tl.fromTo("#r10w", { opacity: 0, scale: 0.6, rotation: -14 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.26, ease: "back.out(2.4)", immediateRender: false }, 31.099999999999998);
-tl.fromTo("#r10w .risco", { scaleX: 0 }, { scaleX: 1, duration: 0.18, ease: "power2.out", immediateRender: false }, 31.34);
-tl.to(["#r10c", "#r10w"], { opacity: 0, duration: 0.15 }, 32.15);
-tl.fromTo("#r11c path", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.38, ease: "power2.out", immediateRender: false }, 32.34);
-tl.fromTo("#r11w", { opacity: 0, scale: 0.6, rotation: -14 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.26, ease: "back.out(2.4)", immediateRender: false }, 32.400000000000006);
-tl.fromTo("#r11w .subl", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power2.out", immediateRender: false }, 32.64);
-tl.to(["#r11c", "#r11w"], { opacity: 0, duration: 0.15 }, 34.75);
-tl.fromTo("#pl12", { opacity: 0, y: -60, rotationX: 70 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.35, ease: "back.out(1.8)", immediateRender: false }, 34.96);
-tl.fromTo(["#pl12a", "#pl12b"], { scale: 1.8 }, { scale: 1, duration: 0.25, stagger: 0.12, ease: "power4.out", immediateRender: false }, 35.11);
-tl.to("#pl12", { opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }, 36.82);
-tl.fromTo("#q13", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, 36.95);
-tl.fromTo("#q13 .pil", { scale: 0, rotation: -12 }, { scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 36.95);
-tl.fromTo("#q13 .l1", { x: -70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 37.03);
-tl.fromTo("#q13 .l2", { x: 70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 37.150000000000006);
-tl.to("#q13", { opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }, 44.92);
-tl.set("#r14c", { opacity: 1 }, 46.0);
-tl.fromTo("#r14c path", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.38, ease: "power2.out", immediateRender: false }, 46.0);
-tl.fromTo("#r14w", { opacity: 0, scale: 0.6, rotation: -14 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.26, ease: "back.out(2.4)", immediateRender: false }, 46.06);
-tl.fromTo("#r14w .subl", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power2.out", immediateRender: false }, 46.3);
-tl.to(["#r14c", "#r14w"], { opacity: 0, duration: 0.15 }, 50.25);
-tl.fromTo("#p15", { opacity: 0, scale: 0.5, rotation: -15 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.25, ease: "back.out(2.2)", immediateRender: false }, 50.6);
-tl.to("#p15", { opacity: 0, duration: 0.15 }, 53.35);
-tl.set("#p15s", { opacity: 1 }, 50.6);
-tl.fromTo("#p15s path", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 50.7);
-tl.to("#p15s", { opacity: 0, duration: 0.15 }, 53.35);
-tl.fromTo("#q16", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, 53.7);
-tl.fromTo("#q16 .pil", { scale: 0, rotation: -12 }, { scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 53.7);
-tl.fromTo("#q16 .l1", { x: 70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 53.78);
-tl.fromTo("#q16 .l2", { x: -70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 53.900000000000006);
-tl.to("#q16", { opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }, 60.92);
-tl.set("#r17c", { opacity: 1 }, 61.2);
-tl.fromTo("#r17c path", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.38, ease: "power2.out", immediateRender: false }, 61.2);
-tl.fromTo("#r17w", { opacity: 0, scale: 0.6, rotation: -14 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.26, ease: "back.out(2.4)", immediateRender: false }, 61.260000000000005);
-tl.fromTo("#r17w .subl", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power2.out", immediateRender: false }, 61.5);
-tl.to(["#r17c", "#r17w"], { opacity: 0, duration: 0.15 }, 63.949999999999996);
-tl.fromTo("#pl18", { opacity: 0, y: -60, rotationX: 70 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.35, ease: "back.out(1.8)", immediateRender: false }, 64.6);
-tl.fromTo(["#pl18a", "#pl18b"], { scale: 1.8 }, { scale: 1, duration: 0.25, stagger: 0.12, ease: "power4.out", immediateRender: false }, 64.75);
-tl.to("#pl18", { opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }, 67.36999999999999);
-tl.fromTo("#s19", { opacity: 0, scale: 2.2, rotation: 4 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.2, ease: "power4.out", immediateRender: false }, 67.75);
-tl.to("#s19", { opacity: 0, scale: 0.8, duration: 0.15, ease: "power2.in" }, 70.75);
-tl.fromTo("#shk", { x: 0, rotation: 0 }, { keyframes: { x: [0, -11, 8, -4, 3, 0], rotation: [0, -0.5, 0.4, -0.2, 0, 0] }, duration: 0.32, ease: "none", immediateRender: false }, 67.77);
-tl.fromTo("#s20", { opacity: 0, scale: 2.2, rotation: 11 }, { opacity: 1, scale: 1, rotation: 3, duration: 0.2, ease: "power4.out", immediateRender: false }, 69.4);
-tl.to("#s20", { opacity: 0, scale: 0.8, duration: 0.15, ease: "power2.in" }, 72.75);
-tl.fromTo("#shk", { x: 0, rotation: 0 }, { keyframes: { x: [0, -11, 8, -4, 3, 0], rotation: [0, -0.5, 0.4, -0.2, 0, 0] }, duration: 0.32, ease: "none", immediateRender: false }, 69.42);
-tl.fromTo("#q21", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, 75.25);
-tl.fromTo("#q21 .pil", { scale: 0, rotation: -12 }, { scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 75.25);
-tl.fromTo("#q21 .l1", { x: -70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 75.33);
-tl.fromTo("#q21 .l2", { x: 70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 75.45);
-tl.to("#q21", { opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }, 78.86999999999999);
-tl.fromTo("#r22c path", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.38, ease: "power2.out", immediateRender: false }, 79.2);
-tl.fromTo("#r22w", { opacity: 0, scale: 0.6, rotation: -14 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.26, ease: "back.out(2.4)", immediateRender: false }, 79.26);
-tl.fromTo("#r22w .subl", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power2.out", immediateRender: false }, 79.5);
-tl.to(["#r22c", "#r22w"], { opacity: 0, duration: 0.15 }, 80.25);
-tl.fromTo("#q23", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, 80.45);
-tl.fromTo("#q23 .pil", { scale: 0, rotation: -12 }, { scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 80.45);
-tl.fromTo("#q23 .l1", { x: 70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 80.53);
-tl.fromTo("#q23 .l2", { x: -70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 80.65);
-tl.to("#q23", { opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }, 93.11999999999999);
-tl.fromTo("#s24", { opacity: 0, scale: 2.2, rotation: 3 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.2, ease: "power4.out", immediateRender: false }, 93.45);
-tl.to("#s24", { opacity: 0, scale: 0.8, duration: 0.15, ease: "power2.in" }, 95.0);
-tl.fromTo("#shk", { x: 0, rotation: 0 }, { keyframes: { x: [0, -11, 8, -4, 3, 0], rotation: [0, -0.5, 0.4, -0.2, 0, 0] }, duration: 0.32, ease: "none", immediateRender: false }, 93.47);
-tl.fromTo("#q25", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, 95.2);
-tl.fromTo("#q25 .pil", { scale: 0, rotation: -12 }, { scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 95.2);
-tl.fromTo("#q25 .l1", { x: -70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 95.28);
-tl.fromTo("#q25 .l2", { x: 70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 95.4);
-tl.to("#q25", { opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }, 100.41999999999999);
-tl.fromTo("#q26", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, 101.7);
-tl.fromTo("#q26 .pil", { scale: 0, rotation: -12 }, { scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 101.7);
-tl.fromTo("#q26 .l1", { x: 70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 101.78);
-tl.fromTo("#q26 .l2", { x: -70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 101.9);
-tl.to("#q26", { opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }, 107.97);
-tl.set("#r27c", { opacity: 1 }, 108.2);
-tl.fromTo("#r27c path", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.38, ease: "power2.out", immediateRender: false }, 108.2);
-tl.fromTo("#r27w", { opacity: 0, scale: 0.6, rotation: -14 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.26, ease: "back.out(2.4)", immediateRender: false }, 108.26);
-tl.fromTo("#r27w .subl", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power2.out", immediateRender: false }, 108.5);
-tl.to(["#r27c", "#r27w"], { opacity: 0, duration: 0.15 }, 109.44999999999999);
-tl.set("#tl28", { opacity: 1 }, 109.7);
-tl.fromTo(".tl28a", { opacity: 0, x: -90, filter: "blur(18px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.22, stagger: 0.035, ease: "power3.out", immediateRender: false }, 109.72);
-tl.fromTo(".tl28b", { opacity: 0, x: 90, filter: "blur(18px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.22, stagger: 0.035, ease: "power3.out", immediateRender: false }, 109.84);
-tl.fromTo("#tl28 .tx", { scale: 1.0 }, { scale: 1.06, duration: 0.90, ease: "none", immediateRender: false }, 109.7);
-tl.fromTo("#flash", { opacity: 0.35 }, { opacity: 0, duration: 0.18, ease: "power2.out", immediateRender: false }, 109.7);
-tl.fromTo("#tr29", { x: -1500, opacity: 1 }, { x: 1500, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 110.41999999999999);
-tl.set("#tr29", { opacity: 0 }, 110.85);
-tl.set("#tl28", { opacity: 0 }, 110.6);
-tl.fromTo("#pl30", { opacity: 0, y: -60, rotationX: 70 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.35, ease: "back.out(1.8)", immediateRender: false }, 110.65);
-tl.fromTo(["#pl30a", "#pl30b"], { scale: 1.8 }, { scale: 1, duration: 0.25, stagger: 0.12, ease: "power4.out", immediateRender: false }, 110.80000000000001);
-tl.to("#pl30", { opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }, 113.11999999999999);
-tl.fromTo("#s31", { opacity: 0, scale: 2.2, rotation: 4 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.2, ease: "power4.out", immediateRender: false }, 111.8);
-tl.to("#s31", { opacity: 0, scale: 0.8, duration: 0.15, ease: "power2.in" }, 113.35);
-tl.fromTo("#shk", { x: 0, rotation: 0 }, { keyframes: { x: [0, -11, 8, -4, 3, 0], rotation: [0, -0.5, 0.4, -0.2, 0, 0] }, duration: 0.32, ease: "none", immediateRender: false }, 111.82);
-tl.fromTo("#q32", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, 113.45);
-tl.fromTo("#q32 .pil", { scale: 0, rotation: -12 }, { scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 113.45);
-tl.fromTo("#q32 .l1", { x: -70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 113.53);
-tl.fromTo("#q32 .l2", { x: 70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 113.65);
-tl.to("#q32", { opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }, 118.32);
-tl.set("#r33c", { opacity: 1 }, 118.55);
-tl.fromTo("#r33c path", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.38, ease: "power2.out", immediateRender: false }, 118.55);
-tl.fromTo("#r33w", { opacity: 0, scale: 0.6, rotation: -14 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.26, ease: "back.out(2.4)", immediateRender: false }, 118.61);
-tl.fromTo("#r33w .subl", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power2.out", immediateRender: false }, 118.85);
-tl.to(["#r33c", "#r33w"], { opacity: 0, duration: 0.15 }, 120.14999999999999);
-tl.fromTo("#polbg", { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, 120.4);
-tl.fromTo("#pola", { opacity: 0, scale: 1.6, rotation: 10 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.3, ease: "power4.out", immediateRender: false }, 120.4);
-tl.fromTo("#pola", { x: 0, y: 0 }, { keyframes: { x: [0, -5, 4, -3, 5, -2, 0], y: [0, 3, -4, 2, -3, 4, 0] }, duration: 0.5, ease: "steps(6)", repeat: 3, immediateRender: false }, 120.7);
-tl.to(["#pola", "#polbg"], { opacity: 0, duration: 0.01 }, 122.6);
-tl.fromTo("#flash", { opacity: 0.7 }, { opacity: 0, duration: 0.18, ease: "power2.out", immediateRender: false }, 120.4);
-tl.fromTo("#shk", { x: 0, rotation: 0 }, { keyframes: { x: [0, -18, 13, -7, 3, 0], rotation: [0, -0.5, 0.4, -0.2, 0, 0] }, duration: 0.32, ease: "none", immediateRender: false }, 120.42);
-tl.set("#tl34", { opacity: 1 }, 122.62);
-tl.fromTo(".tl34a", { opacity: 0, x: -90, filter: "blur(18px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.22, stagger: 0.035, ease: "power3.out", immediateRender: false }, 122.64);
-tl.fromTo(".tl34b", { opacity: 0, x: 90, filter: "blur(18px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.22, stagger: 0.035, ease: "power3.out", immediateRender: false }, 122.76);
-tl.fromTo("#tl34 .tx", { scale: 1.0 }, { scale: 1.06, duration: 1.28, ease: "none", immediateRender: false }, 122.62);
-tl.fromTo("#flash", { opacity: 0.35 }, { opacity: 0, duration: 0.18, ease: "power2.out", immediateRender: false }, 122.62);
-tl.set("#tl34", { opacity: 0 }, 123.9);
-tl.fromTo("#p35", { opacity: 0, scale: 0.5, rotation: -15 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.25, ease: "back.out(2.2)", immediateRender: false }, 124.6);
-tl.to("#p35", { opacity: 0, duration: 0.15 }, 126.85);
-tl.set("#p35s", { opacity: 1 }, 124.6);
-tl.fromTo("#p35s path", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 124.69999999999999);
-tl.to("#p35s", { opacity: 0, duration: 0.15 }, 126.85);
-tl.fromTo("#tr36", { x: 1500, opacity: 1 }, { x: -1500, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 126.85);
-tl.set("#tr36", { opacity: 0 }, 127.28);
-tl.set("#rank", { opacity: 1 }, 127.05);
-tl.fromTo(".rt1", { opacity: 0, x: -120, filter: "blur(16px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out", immediateRender: false }, 127.14999999999999);
-tl.fromTo(".rt2", { opacity: 0, x: 120, filter: "blur(16px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out", immediateRender: false }, 127.3);
-tl.fromTo("#rl1", { opacity: 0, x: -200 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }, 127.75);
-tl.fromTo("#rl2", { opacity: 0, x: -200 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }, 128.05);
-tl.fromTo(".rsub", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 128.45);
-tl.fromTo(".rbt", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 128.75);
-tl.fromTo(".rbt", { scale: 1 }, { scale: 1.05, duration: 0.6, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 129.15);
-tl.fromTo("#grain", { x: 0, y: 0 }, { keyframes: { x: [0, -90, 60, -140, 110, 0], y: [0, 70, -110, 40, -60, 0] }, duration: 0.4, ease: "steps(6)", repeat: 331 }, 0);
-tl.set({}, {}, 133.2);
+tl.set("#tl38", { opacity: 0 }, 1.35);
+tl.set("#regras", { opacity: 1 }, 1.35);
+tl.fromTo(".rg-vs", { opacity: 0, y: -40, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out", immediateRender: false }, 1.4);
+tl.fromTo(".rg-pil", { scale: 0, rotation: -12 }, { scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 1.7);
+tl.fromTo("#rg0", { opacity: 0, x: -140, filter: "blur(16px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out", immediateRender: false }, 2.25);
+tl.fromTo("#rg0 .rgn", { scale: 2.2 }, { scale: 1, duration: 0.25, ease: "power4.out", immediateRender: false }, 2.3);
+tl.fromTo("#rg1", { opacity: 0, x: 140, filter: "blur(16px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out", immediateRender: false }, 3.0);
+tl.fromTo("#rg1 .rgn", { scale: 2.2 }, { scale: 1, duration: 0.25, ease: "power4.out", immediateRender: false }, 3.05);
+tl.fromTo("#rg2", { opacity: 0, x: -140, filter: "blur(16px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out", immediateRender: false }, 3.75);
+tl.fromTo("#rg2 .rgn", { scale: 2.2 }, { scale: 1, duration: 0.25, ease: "power4.out", immediateRender: false }, 3.8);
+tl.fromTo("#rg3", { opacity: 0, x: 140, filter: "blur(16px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out", immediateRender: false }, 4.5);
+tl.fromTo("#rg3 .rgn", { scale: 2.2 }, { scale: 1, duration: 0.25, ease: "power4.out", immediateRender: false }, 4.55);
+tl.fromTo("#regras", { scale: 1 }, { scale: 1.04, duration: 6.25, ease: "none", immediateRender: false }, 1.35);
+tl.fromTo("#tr39", { x: -1500, opacity: 1 }, { x: 1500, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 7.3999999999999995);
+tl.set("#tr39", { opacity: 0 }, 7.829999999999999);
+tl.set("#regras", { opacity: 0 }, 7.6);
+tl.fromTo("#grain", { x: 0, y: 0 }, { keyframes: { x: [0, -90, 60, -140, 110, 0], y: [0, 70, -110, 40, -60, 0] }, duration: 0.4, ease: "steps(6)", repeat: 351 }, 0);
+const tm = gsap.timeline();
+tm.set("#cam", { scale: 1 }, 0);
+tm.to("#cam", { scale: 1.1, duration: 0.45, ease: "power2.out" }, 12.21);
+tm.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 14.92);
+tm.to("#cam", { scale: 1.1, duration: 0.45, ease: "power2.out" }, 18.89);
+tm.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 23.98);
+tm.to("#cam", { scale: 1.1, duration: 0.45, ease: "power2.out" }, 27.45);
+tm.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 41.42);
+tm.to("#cam", { scale: 1.1, duration: 0.45, ease: "power2.out" }, 43.53);
+tm.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 45.35);
+tm.to("#cam", { scale: 1.1, duration: 0.45, ease: "power2.out" }, 62.92);
+tm.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 88.13);
+tm.to("#cam", { scale: 1.1, duration: 0.45, ease: "power2.out" }, 96.26);
+tm.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 96.92);
+tm.to("#cam", { scale: 1.1, duration: 0.45, ease: "power2.out" }, 103.42);
+tm.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 109.94);
+tm.to("#cam", { scale: 1.1, duration: 0.45, ease: "power2.out" }, 110.65);
+tm.to("#cam", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 115.01);
+tm.to("#cam", { scale: 1.1, duration: 0.45, ease: "power2.out" }, 120.88);
+tm.set(["#pfV0", "#pfJ0"], { opacity: 1 }, 0);
+tm.fromTo("#pfix", { opacity: 0, y: -50, rotationX: 70 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.35, ease: "back.out(1.8)", immediateRender: false }, 0.0);
+tm.to("#pfix", { opacity: 0, duration: 0.01 }, 129.0);
+tm.fromTo("#q1", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, 0.05);
+tm.fromTo("#q1 .pil", { scale: 0, rotation: -12 }, { scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 0.05);
+tm.fromTo("#q1 .l1", { x: -70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 0.13);
+tm.fromTo("#q1 .l2", { x: 70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 5.95);
+tm.to("#q1", { opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }, 8.42);
+tm.fromTo("#s2", { opacity: 0, scale: 2.2, rotation: 3 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.2, ease: "power4.out", immediateRender: false }, 2.3);
+tm.to("#s2", { opacity: 0, scale: 0.8, duration: 0.15, ease: "power2.in" }, 4.449999999999999);
+tm.fromTo("#shk", { x: 0, rotation: 0 }, { keyframes: { x: [0, -11, 8, -4, 3, 0], rotation: [0, -0.5, 0.4, -0.2, 0, 0] }, duration: 0.32, ease: "none", immediateRender: false }, 2.32);
+tm.to("#pfV0", { opacity: 0, y: -50, duration: 0.14, ease: "power2.in" }, 9.5);
+tm.fromTo("#pfV1", { opacity: 0, y: 60, scale: 1.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 9.6);
+tm.fromTo("#pfix", { scale: 1 }, { keyframes: { scale: [1, 1.12, 1] }, duration: 0.3, ease: "power2.out", immediateRender: false }, 9.6);
+tm.fromTo("#pm3", { opacity: 0, y: 30, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2.5)", immediateRender: false }, 9.62);
+tm.to("#pm3", { opacity: 0, y: -30, duration: 0.25 }, 11.1);
+tm.fromTo("#q4", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, 14.9);
+tm.fromTo("#q4 .pil", { scale: 0, rotation: -12 }, { scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 14.9);
+tm.fromTo("#q4 .l1", { x: -70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 14.98);
+tm.fromTo("#q4 .l2", { x: 70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 15.1);
+tm.to("#q4", { opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }, 18.92);
+tm.fromTo("#p5", { opacity: 0, scale: 0.5, rotation: -14 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.25, ease: "back.out(2.2)", immediateRender: false }, 19.25);
+tm.to("#p5", { opacity: 0, duration: 0.15 }, 23.150000000000002);
+tm.set("#p5s", { opacity: 1 }, 19.25);
+tm.fromTo("#p5s path", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 19.35);
+tm.to("#p5s", { opacity: 0, duration: 0.15 }, 23.150000000000002);
+tm.fromTo("#r6w", { opacity: 0, scale: 0.6, rotation: -14 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.26, ease: "back.out(2.4)", immediateRender: false }, 23.95);
+tm.fromTo("#r6w .subl", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power2.out", immediateRender: false }, 24.189999999999998);
+tm.to("#r6w", { opacity: 0, duration: 0.15 }, 25.1);
+tm.to("#pfV1", { opacity: 0, y: -50, duration: 0.14, ease: "power2.in" }, 24.0);
+tm.fromTo("#pfV2", { opacity: 0, y: 60, scale: 1.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 24.1);
+tm.fromTo("#pfix", { scale: 1 }, { keyframes: { scale: [1, 1.12, 1] }, duration: 0.3, ease: "power2.out", immediateRender: false }, 24.1);
+tm.fromTo("#pm7", { opacity: 0, y: 30, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2.5)", immediateRender: false }, 24.12);
+tm.to("#pm7", { opacity: 0, y: -30, duration: 0.25 }, 25.6);
+tm.fromTo("#q8", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, 25.3);
+tm.fromTo("#q8 .pil", { scale: 0, rotation: -12 }, { scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 25.3);
+tm.fromTo("#q8 .l1", { x: 70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 25.38);
+tm.fromTo("#q8 .l2", { x: -70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 25.5);
+tm.to("#q8", { opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }, 31.02);
+tm.fromTo("#r9w", { opacity: 0, scale: 0.6, rotation: -14 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.26, ease: "back.out(2.4)", immediateRender: false }, 31.2);
+tm.fromTo("#r9w .risco", { scaleX: 0 }, { scaleX: 1, duration: 0.18, ease: "power2.out", immediateRender: false }, 31.439999999999998);
+tm.to("#r9w", { opacity: 0, duration: 0.15 }, 32.550000000000004);
+tm.fromTo("#r10w", { opacity: 0, scale: 0.6, rotation: -14 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.26, ease: "back.out(2.4)", immediateRender: false }, 33.7);
+tm.fromTo("#r10w .subl", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power2.out", immediateRender: false }, 33.940000000000005);
+tm.to("#r10w", { opacity: 0, duration: 0.15 }, 37.050000000000004);
+tm.to("#pfV2", { opacity: 0, y: -50, duration: 0.14, ease: "power2.in" }, 33.75);
+tm.fromTo("#pfV3", { opacity: 0, y: 60, scale: 1.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 33.85);
+tm.fromTo("#pfix", { scale: 1 }, { keyframes: { scale: [1, 1.12, 1] }, duration: 0.3, ease: "power2.out", immediateRender: false }, 33.85);
+tm.fromTo("#pm11", { opacity: 0, y: 30, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2.5)", immediateRender: false }, 33.87);
+tm.to("#pm11", { opacity: 0, y: -30, duration: 0.25 }, 35.35);
+tm.fromTo("#q12", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, 37.4);
+tm.fromTo("#q12 .pil", { scale: 0, rotation: -12 }, { scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 37.4);
+tm.fromTo("#q12 .l1", { x: -70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 37.48);
+tm.fromTo("#q12 .l2", { x: 70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 37.6);
+tm.to("#q12", { opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }, 46.92);
+tm.fromTo("#r13w", { opacity: 0, scale: 0.6, rotation: -14 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.26, ease: "back.out(2.4)", immediateRender: false }, 47.12);
+tm.fromTo("#r13w .subl", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power2.out", immediateRender: false }, 47.36);
+tm.to("#r13w", { opacity: 0, duration: 0.15 }, 50.45);
+tm.to("#pfV3", { opacity: 0, y: -50, duration: 0.14, ease: "power2.in" }, 47.2);
+tm.fromTo("#pfV5", { opacity: 0, y: 60, scale: 1.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 47.300000000000004);
+tm.fromTo("#pfix", { scale: 1 }, { keyframes: { scale: [1, 1.12, 1] }, duration: 0.3, ease: "power2.out", immediateRender: false }, 47.300000000000004);
+tm.fromTo("#pm14", { opacity: 0, y: 30, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2.5)", immediateRender: false }, 47.32);
+tm.to("#pm14", { opacity: 0, y: -30, duration: 0.25 }, 48.800000000000004);
+tm.fromTo("#p15", { opacity: 0, scale: 0.5, rotation: -15 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.25, ease: "back.out(2.2)", immediateRender: false }, 51.5);
+tm.to("#p15", { opacity: 0, duration: 0.15 }, 54.2);
+tm.set("#p15s", { opacity: 1 }, 51.5);
+tm.fromTo("#p15s path", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 51.6);
+tm.to("#p15s", { opacity: 0, duration: 0.15 }, 54.2);
+tm.fromTo("#q16", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, 54.5);
+tm.fromTo("#q16 .pil", { scale: 0, rotation: -12 }, { scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 54.5);
+tm.fromTo("#q16 .l1", { x: 70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 54.58);
+tm.fromTo("#q16 .l2", { x: -70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 54.7);
+tm.to("#q16", { opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }, 62.44);
+tm.fromTo("#r17w", { opacity: 0, scale: 0.6, rotation: -14 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.26, ease: "back.out(2.4)", immediateRender: false }, 62.64);
+tm.fromTo("#r17w .subl", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power2.out", immediateRender: false }, 62.88);
+tm.to("#r17w", { opacity: 0, duration: 0.15 }, 64.85);
+tm.to("#pfJ0", { opacity: 0, y: -50, duration: 0.14, ease: "power2.in" }, 62.7);
+tm.fromTo("#pfJ2", { opacity: 0, y: 60, scale: 1.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 62.800000000000004);
+tm.fromTo("#pfix", { scale: 1 }, { keyframes: { scale: [1, 1.12, 1] }, duration: 0.3, ease: "power2.out", immediateRender: false }, 62.800000000000004);
+tm.fromTo("#pm18", { opacity: 0, y: 30, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2.5)", immediateRender: false }, 62.82);
+tm.to("#pm18", { opacity: 0, y: -30, duration: 0.25 }, 64.3);
+tm.fromTo("#s19", { opacity: 0, scale: 2.2, rotation: 4 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.2, ease: "power4.out", immediateRender: false }, 69.05);
+tm.to("#s19", { opacity: 0, scale: 0.8, duration: 0.15, ease: "power2.in" }, 72.44999999999999);
+tm.fromTo("#shk", { x: 0, rotation: 0 }, { keyframes: { x: [0, -11, 8, -4, 3, 0], rotation: [0, -0.5, 0.4, -0.2, 0, 0] }, duration: 0.32, ease: "none", immediateRender: false }, 69.07);
+tm.fromTo("#s20", { opacity: 0, scale: 2.2, rotation: 11 }, { opacity: 1, scale: 1, rotation: 3, duration: 0.2, ease: "power4.out", immediateRender: false }, 70.45);
+tm.to("#s20", { opacity: 0, scale: 0.8, duration: 0.15, ease: "power2.in" }, 72.94999999999999);
+tm.fromTo("#shk", { x: 0, rotation: 0 }, { keyframes: { x: [0, -11, 8, -4, 3, 0], rotation: [0, -0.5, 0.4, -0.2, 0, 0] }, duration: 0.32, ease: "none", immediateRender: false }, 70.47);
+tm.fromTo("#q21", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, 76.3);
+tm.fromTo("#q21 .pil", { scale: 0, rotation: -12 }, { scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 76.3);
+tm.fromTo("#q21 .l1", { x: -70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 76.38);
+tm.fromTo("#q21 .l2", { x: 70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 76.5);
+tm.to("#q21", { opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }, 81.46);
+tm.fromTo("#r22w", { opacity: 0, scale: 0.6, rotation: -14 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.26, ease: "back.out(2.4)", immediateRender: false }, 81.65);
+tm.fromTo("#r22w .subl", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power2.out", immediateRender: false }, 81.89);
+tm.to("#r22w", { opacity: 0, duration: 0.15 }, 82.85);
+tm.to("#pfV5", { opacity: 0, y: -50, duration: 0.14, ease: "power2.in" }, 81.7);
+tm.fromTo("#pfV7", { opacity: 0, y: 60, scale: 1.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 81.8);
+tm.fromTo("#pfix", { scale: 1 }, { keyframes: { scale: [1, 1.12, 1] }, duration: 0.3, ease: "power2.out", immediateRender: false }, 81.8);
+tm.fromTo("#pm23", { opacity: 0, y: 30, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2.5)", immediateRender: false }, 81.82000000000001);
+tm.to("#pm23", { opacity: 0, y: -30, duration: 0.25 }, 83.3);
+tm.fromTo("#q24", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, 83.0);
+tm.fromTo("#q24 .pil", { scale: 0, rotation: -12 }, { scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 83.0);
+tm.fromTo("#q24 .l1", { x: 70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 83.08);
+tm.fromTo("#q24 .l2", { x: -70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 83.2);
+tm.to("#q24", { opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }, 93.72);
+tm.fromTo("#s25", { opacity: 0, scale: 2.2, rotation: 3 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.2, ease: "power4.out", immediateRender: false }, 93.95);
+tm.to("#s25", { opacity: 0, scale: 0.8, duration: 0.15, ease: "power2.in" }, 95.75);
+tm.fromTo("#shk", { x: 0, rotation: 0 }, { keyframes: { x: [0, -11, 8, -4, 3, 0], rotation: [0, -0.5, 0.4, -0.2, 0, 0] }, duration: 0.32, ease: "none", immediateRender: false }, 93.97);
+tm.fromTo("#q26", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, 97.1);
+tm.fromTo("#q26 .pil", { scale: 0, rotation: -12 }, { scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 97.1);
+tm.fromTo("#q26 .l1", { x: -70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 97.17999999999999);
+tm.fromTo("#q26 .l2", { x: 70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 97.3);
+tm.to("#q26", { opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }, 102.02);
+tm.fromTo("#q27", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, 103.6);
+tm.fromTo("#q27 .pil", { scale: 0, rotation: -12 }, { scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 103.6);
+tm.fromTo("#q27 .l1", { x: 70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 103.67999999999999);
+tm.fromTo("#q27 .l2", { x: -70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 103.8);
+tm.to("#q27", { opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }, 110.5);
+tm.fromTo("#r28w", { opacity: 0, scale: 0.6, rotation: -14 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.26, ease: "back.out(2.4)", immediateRender: false }, 110.7);
+tm.fromTo("#r28w .subl", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power2.out", immediateRender: false }, 110.94);
+tm.to("#r28w", { opacity: 0, duration: 0.15 }, 111.39999999999999);
+tm.set("#tl29", { opacity: 1 }, 111.55);
+tm.fromTo(".tl29a", { opacity: 0, x: -90, filter: "blur(18px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.22, stagger: 0.035, ease: "power3.out", immediateRender: false }, 111.57);
+tm.fromTo(".tl29b", { opacity: 0, x: 90, filter: "blur(18px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.22, stagger: 0.035, ease: "power3.out", immediateRender: false }, 111.69);
+tm.fromTo("#tl29 .tx", { scale: 1.0 }, { scale: 1.06, duration: 0.95, ease: "none", immediateRender: false }, 111.55);
+tm.fromTo("#flash", { opacity: 0.35 }, { opacity: 0, duration: 0.18, ease: "power2.out", immediateRender: false }, 111.55);
+tm.fromTo("#tr30", { x: -1500, opacity: 1 }, { x: 1500, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 112.32);
+tm.set("#tr30", { opacity: 0 }, 112.75);
+tm.set("#tl29", { opacity: 0 }, 112.5);
+tm.to("#pfJ2", { opacity: 0, y: -50, duration: 0.14, ease: "power2.in" }, 112.5);
+tm.fromTo("#pfJ8", { opacity: 0, y: 60, scale: 1.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 112.6);
+tm.fromTo("#pfix", { scale: 1 }, { keyframes: { scale: [1, 1.12, 1] }, duration: 0.3, ease: "power2.out", immediateRender: false }, 112.6);
+tm.fromTo("#s31", { opacity: 0, scale: 2.2, rotation: 4 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.2, ease: "power4.out", immediateRender: false }, 113.9);
+tm.to("#s31", { opacity: 0, scale: 0.8, duration: 0.15, ease: "power2.in" }, 114.94999999999999);
+tm.fromTo("#shk", { x: 0, rotation: 0 }, { keyframes: { x: [0, -11, 8, -4, 3, 0], rotation: [0, -0.5, 0.4, -0.2, 0, 0] }, duration: 0.32, ease: "none", immediateRender: false }, 113.92);
+tm.fromTo("#q32", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, 115.15);
+tm.fromTo("#q32 .pil", { scale: 0, rotation: -12 }, { scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 115.15);
+tm.fromTo("#q32 .l1", { x: -70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 115.23);
+tm.fromTo("#q32 .l2", { x: 70, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }, 115.35000000000001);
+tm.to("#q32", { opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }, 121.61999999999999);
+tm.fromTo("#r33w", { opacity: 0, scale: 0.6, rotation: -14 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.26, ease: "back.out(2.4)", immediateRender: false }, 121.82);
+tm.fromTo("#r33w .subl", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power2.out", immediateRender: false }, 122.05999999999999);
+tm.to("#r33w", { opacity: 0, duration: 0.15 }, 122.85);
+tm.to("#pfJ8", { opacity: 0, y: -50, duration: 0.14, ease: "power2.in" }, 121.9);
+tm.fromTo("#pfJ11", { opacity: 0, y: 60, scale: 1.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 122.0);
+tm.fromTo("#pfix", { scale: 1 }, { keyframes: { scale: [1, 1.12, 1] }, duration: 0.3, ease: "power2.out", immediateRender: false }, 122.0);
+tm.fromTo("#pm34", { opacity: 0, y: 30, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2.5)", immediateRender: false }, 122.02000000000001);
+tm.to("#pm34", { opacity: 0, y: -30, duration: 0.25 }, 123.5);
+tm.fromTo("#polbg", { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, 122.9);
+tm.fromTo("#pola", { opacity: 0, scale: 1.6, rotation: 10 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.3, ease: "power4.out", immediateRender: false }, 122.9);
+tm.fromTo("#pola", { x: 0, y: 0 }, { keyframes: { x: [0, -5, 4, -3, 5, -2, 0], y: [0, 3, -4, 2, -3, 4, 0] }, duration: 0.5, ease: "steps(6)", repeat: 2, immediateRender: false }, 123.2);
+tm.to(["#pola", "#polbg"], { opacity: 0, duration: 0.01 }, 124.45);
+tm.fromTo("#flash", { opacity: 0.7 }, { opacity: 0, duration: 0.18, ease: "power2.out", immediateRender: false }, 122.9);
+tm.fromTo("#shk", { x: 0, rotation: 0 }, { keyframes: { x: [0, -18, 13, -7, 3, 0], rotation: [0, -0.5, 0.4, -0.2, 0, 0] }, duration: 0.32, ease: "none", immediateRender: false }, 122.92);
+tm.set("#tl35", { opacity: 1 }, 124.5);
+tm.fromTo(".tl35a", { opacity: 0, x: -90, filter: "blur(18px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.22, stagger: 0.035, ease: "power3.out", immediateRender: false }, 124.52);
+tm.fromTo(".tl35b", { opacity: 0, x: 90, filter: "blur(18px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.22, stagger: 0.035, ease: "power3.out", immediateRender: false }, 124.64);
+tm.fromTo("#tl35 .tx", { scale: 1.0 }, { scale: 1.06, duration: 1.20, ease: "none", immediateRender: false }, 124.5);
+tm.fromTo("#flash", { opacity: 0.35 }, { opacity: 0, duration: 0.18, ease: "power2.out", immediateRender: false }, 124.5);
+tm.set("#tl35", { opacity: 0 }, 125.7);
+tm.fromTo("#p36", { opacity: 0, scale: 0.5, rotation: -15 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.25, ease: "back.out(2.2)", immediateRender: false }, 126.8);
+tm.to("#p36", { opacity: 0, duration: 0.15 }, 128.79999999999998);
+tm.set("#p36s", { opacity: 1 }, 126.8);
+tm.fromTo("#p36s path", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 126.89999999999999);
+tm.to("#p36s", { opacity: 0, duration: 0.15 }, 128.79999999999998);
+tm.fromTo("#tr37", { x: 1500, opacity: 1 }, { x: -1500, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 128.8);
+tm.set("#tr37", { opacity: 0 }, 129.23000000000002);
+tm.set("#rank", { opacity: 1 }, 129.0);
+tm.fromTo(".rt1", { opacity: 0, x: -120, filter: "blur(16px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out", immediateRender: false }, 129.1);
+tm.fromTo(".rt2", { opacity: 0, x: 120, filter: "blur(16px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out", immediateRender: false }, 129.25);
+tm.fromTo("#rl1", { opacity: 0, x: -200 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }, 129.7);
+tm.fromTo("#rl2", { opacity: 0, x: -200 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }, 130.0);
+tm.fromTo(".rsub", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 130.4);
+tm.fromTo(".rbt", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 130.7);
+tm.fromTo(".rbt", { scale: 1 }, { scale: 1.05, duration: 0.6, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 131.1);
+tl.add(tm, 7.6);
+tl.set({}, {}, 140.8);
 window.__timelines["main"] = tl;
 </script>
 </body>

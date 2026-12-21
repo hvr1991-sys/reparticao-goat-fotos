@@ -4,7 +4,9 @@ trocada para as cores GOAT (preto, amarelo #FFD318, creme #F3EBDD)."""
 import json
 
 DUR_BASE = 128.98
-FIM = 133.2  # ranking final segura até aqui
+O = 7.6        # abertura com nome do quadro + regras (antes da fala)
+RA = 129.0     # ranking final (tempo do vídeo cortado)
+FIM = round(O + RA + 4.2, 2)  # ranking final segura até aqui
 mapa = json.load(open("dados/mapa.json"))
 cortes = [o for a, b, o in mapa][1:]
 
@@ -78,7 +80,7 @@ def tira(t, dir=1):
 
 
 # ---------- cartão de pergunta no topo (pílula + 2 linhas: creme / amarelo) ----------
-def pergunta(n, l1, l2, a, b, lado=1):
+def pergunta(n, l1, l2, a, b, lado=1, d2=0.2):
     i = nid("q")
     fs = lambda t: min(124, int(880 / (0.43 * len(t))))
     H.append(f'<div class="perg" id="{i}"><div class="pil">PERGUNTA {n}</div><div class="l1" style="font-size:{fs(l1)}px">{l1}</div><div class="l2" style="font-size:{fs(l2)}px">{l2}</div></div>')
@@ -86,34 +88,26 @@ def pergunta(n, l1, l2, a, b, lado=1):
     J.append(f'tl.fromTo("#{i}", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.01, immediateRender: false }}, {a});')
     J.append(f'tl.fromTo("#{i} .pil", {{ scale: 0, rotation: -12 }}, {{ scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }}, {a});')
     J.append(f'tl.fromTo("#{i} .l1", {{ x: {dx}, opacity: 0, filter: "blur(14px)" }}, {{ x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }}, {a + 0.08});')
-    J.append(f'tl.fromTo("#{i} .l2", {{ x: {-dx}, opacity: 0, filter: "blur(14px)" }}, {{ x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }}, {a + 0.2});')
+    J.append(f'tl.fromTo("#{i} .l2", {{ x: {-dx}, opacity: 0, filter: "blur(14px)" }}, {{ x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", immediateRender: false }}, {a + d2});')
     J.append(f'tl.to("#{i}", {{ opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }}, {b - 0.18});')
     sfx(["swipe-a", "swipe-c", "swipe-d", "gelo"][n % 4], a - 0.05, -5)
     sfx("ui", a + 0.02, -9)
 
 
 # ---------- resposta: círculo desenhado à mão no rosto + palavra manuscrita ----------
-def resposta(txt, quem, a, b, certo=True, palavra_x=None, palavra_y=560):
+def resposta(txt, quem, a, b, certo=True, palavra_x=None, palavra_y=520):
+    """resposta escrita à mão: entra só DEPOIS de a palavra ser dita (sem círculo no rosto)."""
     i = nid("r")
-    cx, cy = quem or (540, -900)
-    r = 150 if cx > 540 else 165
-    px = palavra_x if palavra_x is not None else (cx + 40 if cx < 540 else cx - 380)
-    px = max(40, min(px, 1080 - 420))
-    cor = "#FFD318"
-    H.append(f'<svg class="circ" id="{i}c" viewBox="0 0 1080 1920"><path d="M {cx + r} {cy - 20} C {cx + r + 10} {cy - r - 30}, {cx - r - 40} {cy - r - 10}, {cx - r} {cy + 10} '
-             f'C {cx - r + 10} {cy + r + 30}, {cx + r + 30} {cy + r - 10}, {cx + r - 5} {cy - 40} C {cx + r - 15} {cy - r + 10}, {cx - 40} {cy - r - 35}, {cx - 90} {cy - r - 20}" '
-             f'stroke="{cor}" stroke-width="13" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>')
+    px = palavra_x if palavra_x is not None else 380
     risco = '<div class="risco"></div>' if not certo else '<div class="subl"></div>'
     H.append(f'<div class="hand" id="{i}w" style="left:{px}px;top:{palavra_y}px">{txt}{risco}</div>')
-    if quem: J.append(f'tl.set("#{i}c", {{ opacity: 1 }}, {a});')
-    J.append(f'tl.fromTo("#{i}c path", {{ strokeDashoffset: 1 }}, {{ strokeDashoffset: 0, duration: 0.38, ease: "power2.out", immediateRender: false }}, {a});')
-    J.append(f'tl.fromTo("#{i}w", {{ opacity: 0, scale: 0.6, rotation: -14 }}, {{ opacity: 1, scale: 1, rotation: -5, duration: 0.26, ease: "back.out(2.4)", immediateRender: false }}, {a + 0.06});')
+    J.append(f'tl.fromTo("#{i}w", {{ opacity: 0, scale: 0.6, rotation: -14 }}, {{ opacity: 1, scale: 1, rotation: -5, duration: 0.26, ease: "back.out(2.4)", immediateRender: false }}, {a});')
     if not certo:
-        J.append(f'tl.fromTo("#{i}w .risco", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.18, ease: "power2.out", immediateRender: false }}, {a + 0.3});')
+        J.append(f'tl.fromTo("#{i}w .risco", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.18, ease: "power2.out", immediateRender: false }}, {a + 0.24});')
     else:
-        J.append(f'tl.fromTo("#{i}w .subl", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.22, ease: "power2.out", immediateRender: false }}, {a + 0.3});')
-    J.append(f'tl.to(["#{i}c", "#{i}w"], {{ opacity: 0, duration: 0.15 }}, {b - 0.15});')
-    sfx("rabisco", a, -8)
+        J.append(f'tl.fromTo("#{i}w .subl", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.22, ease: "power2.out", immediateRender: false }}, {a + 0.24});')
+    J.append(f'tl.to("#{i}w", {{ opacity: 0, duration: 0.15 }}, {b - 0.15});')
+    sfx("rabisco", a, -9)
     sfx("certo" if certo else "erro", a + 0.05, -6 if certo else -8)
 
 
@@ -158,61 +152,96 @@ def placar(a, b, n1, p1, n2, p2, nota=""):
     sfx("hit-b", a + 0.15, -10)
 
 
-# ================= roteiro =================
-# abertura: nome do quadro batendo no primeiro segundo
-tela("DUELO", "NO BOTÃO", 0.0, 1.25, tam=250)
-# nomes com setas (ref.: 'EU CRIEI' com setas)
-palavra("Vini", 1.4, 5.2, 120, 520, seta=((230, 600), (250, 730)), rot=-6, tam=110)
-palavra("João Monteiro", 1.75, 5.2, 560, 470, seta=((860, 590), (905, 740)), rot=5, tam=100)
-selo("VALENDO!", 1.55, 3.4, 330, 300, rot=-5, tam=84, som="hit-c")
+# ================= roteiro (tempos do vídeo cortado; a abertura entra antes, em tl, e o resto vai em tm a partir de O) =================
+JC, SC = J, S          # conteúdo
+JI, SI = [], []        # abertura
 
-selo("+1 PONTO", 8.5, 11.3, 330, 330, rot=-6)
+# ---------- placar fixo no canto superior esquerdo (na linha da mosca, sem encostar nela) ----------
+VALS_V = [0, 1, 2, 3, 5, 7]
+VALS_J = [0, 2, 8, 11]
+spans = lambda q, vals: "".join(f'<span class="pv" id="pf{q}{v}">{v}</span>' for v in vals)
+H.append(f'<div id="pfix"><div class="pfn">VINI</div><div class="pfv" id="pfV">{spans("V", VALS_V)}<div class="pmais" id="pmV"></div></div>'
+         f'<div class="pfx">×</div><div class="pfv" id="pfJ">{spans("J", VALS_J)}<div class="pmais" id="pmJ"></div></div><div class="pfn">JOÃO</div></div>')
+J.append('tl.set(["#pfV0", "#pfJ0"], { opacity: 1 }, 0);')
+J.append('tl.fromTo("#pfix", { opacity: 0, y: -50, rotationX: 70 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.35, ease: "back.out(1.8)", immediateRender: false }, 0.0);')
+J.append(f'tl.to("#pfix", {{ opacity: 0, duration: 0.01 }}, {RA});')
+sfx("placar", 0.0, -9)
+atual = {"V": 0, "J": 0}
 
-pergunta(1, "CAMPEÃO DA CHAMPIONS", "EM 2025 E 2026?", 14.3, 18.85)
-palavra("aperta e depois pensa", 19.0, 22.4, 210, 470, seta=((560, 590), (510, 720)), rot=-4, tam=96)
 
-pergunta(2, "QUEM VENCEU A COPA AMÉRICA", "DE 2021 NO MARACANÃ?", 24.2, 30.9, lado=-1)
-resposta("Chile?", JOAO, 31.04, 32.3, certo=False, palavra_x=380, palavra_y=520)
-resposta("Argentina", None, 32.34, 34.9, certo=True, palavra_x=330, palavra_y=500)
-placar(34.96, 37.0, "VINI", 3, "JOÃO", 0)
+def ponto(q, novo, t, mais=None):
+    """troca o número do placar fixo: o antigo sobe e sai, o novo cai batendo; '+N' amarelo salta ao lado."""
+    velho = atual[q]
+    atual[q] = novo
+    J.append(f'tl.to("#pf{q}{velho}", {{ opacity: 0, y: -50, duration: 0.14, ease: "power2.in" }}, {t});')
+    J.append(f'tl.fromTo("#pf{q}{novo}", {{ opacity: 0, y: 60, scale: 1.9 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }}, {t + 0.1});')
+    J.append(f'tl.fromTo("#pfix", {{ scale: 1 }}, {{ keyframes: {{ scale: [1, 1.12, 1] }}, duration: 0.3, ease: "power2.out", immediateRender: false }}, {t + 0.1});')
+    if mais:
+        i = nid("pm")
+        cx = 206 if q == "V" else 338
+        H.append(f'<div class="pmais2" id="{i}" style="left:{cx - 70}px">{mais}</div>')
+        J.append(f'tl.fromTo("#{i}", {{ opacity: 0, y: 30, scale: 0.5 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2.5)", immediateRender: false }}, {t + 0.12});')
+        J.append(f'tl.to("#{i}", {{ opacity: 0, y: -30, duration: 0.25 }}, {t + 1.6});')
+    sfx("placar", t + 0.1, -5)
+    sfx("hit-b", t + 0.12, -12)
 
-pergunta(3, "CHAMPIONS DE 2012", "NOS PÊNALTIS EM MUNIQUE?", 36.95, 45.1)
-resposta("Chelsea", VINI, 46.0, 50.4, palavra_x=420, palavra_y=520)
-palavra("a pressão pega", 50.6, 53.5, 300, 500, seta=((430, 600), (300, 740)), rot=-5, tam=96)
 
-pergunta(4, "QUEM SOU EU? GOLEIRO", "ÍDOLO DO GALO", 53.7, 61.1, lado=-1)
-resposta("Victor", JOAO, 61.2, 64.1, palavra_x=360, palavra_y=500)
-placar(64.6, 67.55, "VINI", 5, "JOÃO", 2)
-selo("RODADA 2 = 2 PONTOS", 67.75, 70.9, 120, 300, rot=-4, tam=70, som="hit-a")
-selo("RODADA 3 = 3 PONTOS", 69.4, 72.9, 330, 430, rot=3, cor="#F3EBDD", tam=70, som="hit-b")
+# ---------- pergunta 1 (Zidane): o João aperta no meio; a pergunta fica inteira na tela ----------
+pergunta(1, "ZIDANE, EXPULSO NA FINAL DE 2006,", "DEU CABEÇADA EM QUAL ITALIANO?", 0.05, 8.6, d2=5.9)
+selo("JOÃO APERTOU!", 2.3, 4.6, 290, 1240, rot=-5, tam=84, som="hit-c")
+ponto("V", 1, 9.5, "+1")
 
-pergunta(5, "3 CHAMPIONS SEGUIDAS", "COM O REAL MADRID?", 75.25, 79.05)
-resposta("Zidane", None, 79.2, 80.4, palavra_x=380, palavra_y=520)
-pergunta(6, "QUEM A ISLÂNDIA ELIMINOU", "NA EURO 2016?", 80.45, 93.3, lado=-1)
-selo("PEDIU PRA TROCAR", 93.45, 95.15, 210, 330, rot=-5, tam=72, som="hit-b")
-pergunta(7, "GOL DO TÍTULO DA ESPANHA", "NA COPA DE 2026?", 95.2, 100.6)
-pergunta(8, "ATACANTE INGLÊS ARTILHEIRO", "NA ARÁBIA EM 25/26?", 101.7, 108.15, lado=-1)
-resposta("Toney", JOAO, 108.2, 109.6, palavra_x=380, palavra_y=520)
+pergunta(2, "CAMPEÃO DA CHAMPIONS", "EM 2025 E 2026?", 14.9, 19.1)
+palavra("aperta e depois pensa", 19.25, 23.3, 210, 470, seta=((560, 590), (510, 720)), rot=-4, tam=96)
+resposta("PSG", None, 23.95, 25.25, certo=True, palavra_x=440, palavra_y=520)
+ponto("V", 2, 24.0, "+1")
 
-tela("VIROU!", "8 × 7", 109.7, 110.6, tam=260, som="hit-c")
-placar(110.65, 113.3, "JOÃO", 8, "VINI", 7)
-selo("RODADA FINAL · VALE 3", 111.8, 113.5, 150, 470, rot=-4, tam=66, som="hit-a")
-pergunta(9, "5 GOLS EM 9 MINUTOS", "CONTRA O WOLFSBURG?", 113.45, 118.5)
-resposta("Lewandowski", JOAO, 118.55, 120.3, palavra_x=300, palavra_y=520)
+pergunta(3, "QUEM VENCEU A COPA AMÉRICA", "DE 2021 NO MARACANÃ?", 25.3, 31.2, lado=-1)
+resposta("Chile?", None, 31.2, 32.7, certo=False, palavra_x=400, palavra_y=520)
+resposta("Argentina", None, 33.7, 37.2, certo=True, palavra_x=330, palavra_y=500)
+ponto("V", 3, 33.75, "+1")
+
+pergunta(4, "CHAMPIONS DE 2012", "NOS PÊNALTIS EM MUNIQUE?", 37.4, 47.1)
+resposta("Chelsea", None, 47.12, 50.6, palavra_x=400, palavra_y=520)
+ponto("V", 5, 47.2, "+2")
+palavra("a pressão pega", 51.5, 54.35, 300, 500, seta=((430, 600), (300, 740)), rot=-5, tam=96)
+
+pergunta(5, "QUEM SOU EU? GOLEIRO", "ÍDOLO DO GALO", 54.5, 62.62, lado=-1)
+resposta("Victor", None, 62.64, 65.0, palavra_x=380, palavra_y=500)
+ponto("J", 2, 62.7, "+2")
+selo("RODADA 2 = 2 PONTOS", 69.05, 72.6, 120, 330, rot=-4, tam=70, som="hit-a")
+selo("RODADA 3 = 3 PONTOS", 70.45, 73.1, 330, 460, rot=3, cor="#F3EBDD", tam=70, som="hit-b")
+
+pergunta(6, "3 CHAMPIONS SEGUIDAS", "COM O REAL MADRID?", 76.3, 81.64)
+resposta("Zidane", None, 81.65, 83.0, palavra_x=380, palavra_y=520)
+ponto("V", 7, 81.7, "+2")
+pergunta(7, "QUEM A ISLÂNDIA ELIMINOU", "NA EURO 2016?", 83.0, 93.9, lado=-1)
+selo("PEDIU PRA TROCAR", 93.95, 95.9, 210, 330, rot=-5, tam=72, som="hit-b")
+pergunta(8, "GOL DO TÍTULO DA ESPANHA", "NA COPA DE 2026?", 97.1, 102.2)
+pergunta(9, "ATACANTE INGLÊS ARTILHEIRO", "NA ARÁBIA EM 25/26?", 103.6, 110.68, lado=-1)
+resposta("Toney", None, 110.7, 111.55, palavra_x=380, palavra_y=520)
+
+tela("VIROU!", "8 × 7", 111.55, 112.5, tam=260, som="hit-c")
+ponto("J", 8, 112.5, None)
+selo("RODADA FINAL · VALE 3", 113.9, 115.1, 150, 330, rot=-4, tam=66, som="hit-a")
+pergunta(10, "5 GOLS EM 9 MINUTOS", "CONTRA O WOLFSBURG?", 115.15, 121.8)
+resposta("Lewandowski", None, 121.82, 123.0, palavra_x=300, palavra_y=520)
+ponto("J", 11, 121.9, "+3")
 
 # vitória: polaroide tremida com o quadro congelado (ref.: moldura de polaroide)
+PV = 122.9
 H.append('<div class="pola-bg" id="polbg"></div><div class="pola" id="pola"><img src="assets/img/vitoria.jpg" alt="João Monteiro comemora a vitória" />'
          '<div class="pt"><span style="color:#0b0b0b">JOÃO</span> <span style="color:#c99a00">VENCEU</span></div></div>')
-J.append('tl.fromTo("#polbg", { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, 120.4);')
-J.append('tl.fromTo("#pola", { opacity: 0, scale: 1.6, rotation: 10 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.3, ease: "power4.out", immediateRender: false }, 120.4);')
-J.append('tl.fromTo("#pola", { x: 0, y: 0 }, { keyframes: { x: [0, -5, 4, -3, 5, -2, 0], y: [0, 3, -4, 2, -3, 4, 0] }, duration: 0.5, ease: "steps(6)", repeat: 3, immediateRender: false }, 120.7);')
-J.append('tl.to(["#pola", "#polbg"], { opacity: 0, duration: 0.01 }, 122.6);')
-sfx("shutter", 120.38, -4)
-sfx("epico", 120.42, -6)
-flash(120.4, 0.7)
-shake(120.4)
-tela("DE", "VIRADA!", 122.62, 123.9, tam=300, som="hit-a", sai="corte")
-palavra("o dono do jogo perdeu", 124.6, 127.0, 140, 480, seta=((330, 600), (250, 730)), rot=-5, tam=96)
+J.append(f'tl.fromTo("#polbg", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.15, immediateRender: false }}, {PV});')
+J.append(f'tl.fromTo("#pola", {{ opacity: 0, scale: 1.6, rotation: 10 }}, {{ opacity: 1, scale: 1, rotation: -4, duration: 0.3, ease: "power4.out", immediateRender: false }}, {PV});')
+J.append(f'tl.fromTo("#pola", {{ x: 0, y: 0 }}, {{ keyframes: {{ x: [0, -5, 4, -3, 5, -2, 0], y: [0, 3, -4, 2, -3, 4, 0] }}, duration: 0.5, ease: "steps(6)", repeat: 2, immediateRender: false }}, {PV + 0.3});')
+J.append(f'tl.to(["#pola", "#polbg"], {{ opacity: 0, duration: 0.01 }}, 124.45);')
+sfx("shutter", PV - 0.02, -4)
+sfx("epico", PV + 0.02, -6)
+flash(PV, 0.7)
+shake(PV)
+tela("DE", "VIRADA!", 124.5, 125.7, tam=300, som="hit-a", sai="corte")
+palavra("o dono do jogo perdeu", 126.8, 128.95, 140, 480, seta=((330, 600), (250, 730)), rot=-5, tam=96)
 
 # ranking final (ref.: tela fixa de fechamento com marca, título 2 linhas e botão)
 H.append('''<div id="rank">
@@ -222,7 +251,6 @@ H.append('''<div id="rank">
   <div class="rsub">atualizado a cada duelo</div>
   <div class="rbt">QUEM ENCARA O PRÓXIMO? →</div>
 </div>''')
-RA = 127.05
 tira(RA - 0.2, dir=-1)
 J.append(f'tl.set("#rank", {{ opacity: 1 }}, {RA});')
 J.append(f'tl.fromTo(".rt1", {{ opacity: 0, x: -120, filter: "blur(16px)" }}, {{ opacity: 1, x: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out", immediateRender: false }}, {RA + 0.1});')
@@ -238,8 +266,34 @@ sfx("placar", RA + 0.7, -6)
 sfx("placar", RA + 1.0, -6)
 sfx("swipe-d", RA + 1.6, -8)
 
-# grão leve contínuo
+# ================= abertura (tempo absoluto 0..O): nome do quadro + regras que eles falam no vídeo =================
+J, S = JI, SI
+tela("DUELO", "NO BOTÃO", 0.0, 1.35, tam=250, sai="corte")
+REG = [("APERTOU O BOTÃO,", "RESPONDE NA HORA"), ("ERROU?", "O PONTO VAI PRO ADVERSÁRIO"),
+       ("RODADA 1 VALE 1 PONTO,", "A 2 VALE 2 E A 3 VALE 3"), ("NÃO SABE?", "PODE PEDIR PRA TROCAR")]
+H.append('<div id="regras"><div class="rg-vs"><span>VINI</span> <b>×</b> <span>JOÃO MONTEIRO</span></div><div class="rg-pil">AS REGRAS</div>'
+         + "".join(f'<div class="rg" id="rg{k}"><div class="rgn">{k + 1}</div><div class="rgt"><span>{a}</span> <b>{b}</b></div></div>' for k, (a, b) in enumerate(REG))
+         + '</div>')
+J.append('tl.set("#regras", { opacity: 1 }, 1.35);')
+J.append('tl.fromTo(".rg-vs", { opacity: 0, y: -40, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out", immediateRender: false }, 1.4);')
+J.append('tl.fromTo(".rg-pil", { scale: 0, rotation: -12 }, { scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 1.7);')
+sfx("hit-b", 1.4, -6)
+sfx("ui", 1.72, -8)
+for k in range(4):
+    t = 2.25 + k * 0.75
+    J.append(f'tl.fromTo("#rg{k}", {{ opacity: 0, x: {-140 if k % 2 == 0 else 140}, filter: "blur(16px)" }}, {{ opacity: 1, x: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out", immediateRender: false }}, {t});')
+    J.append(f'tl.fromTo("#rg{k} .rgn", {{ scale: 2.2 }}, {{ scale: 1, duration: 0.25, ease: "power4.out", immediateRender: false }}, {t + 0.05});')
+    sfx(["swipe-a", "swipe-c", "gelo", "swipe-d"][k], t - 0.05, -7)
+    sfx("placar", t + 0.08, -9)
+J.append(f'tl.fromTo("#regras", {{ scale: 1 }}, {{ scale: 1.04, duration: {O - 1.35:.2f}, ease: "none", immediateRender: false }}, 1.35);')
+tira(O - 0.2)
+J.append(f'tl.set("#regras", {{ opacity: 0 }}, {O});')
 J.append(f'tl.fromTo("#grain", {{ x: 0, y: 0 }}, {{ keyframes: {{ x: [0, -90, 60, -140, 110, 0], y: [0, 70, -110, 40, -60, 0] }}, duration: 0.4, ease: "steps(6)", repeat: {int(FIM / 0.4) - 1} }}, 0);')
+J, S = JC, SC
+
+# som: conteúdo deslocado por O
+SOM = [[n, round(t, 3), g] for n, t, g in SI] + [[n, round(t + O, 3), g] for n, t, g in SC]
+JS = "\n".join(JI) + "\nconst tm = gsap.timeline();\n" + "\n".join(l.replace("tl.", "tm.", 1) for l in JC) + f"\ntl.add(tm, {O});"
 
 CSS = open("estilo.css").read()
 html = f'''<!doctype html>
@@ -256,10 +310,9 @@ html = f'''<!doctype html>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{FIM}" data-width="1080" data-height="1920">
   <div id="shk">
   <div id="cam">
-    <video id="pres" class="clip" src="assets/video/base.mp4" data-start="0" data-duration="{DUR_BASE}" data-track-index="0" muted playsinline></video>
-    {"".join(h for h in H if h.startswith('<svg class="circ" id="r'))}
+    <video id="pres" class="clip" src="assets/video/base.mp4" data-start="{O}" data-duration="{DUR_BASE}" data-track-index="0" muted playsinline></video>
   </div>
-  {"".join(h for h in H if not h.startswith('<svg class="circ" id="r'))}
+  {"".join(H)}
   </div>
   <div id="grain"></div>
   <img id="mosca" src="assets/img/mosca-goat.png" alt="Canal GOAT" />
@@ -268,7 +321,7 @@ html = f'''<!doctype html>
 <script>
 window.__timelines = window.__timelines || {{}};
 const tl = gsap.timeline({{ paused: true }});
-{chr(10).join(J)}
+{JS}
 tl.set({{}}, {{}}, {FIM});
 window.__timelines["main"] = tl;
 </script>
@@ -276,5 +329,5 @@ window.__timelines["main"] = tl;
 </html>
 '''
 open("index.html", "w").write(html)
-json.dump(S, open("dados/sfx.json", "w"))
-print("ok", len(S), "efeitos")
+json.dump(SOM, open("dados/sfx.json", "w"))
+print("ok", len(SOM), "efeitos, duração", FIM)
