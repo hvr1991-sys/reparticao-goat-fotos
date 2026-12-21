@@ -1,0 +1,94 @@
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("assets/fonts/BarlowCondensed-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 500; src: url("assets/fonts/BarlowCondensed-Medium.woff2") format("woff2"); }
+@font-face { font-family: "League Gothic"; src: url("assets/fonts/LeagueGothic.woff2") format("woff2"); }
+@font-face { font-family: "Caveat"; font-weight: 700; src: url("assets/fonts/Caveat-700-latin.woff2") format("woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0b; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0b; }
+#shk { position: absolute; inset: 0; }
+#cam { position: absolute; inset: 0; transform-origin: 50% 48%; }
+#pres { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+#flash { position: absolute; inset: 0; z-index: 90; background: #fff; opacity: 0; pointer-events: none; }
+#grain { position: absolute; left: -200px; top: -200px; width: 1480px; height: 2320px; z-index: 70; pointer-events: none; opacity: .07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+#mosca { position: absolute; top: 150px; right: 56px; width: 150px; z-index: 100; }
+
+/* tela cheia de tipografia */
+.tela { position: absolute; inset: 0; z-index: 60; opacity: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.tela .tx { font-family: "League Gothic"; text-transform: uppercase; line-height: .9; text-align: center; letter-spacing: .01em; }
+.tela .lt { display: inline-block; }
+.tira { position: absolute; left: 200px; top: -400px; width: 520px; height: 2800px; z-index: 80; opacity: 0; background: #F3EBDD;
+  transform-origin: 50% 50%; rotate: 14deg; box-shadow: 0 0 60px rgba(0,0,0,.45);
+  background-image: linear-gradient(90deg, rgba(0,0,0,.08), rgba(0,0,0,0) 8%, rgba(0,0,0,0) 92%, rgba(0,0,0,.1)); }
+
+/* pergunta no topo: pílula + 2 linhas empilhadas (creme / amarelo) */
+.perg { position: absolute; left: 60px; top: 300px; width: 960px; text-align: center; z-index: 30; opacity: 0; font-family: "League Gothic"; text-transform: uppercase; }
+.perg .pil { display: inline-block; font-family: "Barlow Condensed"; font-weight: 700; font-size: 44px; letter-spacing: .08em; color: #0b0b0b; background: #FFD318;
+  padding: 8px 22px 4px; border-radius: 40px; margin-bottom: 14px; transform-origin: 0 50%; }
+.perg .l1, .perg .l2 { font-size: 118px; line-height: .95; text-shadow: 0 6px 24px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.8); white-space: nowrap; }
+.perg .l1 { color: #F3EBDD; }
+.perg .l2 { color: #FFD318; }
+
+/* manuscrito */
+.circ { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 25; opacity: 0; overflow: visible; }
+.circ path { filter: drop-shadow(0 4px 10px rgba(0,0,0,.45)); }
+.hand { position: absolute; z-index: 32; opacity: 0; font-family: "Caveat"; font-weight: 700; font-size: 120px; line-height: 1; color: #FFD318; white-space: nowrap;
+  text-shadow: 0 4px 16px rgba(0,0,0,.6), 0 0 3px rgba(0,0,0,.8); transform-origin: 0 50%; }
+.hand .risco { position: absolute; left: -6%; top: 52%; width: 112%; height: 12px; background: #ff4d4d; border-radius: 6px; transform-origin: 0 50%; rotate: -6deg; }
+.hand .subl { position: absolute; left: 2%; bottom: -10px; width: 96%; height: 10px; background: #FFD318; border-radius: 6px; transform-origin: 0 50%; rotate: -2deg; }
+
+/* selo inclinado (etiqueta) */
+.selo { position: absolute; z-index: 34; opacity: 0; font-family: "League Gothic"; text-transform: uppercase; line-height: 1; padding: 14px 30px 8px;
+  border-radius: 10px; box-shadow: 0 12px 30px rgba(0,0,0,.45); white-space: nowrap; }
+
+/* placar */
+.placar { position: absolute; left: 60px; top: 300px; z-index: 36; opacity: 0; display: flex; align-items: center; gap: 22px; padding: 18px 36px 12px;
+  background: #0b0b0b; border: 4px solid #FFD318; border-radius: 26px; font-family: "League Gothic"; text-transform: uppercase; box-shadow: 0 16px 40px rgba(0,0,0,.5); transform-perspective: 800px; }
+.placar .pn { font-size: 82px; color: #F3EBDD; line-height: 1; }
+.placar .pp { font-size: 150px; color: #FFD318; line-height: .9; min-width: 70px; text-align: center; }
+.placar .px { font-size: 90px; color: #F3EBDD; opacity: .7; }
+
+/* polaroide */
+.pola-bg { position: absolute; inset: 0; z-index: 50; opacity: 0; background: rgba(11,11,11,.82); }
+.pola { position: absolute; left: 150px; top: 360px; width: 780px; z-index: 52; opacity: 0; background: #F3EBDD; padding: 30px 30px 0; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.pola img { display: block; width: 720px; height: 900px; object-fit: cover; }
+.pola .pt { font-family: "League Gothic"; font-size: 150px; line-height: 1; text-align: center; padding: 14px 0 18px; }
+
+/* ranking final */
+#rank { position: absolute; inset: 0; z-index: 85; opacity: 0; background: radial-gradient(ellipse 90% 60% at 50% 55%, #1c1c1c 0%, #0b0b0b 70%); font-family: "League Gothic"; text-transform: uppercase; }
+#rank .rlogo { position: absolute; left: 50%; top: 170px; width: 220px; margin-left: -110px; }
+#rank .rt1 { position: absolute; left: 0; width: 1080px; top: 420px; text-align: center; font-size: 230px; line-height: .9; color: #F3EBDD; }
+#rank .rt2 { position: absolute; left: 0; width: 1080px; top: 630px; text-align: center; font-size: 140px; line-height: .9; color: #FFD318; }
+#rank .rl { position: absolute; left: 90px; width: 900px; height: 170px; display: flex; align-items: center; gap: 30px; padding: 0 40px; border-radius: 26px; }
+#rank #rl1 { top: 880px; background: #FFD318; color: #0b0b0b; }
+#rank #rl2 { top: 1080px; background: #1f1f1f; color: #F3EBDD; border: 3px solid #3a3a3a; }
+#rank .rp { font-size: 120px; width: 120px; }
+#rank .rn { font-size: 110px; flex: 1; white-space: nowrap; }
+#rank .rv { font-size: 100px; }
+#rank .rsub { position: absolute; left: 0; width: 1080px; top: 1300px; text-align: center; font-family: "Caveat"; font-weight: 700; font-size: 80px; color: #F3EBDD; text-transform: none; }
+#rank .rbt { position: absolute; left: 140px; width: 800px; top: 1480px; height: 130px; line-height: 136px; text-align: center; border-radius: 70px; background: #FFD318; color: #0b0b0b; font-size: 84px; }
+
+/* placar fixo (ajuste 1): canto superior esquerdo, na linha da mosca */
+#pfix { position: absolute; left: 56px; top: 150px; z-index: 40; opacity: 0; display: flex; align-items: center; gap: 14px; padding: 10px 26px 4px;
+  background: rgba(11,11,11,.92); border: 4px solid #FFD318; border-radius: 22px; font-family: "League Gothic"; text-transform: uppercase;
+  box-shadow: 0 12px 30px rgba(0,0,0,.45); transform-perspective: 800px; transform-origin: 0 50%; }
+#pfix .pfn { font-size: 58px; color: #F3EBDD; line-height: 1; }
+#pfix .pfv { position: relative; width: 74px; height: 96px; }
+#pfix .pv { position: absolute; left: 0; top: 0; width: 74px; text-align: center; font-size: 104px; line-height: .92; color: #FFD318; opacity: 0; }
+#pfix .pfx { font-size: 60px; color: #F3EBDD; opacity: .7; }
+#pfix .pmais { position: absolute; left: 50%; top: 104px; transform: translateX(-50%); font-family: "Barlow Condensed"; font-weight: 700; font-size: 44px;
+  color: #0b0b0b; background: #FFD318; padding: 2px 12px 0; border-radius: 20px; opacity: 0; white-space: nowrap; }
+
+/* regras na abertura */
+#regras { position: absolute; inset: 0; z-index: 60; opacity: 0; background: #0b0b0b; font-family: "League Gothic"; text-transform: uppercase; }
+#regras .rg-vs { position: absolute; left: 0; width: 1080px; top: 330px; text-align: center; font-size: 110px; line-height: 1; color: #F3EBDD; }
+#regras .rg-vs b { color: #FFD318; font-weight: 400; }
+#regras .rg-pil { position: absolute; left: 380px; top: 480px; width: 320px; text-align: center; font-family: "Barlow Condensed"; font-weight: 700; font-size: 52px;
+  letter-spacing: .08em; color: #0b0b0b; background: #FFD318; padding: 8px 0 4px; border-radius: 40px; }
+#regras .rg { position: absolute; left: 70px; width: 940px; display: flex; align-items: center; gap: 30px; opacity: 0; }
+#regras #rg0 { top: 640px; } #regras #rg1 { top: 860px; } #regras #rg2 { top: 1080px; } #regras #rg3 { top: 1300px; }
+#regras .rgn { flex: 0 0 120px; height: 120px; border-radius: 60px; background: #FFD318; color: #0b0b0b; font-size: 100px; line-height: 128px; text-align: center; }
+#regras .rgt { font-size: 78px; line-height: .98; color: #F3EBDD; }
+#regras .rgt b { display: block; color: #FFD318; font-weight: 400; }
+.pmais2 { position: absolute; top: 272px; width: 140px; text-align: center; z-index: 41; opacity: 0; font-family: "League Gothic"; font-size: 64px; line-height: 1;
+  color: #0b0b0b; background: #FFD318; padding: 6px 0 2px; border-radius: 30px; box-shadow: 0 8px 20px rgba(0,0,0,.4); }
