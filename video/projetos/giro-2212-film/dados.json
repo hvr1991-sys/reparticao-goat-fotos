@@ -1,0 +1,94 @@
+{
+ "data": "22 DE DEZEMBRO",
+ "cenas": [
+  {
+   "liga": "BUNDESLIGA",
+   "voz": "n1",
+   "tit": [
+    "LEVERKUSEN É",
+    "<b>CAMPEÃO</b>",
+    "<b>DE INVERNO</b>"
+   ],
+   "num": "31",
+   "rot": "PONTOS",
+   "fatos": [
+    "4 × 1 NO FRANKFURT",
+    "1 PONTO À FRENTE DO DORTMUND"
+   ]
+  },
+  {
+   "liga": "BUNDESLIGA",
+   "voz": "n2",
+   "tit": [
+    "SCHICK,",
+    "<b>ARTILHEIRO</b>",
+    "DA BUNDESLIGA"
+   ],
+   "num": "14",
+   "rot": "GOLS",
+   "fatos": [
+    "MARCOU NAS 6 PRIMEIRAS RODADAS",
+    "INÉDITO NO LEVERKUSEN"
+   ]
+  },
+  {
+   "liga": "SAUDI PRO LEAGUE",
+   "voz": "n3",
+   "tit": [
+    "AL HILAL",
+    "<b>FECHA 2026</b>",
+    "NA LIDERANÇA"
+   ],
+   "num": "4×0",
+   "rot": "NO AL RIYADH",
+   "fatos": [
+    "LÍDER NA VIRADA DO ANO"
+   ]
+  },
+  {
+   "liga": "SUPERCOPA SAUDITA",
+   "voz": "n4",
+   "tit": [
+    "A FINAL",
+    "<b>É AMANHÃ</b>"
+   ],
+   "duelo": [
+    "AL AHLI",
+    "AL NASSR"
+   ],
+   "fatos": [
+    "23/12 · 13H DE BRASÍLIA",
+    "NO KUWAIT"
+   ]
+  },
+  {
+   "liga": "BRASILEIRÃO",
+   "voz": "n5",
+   "tit": [
+    "AS <b>NOVAS</b>",
+    "<b>REGRAS</b> DE 2027"
+   ],
+   "itens": [
+    "TRANSFERÊNCIAS LIVRES ENTRE CLUBES DA SÉRIE A",
+    "IMPEDIMENTO SEMIAUTOMÁTICO EM TODOS OS JOGOS"
+   ]
+  },
+  {
+   "liga": "SÉRIE B",
+   "voz": "n6",
+   "tit": [
+    "NOVORIZONTINO",
+    "<b>CAMPEÃO</b>",
+    "<b>INÉDITO</b>"
+   ],
+   "num": "73",
+   "rot": "PONTOS",
+   "chips": [
+    "JUVENTUDE",
+    "FORTALEZA",
+    "VILA NOVA"
+   ],
+   "chipsT": "TAMBÉM SOBEM"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+[
+ {
+  "id": "n0",
+  "txt": "Seis notícias do dia.",
+  "refazer": 1
+ },
+ {
+  "id": "n1",
+  "txt": "O Leverkusen é campeão de inverno na Bundesliga: quatro a um no Frankfurt e liderança com trinta e um pontos.",
+  "refazer": 1
+ },
+ {
+  "id": "n2",
+  "txt": "Patrik Schick é o artilheiro da Bundesliga, com catorze gols. Ele marcou nas seis primeiras rodadas, algo inédito no Leverkusen."
+ },
+ {
+  "id": "n3",
+  "txt": "Na Arábia, o Al Hilal goleou o Al Riyadh por quatro a zero e fecha 2026 no topo da Saudi Pro League."
+ },
+ {
+  "id": "n4",
+  "txt": "Amanhã tem final da Supercopa Saudita: Al Ahli e Al Nassr, no Kuwait, às treze horas de Brasília.",
+  "refazer": 1
+ },
+ {
+  "id": "n5",
+  "txt": "A CBF liberou as transferências entre clubes da Série A em 2027, e o impedimento semiautomático vale em todos os jogos.",
+  "refazer": 1
+ },
+ {
+  "id": "n6",
+  "txt": "Na Série B, o Novorizontino é campeão inédito, com setenta e três pontos. Juventude, Fortaleza e Vila Nova também sobem.",
+  "refazer": 1
+ }
+]
