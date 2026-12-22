@@ -101,8 +101,16 @@ fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já est
   e a 2ª (faixas, empurrão lateral, foto em tela cheia: "não gostei das animações"). A 3ª foi refeita pela referência que o dono mandou
   (Reel da vyron.media, instagram.com/reels/DgzXBotyvbk): fundo de estúdio que troca entre claro, amarelo e preto, atleta recortado no centro,
   palavra gigante extra larga ATRÁS da cabeça, texto pequeno com as palavras faladas, rabisco à mão, cartões inclinados com desenho animado,
-  barra de digitação com o assunto, câmera que abre do close e troca com borrão vertical. Aguarda o OK dele.
+  barra de digitação com o assunto, câmera que abre do close e troca com borrão vertical. **APROVADA em 22/12/2026** ("bem legal! Parabéns!"): é o modelo de todo Giro.
   Projeto: `projetos/giro-2212-film/` (`dados.json` + `gerar.py` + `anima.js` + `estilo.css`).
+- **Apresentador do Giro (escolha do dono, dez/2026)**: pessoa fictícia de IA, sempre a mesma: imagem `apresentador/apresentador-giro.jpg`,
+  personagem "apresentador-giro-goat" no Magnific do dono. Voz **Davi Monteiro** (Magnific `audio_tts`, `eleven_v4`, voz 1455, estabilidade 0.35,
+  começo `[casual Brazilian Portuguese accent, talking to a friend, upbeat]`). O dono reprovou a voz Google Chirp ("muita cara de IA") e pediu a fala
+  "mais natural possível": roteiro de conversa ("Olha só", "tá", "pra"), tudo numa gravação só com `[pause 1s]` entre as notícias, depois cortar.
+  Ele fala em 6 ou 7 janelas curtas (abertura, viradas e despedida), não no vídeo todo. Cada janela: pedaço do áudio → `video_speak` omnihuman
+  (180 créditos/s, 5 a 20 min; pedir todas juntas) → `video_remove_background` Portrait, borda refinada, VP9, `high` → `assets/apresentador/<batida>.webm`;
+  `dados.json` `herois.apre.clipes` diz o segundo da narração em que cada arquivo começa; conferir com `confere_apresentador.py`.
+  Aprovar voz e roteiro ANTES de gerar os vídeos dele. Custo por Giro: ~5 mil créditos. Marcar o post como conteúdo gerado por IA.
 - **Atleta recortado de foto (regra do dono, dez/2026)**: nunca terminar na cintura ou no peito no meio da tela. A base do recorte encosta na
   base do vídeo (o `gerar.py` do Giro confere isso); se não der, suavizar MUITO o fim. Cartão nunca cobre rosto: com vários jogadores, vai no alto.
 - **Recorte de foto sem halo**: BiRefNet (onnx fp32, uma foto por processo por causa da memória, ~25 s cada); depois apertar a borda ~1 px,

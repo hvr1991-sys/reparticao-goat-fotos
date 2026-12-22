@@ -48,6 +48,22 @@
    "s": 1.17,
    "x": 540,
    "y": 600
+  },
+  "apre": {
+   "cx": 520,
+   "top": 352,
+   "s": 0.95,
+   "x": 540,
+   "y": 615,
+   "clipes": {
+    "b00": -0.55,
+    "b13": 3.55,
+    "b20": -0.55,
+    "b30": -0.55,
+    "b35": 4.85,
+    "b40": -0.55,
+    "b53": 4.65
+   }
   }
  },
  "vinheta": [
@@ -74,16 +90,29 @@
    "heroi": "lev",
    "batidas": [
     {
-     "de": "O",
+     "de": "Olha",
      "tema": "l",
      "z": 1.0,
+     "keys": [
+      [
+       "LEVERKUSEN",
+       "Leverkusen"
+      ]
+     ],
      "rot": "pilula",
+     "heroi": "apre"
+    },
+    {
+     "de": "Campeão",
+     "tema": "y",
+     "z": 1.12,
      "keys": [
       [
        "CAMPEÃO",
-       "campeão"
+       "Campeão"
       ]
      ],
+     "heroi": "apre",
      "risco": 1,
      "tag": [
       "DE|INVERNO",
@@ -92,15 +121,16 @@
      ]
     },
     {
-     "de": "quatro",
-     "tema": "y",
-     "z": 1.16,
+     "de": "fez",
+     "tema": "d",
+     "z": 1.0,
      "keys": [
       [
        "4×1",
        "quatro"
       ]
      ],
+     "heroi": "lev",
      "cartao": [
       "placar",
       "quatro",
@@ -123,31 +153,32 @@
      ]
     },
     {
-     "de": "liderança",
+     "de": "tá",
      "tema": "l",
-     "z": 1.06,
+     "z": 1.1,
      "keys": [
       [
-       "LIDERANÇA",
-       "liderança"
+       "LÍDER",
+       "líder"
       ]
      ],
-     "risco": 1
+     "risco": 1,
+     "rot": "barra"
     },
     {
-     "de": "pontos",
+     "de": "trinta",
      "tema": "d",
      "z": 1.0,
      "keys": [
       [
        "31 PONTOS",
-       "pontos"
+       "trinta"
       ]
      ],
      "risco": 1,
      "cartao": [
       "tabela",
-      "pontos",
+      "um",
       "d",
       [
        [
@@ -174,29 +205,39 @@
    "heroi": "schick",
    "batidas": [
     {
-     "de": "Patrik",
+     "de": "E",
      "tema": "y",
      "z": 1.0,
-     "rot": "pilula",
+     "keys": [
+      [
+       "SCHICK",
+       "Schick"
+      ]
+     ],
+     "heroi": "schick"
+    },
+    {
+     "de": "Artilheiro",
+     "tema": "l",
+     "z": 1.08,
      "keys": [
       [
        "ARTILHEIRO",
-       "artilheiro"
+       "Artilheiro"
       ]
-     ]
+     ],
+     "risco": 1
     },
     {
      "de": "com",
      "tema": "d",
-     "z": 1.08,
-     "rot": "barra",
+     "z": 1.0,
      "keys": [
       [
        "14 GOLS",
        "catorze"
       ]
      ],
-     "risco": 1,
      "cartao": [
       "bola",
       "gols",
@@ -204,16 +245,17 @@
      ]
     },
     {
-     "de": "Ele",
+     "de": "O",
      "tema": "l",
      "z": 1.0,
-     "rot": "pilula",
      "keys": [
       [
        "6 RODADAS",
        "seis"
       ]
      ],
+     "heroi": "apre",
+     "rot": "pilula",
      "cartao": [
       "checks",
       "seis",
@@ -227,16 +269,16 @@
      ]
     },
     {
-     "de": "algo",
+     "de": "coisa",
      "tema": "y",
-     "z": 1.1,
-     "rot": "barra",
+     "z": 1.12,
      "keys": [
       [
-       "INÉDITO",
-       "inédito"
+       "INÉDITA",
+       "inédita"
       ]
      ],
+     "heroi": "apre",
      "risco": 1
     }
    ],
@@ -250,29 +292,31 @@
    "heroi": "hilal",
    "batidas": [
     {
-     "de": "Na",
+     "de": "Lá",
      "tema": "d",
      "z": 1.0,
-     "rot": "barra",
      "keys": [
       [
-       "AL HILAL",
-       "Al"
+       "ARÁBIA",
+       "Arábia"
       ]
      ],
+     "heroi": "apre",
+     "rot": "barra",
      "risco": 1
     },
     {
      "de": "goleou",
      "tema": "y",
-     "z": 1.12,
-     "rot": "pilula",
+     "z": 1.06,
      "keys": [
       [
        "4×0",
        "quatro"
       ]
      ],
+     "heroi": "hilal",
+     "rot": "pilula",
      "cartao": [
       "placar",
       "quatro",
@@ -296,22 +340,21 @@
      ]
     },
     {
-     "de": "e",
+     "de": "E",
      "tema": "d",
-     "z": 1.03,
-     "rot": "barra",
+     "z": 1.0,
      "keys": [
       [
        "TOPO",
        "topo"
       ]
      ],
+     "rot": "barra",
      "risco": 1,
      "cartao": [
       "linha",
-      "2026",
-      "d",
-      "2026"
+      "topo",
+      "d"
      ]
     }
    ],
@@ -325,16 +368,17 @@
    "heroi": "toney",
    "batidas": [
     {
-     "de": "Amanhã",
+     "de": "E",
      "tema": "l",
      "z": 1.0,
-     "rot": "pilula",
      "keys": [
       [
        "FINAL",
        "final"
       ]
      ],
+     "heroi": "apre",
+     "rot": "pilula",
      "risco": 1,
      "cartao": [
       "calendario",
@@ -347,62 +391,74 @@
      ]
     },
     {
+     "de": "Supercopa",
+     "tema": "y",
+     "z": 1.12,
+     "keys": [
+      [
+       "SUPERCOPA",
+       "Supercopa"
+      ]
+     ],
+     "heroi": "apre"
+    },
+    {
      "de": "Al",
      "tema": "d",
-     "z": 1.1,
+     "z": 1.0,
      "keys": [
       [
        "AL AHLI",
        "Al"
       ]
-     ]
+     ],
+     "heroi": "toney"
     },
     {
      "de": "e",
      "tema": "l",
      "z": 1.0,
-     "heroi": "cr7",
      "keys": [
       [
        "AL NASSR",
        "Al"
       ]
-     ]
+     ],
+     "heroi": "cr7"
     },
     {
-     "de": "às",
+     "de": "uma",
      "tema": "y",
      "z": 1.1,
-     "rot": "pilula",
      "keys": [
       [
        "13H",
-       "treze"
+       "uma"
       ]
      ],
      "cartao": [
       "relogio",
-      "treze",
+      "uma",
       "d"
      ],
      "tag": [
       "DE|BRASÍLIA",
-      "horas",
+      "tarde",
       "e"
      ]
     },
     {
-     "de": "transmissão",
+     "de": "Ao",
      "tema": "d",
      "z": 1.0,
-     "rot": "barra",
      "keys": [
       [
        "LOGO",
-       "aqui"
+       "Ao"
       ]
      ],
-     "vivo": "ao",
+     "heroi": "apre",
+     "vivo": "vivo",
      "risco": 1
     }
    ],
@@ -416,43 +472,68 @@
    "heroi": "mirassol",
    "batidas": [
     {
-     "de": "A",
-     "tema": "d",
+     "de": "Ó",
+     "tema": "y",
      "z": 1.0,
-     "dx": 330,
-     "rot": "pilula",
      "keys": [
       [
-       "TRANSFERÊNCIAS",
-       "transferências"
+       "NOVIDADE",
+       "novidade"
       ]
      ],
+     "heroi": "apre",
+     "risco": 1
+    },
+    {
+     "de": "a",
+     "tema": "d",
+     "z": 0.98,
+     "keys": [
+      [
+       "TRANSFERÊNCIA",
+       "transferência"
+      ]
+     ],
+     "heroi": "apre",
+     "rot": "pilula",
      "cartao": [
       "troca",
       "clubes",
       "e"
      ],
      "tag": [
-      "LIVRES NA|SÉRIE A",
-      "Série",
-      "d",
-      "alto"
-     ],
-     "risco": 1,
-     "alto": 1
+      "LIVRE NA|SÉRIE A",
+      "entre",
+      "d"
+     ]
     },
     {
-     "de": "e",
+     "de": "em",
      "tema": "l",
+     "z": 1.0,
+     "keys": [
+      [
+       "2027",
+       "2027"
+      ]
+     ],
+     "heroi": "mirassol",
+     "dx": 330,
+     "risco": 1
+    },
+    {
+     "de": "E",
+     "tema": "y",
      "z": 1.05,
-     "dx": 0,
-     "rot": "barra",
      "keys": [
       [
        "IMPEDIMENTO",
        "impedimento"
       ]
      ],
+     "dx": 0,
+     "rot": "barra",
+     "alto": 1,
      "cartao": [
       "imped",
       "semiautomático",
@@ -463,21 +544,20 @@
       "semiautomático",
       "d",
       "alto"
-     ],
-     "alto": 1
+     ]
     },
     {
-     "de": "vale",
+     "de": "vai",
      "tema": "d",
      "z": 1.0,
-     "dx": -260,
-     "rot": "barra",
      "keys": [
       [
        "TODOS",
        "todos"
       ]
      ],
+     "dx": -260,
+     "rot": "barra",
      "risco": 1,
      "tag": [
       "OS JOGOS",
@@ -497,26 +577,26 @@
    "heroi": "novo",
    "batidas": [
     {
-     "de": "Na",
+     "de": "E",
      "tema": "l",
      "z": 1.0,
-     "rot": "pilula",
      "keys": [
       [
        "NOVORIZONTINO",
        "Novorizontino"
       ]
-     ]
+     ],
+     "heroi": "novo",
+     "rot": "pilula"
     },
     {
-     "de": "é",
+     "de": "Campeão",
      "tema": "y",
      "z": 1.14,
-     "rot": "barra",
      "keys": [
       [
        "CAMPEÃO",
-       "campeão"
+       "Campeão"
       ]
      ],
      "risco": 1,
@@ -528,7 +608,7 @@
      ]
     },
     {
-     "de": "setenta",
+     "de": "com",
      "tema": "l",
      "z": 1.05,
      "keys": [
@@ -545,10 +625,14 @@
      ]
     },
     {
-     "de": "Juventude",
+     "de": "sobem",
      "tema": "d",
      "z": 1.0,
      "keys": [
+      [
+       "SOBEM",
+       "sobem"
+      ],
       [
        "JUVENTUDE",
        "Juventude"
@@ -560,12 +644,9 @@
       [
        "VILA NOVA",
        "Vila"
-      ],
-      [
-       "SOBEM",
-       "sobem"
       ]
      ],
+     "heroi": "apre",
      "cartao": [
       "clubes",
       "Juventude",
@@ -584,8 +665,7 @@
         "Vila"
        ]
       ]
-     ],
-     "alto": 1
+     ]
     }
    ],
    "barra": [

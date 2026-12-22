@@ -1,15 +1,18 @@
 """Giro GOAT do dia no estilo da referência (atleta recortado no centro, palavra gigante atrás da cabeça, cartões e rabisco).
-Entradas: dados.json (batidas), roteiro.json (narração), palavras.json (tempo de cada palavra, de tempos.py), assets/heroi/ (recortes).
+Entradas: dados.json (batidas), roteiro.json (narração), palavras.json (tempo de cada palavra, de tempos.py), assets/heroi/ (recortes),
+assets/apresentador/ (vídeos com transparência do apresentador; um por aparição, com o nome da batida em que entra; "clipes" em dados.json = instante da narração no segundo 0 do arquivo).
 Uso: python3 gerar.py  -> index.html (estilo em estilo.css, movimento em anima.js)"""
 import html as H, json, math, random, re, subprocess
 from PIL import Image, ImageFont
 
 D, P = json.load(open("dados.json")), json.load(open("palavras.json"))
-VIN, CENA, VOZ0, BASE = 3.0, 8.0, 0.2, 640  # BASE = linha de base da palavra gigante
+VIN, VOZ0, BASE = 3.0, 0.2, 640  # BASE = linha de base da palavra gigante
 DESCE = 130  # desce palavra e atleta juntos (igual ao .cam do css)
-DUR = VIN + CENA * len(D["cenas"])
 norm = lambda w: re.sub(r"[^\w]", "", w.lower())
 dur = lambda f: float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
+INI = [VIN]  # cada notícia dura a fala dela mais um respiro
+for c in D["cenas"]: INI.append(round(INI[-1] + VOZ0 + dur(f"assets/voz/{c['voz']}.mp3") + .3, 2))
+INI[-1] += 1; DUR = INI[-1]
 rnd = random.Random(7)
 
 audios, fim_faixa = [], []
@@ -69,12 +72,12 @@ def cartao(tipo, dado, cid):
     if tipo == "clubes": return "".join(f'<div class="cb"><svg viewBox="0 0 40 40"><path d="M20 34V8M8 19L20 7L32 19"/></svg><span>{n}</span></div>' for n, _ in dado)
 
 # ---------- cenas ----------
-MIN = {"O", "A", "Na", "Ele", "Amanhã"}
-B, tras, frente, circ, falas, herois = [], [], [], [], [], {}
+MIN = {"O", "A", "E", "Na", "Lá", "Olha"}
+B, tras, frente, circ, falas, herois, apre = [], [], [], [], [], {}, []
 barras, BR = [], []
 ant = "d"  # a vinheta termina no preto
 for i, c in enumerate(D["cenas"]):
-    S = VIN + CENA * i; t0 = S + VOZ0; ws = P[c["voz"]]; falas.append((c["voz"], t0))
+    S = INI[i]; t0 = S + VOZ0; ws = P[c["voz"]]; falas.append((c["voz"], t0))
     n, cur = [norm(w[0]) for w in ws], 0
     ini = []
     for b in c["batidas"]:
@@ -82,13 +85,13 @@ for i, c in enumerate(D["cenas"]):
         ini.append(cur); cur += 1
     tx, w = c["barra"]; tb = t0 + next(x[1] for x in ws if norm(x[0]) == norm(w))
     barras.append(f'<div class="busca" id="ba{i}"><svg viewBox="0 0 40 40"><path d="M20 1C22 14 26 18 39 20C26 22 22 26 20 39C18 26 14 22 1 20C14 18 18 14 20 1Z"/></svg><p>{"".join(f"<s>{x}</s>" for x in tx)}</p><b><svg viewBox="0 0 40 40"><path d="M20 33V8M9 19L20 8L31 19"/></svg></b></div>')
-    BR.append({"t": round(tb, 3), "f": S + CENA, "n": len(tx)}); som("tick", tb + .2, .12); som("click", tb + .3 + .035 * len(tx), .18)
+    BR.append({"t": round(tb, 3), "f": INI[i + 1], "n": len(tx)}); som("tick", tb + .2, .12); som("click", tb + .3 + .035 * len(tx), .18)
     for k, b in enumerate(c["batidas"]):
         bid, a = f"b{i}{k}", ini[k]
         z = ini[k + 1] if k + 1 < len(ini) else len(ws)
         em = lambda w, de=a: next((t0 + ws[j][1] for j in range(de, len(ws)) if n[j] == norm(w)), None)
         t = S if k == 0 else t0 + ws[a][1] - .12
-        fim = t0 + ws[z][1] - .12 if z < len(ws) else S + CENA
+        fim = t0 + ws[z][1] - .12 if z < len(ws) else INI[i + 1]
         he = b.get("heroi") or (B[-1]["heroi"] if k else c["heroi"])
         r = {"id": bid, "t": t, "f": fim, "tema": b["tema"], "z": b["z"], "dx": b.get("dx", 0), "heroi": he, "nova": k == 0, "keys": []}
         T = F = ""
@@ -136,11 +139,14 @@ for i, c in enumerate(D["cenas"]):
         tras.append(f'<div class="cam tras {b["tema"]}" id="{bid}a">{formas(bid, b.get("alto") or "alto" in b.get("tag", []))}{T}</div>')
         frente.append(f'<div class="cam frente {b["tema"]}" id="{bid}b">{F}</div>')
         som("whoosh" if k == 0 else ("fino" if k % 2 else "swipe"), t - (.35 if k == 0 else .22), .3 if k == 0 else .22)
+        if he == "apre":  # batidas seguidas usam o mesmo trecho de vídeo
+            if k and B[-1]["heroi"] == "apre": apre[-1][2] = fim
+            else: apre.append([bid, t, fim, t - t0])
         herois.setdefault(he, 0); B.append(r)
 
 # regra do dono: a base do recorte fica sempre na base do vídeo, nunca corta o atleta no meio da tela
 for h, v in D["herois"].items():
-    base = v["y"] + DESCE + (Image.open(f"assets/heroi/{h}.webp").height - v["top"]) * v["s"]
+    base = v["y"] + DESCE + ((1920 if h == "apre" else Image.open(f"assets/heroi/{h}.webp").height) - v["top"]) * v["s"]
     assert base >= 1932, (h, base)
 
 # ---------- vinheta ----------
@@ -153,15 +159,22 @@ for k in range(len(D["vinheta"])): som("foto", k * cq, .28)
 T_LOCK = len(D["vinheta"]) * cq
 som("impacto", .02, .3); som("whoosh", T_LOCK - .4, .3); som("impacto-epico", T_LOCK, .42); som("swipe", T_LOCK + .32, .26); som("click", T_LOCK + .55, .2)
 
-hh = "".join(f'<div class="heroi" id="h-{h}" style="left:{v["x"]}px;top:{v["y"] + DESCE}px"><div class="hb"><img src="assets/heroi/{h}.webp" alt="" style="left:{-v["cx"]}px;top:{-v["top"]}px" data-layout-ignore></div></div>' for h, v in D["herois"].items() if h in herois)
-vozes = "".join(f'<audio id="v{k}" class="clip" src="assets/voz/{v}.mp3" data-start="{t:.3f}" data-duration="{dur(f"assets/voz/{v}.mp3"):.3f}" data-track-index="5" data-volume="1"></audio>' for k, (v, t) in enumerate(falas))
+def figura(h, v):
+    pos = f'style="left:{-v["cx"]}px;top:{-v["top"]}px" data-layout-ignore'
+    if h != "apre": return f'<img src="assets/heroi/{h}.webp" alt="" {pos}>'
+    for x in apre:
+        x[3] -= v["clipes"][x[0]]; z, a, b, m = x
+        assert 0 <= m and m + b - a <= dur(f"assets/apresentador/{z}.webm") + .01, x
+    return "".join(f'<video id="ap{k}" class="clip" src="assets/apresentador/{z}.webm" data-start="{a:.3f}" data-duration="{b - a:.3f}" data-media-start="{m:.3f}" data-track-index="{40 + k}" muted playsinline {pos}></video>' for k, (z, a, b, m) in enumerate(apre))
+hh = "".join(f'<div class="heroi" id="h-{h}" style="left:{v["x"]}px;top:{v["y"] + DESCE}px"><div class="hb">{figura(h, v)}</div></div>' for h, v in D["herois"].items() if h in herois)
+vozes = "".join(f'<audio id="v{k}" class="clip" src="assets/voz/{v}.mp3" data-start="{t:.3f}" data-duration="{dur(f"assets/voz/{v}.mp3"):.3f}" data-track-index="5" data-volume="0.8"></audio>' for k, (v, t) in enumerate(falas))
 doc = f'''<!doctype html>
 <html lang="pt-BR"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
 <script src="assets/gsap.min.js"></script><style>
 {open("estilo.css").read()}</style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-width="1080" data-height="1920">
 <svg width="0" height="0" style="position:absolute"><filter id="borrao" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur id="fb" stdDeviation="0 0"/></filter></svg>
-<div id="palco" class="clip" data-start="0" data-duration="{DUR}" data-track-index="0"><div id="mundo">
+<div id="palco"><div id="mundo">
 <div id="fundo" class="d"></div>{"".join(circ)}
 {"".join(tras)}
 {hh}
@@ -183,4 +196,5 @@ const B = {json.dumps(B, ensure_ascii=False)}, BR = {json.dumps(BR)}, HR = {json
 open("index.html", "w").write(doc)
 for b in B: print(b["id"], f'{b["t"]:.2f}-{b["f"]:.2f}', b["tema"], b["heroi"], [round(k["t"], 2) for k in b["keys"]])
 assert all(b["f"] - b["t"] > .6 for b in B)
+for x in apre: print("apresentador", x[0], [round(q, 2) for q in x[1:]])
 print("ok", DUR, "s,", len(B), "batidas,", len(audios), "efeitos")

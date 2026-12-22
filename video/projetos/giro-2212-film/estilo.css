@@ -33,7 +33,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0
 .d .fm.ac { color: #FFD318; } .l .fm.ac { color: #F2B900; } .y .fm.ac { color: #fff; }
 /* atleta */
 .heroi, .hv { position: absolute; width: 0; height: 0; transform-origin: 0 0; } .heroi { opacity: 0; } .hb { position: absolute; width: 0; height: 0; transform-origin: 0 900px; }
-.heroi img, .hv img { position: absolute; max-width: none; }
+.heroi img, .hv img, .heroi video { position: absolute; max-width: none; } .heroi video { width: 1088px; height: 1920px; }
 /* etiqueta */
 .tag { position: absolute; top: 770px; font-family: "GiroLarga"; font-weight: 900; line-height: 1.02; letter-spacing: -.03em; background: #fff; color: #0b0b0b; border-radius: 30px; padding: 24px 28px 20px; box-shadow: 0 18px 44px rgba(0,0,0,.24); opacity: 0; }
 .tag.e { left: 44px; } .tag.d { right: 44px; } .tag svg { position: absolute; left: 24px; right: 24px; bottom: -34px; width: calc(100% - 48px); height: 26px; fill: none; stroke: #FFC800; stroke-width: 8; stroke-linecap: round; overflow: visible; } .y .tag svg { stroke: #0b0b0b; }
