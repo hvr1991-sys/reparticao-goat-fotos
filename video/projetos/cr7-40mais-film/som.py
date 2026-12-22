@@ -22,7 +22,7 @@ L=[("hit-40",H%"Impacto Hit2",.28,.5,.05,2),("sobe-chao",W%"Whoosh Curto2",.42,.
 ("vira-cinza",W%"Whoosh Abafado Grave",2.9,.22,.7,1.7),("corre",W%"Whoosh Swipe2",3.98,.35,.4,1.2),("acelerou",H%"Impacto Distorcido2",5.05,.5,.15,1.8),
 ("faixas1",W%"Whoosh Trovao",6.15,.35,.25,1.5),("selo25",W%"Whoosh Fino2",6.6,.2,.15,.6),("hit-41",H%"Impacto Hit4",9.38,.5,.2,1.9),
 ("chicote",W%"Whoosh Curto",10.66,.35,.28,.7),("selo26",W%"Whoosh Swipe4",11.25,.18,.2,.6),("hit-34",H%"Impacto Curto",13.05,.5,.25,1.7),("contando",W%"Whoosh Mágico2",14.38,.2,.15,.7),
-("iris",W%"Whoosh Vibrante ",15.33,.28,.45,.75),("barra1",W%"Whoosh Swipe5",15.85,.2,.2,.45),("barra2",W%"Whoosh Swipe8",16.2,.2,.22,.5),("linha30",H%"Impacto Distorcido3",17.12,.32,.05,1.2),
+("iris",W%"Whoosh Vibrante ",15.33,.28,.45,.75),("barra1",W%"Whoosh Swipe5",15.62,.2,.2,.45),("barra2",W%"Whoosh Swipe8",15.92,.2,.22,.5),("linha30",H%"Impacto Distorcido3",17.12,.32,.05,1.2),
 ("sobe75",W%"Whoosh Swipe3",18.1,.3,.35,1.3),("oFim",H%"Cinematic Impacto4",21.22,.4,.15,1.2),("risco",W%"Whoosh Swipe6",21.5,.32,.12,.65),
 ("mergulho",W%"Whoosh Fogo",21.9,.32,.25,1),("hit-991",H%"Cinematic Impacto3",23.3,.55,.07,2.1),
 ("faixas2",W%"Whoosh Reverso",24.7,.35,.4,.85),("nove",H%"Impacto Distorcido",25.45,.36,.1,1.3),("mil",H%"Cinematic Impacto2",27.33,.42,.14,1.6),

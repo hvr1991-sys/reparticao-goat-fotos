@@ -30,7 +30,7 @@ for i,g in enumerate(grupos):
     for k,w in enumerate(g):
         f=g[k+1][1] if k+1<len(g) else fim
         js+=f'tl.set("#lg{i}w{k}",{{color:"#ffd318"}},{w[1]:.2f});tl.set("#lg{i}w{k}",{{color:"#fff"}},{f:.2f});\n'
-bolas="".join(f'<i id="b{i}" style="left:{(i%15)*62}px;top:{(i//15)*62}px"></i>' for i in range(75))
+bolas="".join(f'<i id="bo{i}" style="left:{(i%15)*62}px;top:{(i//15)*62}px"></i>' for i in range(75))
 slots="".join(f'<i id="sl{i}" style="left:{i*105}px"></i>' for i in range(9))
 idades="".join(f'<b id="d{i}" style="left:{i*190}px;top:{-i*0}px">{36+i}</b>' for i in range(5))
 faixas="".join(f'<i class="fx" id="fx{i}" style="top:{-400+i*330}px"></i>' for i in range(9))

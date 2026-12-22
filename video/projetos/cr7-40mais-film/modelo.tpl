@@ -137,7 +137,7 @@ const conta=(id,de,ate,t,d)=>{const o={v:de};document.querySelector(id).textCont
 const deriva=(c,a,b,t,d)=>F(c,{scale:a},{scale:b,duration:d,ease:"none"},t);
 // 1 — 40 anos
 E("#n40",{scale:1.7,opacity:.5},{scale:1,opacity:1,duration:.28,ease:"expo.in"},0);bate("#c1",.28,.6,1.3);
-E("#chao",{y:900},{y:0,duration:.55,ease:"expo.out"},.3);
+E("#chao",{y:1300},{y:0,duration:.55,ease:"expo.out"},.3);
 E("#anos",{opacity:0,x:-120},{opacity:1,x:0,duration:.3,ease:"back.out(1.8)"},.68);
 tl.to("#anos",{opacity:0,x:260,duration:.18,ease:"power3.in"},1.32);deriva("#c1",1,1.07,.65,3.2);
 for(let i=0;i<5;i++)E("#d"+i,{opacity:0,y:70},{opacity:1,y:0,duration:.25,ease:"back.out(2)"},1.5+i*.17);
@@ -147,7 +147,7 @@ tl.to("#d4",{color:"#ffd318",scale:1.35,duration:.25,ease:"back.out(3)"},3.45);
 // 2 — acelerou
 cut("#s1","#s2",3.86);F("#flash",{opacity:.5},{opacity:0,duration:.18},3.86);
 F("#cr1",{x:900},{x:-2300,duration:2.45,ease:"none"},3.86);
-F("#corre",{x:-820,scale:.9},{x:0,scale:1,duration:.5,ease:"expo.out"},3.9);
+E("#corre",{x:-820,scale:.9},{x:0,scale:1,duration:.5,ease:"expo.out"},3.9);
 F("#c2",{scale:1.0},{scale:1.06,duration:1,ease:"none"},3.9);
 E("#acel",{opacity:0,x:-1100},{opacity:1,x:0,duration:.28,ease:"expo.out"},4.92);bate("#c2",5.05,.55,1.5);
 F("#c2",{scale:1.06},{scale:1.2,duration:1.2,ease:"power2.out"},4.95);
@@ -157,8 +157,8 @@ const faixas=(a,b,t)=>{tl.set("#stripes",{rotation:-14},t-.4);for(let i=0;i<9;i+
 
 // 3 — 2025
 faixas("#s2","#s3",6.2);
-F("#pl25",{scale:0,rotation:-12},{scale:1,rotation:-2,duration:.35,ease:"back.out(2.2)"},6.52);
-F("#p25",{y:900},{y:0,duration:.6,ease:"expo.out"},6.75);
+E("#pl25",{scale:0,rotation:-12},{scale:1,rotation:-2,duration:.35,ease:"back.out(2.2)"},6.52);
+E("#p25",{x:1150},{x:0,duration:.6,ease:"expo.out"},6.34);
 E("#fez",{opacity:0,y:40},{opacity:1,y:0,duration:.3,ease:"power3.out"},8.0);
 E("#n41",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:.24,ease:"expo.in"},9.14);bate("#c3",9.38,.55,1.3);
 E("#g41",{opacity:0,y:140},{opacity:1,y:0,duration:.35,ease:"back.out(1.6)"},9.3);conta("#k41",0,41,9.3,.75);
@@ -177,15 +177,15 @@ deriva("#c4",1.08,1,10.75,4.3);
 // 5 — barras: íris
 tl.set("#s5",{opacity:1},15.12);F("#s5",{clipPath:"circle(0px at 540px 900px)"},{clipPath:"circle(1250px at 540px 900px)",duration:.42,ease:"power3.inOut"},15.12);tl.set("#s4",{opacity:0},15.6);
 E("#t5",{opacity:0,y:-80},{opacity:1,y:0,duration:.35,ease:"power4.out"},15.45);
-F("#b25",{scaleY:0,transformOrigin:"50% 100%"},{scaleY:1,duration:.55,ease:"back.out(1.3)"},15.65);
-F("#b26",{scaleY:0,transformOrigin:"50% 100%"},{scaleY:1,duration:.55,ease:"back.out(1.3)"},16.0);
-E(["#a25","#v25"],{opacity:0},{opacity:1,duration:.15},15.95);E(["#a26","#v26"],{opacity:0},{opacity:1,duration:.15},16.3);
+E("#b25",{scaleY:0,transformOrigin:"50% 100%"},{scaleY:1,duration:.55,ease:"back.out(1.3)"},15.42);
+E("#b26",{scaleY:0,transformOrigin:"50% 100%"},{scaleY:1,duration:.55,ease:"back.out(1.3)"},15.72);
+E(["#a25","#v25"],{opacity:0},{opacity:1,duration:.15},15.75);E(["#a26","#v26"],{opacity:0},{opacity:1,duration:.15},16.05);
 E("#ln",{scaleX:0},{scaleX:1,duration:.4,ease:"power3.inOut"},16.75);E("#l30",{opacity:0,scale:0},{opacity:1,scale:1,duration:.3,ease:"back.out(2.5)"},17.1);
 bate("#c5",17.12,.25,.7);deriva("#c5",1,1.04,15.2,2.9);
 // 6 — 75
 F("#s5",{y:0},{y:-1920,duration:.34,ease:"power4.inOut"},17.96);tl.set("#s6",{opacity:1},17.96);F("#s6",{y:1920},{y:0,duration:.34,ease:"power4.inOut"},17.96);tl.set("#s5",{opacity:0},18.32);
 E("#n75",{opacity:0,scale:.3},{opacity:1,scale:1,duration:.4,ease:"back.out(1.7)"},18.3);conta("#n75",1,75,18.3,.85);
-for(let i=0;i<75;i++)F("#b"+i,{scale:0},{scale:1,duration:.16,ease:"back.out(2)"},18.34+i*.0115);
+for(let i=0;i<75;i++)E("#bo"+i,{scale:0},{scale:1,duration:.16,ease:"back.out(2)"},18.34+i*.0115);
 E("#em2",{opacity:0,y:50},{opacity:1,y:0,duration:.3,ease:"power3.out"},18.95);deriva("#c6",1,1.05,18.3,2.2);
 tl.set("#fimbox",{opacity:1},20.44);F("#flash",{opacity:.35},{opacity:0,duration:.18},20.44);
 E("#fimq",{opacity:0,y:60},{opacity:1,y:0,duration:.28,ease:"power3.out"},20.46);
@@ -194,7 +194,7 @@ E("#chao2",{y:700},{y:0,duration:.4,ease:"expo.out"},20.5);E("#risco",{scaleX:0}
 // 7 — 991: mergulho
 F("#fimbox",{scale:1,filter:"blur(0px)"},{scale:2.4,filter:"blur(16px)",duration:.2,ease:"power3.in"},21.72);cut("#s6","#s7",21.92);
 F("#c7",{scale:.7,filter:"blur(12px)"},{scale:1,filter:"blur(0px)",duration:.4,ease:"expo.out"},21.92);
-F("#car",{scale:0},{scale:1,rotation:-2,duration:.35,ease:"back.out(2.2)"},22.1);
+E("#car",{scale:0},{scale:1,rotation:-2,duration:.35,ease:"back.out(2.2)"},22.1);
 E("#n991",{opacity:0,y:-500},{opacity:1,y:0,duration:.3,ease:"power4.in"},23.0);bate("#c7",23.3,.6,1.5);
 E("#g991",{opacity:0,x:700},{opacity:1,x:0,duration:.35,ease:"expo.out"},23.2);conta("#k991",900,991,23.2,1.0);
 F("#nas",{x:-60},{x:20,duration:2.8,ease:"none"},21.92);
@@ -211,7 +211,7 @@ deriva("#c8",1,1.05,24.8,3.3);
 tl.set("#s8",{opacity:0},28.05);tl.set("#s9",{opacity:1},28.05);
 E("#passa",{opacity:0,y:90},{opacity:1,y:0,duration:.3,ease:"power3.out"},28.15);
 conta("#idn",18,41,28.08,.95);tl.set("#idn",{opacity:0},29.42);F("#idn",{x:0},{x:-1300,duration:.4,ease:"power3.in"},29.0);F("#passa",{x:0,filter:"blur(0px)"},{x:-1200,filter:"blur(14px)",duration:.4,ease:"power3.in"},29.0);
-E("#p9",{y:1500},{y:0,duration:.6,ease:"expo.out"},29.5);E("#som9",{opacity:0},{opacity:1,duration:.3},29.5);
+E("#p9",{opacity:0,scale:1.3,transformOrigin:"50% 30%"},{opacity:1,scale:1,duration:.4,ease:"expo.out"},29.46);E("#som9",{opacity:0},{opacity:1,duration:.3},29.5);
 E("#cris",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:.24,ease:"expo.in"},29.7);bate("#c9",29.94,.7,1.6);
 E("#fica",{opacity:0,y:200},{opacity:1,y:0,duration:.24,ease:"back.out(1.5)"},30.44);bate("#c9",30.5,.3,1);
 F("#c9",{scale:1},{scale:1.05,duration:4,ease:"none"},30);
