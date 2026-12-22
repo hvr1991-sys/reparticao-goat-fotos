@@ -154,7 +154,20 @@ const TL = (() => {
         if (g === geracao) $("#tlSegs").style.setProperty("--f" + f, `url(${cv.toDataURL("image/jpeg", 0.6)})`);
       } catch { /* vídeo de outro site sem permissão de leitura: sem miniaturas, o corte funciona igual */ }
       x.removeAttribute("src"); x.load();
+      await onda(f, g);
     });
+  }
+  // onda do áudio embaixo das miniaturas, como nos editores
+  // shortcut: só arquivo do aparelho (blob:) e até 15 min; link remoto baixaria o vídeo inteiro de novo
+  async function onda(f, g) {
+    const F = fontes[f]; if (!F?.src.startsWith("blob:") || F.dur > 900) return;
+    try {
+      const au = await new OfflineAudioContext(1, 2, 22050).decodeAudioData(await (await fetch(F.src)).arrayBuffer());
+      const d = au.getChannelData(0), n = 600, H = 40, cv = document.createElement("canvas"), ctx = cv.getContext("2d"), pas = Math.max(1, Math.floor(d.length / n));
+      cv.width = n * 2; cv.height = H; ctx.fillStyle = "rgba(255,255,255,.7)";
+      for (let i = 0; i < n; i++) { let m = 0; for (let j = i * pas; j < (i + 1) * pas && j < d.length; j += 8) m = Math.max(m, Math.abs(d[j])); const h = Math.max(1, m * H); ctx.fillRect(i * 2, (H - h) / 2, 1, h); }
+      if (g === geracao) $("#tlSegs").style.setProperty("--w" + f, `url(${cv.toDataURL()})`);
+    } catch { /* sem áudio ou formato que o navegador não decodifica: fica sem onda */ }
   }
 
   // ---------- desenho ----------
@@ -185,7 +198,7 @@ const TL = (() => {
     const varios = fontes.length > 1;
     $("#tlSegs").innerHTML = clips.map((c, i) => {
       const F = fontes[c.f], k = c.b - c.a, sobra = F.dur - k;
-      return `<i class="cl${i === sel ? " on" : ""}" data-i="${i}" style="left:${pct(ini[i])};width:${pct(len(c))};background-image:var(--f${c.f});background-size:${(F.dur / k) * 100}% 100%;background-position:${sobra > 0.01 ? (c.a / sobra) * 100 : 0}% 0">${c.vel !== 1 ? `<b>${String(c.vel).replace(".", ",")}×</b>` : ""}${varios ? `<small>${esc(F.nome)}</small>` : ""}</i>`;
+      return `<i class="cl${i === sel ? " on" : ""}" data-i="${i}" style="left:${pct(ini[i])};width:${pct(len(c))};background-image:var(--w${c.f},linear-gradient(#0000,#0000)),var(--f${c.f});background-size:${(F.dur / k) * 100}% 30%,${(F.dur / k) * 100}% 70%;background-position:${sobra > 0.01 ? (c.a / sobra) * 100 : 0}% 100%,${sobra > 0.01 ? (c.a / sobra) * 100 : 0}% 0">${c.vel !== 1 ? `<b>${String(c.vel).replace(".", ",")}×</b>` : ""}${varios ? `<small>${esc(F.nome)}</small>` : ""}</i>`;
     }).join("") + marcas.map((m) => `<u class="mk" style="left:${pct(m.t)}" title="${esc(m.texto || "Marcador")} · ${tc(m.t)}"></u>`).join("");
     const i0 = sel >= 0 ? sel : 0, i1 = sel >= 0 ? sel : clips.length - 1; // moldura amarela: o pedaço selecionado (ou a sequência toda)
     Object.assign($("#tlTrim").style, { left: pct(ini[i0]), width: pct(ini[i1] + len(clips[i1]) - ini[i0]) });
