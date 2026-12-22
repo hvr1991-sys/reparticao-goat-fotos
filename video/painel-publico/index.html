@@ -426,6 +426,28 @@ body::before,body::after{display:none}
 .loginHero b{color:var(--ink)}
 @media(max-width:820px){.top{height:auto;min-height:52px}.abas{height:44px}.cols,.pedv{margin:0;padding:14px;border-radius:0}.iniLay{padding:12px}.hero .in{padding:18px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- tons do Premiere Pro (dez/2026): cinzas médios de baixo contraste, texto 13 px, azul só em seleção e ação;
+   o amarelo GOAT fica no logo e nos vídeos (a interface não compete com o vídeo) ---------- */
+:root{--y:#2d8ceb;--ink:#d6d6d6;--mute:#8b8b8b;--bg:#1d1d1d;--s1:#232323;--s2:#2b2b2b;--s3:#3a3a3a;--line:#141414;--ok:#5ba86e;--err:#d9685c;--or:#cf9a48}
+html,body{background:var(--bg)}
+body{font-size:13px;color:var(--ink)}
+h1{font-size:22px;font-weight:500}h3{font-size:14px;font-weight:600}
+.heroC h1,.hero .nm{font-size:20px;font-weight:500}
+.grp,.card,.ped,.est,.refDrop,.menuEu,.hero,.heroC,.navc{border-color:#2f2f2f;border-radius:4px}
+.cell input[type=text],.cell input[type=email],.cell input[type=url],.cell input[type=password],.cell textarea,.cell select{font-size:13px}
+.top{background:#262626;border-bottom-color:var(--line);height:44px}
+.abas{height:44px}.abas button{font-size:13px;padding:0 14px}
+.go,.btW,.ped a.baixar,.refChips button,#qdAlvo.on,#tlSegs .cl b{color:#fff}
+.go{border-radius:4px;min-height:34px;font-size:13px;font-weight:500}.go:hover:not(:disabled){background:#4b9cf5}
+.btW{border-radius:4px;min-height:32px;font-size:13px}.btW svg{fill:#fff}
+.btO{border-radius:4px;min-height:32px;font-size:13px;border-color:#4a4a4a}
+.ref[aria-pressed=true]::after{color:#fff}
+.av{background:#3a3a3a;color:var(--ink)}
+.seg>label,.seg>button,.bt{font-size:13px}
+.est b{font-size:13px;font-weight:500}.lbl{font-size:11px}
+.stage{background:#141414!important}
+@media(min-width:821px){.estudio{height:calc(100dvh - 45px - env(safe-area-inset-top))}}
 </style>
 </head>
 <body data-v="inicio">
