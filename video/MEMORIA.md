@@ -97,3 +97,7 @@ fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já est
 4. Créditos de música e fotos em `CREDITOS.md` e nas notas da entrega (Kevin MacLeod exige crédito no post).
 
 - **Toda edição completa 9:16** segue o padrão do dono descrito em `painel-publico/COMO-PRODUZIR.md` (cortar pausas com zoom alternado nas emendas, fade de áudio nas emendas, SFX leves, ganchos só nos trechos importantes, enquadramento livre).
+- **Giro de notícias (dez/2026)**: a 1ª versão (cartões estáticos, contador "01/06", abertura citando o número de notícias) foi reprovada
+  por parada. Aprovado como rumo: cada notícia em 3 tomadas cortadas na palavra falada (foto oficial → número em fundo amarelo →
+  dado em preto/branco), empurrão lateral e soco de zoom entre tomadas, faixa diagonal entre notícias, vinheta só "GIRO GOAT DO DIA".
+  Fotos: banco `fotos/` (oficiais dos clubes). Projeto: `projetos/giro-2212-film/` (`dados.json` + `gerar.py`).

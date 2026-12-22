@@ -1,0 +1,79 @@
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("assets/fonts/BarlowCondensed-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("assets/fonts/BarlowCondensed-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 800; src: url("assets/fonts/BarlowSemiCondensed-800.woff2") format("woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0b; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Barlow Condensed", sans-serif; color: #fff; background: #0b0b0b; text-transform: uppercase; }
+#cam { position: absolute; inset: 0; }
+.sh { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+.bgb { background: #0b0b0b; } .bgy { background: #FFD318; color: #0b0b0b; } .bgw { background: #f4f4f2; color: #0b0b0b; }
+.bgy::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, rgba(0,0,0,.05) 0 36px, transparent 36px 72px); }
+.mq { position: absolute; left: 0; top: 1690px; white-space: nowrap; font: 800 200px/1 "Barlow Semi Condensed", sans-serif; color: transparent; -webkit-text-stroke: 2px rgba(255,255,255,.13); }
+.mqY { -webkit-text-stroke-color: rgba(11,11,11,.16); }
+.m { position: absolute; left: 90px; overflow: hidden; white-space: nowrap; line-height: 1.02; }
+.m span { display: block; padding-top: .06em; }
+.h1 { font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; }
+.h2, .rot, .lab { font-weight: 700; letter-spacing: .02em; }
+.tt { font-weight: 700; letter-spacing: .12em; color: #9a9a9a; }
+.bgw .tt { color: #6a6a6a; }
+.am { color: #FFD318; } .pr { color: #0b0b0b; }
+/* foto */
+.ph { position: absolute; left: -60px; top: -60px; width: 1200px; height: 1320px; background-size: cover; }
+.grad { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(11,11,11,0) 30%, rgba(11,11,11,.8) 52%, #0b0b0b 66%); }
+.tag { position: absolute; left: 90px; top: 915px; background: #FFD318; color: #0b0b0b; font-weight: 700; font-size: 42px; letter-spacing: .08em; padding: 8px 20px 2px; transform-origin: 0 50%; }
+/* número */
+.big { position: absolute; left: 70px; top: 360px; font: 800 500px/1 "Barlow Semi Condensed", sans-serif; letter-spacing: -.01em; transform-origin: 0 60%; opacity: 0; white-space: nowrap; }
+.bgb .big { color: #FFD318; }
+.sub { position: absolute; left: 90px; top: 1180px; background: #0b0b0b; color: #FFD318; font-weight: 700; font-size: 52px; letter-spacing: .06em; padding: 12px 26px 6px; transform-origin: 0 50%; white-space: nowrap; }
+.bgb .sub { background: #FFD318; color: #0b0b0b; }
+.sb2 { top: 1250px; }
+/* tabela e lista */
+.row { position: absolute; left: 90px; width: 900px; height: 150px; display: flex; align-items: center; gap: 34px; background: #1b1b1b; padding: 8px 40px 0; }
+.row i { font: normal 800 90px/1 "Barlow Semi Condensed", sans-serif; color: #FFD318; }
+.row b { font: 800 92px/1 "Barlow Semi Condensed", sans-serif; }
+.row em { margin-left: auto; font: normal 800 110px/1 "Barlow Semi Condensed", sans-serif; }
+.row.dest { background: #FFD318; color: #0b0b0b; } .row.dest i { color: #0b0b0b; }
+.row i.up { width: 0; height: 0; border-left: 34px solid transparent; border-right: 34px solid transparent; border-bottom: 50px solid #FFD318; margin-top: -8px; }
+/* rodadas */
+.rd { position: absolute; width: 280px; height: 280px; background: #e8e8e8; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.rd i { font: normal 700 58px/1 "Barlow Condensed", sans-serif; color: #0b0b0b; opacity: .6; }
+.rd b { font: 800 120px/1 "Barlow Semi Condensed", sans-serif; color: #0b0b0b; padding-top: 6px; }
+/* duelo */
+.dA, .dB { position: absolute; left: 0; width: 1080px; height: 900px; background-size: cover; }
+.dA { top: 0; } .dB { top: 1020px; }
+.fx { position: absolute; left: 0; top: 860px; width: 1080px; height: 180px; background: #FFD318; color: #0b0b0b; display: grid; place-items: center; z-index: 3; }
+.fx span { font: 800 68px/1 "Barlow Semi Condensed", sans-serif; padding-top: 8px; }
+.nA, .nB { position: absolute; background: #0b0b0b; font: 800 88px/1 "Barlow Semi Condensed", sans-serif; padding: 14px 28px 6px; z-index: 3; }
+.nA { left: 60px; top: 730px; } .nB { right: 60px; top: 1060px; }
+/* ao vivo */
+.lvLogo { position: absolute; left: 190px; top: 400px; width: 700px; }
+.aov { position: absolute; left: 375px; top: 900px; width: 330px; height: 90px; background: #FFD318; color: #0b0b0b; font-weight: 700; font-size: 56px; letter-spacing: .08em; display: flex; align-items: center; justify-content: center; gap: 16px; padding-top: 6px; }
+.aov i { width: 24px; height: 24px; border-radius: 50%; background: #0b0b0b; margin-top: -6px; }
+.lv1, .lv2 { left: 0; width: 1080px; text-align: center; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; }
+/* capa 2027 */
+.bigW { color: #0b0b0b; font-size: 380px; top: 380px; opacity: 1; }
+.barra { position: absolute; left: 90px; top: 800px; width: 440px; height: 40px; background: #FFD318; transform-origin: 0 50%; }
+/* gráficos */
+.tr { position: absolute; left: 90px; top: 440px; width: 900px; height: 360px; fill: #0b0b0b; }
+.cp { position: absolute; left: 90px; top: 380px; width: 900px; height: 520px; }
+/* legenda */
+.lg { position: absolute; left: 0; width: 1080px; top: 1440px; text-align: center; opacity: 0; z-index: 20; }
+.lg b { display: inline-block; background: #0b0b0b; color: #fff; font: 700 78px/1 "Barlow Condensed", sans-serif; padding: 16px 30px 8px; }
+.logo { position: absolute; top: 150px; right: 56px; width: 150px; z-index: 25; }
+#cort { position: absolute; left: -500px; top: -200px; width: 2100px; height: 2320px; background: #FFD318; transform: skewX(-14deg); z-index: 30; }
+#cort i { position: absolute; left: 38%; width: 24%; top: 0; bottom: 0; background: #0b0b0b; }
+#flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 31; }
+/* vinheta */
+#vin { background: #0b0b0b; }
+.vb { position: absolute; left: -200px; width: 1480px; height: 300px; background: #FFD318; transform: skewX(-14deg); z-index: 5; }
+#vY { position: absolute; inset: 0; background: #FFD318; opacity: 0; }
+.vmq { position: absolute; left: 0; top: 1180px; white-space: nowrap; font: 800 170px/1 "Barlow Semi Condensed", sans-serif; color: transparent; -webkit-text-stroke: 3px rgba(11,11,11,.22); }
+#vGiro { position: absolute; left: 0; width: 1080px; top: 640px; text-align: center; font: 800 400px/1 "Barlow Semi Condensed", sans-serif; color: #0b0b0b; opacity: 0; }
+#vK { position: absolute; inset: 0; opacity: 0; }
+#vG2 { left: 0; width: 1080px; text-align: center; font: 800 190px/1 "Barlow Semi Condensed", sans-serif; }
+#vLogo { position: absolute; left: 215px; top: 720px; width: 650px; }
+#vDia { position: absolute; left: 290px; top: 1150px; width: 500px; height: 150px; background: #FFD318; display: grid; place-items: center; }
+#vDia span { font: 800 120px/1 "Barlow Semi Condensed", sans-serif; color: #0b0b0b; padding-top: 10px; }
+.fio { position: absolute; top: 1223px; height: 4px; width: 190px; background: #FFD318; }
+.f1 { left: 70px; transform-origin: 100% 50%; } .f2 { right: 70px; transform-origin: 0 50%; }
+#vData { position: absolute; left: 0; width: 1080px; top: 1360px; text-align: center; font-weight: 600; font-size: 50px; letter-spacing: .3em; color: #9a9a9a; opacity: 0; }

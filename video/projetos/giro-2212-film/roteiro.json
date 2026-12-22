@@ -1,10 +1,5 @@
 [
  {
-  "id": "n0",
-  "txt": "Seis notícias do dia.",
-  "refazer": 1
- },
- {
   "id": "n1",
   "txt": "O Leverkusen é campeão de inverno na Bundesliga: quatro a um no Frankfurt e liderança com trinta e um pontos.",
   "refazer": 1
@@ -19,7 +14,7 @@
  },
  {
   "id": "n4",
-  "txt": "Amanhã tem final da Supercopa Saudita: Al Ahli e Al Nassr, no Kuwait, às treze horas de Brasília.",
+  "txt": "Amanhã tem final da Supercopa Saudita: Al Ahli e Al Nassr, às treze horas, com transmissão ao vivo aqui no Canal GOAT.",
   "refazer": 1
  },
  {

@@ -1,94 +1,35 @@
 {
- "data": "22 DE DEZEMBRO",
+ "data": "22.12.2026",
  "cenas": [
-  {
-   "liga": "BUNDESLIGA",
-   "voz": "n1",
-   "tit": [
-    "LEVERKUSEN É",
-    "<b>CAMPEÃO</b>",
-    "<b>DE INVERNO</b>"
-   ],
-   "num": "31",
-   "rot": "PONTOS",
-   "fatos": [
-    "4 × 1 NO FRANKFURT",
-    "1 PONTO À FRENTE DO DORTMUND"
-   ]
-  },
-  {
-   "liga": "BUNDESLIGA",
-   "voz": "n2",
-   "tit": [
-    "SCHICK,",
-    "<b>ARTILHEIRO</b>",
-    "DA BUNDESLIGA"
-   ],
-   "num": "14",
-   "rot": "GOLS",
-   "fatos": [
-    "MARCOU NAS 6 PRIMEIRAS RODADAS",
-    "INÉDITO NO LEVERKUSEN"
-   ]
-  },
-  {
-   "liga": "SAUDI PRO LEAGUE",
-   "voz": "n3",
-   "tit": [
-    "AL HILAL",
-    "<b>FECHA 2026</b>",
-    "NA LIDERANÇA"
-   ],
-   "num": "4×0",
-   "rot": "NO AL RIYADH",
-   "fatos": [
-    "LÍDER NA VIRADA DO ANO"
-   ]
-  },
-  {
-   "liga": "SUPERCOPA SAUDITA",
-   "voz": "n4",
-   "tit": [
-    "A FINAL",
-    "<b>É AMANHÃ</b>"
-   ],
-   "duelo": [
-    "AL AHLI",
-    "AL NASSR"
-   ],
-   "fatos": [
-    "23/12 · 13H DE BRASÍLIA",
-    "NO KUWAIT"
-   ]
-  },
-  {
-   "liga": "BRASILEIRÃO",
-   "voz": "n5",
-   "tit": [
-    "AS <b>NOVAS</b>",
-    "<b>REGRAS</b> DE 2027"
-   ],
-   "itens": [
-    "TRANSFERÊNCIAS LIVRES ENTRE CLUBES DA SÉRIE A",
-    "IMPEDIMENTO SEMIAUTOMÁTICO EM TODOS OS JOGOS"
-   ]
-  },
-  {
-   "liga": "SÉRIE B",
-   "voz": "n6",
-   "tit": [
-    "NOVORIZONTINO",
-    "<b>CAMPEÃO</b>",
-    "<b>INÉDITO</b>"
-   ],
-   "num": "73",
-   "rot": "PONTOS",
-   "chips": [
-    "JUVENTUDE",
-    "FORTALEZA",
-    "VILA NOVA"
-   ],
-   "chipsT": "TAMBÉM SOBEM"
-  }
+  {"liga": "BUNDESLIGA", "voz": "n1", "cortes": ["quatro", "liderança"], "shots": [
+    {"t": "foto", "img": "lev.jpg", "pos": "46% 25%", "tag": "BUNDESLIGA", "l1": "LEVERKUSEN", "l2": "CAMPEÃO DE INVERNO"},
+    {"t": "num", "bg": "y", "num": "4×1", "rot": "NO FRANKFURT", "sub": "14ª RODADA"},
+    {"t": "tabela", "bg": "b", "tit": "LIDERANÇA EM 2026", "rows": [["1º", "LEVERKUSEN", "31", 1], ["2º", "DORTMUND", "30", 0]]}
+  ]},
+  {"liga": "BUNDESLIGA", "voz": "n2", "cortes": ["com", "seis"], "shots": [
+    {"t": "foto", "img": "schick.jpg", "pos": "50% 20%", "tag": "BUNDESLIGA", "l1": "PATRIK SCHICK", "l2": "ARTILHEIRO"},
+    {"t": "num", "bg": "y", "num": "14", "rot": "GOLS", "sub": "MAIOR GOLEADOR DA LIGA"},
+    {"t": "rodadas", "bg": "w", "tit": "GOL NAS 6 PRIMEIRAS", "n": 6, "lab": "INÉDITO NO LEVERKUSEN"}
+  ]},
+  {"liga": "SAUDI PRO LEAGUE", "voz": "n3", "cortes": ["goleou", "fecha"], "shots": [
+    {"t": "foto", "img": "hilal.jpg", "pos": "42% 20%", "tag": "SAUDI PRO LEAGUE", "l1": "AL HILAL", "l2": "GOLEADA"},
+    {"t": "num", "bg": "y", "num": "4×0", "rot": "NO AL RIYADH", "sub": "21 DE DEZEMBRO"},
+    {"t": "num", "bg": "b", "num": "1º", "rot": "FECHA 2026 NO TOPO", "sub": "SAUDI PRO LEAGUE"}
+  ]},
+  {"liga": "SUPERCOPA SAUDITA", "voz": "n4", "cortes": ["Nassr,", "com"], "shots": [
+    {"t": "duelo", "a": "ahli.jpg", "apos": "50% 30%", "b": "nassr.jpg", "bpos": "50% 22%", "na": "AL AHLI", "nb": "AL NASSR", "faixa": "FINAL DA SUPERCOPA SAUDITA"},
+    {"t": "num", "bg": "y", "num": "13H", "rot": "AMANHÃ · DE BRASÍLIA", "sub": "QUARTA, 23 DE DEZEMBRO"},
+    {"t": "live", "bg": "b", "l1": "TRANSMISSÃO AO VIVO", "l2": "NO CANAL GOAT"}
+  ]},
+  {"liga": "BRASILEIRÃO", "voz": "n5", "cortes": ["transferências", "impedimento"], "shots": [
+    {"t": "capa", "bg": "w", "big": "2027", "l1": "NOVAS REGRAS", "l2": "DO BRASILEIRÃO"},
+    {"t": "troca", "bg": "y", "l1": "TRANSFERÊNCIAS", "l2": "LIVRES NA SÉRIE A"},
+    {"t": "imped", "bg": "b", "l1": "IMPEDIMENTO", "l2": "SEMIAUTOMÁTICO", "l3": "EM TODOS OS JOGOS"}
+  ]},
+  {"liga": "SÉRIE B", "voz": "n6", "cortes": ["com", "Juventude,"], "shots": [
+    {"t": "foto", "img": "novo.jpg", "pos": "52% 25%", "tag": "SÉRIE B", "l1": "NOVORIZONTINO", "l2": "CAMPEÃO INÉDITO"},
+    {"t": "num", "bg": "y", "num": "73", "rot": "PONTOS", "sub": "PRIMEIRO TÍTULO NACIONAL"},
+    {"t": "lista", "bg": "b", "tit": "TAMBÉM SOBEM", "itens": ["JUVENTUDE", "FORTALEZA", "VILA NOVA"]}
+  ]}
  ]
 }
