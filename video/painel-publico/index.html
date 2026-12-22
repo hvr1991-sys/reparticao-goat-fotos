@@ -548,10 +548,35 @@ h1{font-size:22px;font-weight:500}h3{font-size:14px;font-weight:600}
 .inicio .hd h3{margin:0}
 @media(min-width:821px){.iniCol{padding:24px;order:0}}
 @media(max-width:820px){.iniAt{display:none}.iniGrade{grid-template-columns:repeat(2,minmax(0,1fr))}.iniLay{grid-template-columns:minmax(0,1fr)!important}.iniCol{order:0!important;padding:4px 4px 12px}}
+/* ---------- login no layout de editor: monitor com a prévia e a linha do tempo à esquerda, formulário à direita ---------- */
+#login{max-width:none;min-height:100dvh;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:0;background:none;border:0;border-radius:0}
+#login[hidden]{display:none}
+.loginHero{width:100%;height:100dvh;justify-self:stretch;align-self:stretch;min-height:0;padding:0;border-radius:0;background:#050505;display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;align-items:stretch;grid-template-rows:minmax(0,1fr) 150px;gap:0;border-right:1px solid var(--line)}
+.lhPrev{position:relative;justify-self:center;align-self:center;height:min(68vh,640px);aspect-ratio:9/16;overflow:hidden;background:#000}
+.lhPrev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:28% 50%}
+.lhPrev .lhLogo{inset:auto;top:5%;right:7%;width:22%;height:auto;opacity:.9}
+.lhTarja{position:absolute;left:7%;top:74%;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.loginHero .lhTarja i{font:800 clamp(11px,1.4vh,14px)/1 "GOAT Barlow","Barlow Condensed",sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.03em;background:var(--y);color:#0b0b0b;padding:4px 7px}
+.loginHero .lhTarja b{font:800 clamp(24px,4vh,40px)/1 "GOAT Barlow","Barlow Condensed",sans-serif;text-transform:uppercase;background:#0b0b0b;color:#fff;padding:5px 9px}
+.lhTl{position:relative;background:var(--s1);padding:14px 24px;display:grid;grid-template-rows:auto 1fr;gap:12px}
+.lhTl::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--y) 12%,var(--y) 88%,transparent);box-shadow:0 0 18px 1px rgba(255,211,24,.5)}
+.loginHero .lhTc{justify-self:center;font:600 14px/1 Inter,system-ui,sans-serif;color:var(--mute)}.loginHero .lhTc b{font:inherit;color:#fff;font-weight:600}
+.lhFaixa{display:flex;gap:3px;height:64px}
+.lhFaixa i{border-radius:6px;background:#141414 url(fundo.jpg) 0 0/auto 100% repeat-x;box-shadow:inset 0 0 0 1px var(--s3)}
+.lhFaixa i:nth-child(1){flex:3}.lhFaixa i:nth-child(2){flex:4;box-shadow:inset 0 0 0 2px var(--y);background-position:40% 0}.lhFaixa i:nth-child(3){flex:3;filter:saturate(.5);background-position:80% 0}
+.lhAg{position:absolute;left:38%;top:44px;bottom:14px;width:1px;background:#fff}.lhAg::before{content:"";position:absolute;top:-2px;left:-6px;width:13px;height:13px;border-radius:3px 3px 7px 7px;background:#fff}
+.loginForms{align-self:center;padding:32px 40px}
+.loginForms .card{padding:0}.loginForms h1{font:600 22px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:-.01em;margin:22px 0 4px;color:var(--ink)}
+.loginForms .sub{color:var(--mute);font-size:13px}
+.lfMarca{display:flex}.lfMarca img{height:40px;width:auto}
+.loginForms .grp{background:var(--s1)!important;border:1px solid var(--line)}
+.loginForms .sw:checked{background:var(--y)!important}.loginForms .sw:checked::after{background:#0b0b0b}
+@media(max-width:820px){#login{grid-template-columns:minmax(0,1fr)}.loginHero{display:none}.loginForms{padding:12vh 20px 24px}}
 </style>
 </head>
 <body data-v="inicio">
-<div id="login"><div class="loginHero"><span class="selo">Um original GOAT</span><b>Editor</b><small>Edição completa, edição rápida e o cardápio de estilos do canal</small></div><div class="loginForms"><form id="lf" class="card"><h1 style="font-size:28px">Editor GOAT</h1><p class="sub" style="margin-bottom:18px">Entre para pedir edições.</p>
+<div id="login"><div class="loginHero" aria-hidden="true"><div class="lhPrev"><img src="fundo.jpg" alt=""><img class="lhLogo" src="logo-goat.png" alt=""><span class="lhTarja"><i>Um original GOAT</i><b>Editor</b></span></div>
+  <div class="lhTl"><span class="lhTc"><b>0:07</b> / 0:24</span><div class="lhFaixa"><i></i><i></i><i></i></div><span class="lhAg"></span></div></div><div class="loginForms"><form id="lf" class="card"><span class="marca lfMarca">EDITOR<img src="logo-goat.png" alt="GOAT" width="66" height="40"></span><h1 style="font-size:28px">Entrar</h1><p class="sub" style="margin-bottom:18px">Edição completa, edição rápida e o cardápio de estilos do canal.</p>
   <div class="grp" style="background:var(--p2)"><label class="cell"><span class="k" style="width:auto">E-mail</span><input type="email" id="login1" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label class="cell"><span class="k" style="width:auto">Senha</span><input type="password" id="senha" autocomplete="current-password" required></label>
   <label class="cell">Lembrar neste aparelho<input type="checkbox" class="sw" id="lembrar" checked></label></div>
   <button class="go" style="margin-top:16px">Entrar</button><p class="msg err" id="lmsg" role="status" style="margin-top:10px"></p>
