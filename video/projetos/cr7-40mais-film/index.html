@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Six Caps";src:url("assets/fonts/SixCaps.woff2") format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url("assets/fonts/BarlowCondensed-Bold.woff2") format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:800;src:url("assets/fonts/BarlowSemiCondensed-800.woff2") format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0b0b}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0b0b0b;font-family:"Barlow Condensed",sans-serif;font-weight:700;color:#fff;text-transform:uppercase}
+.sc{position:absolute;inset:0;overflow:hidden;background:#0b0b0b;opacity:0}
+.sc>.cam{position:absolute;inset:0;transform-origin:50% 40%}
+.hal{position:absolute;left:-100px;top:0;width:1280px;height:1700px;background:radial-gradient(ellipse 50% 45% at 50% 48%,#2a2a2a 0%,rgba(11,11,11,0) 100%)}
+.cx{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap}
+.num{font-family:"Six Caps",sans-serif;font-weight:400;color:#ffd318;line-height:1;letter-spacing:.02em}
+.b8{font-family:"Barlow Semi Condensed",sans-serif;font-weight:800;line-height:1}
+.pil{position:absolute;display:inline-block;background:#ffd318;color:#0b0b0b;border-radius:80px;padding:6px 44px 12px;font-size:84px;line-height:1.05;white-space:nowrap}
+.pilp{background:#fff}
+img.pp{position:absolute;filter:drop-shadow(0 30px 50px rgba(0,0,0,.55))}
+.som{position:absolute;left:0;bottom:0;width:1080px;height:820px;background:linear-gradient(180deg,rgba(11,11,11,0) 0%,rgba(11,11,11,.93) 52%,#0b0b0b 100%)}
+.lg{position:absolute;left:60px;width:960px;top:1556px;text-align:center;font-size:66px;line-height:1.1;opacity:0;white-space:nowrap;text-shadow:0 0 10px #000,0 4px 14px #000}
+#s1 b{position:absolute;top:0;width:180px;text-align:center;font-size:120px;color:#fff;line-height:1}
+.vl{position:absolute;background:#ffd318;transform:skewX(-20deg)}
+.fx{position:absolute;left:-500px;width:2200px;height:340px;background:#ffd318;transform-origin:50% 50%}
+.fx:nth-child(even){background:#fff}
+#grade{position:absolute;left:76px;top:1050px;width:930px;height:310px}
+#grade i{position:absolute;width:50px;height:50px;border-radius:50%;background:#ffd318}
+#slots{position:absolute;left:73px;top:1130px;width:935px;height:180px}
+#slots i{position:absolute;top:0;width:88px;height:180px;border:6px solid #ffd318;border-radius:14px}
+.bar{position:absolute;bottom:640px;width:350px;overflow:hidden;border-radius:18px 18px 0 0;background:#ffd318}
+.bar img{position:absolute}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#stripes{position:absolute;inset:0}.fx{transform:translateX(2600px)}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="34" data-width="1080" data-height="1920">
+
+<div class="sc" id="s1" style="opacity:1"><div class="cam" id="c1"><div class="hal"></div>
+  <div class="cx num" id="n40" style="top:240px;font-size:1150px" data-layout-allow-occlusion>40</div>
+  <img class="pp" id="chao" src="assets/img/chao.png" alt="" style="left:60px;top:680px;width:960px"/>
+  </div>
+  <div class="som"></div>
+  <div class="cx b8" id="anos" style="top:1240px;font-size:230px">anos</div>
+  <div id="idades" style="position:absolute;left:70px;top:1330px;width:940px;height:130px"><b id="d0" style="left:0px;top:0px">36</b><b id="d1" style="left:190px;top:0px">37</b><b id="d2" style="left:380px;top:0px">38</b><b id="d3" style="left:570px;top:0px">39</b><b id="d4" style="left:760px;top:0px">40</b></div>
+</div>
+
+<div class="sc" id="s2"><div class="cam" id="c2"><div class="hal"></div>
+  <div id="vels" style="position:absolute;inset:0"><i class="vl" id="vl0" style="top:180px;left:0px;width:220px;height:6px;opacity:0.25"></i><i class="vl" id="vl1" style="top:277px;left:367px;width:351px;height:11px;opacity:0.45"></i><i class="vl" id="vl2" style="top:374px;left:734px;width:482px;height:16px;opacity:0.65"></i><i class="vl" id="vl3" style="top:471px;left:201px;width:613px;height:21px;opacity:0.85"></i><i class="vl" id="vl4" style="top:568px;left:568px;width:324px;height:10px;opacity:0.25"></i><i class="vl" id="vl5" style="top:665px;left:35px;width:455px;height:15px;opacity:0.45"></i><i class="vl" id="vl6" style="top:762px;left:402px;width:586px;height:20px;opacity:0.65"></i><i class="vl" id="vl7" style="top:859px;left:769px;width:297px;height:9px;opacity:0.85"></i><i class="vl" id="vl8" style="top:956px;left:236px;width:428px;height:14px;opacity:0.25"></i><i class="vl" id="vl9" style="top:1053px;left:603px;width:559px;height:19px;opacity:0.45"></i><i class="vl" id="vl10" style="top:1150px;left:70px;width:270px;height:8px;opacity:0.65"></i><i class="vl" id="vl11" style="top:1247px;left:437px;width:401px;height:13px;opacity:0.85"></i><i class="vl" id="vl12" style="top:1344px;left:804px;width:532px;height:18px;opacity:0.25"></i><i class="vl" id="vl13" style="top:1441px;left:271px;width:243px;height:7px;opacity:0.45"></i></div>
+  <div class="cx num" id="cr1" style="top:270px;font-size:560px;color:transparent;-webkit-text-stroke:5px #ffd318;width:auto;left:0" data-layout-allow-occlusion data-layout-allow-overflow>Cristiano Ronaldo Cristiano Ronaldo</div>
+  <img class="pp" id="corre" src="assets/img/corre.png" alt="" style="left:80px;top:360px;width:920px"/></div>
+  <div class="som"></div>
+  <div class="cx b8" id="acel" style="top:1285px;font-size:196px;color:#ffd318;transform:skewX(-12deg)">acelerou!</div>
+</div>
+
+<div class="sc" id="s3"><div class="cam" id="c3"><div class="hal"></div>
+  <div class="cx num" id="n41" style="top:330px;font-size:1130px;letter-spacing:.14em;padding-left:.14em" data-layout-allow-occlusion>41</div>
+  <img class="pp" id="p25" src="assets/img/p25.png" alt="" style="left:110px;top:560px;width:900px"/></div>
+  <div class="som"></div>
+  <div class="pil" id="pl25" style="left:64px;top:170px">2025</div>
+  <div class="b8" id="fez" style="position:absolute;left:64px;top:300px;font-size:60px;line-height:1.05">o ano em que<br/>fez 40</div>
+  <div class="cx b8" id="g41" style="top:1255px;font-size:210px"><span id="k41" style="color:#ffd318">41</span> gols</div>
+</div>
+
+<div class="sc" id="s4"><div class="cam" id="c4"><div class="hal"></div>
+  <div class="cx num" id="n34" style="top:300px;font-size:1130px;letter-spacing:.24em;padding-left:.24em" data-layout-allow-occlusion>34</div>
+  <img class="pp" id="p26" src="assets/img/p26.png" alt="" style="left:110px;top:600px;width:860px"/></div>
+  <div class="som"></div>
+  <div class="pil pilp" id="pl26" style="left:64px;top:170px">2026</div>
+  <div class="b8" id="aos" style="position:absolute;left:64px;top:300px;font-size:60px">aos 41</div>
+  <div class="cx b8" id="g34" style="top:1255px;font-size:210px"><span id="k34" style="color:#ffd318">34</span> gols</div>
+  <div class="pil" id="cont" style="left:655px;top:1130px;font-size:62px;transform:rotate(-4deg)">e contando</div>
+</div>
+
+<div class="sc" id="s5"><div class="cam" id="c5"><div class="hal"></div>
+  <div class="b8" id="t5" style="position:absolute;left:64px;top:170px;font-size:128px;line-height:.98">2 anos<br/><span style="color:#ffd318">seguidos</span></div>
+  <div class="bar" id="b25" style="left:150px;height:697px"><img src="assets/img/p25.png" alt="" style="left:-190px;top:70px;width:700px"/></div>
+  <div class="bar" id="b26" style="left:580px;height:578px;background:#fff"><img src="assets/img/p26.png" alt="" style="left:-60px;top:110px;width:470px"/></div>
+  <div class="b8" id="v25" style="position:absolute;left:150px;width:350px;text-align:center;top:438px;font-size:140px;color:#ffd318">41</div>
+  <div class="b8" id="v26" style="position:absolute;left:580px;width:350px;text-align:center;top:556px;font-size:140px;color:#fff">34</div>
+  <div class="b8" id="a25" style="position:absolute;left:150px;width:350px;text-align:center;top:1300px;font-size:84px;color:#ffd318">2025</div>
+  <div class="b8" id="a26" style="position:absolute;left:580px;width:350px;text-align:center;top:1300px;font-size:84px">2026</div>
+  <div id="ln" style="position:absolute;left:60px;top:765px;width:850px;height:0;border-top:10px dashed #ff3b30;transform-origin:0 50%"></div>
+  <div class="pil" id="l30" style="left:905px;top:722px;font-size:62px;background:#ff3b30;color:#fff;padding:2px 26px 8px">30</div>
+</div></div>
+
+<div class="sc" id="s6"><div class="cam" id="c6"><div class="hal"></div>
+  <div class="cx num" id="n75" style="top:215px;font-size:760px">75</div>
+  <div class="b8" id="em2" style="position:absolute;left:0;width:1080px;text-align:center;top:1385px;font-size:78px"><span style="color:#ffd318">gols</span> em 2 anos</div>
+  <div id="grade"><i id="b0" style="left:0px;top:0px"></i><i id="b1" style="left:62px;top:0px"></i><i id="b2" style="left:124px;top:0px"></i><i id="b3" style="left:186px;top:0px"></i><i id="b4" style="left:248px;top:0px"></i><i id="b5" style="left:310px;top:0px"></i><i id="b6" style="left:372px;top:0px"></i><i id="b7" style="left:434px;top:0px"></i><i id="b8" style="left:496px;top:0px"></i><i id="b9" style="left:558px;top:0px"></i><i id="b10" style="left:620px;top:0px"></i><i id="b11" style="left:682px;top:0px"></i><i id="b12" style="left:744px;top:0px"></i><i id="b13" style="left:806px;top:0px"></i><i id="b14" style="left:868px;top:0px"></i><i id="b15" style="left:0px;top:62px"></i><i id="b16" style="left:62px;top:62px"></i><i id="b17" style="left:124px;top:62px"></i><i id="b18" style="left:186px;top:62px"></i><i id="b19" style="left:248px;top:62px"></i><i id="b20" style="left:310px;top:62px"></i><i id="b21" style="left:372px;top:62px"></i><i id="b22" style="left:434px;top:62px"></i><i id="b23" style="left:496px;top:62px"></i><i id="b24" style="left:558px;top:62px"></i><i id="b25" style="left:620px;top:62px"></i><i id="b26" style="left:682px;top:62px"></i><i id="b27" style="left:744px;top:62px"></i><i id="b28" style="left:806px;top:62px"></i><i id="b29" style="left:868px;top:62px"></i><i id="b30" style="left:0px;top:124px"></i><i id="b31" style="left:62px;top:124px"></i><i id="b32" style="left:124px;top:124px"></i><i id="b33" style="left:186px;top:124px"></i><i id="b34" style="left:248px;top:124px"></i><i id="b35" style="left:310px;top:124px"></i><i id="b36" style="left:372px;top:124px"></i><i id="b37" style="left:434px;top:124px"></i><i id="b38" style="left:496px;top:124px"></i><i id="b39" style="left:558px;top:124px"></i><i id="b40" style="left:620px;top:124px"></i><i id="b41" style="left:682px;top:124px"></i><i id="b42" style="left:744px;top:124px"></i><i id="b43" style="left:806px;top:124px"></i><i id="b44" style="left:868px;top:124px"></i><i id="b45" style="left:0px;top:186px"></i><i id="b46" style="left:62px;top:186px"></i><i id="b47" style="left:124px;top:186px"></i><i id="b48" style="left:186px;top:186px"></i><i id="b49" style="left:248px;top:186px"></i><i id="b50" style="left:310px;top:186px"></i><i id="b51" style="left:372px;top:186px"></i><i id="b52" style="left:434px;top:186px"></i><i id="b53" style="left:496px;top:186px"></i><i id="b54" style="left:558px;top:186px"></i><i id="b55" style="left:620px;top:186px"></i><i id="b56" style="left:682px;top:186px"></i><i id="b57" style="left:744px;top:186px"></i><i id="b58" style="left:806px;top:186px"></i><i id="b59" style="left:868px;top:186px"></i><i id="b60" style="left:0px;top:248px"></i><i id="b61" style="left:62px;top:248px"></i><i id="b62" style="left:124px;top:248px"></i><i id="b63" style="left:186px;top:248px"></i><i id="b64" style="left:248px;top:248px"></i><i id="b65" style="left:310px;top:248px"></i><i id="b66" style="left:372px;top:248px"></i><i id="b67" style="left:434px;top:248px"></i><i id="b68" style="left:496px;top:248px"></i><i id="b69" style="left:558px;top:248px"></i><i id="b70" style="left:620px;top:248px"></i><i id="b71" style="left:682px;top:248px"></i><i id="b72" style="left:744px;top:248px"></i><i id="b73" style="left:806px;top:248px"></i><i id="b74" style="left:868px;top:248px"></i></div></div>
+  <div id="fimbox" style="position:absolute;inset:0;background:#0b0b0b;opacity:0">
+   <div class="cx b8" id="fimq" style="top:330px;font-size:92px">quem disse que era</div>
+   <div class="cx num" id="fim" style="top:445px;font-size:560px;color:#fff">o fim?</div>
+   <div id="risco" style="position:absolute;left:170px;top:800px;width:740px;height:56px;background:#ffd318;transform:rotate(-9deg);transform-origin:0 50%"></div>
+   <img class="pp" id="chao2" src="assets/img/chao.png" alt="" style="left:190px;top:1000px;width:700px"/></div>
+</div>
+
+<div class="sc" id="s7"><div class="cam" id="c7"><div class="hal"></div>
+  <div class="cx num" id="n991" style="top:300px;font-size:1080px" data-layout-allow-occlusion>991</div>
+  <img class="pp" id="nas" src="assets/img/cr7-c.png" alt="" style="left:350px;top:640px;height:1600px"/></div>
+  <div class="som"></div>
+  <div class="pil pilp" id="car" style="left:64px;top:170px">na carreira</div>
+  <div class="cx b8" id="g991" style="top:1255px;font-size:210px"><span id="k991" style="color:#ffd318">991</span> gols</div>
+</div>
+
+<div class="sc" id="s8"><div class="cam" id="c8"><div class="hal"></div>
+  <div class="b8" id="falt" style="position:absolute;left:73px;top:190px;font-size:170px">faltam</div>
+  <div class="cx num" id="n9" style="top:330px;font-size:760px">9</div>
+  <div id="slots"><i id="sl0" style="left:0px"></i><i id="sl1" style="left:105px"></i><i id="sl2" style="left:210px"></i><i id="sl3" style="left:315px"></i><i id="sl4" style="left:420px"></i><i id="sl5" style="left:525px"></i><i id="sl6" style="left:630px"></i><i id="sl7" style="left:735px"></i><i id="sl8" style="left:840px"></i></div>
+  <div class="b8" id="r991" style="position:absolute;left:73px;top:1335px;font-size:84px">991</div>
+  <div class="b8" id="r1000" style="position:absolute;right:73px;top:1318px;font-size:112px;color:#ffd318">1.000</div></div>
+</div>
+
+<div class="sc" id="s9"><div class="cam" id="c9"><div class="hal"></div>
+  <div class="cx num" id="idn" style="top:330px;font-size:1150px;color:#2e2e2e" data-layout-allow-occlusion>41</div>
+  <div class="cx b8" id="passa" style="top:640px;font-size:176px;line-height:.98" data-layout-allow-occlusion>a idade<br/>passa.</div>
+  <div class="cx num" id="cris" style="top:250px;font-size:1010px" data-layout-allow-occlusion>Cris</div>
+  <img class="pp" id="p9" src="assets/img/p26.png" alt="" style="left:0;top:640px;width:1080px"/></div>
+  <div class="som" id="som9"></div>
+  <div class="cx b8" id="fica" style="top:1220px;font-size:270px">fica.</div>
+</div>
+
+<div id="stripes"><i class="fx" id="fx0" style="top:-400px"></i><i class="fx" id="fx1" style="top:-70px"></i><i class="fx" id="fx2" style="top:260px"></i><i class="fx" id="fx3" style="top:590px"></i><i class="fx" id="fx4" style="top:920px"></i><i class="fx" id="fx5" style="top:1250px"></i><i class="fx" id="fx6" style="top:1580px"></i><i class="fx" id="fx7" style="top:1910px"></i><i class="fx" id="fx8" style="top:2240px"></i></div>
+<div id="flash"></div>
+<div id="cap" data-layout-allow-overlap><div class="lg" id="lg0"><span id="lg0w0">40</span> <span id="lg0w1">ANOS.</span></div>
+<div class="lg" id="lg1"><span id="lg1w0">A</span> <span id="lg1w1">IDADE</span> <span id="lg1w2">EM</span> <span id="lg1w3">QUE</span></div>
+<div class="lg" id="lg2"><span id="lg2w0">QUASE</span> <span id="lg2w1">TODO</span> <span id="lg2w2">CRAQUE</span> <span id="lg2w3">JÁ</span></div>
+<div class="lg" id="lg3"><span id="lg3w0">PAROU.</span></div>
+<div class="lg" id="lg4"><span id="lg4w0">CRISTIANO</span> <span id="lg4w1">RONALDO</span> <span id="lg4w2">ACELEROU!</span></div>
+<div class="lg" id="lg5"><span id="lg5w0">EM</span> <span id="lg5w1">2025,</span></div>
+<div class="lg" id="lg6"><span id="lg6w0">O</span> <span id="lg6w1">ANO</span> <span id="lg6w2">EM</span> <span id="lg6w3">QUE</span></div>
+<div class="lg" id="lg7"><span id="lg7w0">FEZ</span> <span id="lg7w1">40:</span></div>
+<div class="lg" id="lg8"><span id="lg8w0">41</span> <span id="lg8w1">GOLS!</span></div>
+<div class="lg" id="lg9"><span id="lg9w0">E</span> <span id="lg9w1">EM</span> <span id="lg9w2">2026,</span></div>
+<div class="lg" id="lg10"><span id="lg10w0">AOS</span> <span id="lg10w1">41?</span></div>
+<div class="lg" id="lg11"><span id="lg11w0">34.</span></div>
+<div class="lg" id="lg12"><span id="lg12w0">E</span> <span id="lg12w1">CONTANDO!</span></div>
+<div class="lg" id="lg13"><span id="lg13w0">DOIS</span> <span id="lg13w1">ANOS</span> <span id="lg13w2">SEGUIDOS</span> <span id="lg13w3">PASSANDO</span></div>
+<div class="lg" id="lg14"><span id="lg14w0">DOS</span> <span id="lg14w1">30</span> <span id="lg14w2">GOLS!</span></div>
+<div class="lg" id="lg15"><span id="lg15w0">75</span> <span id="lg15w1">GOLS</span> <span id="lg15w2">EM</span> <span id="lg15w3">DOIS</span> <span id="lg15w4">ANOS.</span></div>
+<div class="lg" id="lg16"><span id="lg16w0">QUEM</span> <span id="lg16w1">DISSE</span> <span id="lg16w2">QUE</span> <span id="lg16w3">ERA</span></div>
+<div class="lg" id="lg17"><span id="lg17w0">O</span> <span id="lg17w1">FIM?</span></div>
+<div class="lg" id="lg18"><span id="lg18w0">NA</span> <span id="lg18w1">CARREIRA,</span></div>
+<div class="lg" id="lg19"><span id="lg19w0">JÁ</span> <span id="lg19w1">SÃO</span> <span id="lg19w2">991.</span></div>
+<div class="lg" id="lg20"><span id="lg20w0">FALTAM</span> <span id="lg20w1">9.</span></div>
+<div class="lg" id="lg21"><span id="lg21w0">9</span> <span id="lg21w1">GOLS</span> <span id="lg21w2">PARA</span> <span id="lg21w3">O</span> <span id="lg21w4">MILÉSIMO!</span></div>
+<div class="lg" id="lg22"><span id="lg22w0">A</span> <span id="lg22w1">IDADE</span> <span id="lg22w2">PASSA.</span></div>
+<div class="lg" id="lg23"><span id="lg23w0">O</span> <span id="lg23w1">CRIS</span> <span id="lg23w2">FICA.</span></div>
+</div>
+<img src="assets/img/poeira.png" id="dust" alt="" style="position:absolute;left:0;top:0;width:1080px;opacity:.35"/>
+<div style="position:absolute;inset:0;overflow:hidden"><img id="grain" src="assets/img/grain.png" alt="" style="position:absolute;left:-180px;top:-320px;width:1440px;height:2560px;opacity:.1;mix-blend-mode:overlay"/></div>
+<img id="logo" data-layout-ignore src="assets/img/mosca-goat.png" alt="Canal GOAT" style="position:absolute;top:150px;right:56px;width:150px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))"/>
+<audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="34" data-track-index="10" data-volume="1"></audio>
+</div>
+<script>
+window.__timelines=window.__timelines||{};const tl=gsap.timeline({paused:true});
+const F=(s,a,b,t)=>tl.fromTo(s,a,{...b,immediateRender:false},t);
+const E=(s,a,b,t)=>tl.fromTo(s,a,b,t); // entrada: estado inicial vale desde o começo
+const cut=(a,b,t)=>{tl.set(a,{opacity:0},t);tl.set(b,{opacity:1},t)};
+const bate=(c,t,f=.5,k=1)=>{F("#flash",{opacity:f},{opacity:0,duration:.2,ease:"power2.out"},t);
+ tl.to(c,{keyframes:{x:[0,-20*k,14*k,-8*k,4*k,0],rotation:[0,-.7*k,.5*k,-.2*k,0,0]},duration:.34,ease:"none"},t+.01)};
+const conta=(id,de,ate,t,d)=>{const o={v:de};document.querySelector(id).textContent=ate;tl.fromTo(o,{v:de},{v:ate,duration:d,ease:"power3.out",immediateRender:false,onUpdate(){document.querySelector(id).textContent=Math.round(o.v)}},t)};
+const deriva=(c,a,b,t,d)=>F(c,{scale:a},{scale:b,duration:d,ease:"none"},t);
+// 1 — 40 anos
+E("#n40",{scale:1.7,opacity:.5},{scale:1,opacity:1,duration:.28,ease:"expo.in"},0);bate("#c1",.28,.6,1.3);
+E("#chao",{y:900},{y:0,duration:.55,ease:"expo.out"},.3);
+E("#anos",{opacity:0,x:-120},{opacity:1,x:0,duration:.3,ease:"back.out(1.8)"},.68);
+tl.to("#anos",{opacity:0,x:260,duration:.18,ease:"power3.in"},1.32);deriva("#c1",1,1.07,.65,3.2);
+for(let i=0;i<5;i++)E("#d"+i,{opacity:0,y:70},{opacity:1,y:0,duration:.25,ease:"back.out(2)"},1.5+i*.17);
+tl.to("#n40",{color:"#8a8a8a",duration:.5},2.6);tl.to("#chao",{filter:"grayscale(1) brightness(.75) drop-shadow(0 30px 50px rgba(0,0,0,.55))",duration:.5},2.6);
+for(let i=0;i<4;i++)tl.to("#d"+i,{opacity:.22,duration:.12},2.95+i*.12);
+tl.to("#d4",{color:"#ffd318",scale:1.35,duration:.25,ease:"back.out(3)"},3.45);
+// 2 — acelerou
+cut("#s1","#s2",3.86);F("#flash",{opacity:.5},{opacity:0,duration:.18},3.86);
+F("#cr1",{x:900},{x:-2300,duration:2.45,ease:"none"},3.86);
+F("#corre",{x:-820,scale:.9},{x:0,scale:1,duration:.5,ease:"expo.out"},3.9);
+F("#c2",{scale:1.0},{scale:1.06,duration:1,ease:"none"},3.9);
+E("#acel",{opacity:0,x:-1100},{opacity:1,x:0,duration:.28,ease:"expo.out"},4.92);bate("#c2",5.05,.55,1.5);
+F("#c2",{scale:1.06},{scale:1.2,duration:1.2,ease:"power2.out"},4.95);
+for(let i=0;i<14;i++)F("#vl"+i,{x:1500},{x:-1700,duration:.5+.06*(i%5),ease:"none",repeat:4},3.9+(i%7)*.07);
+// faixas diagonais (transição)
+const faixas=(a,b,t)=>{tl.set("#stripes",{rotation:-14},t-.4);for(let i=0;i<9;i++){const s=i%2?-1:1;F("#fx"+i,{x:2400*s},{x:0,duration:.3,ease:"power3.in"},t-.36+i*.006);tl.to("#fx"+i,{x:-2400*s,duration:.34,ease:"power3.out"},t+.05+i*.006)}cut(a,b,t+.02)};
+
+// 3 — 2025
+faixas("#s2","#s3",6.2);
+F("#pl25",{scale:0,rotation:-12},{scale:1,rotation:-2,duration:.35,ease:"back.out(2.2)"},6.52);
+F("#p25",{y:900},{y:0,duration:.6,ease:"expo.out"},6.75);
+E("#fez",{opacity:0,y:40},{opacity:1,y:0,duration:.3,ease:"power3.out"},8.0);
+E("#n41",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:.24,ease:"expo.in"},9.14);bate("#c3",9.38,.55,1.3);
+E("#g41",{opacity:0,y:140},{opacity:1,y:0,duration:.35,ease:"back.out(1.6)"},9.3);conta("#k41",0,41,9.3,.75);
+deriva("#c3",1,1.09,6.3,4.3);
+// 4 — 2026: chicote
+F("#s3",{x:0,filter:"blur(0px)"},{x:-1080,filter:"blur(18px)",duration:.2,ease:"power2.in"},10.48);cut("#s3","#s4",10.68);
+F("#s4",{x:900,filter:"blur(18px)"},{x:0,filter:"blur(0px)",duration:.32,ease:"expo.out"},10.68);
+F("#p26",{y:260,scale:.94},{y:0,scale:1,duration:.6,ease:"expo.out"},10.7);
+E("#pl26",{opacity:0,y:-160},{opacity:1,y:0,rotation:-2,duration:.35,ease:"bounce.out"},11.15);
+E("#aos",{opacity:0,x:-200},{opacity:1,x:0,duration:.3,ease:"power3.out"},12.2);
+E("#n34",{opacity:0,y:700},{opacity:1,y:0,duration:.34,ease:"expo.out"},12.92);bate("#c4",13.0,.5,1.2);
+E("#g34",{opacity:0,scale:1.8},{opacity:1,scale:1,duration:.26,ease:"power4.in"},12.86);conta("#k34",0,34,12.95,.7);
+E("#cont",{opacity:0,scale:0},{opacity:1,scale:1,duration:.35,ease:"back.out(2.4)"},14.3);
+tl.to("#cont",{scale:1.09,duration:.16,repeat:3,yoyo:true,ease:"sine.inOut"},14.68);
+deriva("#c4",1.08,1,10.75,4.3);
+// 5 — barras: íris
+tl.set("#s5",{opacity:1},15.12);F("#s5",{clipPath:"circle(0px at 540px 900px)"},{clipPath:"circle(1250px at 540px 900px)",duration:.42,ease:"power3.inOut"},15.12);tl.set("#s4",{opacity:0},15.6);
+E("#t5",{opacity:0,y:-80},{opacity:1,y:0,duration:.35,ease:"power4.out"},15.45);
+F("#b25",{scaleY:0,transformOrigin:"50% 100%"},{scaleY:1,duration:.55,ease:"back.out(1.3)"},15.65);
+F("#b26",{scaleY:0,transformOrigin:"50% 100%"},{scaleY:1,duration:.55,ease:"back.out(1.3)"},16.0);
+E(["#a25","#v25"],{opacity:0},{opacity:1,duration:.15},15.95);E(["#a26","#v26"],{opacity:0},{opacity:1,duration:.15},16.3);
+E("#ln",{scaleX:0},{scaleX:1,duration:.4,ease:"power3.inOut"},16.75);E("#l30",{opacity:0,scale:0},{opacity:1,scale:1,duration:.3,ease:"back.out(2.5)"},17.1);
+bate("#c5",17.12,.25,.7);deriva("#c5",1,1.04,15.2,2.9);
+// 6 — 75
+F("#s5",{y:0},{y:-1920,duration:.34,ease:"power4.inOut"},17.96);tl.set("#s6",{opacity:1},17.96);F("#s6",{y:1920},{y:0,duration:.34,ease:"power4.inOut"},17.96);tl.set("#s5",{opacity:0},18.32);
+E("#n75",{opacity:0,scale:.3},{opacity:1,scale:1,duration:.4,ease:"back.out(1.7)"},18.3);conta("#n75",1,75,18.3,.85);
+for(let i=0;i<75;i++)F("#b"+i,{scale:0},{scale:1,duration:.16,ease:"back.out(2)"},18.34+i*.0115);
+E("#em2",{opacity:0,y:50},{opacity:1,y:0,duration:.3,ease:"power3.out"},18.95);deriva("#c6",1,1.05,18.3,2.2);
+tl.set("#fimbox",{opacity:1},20.44);F("#flash",{opacity:.35},{opacity:0,duration:.18},20.44);
+E("#fimq",{opacity:0,y:60},{opacity:1,y:0,duration:.28,ease:"power3.out"},20.46);
+E("#fim",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:.22,ease:"expo.in"},21.02);
+E("#chao2",{y:700},{y:0,duration:.4,ease:"expo.out"},20.5);E("#risco",{scaleX:0},{scaleX:1,duration:.16,ease:"power4.in"},21.4);tl.to("#fim",{color:"#6b6b6b",duration:.1},21.5);bate("#fimbox",21.54,.3,1);
+// 7 — 991: mergulho
+F("#fimbox",{scale:1,filter:"blur(0px)"},{scale:2.4,filter:"blur(16px)",duration:.2,ease:"power3.in"},21.72);cut("#s6","#s7",21.92);
+F("#c7",{scale:.7,filter:"blur(12px)"},{scale:1,filter:"blur(0px)",duration:.4,ease:"expo.out"},21.92);
+F("#car",{scale:0},{scale:1,rotation:-2,duration:.35,ease:"back.out(2.2)"},22.1);
+E("#n991",{opacity:0,y:-500},{opacity:1,y:0,duration:.3,ease:"power4.in"},23.0);bate("#c7",23.3,.6,1.5);
+E("#g991",{opacity:0,x:700},{opacity:1,x:0,duration:.35,ease:"expo.out"},23.2);conta("#k991",900,991,23.2,1.0);
+F("#nas",{x:-60},{x:20,duration:2.8,ease:"none"},21.92);
+// 8 — faltam 9
+faixas("#s7","#s8",24.75);
+E("#falt",{opacity:0,x:-260},{opacity:1,x:0,duration:.3,ease:"expo.out"},25.0);
+E("#n9",{opacity:0,rotationY:90},{opacity:1,rotationY:0,duration:.35,ease:"back.out(1.6)"},25.36);bate("#c8",25.42,.35,1);
+for(let i=0;i<9;i++)E("#sl"+i,{opacity:0,y:60},{opacity:1,y:0,duration:.22,ease:"back.out(2)"},26.1+i*.055);
+E("#r991",{opacity:0},{opacity:1,duration:.2},26.1);
+for(let i=0;i<9;i++)tl.fromTo("#sl"+i,{backgroundColor:"rgba(255,211,24,0)"},{backgroundColor:"rgba(255,211,24,1)",duration:.1,immediateRender:false},26.72+i*.055);
+E("#r1000",{opacity:0,scale:2},{opacity:1,scale:1,duration:.25,ease:"power4.in"},27.1);bate("#c8",27.35,.45,1.2);
+deriva("#c8",1,1.05,24.8,3.3);
+// 9 — a idade passa, o Cris fica
+tl.set("#s8",{opacity:0},28.05);tl.set("#s9",{opacity:1},28.05);
+E("#passa",{opacity:0,y:90},{opacity:1,y:0,duration:.3,ease:"power3.out"},28.15);
+conta("#idn",18,41,28.08,.95);tl.set("#idn",{opacity:0},29.42);F("#idn",{x:0},{x:-1300,duration:.4,ease:"power3.in"},29.0);F("#passa",{x:0,filter:"blur(0px)"},{x:-1200,filter:"blur(14px)",duration:.4,ease:"power3.in"},29.0);
+E("#p9",{y:1500},{y:0,duration:.6,ease:"expo.out"},29.5);E("#som9",{opacity:0},{opacity:1,duration:.3},29.5);
+E("#cris",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:.24,ease:"expo.in"},29.7);bate("#c9",29.94,.7,1.6);
+E("#fica",{opacity:0,y:200},{opacity:1,y:0,duration:.24,ease:"back.out(1.5)"},30.44);bate("#c9",30.5,.3,1);
+F("#c9",{scale:1},{scale:1.05,duration:4,ease:"none"},30);
+tl.set("#lg0",{opacity:1},0.00);tl.set("#lg0",{opacity:0},1.34);tl.fromTo("#lg0",{y:14},{y:0,duration:.14,ease:"power2.out",immediateRender:false},0.00);
+tl.set("#lg0w0",{color:"#ffd318"},0.00);tl.set("#lg0w0",{color:"#fff"},0.68);
+tl.set("#lg0w1",{color:"#ffd318"},0.68);tl.set("#lg0w1",{color:"#fff"},1.34);
+tl.set("#lg1",{opacity:1},1.34);tl.set("#lg1",{opacity:0},2.22);tl.fromTo("#lg1",{y:14},{y:0,duration:.14,ease:"power2.out",immediateRender:false},1.34);
+tl.set("#lg1w0",{color:"#ffd318"},1.34);tl.set("#lg1w0",{color:"#fff"},1.50);
+tl.set("#lg1w1",{color:"#ffd318"},1.50);tl.set("#lg1w1",{color:"#fff"},1.94);
+tl.set("#lg1w2",{color:"#ffd318"},1.94);tl.set("#lg1w2",{color:"#fff"},2.08);
+tl.set("#lg1w3",{color:"#ffd318"},2.08);tl.set("#lg1w3",{color:"#fff"},2.22);
+tl.set("#lg2",{opacity:1},2.22);tl.set("#lg2",{opacity:0},3.40);tl.fromTo("#lg2",{y:14},{y:0,duration:.14,ease:"power2.out",immediateRender:false},2.22);
+tl.set("#lg2w0",{color:"#ffd318"},2.22);tl.set("#lg2w0",{color:"#fff"},2.56);
+tl.set("#lg2w1",{color:"#ffd318"},2.56);tl.set("#lg2w1",{color:"#fff"},2.96);
+tl.set("#lg2w2",{color:"#ffd318"},2.96);tl.set("#lg2w2",{color:"#fff"},3.14);
+tl.set("#lg2w3",{color:"#ffd318"},3.14);tl.set("#lg2w3",{color:"#fff"},3.40);
+tl.set("#lg3",{opacity:1},3.40);tl.set("#lg3",{opacity:0},3.98);tl.fromTo("#lg3",{y:14},{y:0,duration:.14,ease:"power2.out",immediateRender:false},3.40);
+tl.set("#lg3w0",{color:"#ffd318"},3.40);tl.set("#lg3w0",{color:"#fff"},3.98);
+tl.set("#lg4",{opacity:1},3.98);tl.set("#lg4",{opacity:0},6.34);tl.fromTo("#lg4",{y:14},{y:0,duration:.14,ease:"power2.out",immediateRender:false},3.98);
+tl.set("#lg4w0",{color:"#ffd318"},3.98);tl.set("#lg4w0",{color:"#fff"},4.34);
+tl.set("#lg4w1",{color:"#ffd318"},4.34);tl.set("#lg4w1",{color:"#fff"},4.90);
+tl.set("#lg4w2",{color:"#ffd318"},4.90);tl.set("#lg4w2",{color:"#fff"},6.34);
+tl.set("#lg5",{opacity:1},6.34);tl.set("#lg5",{opacity:0},7.96);tl.fromTo("#lg5",{y:14},{y:0,duration:.14,ease:"power2.out",immediateRender:false},6.34);
+tl.set("#lg5w0",{color:"#ffd318"},6.34);tl.set("#lg5w0",{color:"#fff"},6.50);
+tl.set("#lg5w1",{color:"#ffd318"},6.50);tl.set("#lg5w1",{color:"#fff"},7.96);
+tl.set("#lg6",{opacity:1},7.96);tl.set("#lg6",{opacity:0},8.48);tl.fromTo("#lg6",{y:14},{y:0,duration:.14,ease:"power2.out",immediateRender:false},7.96);
+tl.set("#lg6w0",{color:"#ffd318"},7.96);tl.set("#lg6w0",{color:"#fff"},8.02);
+tl.set("#lg6w1",{color:"#ffd318"},8.02);tl.set("#lg6w1",{color:"#fff"},8.22);
+tl.set("#lg6w2",{color:"#ffd318"},8.22);tl.set("#lg6w2",{color:"#fff"},8.36);
+tl.set("#lg6w3",{color:"#ffd318"},8.36);tl.set("#lg6w3",{color:"#fff"},8.48);
+tl.set("#lg7",{opacity:1},8.48);tl.set("#lg7",{opacity:0},9.26);tl.fromTo("#lg7",{y:14},{y:0,duration:.14,ease:"power2.out",immediateRender:false},8.48);
+tl.set("#lg7w0",{color:"#ffd318"},8.48);tl.set("#lg7w0",{color:"#fff"},8.76);
+tl.set("#lg7w1",{color:"#ffd318"},8.76);tl.set("#lg7w1",{color:"#fff"},9.26);
+tl.set("#lg8",{opacity:1},9.26);tl.set("#lg8",{opacity:0},10.76);tl.fromTo("#lg8",{y:14},{y:0,duration:.14,ease:"power2.out",immediateRender:false},9.26);
+tl.set("#lg8w0",{color:"#ffd318"},9.26);tl.set("#lg8w0",{color:"#fff"},9.86);
+tl.set("#lg8w1",{color:"#ffd318"},9.86);tl.set("#lg8w1",{color:"#fff"},10.76);
+tl.set("#lg9",{opacity:1},10.76);tl.set("#lg9",{opacity:0},12.16);tl.fromTo("#lg9",{y:14},{y:0,duration:.14,ease:"power2.out",immediateRender:false},10.76);
+tl.set("#lg9w0",{color:"#ffd318"},10.76);tl.set("#lg9w0",{color:"#fff"},10.90);
+tl.set("#lg9w1",{color:"#ffd318"},10.90);tl.set("#lg9w1",{color:"#fff"},11.14);
+tl.set("#lg9w2",{color:"#ffd318"},11.14);tl.set("#lg9w2",{color:"#fff"},12.16);
+tl.set("#lg10",{opacity:1},12.16);tl.set("#lg10",{opacity:0},12.90);tl.fromTo("#lg10",{y:14},{y:0,duration:.14,ease:"power2.out",immediateRender:false},12.16);
+tl.set("#lg10w0",{color:"#ffd318"},12.16);tl.set("#lg10w0",{color:"#fff"},12.30);
+tl.set("#lg10w1",{color:"#ffd318"},12.30);tl.set("#lg10w1",{color:"#fff"},12.90);
+tl.set("#lg11",{opacity:1},12.90);tl.set("#lg11",{opacity:0},14.18);tl.fromTo("#lg11",{y:14},{y:0,duration:.14,ease:"power2.out",immediateRender:false},12.90);
+tl.set("#lg11w0",{color:"#ffd318"},12.90);tl.set("#lg11w0",{color:"#fff"},14.18);
+tl.set("#lg12",{opacity:1},14.18);tl.set("#lg12",{opacity:0},15.40);tl.fromTo("#lg12",{y:14},{y:0,duration:.14,ease:"power2.out",immediateRender:false},14.18);
+tl.set("#lg12w0",{color:"#ffd318"},14.18);tl.set("#lg12w0",{color:"#fff"},14.42);
+tl.set("#lg12w1",{color:"#ffd318"},14.42);tl.set("#lg12w1",{color:"#fff"},15.40);
+tl.set("#lg13",{opacity:1},15.40);tl.set("#lg13",{opacity:0},16.84);tl.fromTo("#lg13",{y:14},{y:0,duration:.14,ease:"power2.out",immediateRender:false},15.40);
+tl.set("#lg13w0",{color:"#ffd318"},15.40);tl.set("#lg13w0",{color:"#fff"},15.68);
+tl.set("#lg13w1",{color:"#ffd318"},15.68);tl.set("#lg13w1",{color:"#fff"},15.88);
+tl.set("#lg13w2",{color:"#ffd318"},15.88);tl.set("#lg13w2",{color:"#fff"},16.38);
+tl.set("#lg13w3",{color:"#ffd318"},16.38);tl.set("#lg13w3",{color:"#fff"},16.84);
+tl.set("#lg14",{opacity:1},16.84);tl.set("#lg14",{opacity:0},18.34);tl.fromTo("#lg14",{y:14},{y:0,duration:.14,ease:"power2.out",immediateRender:false},16.84);
+tl.set("#lg14w0",{color:"#ffd318"},16.84);tl.set("#lg14w0",{color:"#fff"},17.10);
+tl.set("#lg14w1",{color:"#ffd318"},17.10);tl.set("#lg14w1",{color:"#fff"},17.42);
+tl.set("#lg14w2",{color:"#ffd318"},17.42);tl.set("#lg14w2",{color:"#fff"},18.34);
+tl.set("#lg15",{opacity:1},18.34);tl.set("#lg15",{opacity:0},20.46);tl.fromTo("#lg15",{y:14},{y:0,duration:.14,ease:"power2.out",immediateRender:false},18.34);
+tl.set("#lg15w0",{color:"#ffd318"},18.34);tl.set("#lg15w0",{color:"#fff"},18.90);
+tl.set("#lg15w1",{color:"#ffd318"},18.90);tl.set("#lg15w1",{color:"#fff"},19.32);
+tl.set("#lg15w2",{color:"#ffd318"},19.32);tl.set("#lg15w2",{color:"#fff"},19.46);
+tl.set("#lg15w3",{color:"#ffd318"},19.46);tl.set("#lg15w3",{color:"#fff"},19.72);
+tl.set("#lg15w4",{color:"#ffd318"},19.72);tl.set("#lg15w4",{color:"#fff"},20.46);
+tl.set("#lg16",{opacity:1},20.46);tl.set("#lg16",{opacity:0},21.20);tl.fromTo("#lg16",{y:14},{y:0,duration:.14,ease:"power2.out",immediateRender:false},20.46);
+tl.set("#lg16w0",{color:"#ffd318"},20.46);tl.set("#lg16w0",{color:"#fff"},20.66);
+tl.set("#lg16w1",{color:"#ffd318"},20.66);tl.set("#lg16w1",{color:"#fff"},20.90);
+tl.set("#lg16w2",{color:"#ffd318"},20.90);tl.set("#lg16w2",{color:"#fff"},21.06);
+tl.set("#lg16w3",{color:"#ffd318"},21.06);tl.set("#lg16w3",{color:"#fff"},21.20);
+tl.set("#lg17",{opacity:1},21.20);tl.set("#lg17",{opacity:0},21.86);tl.fromTo("#lg17",{y:14},{y:0,duration:.14,ease:"power2.out",immediateRender:false},21.20);
+tl.set("#lg17w0",{color:"#ffd318"},21.20);tl.set("#lg17w0",{color:"#fff"},21.34);
+tl.set("#lg17w1",{color:"#ffd318"},21.34);tl.set("#lg17w1",{color:"#fff"},21.86);
+tl.set("#lg18",{opacity:1},21.86);tl.set("#lg18",{opacity:0},22.98);tl.fromTo("#lg18",{y:14},{y:0,duration:.14,ease:"power2.out",immediateRender:false},21.86);
+tl.set("#lg18w0",{color:"#ffd318"},21.86);tl.set("#lg18w0",{color:"#fff"},22.06);
+tl.set("#lg18w1",{color:"#ffd318"},22.06);tl.set("#lg18w1",{color:"#fff"},22.98);
+tl.set("#lg19",{opacity:1},22.98);tl.set("#lg19",{opacity:0},24.98);tl.fromTo("#lg19",{y:14},{y:0,duration:.14,ease:"power2.out",immediateRender:false},22.98);
+tl.set("#lg19w0",{color:"#ffd318"},22.98);tl.set("#lg19w0",{color:"#fff"},23.08);
+tl.set("#lg19w1",{color:"#ffd318"},23.08);tl.set("#lg19w1",{color:"#fff"},23.26);
+tl.set("#lg19w2",{color:"#ffd318"},23.26);tl.set("#lg19w2",{color:"#fff"},24.98);
+tl.set("#lg20",{opacity:1},24.98);tl.set("#lg20",{opacity:0},26.22);tl.fromTo("#lg20",{y:14},{y:0,duration:.14,ease:"power2.out",immediateRender:false},24.98);
+tl.set("#lg20w0",{color:"#ffd318"},24.98);tl.set("#lg20w0",{color:"#fff"},25.36);
+tl.set("#lg20w1",{color:"#ffd318"},25.36);tl.set("#lg20w1",{color:"#fff"},26.22);
+tl.set("#lg21",{opacity:1},26.22);tl.set("#lg21",{opacity:0},28.16);tl.fromTo("#lg21",{y:14},{y:0,duration:.14,ease:"power2.out",immediateRender:false},26.22);
+tl.set("#lg21w0",{color:"#ffd318"},26.22);tl.set("#lg21w0",{color:"#fff"},26.54);
+tl.set("#lg21w1",{color:"#ffd318"},26.54);tl.set("#lg21w1",{color:"#fff"},26.94);
+tl.set("#lg21w2",{color:"#ffd318"},26.94);tl.set("#lg21w2",{color:"#fff"},27.06);
+tl.set("#lg21w3",{color:"#ffd318"},27.06);tl.set("#lg21w3",{color:"#fff"},27.20);
+tl.set("#lg21w4",{color:"#ffd318"},27.20);tl.set("#lg21w4",{color:"#fff"},28.16);
+tl.set("#lg22",{opacity:1},28.18);tl.set("#lg22",{opacity:0},29.18);tl.fromTo("#lg22",{y:14},{y:0,duration:.14,ease:"power2.out",immediateRender:false},28.18);
+tl.set("#lg22w0",{color:"#ffd318"},28.18);tl.set("#lg22w0",{color:"#fff"},28.36);
+tl.set("#lg22w1",{color:"#ffd318"},28.36);tl.set("#lg22w1",{color:"#fff"},28.76);
+tl.set("#lg22w2",{color:"#ffd318"},28.76);tl.set("#lg22w2",{color:"#fff"},29.18);
+tl.set("#lg23",{opacity:1},29.18);tl.set("#lg23",{opacity:0},31.32);tl.fromTo("#lg23",{y:14},{y:0,duration:.14,ease:"power2.out",immediateRender:false},29.18);
+tl.set("#lg23w0",{color:"#ffd318"},29.18);tl.set("#lg23w0",{color:"#fff"},29.82);
+tl.set("#lg23w1",{color:"#ffd318"},29.82);tl.set("#lg23w1",{color:"#fff"},30.48);
+tl.set("#lg23w2",{color:"#ffd318"},30.48);tl.set("#lg23w2",{color:"#fff"},31.32);
+
+F("#dust",{y:0},{y:-160,duration:34,ease:"none"},0);
+tl.fromTo("#grain",{x:0,y:0},{keyframes:{x:[0,-90,60,-140,110,-30,80,-120,20,0],y:[0,70,-110,40,-60,130,-20,90,-140,0]},duration:.42,ease:"steps(10)",repeat:79},0);
+window.__timelines["main"]=tl;
+</script></body></html>
