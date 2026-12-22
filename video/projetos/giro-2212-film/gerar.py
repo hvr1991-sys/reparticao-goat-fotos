@@ -1,249 +1,186 @@
-"""Giro GOAT do dia: vinheta de 3 s + 8 s por notícia, cada notícia em 3 tomadas cortadas na palavra falada.
-Entradas: dados.json (tomadas), roteiro.json (narração), palavras.json (tempo de cada palavra, de tempos.py).
-Uso: python3 gerar.py  -> index.html"""
-import json, re, subprocess
+"""Giro GOAT do dia no estilo da referência (atleta recortado no centro, palavra gigante atrás da cabeça, cartões e rabisco).
+Entradas: dados.json (batidas), roteiro.json (narração), palavras.json (tempo de cada palavra, de tempos.py), assets/heroi/ (recortes).
+Uso: python3 gerar.py  -> index.html (estilo em estilo.css, movimento em anima.js)"""
+import html as H, json, math, random, re, subprocess
+from PIL import Image, ImageFont
 
 D, P = json.load(open("dados.json")), json.load(open("palavras.json"))
-VIN, CENA, VOZ0 = 3.0, 8.0, 0.2
-N = len(D["cenas"])
-DUR = VIN + CENA * N
+VIN, CENA, VOZ0, BASE = 3.0, 8.0, 0.2, 640  # BASE = linha de base da palavra gigante
+DESCE = 130  # desce palavra e atleta juntos (igual ao .cam do css)
+DUR = VIN + CENA * len(D["cenas"])
 norm = lambda w: re.sub(r"[^\w]", "", w.lower())
 dur = lambda f: float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
+rnd = random.Random(7)
 
-audios = []
+audios, fim_faixa = [], []
 def som(arq, t, vol):
-    d = round(dur(f"assets/sfx-limpo/{arq}.wav"), 3)
-    audios.append(f'<audio id="s{len(audios):02d}" class="clip" src="assets/sfx-limpo/{arq}.wav" data-start="{t:.3f}" data-duration="{d}" data-track-index="{20 + len(audios) % 6}" data-volume="{vol}"></audio>')
+    d, t = dur(f"assets/sfx-limpo/{arq}.wav"), max(t, 0)
+    k = next((i for i, f in enumerate(fim_faixa) if f <= t), len(fim_faixa))  # faixa livre: nenhum efeito é cortado por outro
+    fim_faixa[k:k + 1] = [t + d]
+    if t + d <= DUR:
+        audios.append(f'<audio id="s{len(audios):03d}" class="clip" src="assets/sfx-limpo/{arq}.wav" data-start="{t:.3f}" data-duration="{d:.3f}" data-track-index="{20 + k}" data-volume="{vol}"></audio>')
 
-js, shots_html = [], []
-J = js.append
-logo_at = []  # (t, "b"|"p"|"0") troca do logo do canto conforme o fundo
+# ---------- palavra gigante ----------
+FT = {n: ImageFont.truetype(f"assets/fonts/{n}.ttf", 1000) for n in ("GiroLarga", "GiroMedia")}
+INTER = ImageFont.truetype("assets/fonts/inter-600.ttf", 1000)
+def medir(txt, larg=950, teto=262):
+    for n in FT:
+        fs = min(teto, int(larg / (FT[n].getlength(txt) / 1000 - .03 * len(txt))))
+        if fs >= 128: break
+    a, d = FT[n].getmetrics()
+    return n, fs, BASE - fs * ((1 - (a + d) / 1000) / 2 + a / 1000)
+def palavra(kid, txt, cls=""):
+    n, fs, top = medir(txt)
+    letras = "".join(f'<i>{"&nbsp;" if c == " " else c}</i>' for c in txt)
+    cap = fs * .69 * (1.27 if re.search("[ÃÁÉÊÍÓÇ]", txt.replace("Ç", "")) else 1)
+    return f'<div class="key {cls}" id="{kid}" data-layout-allow-overlap data-layout-allow-occlusion style="font-family:{n};font-size:{fs}px;top:{top:.0f}px">{letras}</div>', cap, (FT[n].getlength(txt) / 1000 - .03 * len(txt)) * fs
+def risco(rid, w, h, cy):
+    """volta à mão em torno da palavra: uma volta e um quarto, com tremor"""
+    a, b, p = min(w / 2 + 45, 520), h / 2 + 48, []
+    for i in range(61):
+        t = -2.2 + i / 60 * 2 * math.pi * 1.13
+        k = 1 + .035 * math.sin(3 * t + 1) + .05 * i / 60
+        p.append(f"{540 + a * k * math.cos(t):.1f} {cy + b * k * math.sin(t) - 10 * math.cos(t):.1f}")
+    return f'<svg class="risco" id="{rid}" viewBox="0 0 1080 1920" data-layout-ignore><path pathLength="1" d="M{" L".join(p)}"/></svg>'
 
-BASE = {"h1": (150, .56), "h2": (112, .47), "rot": (96, .47), "tt": (64, .5), "lab": (84, .47), "lv1": (100, .56), "lv2": (100, .56)}
-def ln(cls, txt, top, extra=""):
-    # shortcut: largura estimada por letra (Barlow maiúscula); conferir nos snapshots se trocar a fonte
-    base, f = BASE[cls.split()[0]]
-    fs = min(base, int(900 / (len(txt) * f)))
-    return f'<div class="m {cls}" style="top:{top}px;font-size:{fs}px{extra}"><span>{txt}</span></div>'
+FORMAS = {"mais": '<path d="M20 4V36M4 20H36"/>', "anel": '<circle cx="20" cy="20" r="14"/>', "quad": '<rect x="7" y="7" width="26" height="26" rx="6"/>',
+          "brilho": '<path class="ch" d="M20 1C22 14 26 18 39 20C26 22 22 26 20 39C18 26 14 22 1 20C14 18 18 14 20 1Z"/>'}
+def formas(bid, alto):
+    lug = [(930, 330), (90, 300), (52, 1040), (985, 1080), (1010, 660)][2 if alto else 0:]  # cartão no alto ocupa o lugar das de cima
+    tipos = list(FORMAS); rnd.shuffle(tipos); tipos.append(rnd.choice(["mais", "brilho"]))
+    return "".join(f'<svg class="fm {"ac" if k % 2 else ""}" viewBox="0 0 40 40" style="left:{x + rnd.randint(-22, 22)}px;top:{y + rnd.randint(-30, 30)}px" data-layout-ignore>{FORMAS[t]}</svg>' for k, (t, (x, y)) in enumerate(zip(tipos, lug)))
 
-def shot(sid, s, t, d):
-    """HTML da tomada + animação a partir de t (duração d)."""
-    bg = s.get("bg", "b")
-    h = ""
-    if bg in "yb": h += f'<div class="mq {"mqY" if bg == "y" else ""}"><span>{(s.get("tag") or LIGA + " · ") * 6}</span></div>'
-    if s["t"] == "foto":
-        h += f'<div class="ph" style="background-image:url(assets/img/{s["img"]});background-position:{s["pos"]}"></div><div class="grad"></div>'
-        h += f'<div class="tag"><span>{s["tag"]}</span></div>' + ln("h1", s["l1"], 1010) + ln("h2 am", s["l2"], 1150)
-        J(f'tl.fromTo("#{sid} .ph",{{scale:1.22,x:30}},{{scale:1.04,x:-30,duration:{d:.2f},ease:"none",immediateRender:false}},{t:.2f});')
-        J(f'tl.fromTo("#{sid} .tag",{{scaleX:0}},{{scaleX:1,duration:.3,ease:"expo.out",immediateRender:false}},{t + .15:.2f});')
-        J(f'tl.fromTo("#{sid} .m span",{{yPercent:110}},{{yPercent:0,duration:.5,stagger:.12,ease:"expo.out",immediateRender:false}},{t + .25:.2f});')
-    elif s["t"] == "num":
-        h += f'<div class="big">{s["num"]}</div>' + ln("rot", s["rot"], 1040) + f'<div class="sub"><span>{s["sub"]}</span></div>'
-        J(f'tl.fromTo("#{sid} .big",{{scale:2.4,opacity:0}},{{scale:1,opacity:1,duration:.16,ease:"power4.in",immediateRender:false}},{t + .05:.2f});flash({t + .21:.2f},.5);shake({t + .21:.2f});')
-        J(f'tl.fromTo("#{sid} .big",{{x:0}},{{x:-40,duration:{d - .3:.2f},ease:"none",immediateRender:false}},{t + .3:.2f});')
-        J(f'tl.fromTo("#{sid} .rot span",{{yPercent:110}},{{yPercent:0,duration:.45,ease:"expo.out",immediateRender:false}},{t + .35:.2f});')
-        J(f'tl.fromTo("#{sid} .sub",{{scaleX:0}},{{scaleX:1,duration:.35,ease:"expo.out",immediateRender:false}},{t + .6:.2f});')
-        som("impacto", t + .19, .32)
-    elif s["t"] == "tabela":
-        h += ln("tt", s["tit"], 420)
-        for k, (p, n, pts, dest) in enumerate(s["rows"]):
-            h += f'<div class="row{" dest" if dest else ""}" style="top:{560 + k * 190}px"><i>{p}</i><b>{n}</b><em>{pts}</em></div>'
-        J(f'tl.fromTo("#{sid} .tt span",{{yPercent:110}},{{yPercent:0,duration:.45,ease:"expo.out",immediateRender:false}},{t + .1:.2f});')
-        J(f'tl.fromTo("#{sid} .row",{{xPercent:110}},{{xPercent:0,duration:.5,stagger:.25,ease:"expo.out",immediateRender:false}},{t + .3:.2f});')
-        for k in range(len(s["rows"])): som("click", t + .3 + k * .25, .2)
-    elif s["t"] == "rodadas":
-        h += ln("tt", s["tit"], 400)
-        for k in range(s["n"]):
-            h += f'<div class="rd" style="left:{90 + (k % 3) * 310}px;top:{560 + (k // 3) * 310}px"><i>{k + 1}ª</i><b>GOL</b></div>'
-        h += ln("lab", s["lab"], 1200)
-        J(f'tl.fromTo("#{sid} .tt span",{{yPercent:110}},{{yPercent:0,duration:.45,ease:"expo.out",immediateRender:false}},{t + .1:.2f});')
-        J(f'tl.fromTo("#{sid} .rd",{{scale:0}},{{scale:1,duration:.3,stagger:.2,ease:"back.out(2)",immediateRender:false}},{t + .3:.2f});')
-        J(f'tl.fromTo("#{sid} .rd",{{backgroundColor:"#e8e8e8"}},{{backgroundColor:"#FFD318",duration:.05,stagger:.2,immediateRender:false}},{t + .45:.2f});')
-        J(f'tl.fromTo("#{sid} .lab span",{{yPercent:110}},{{yPercent:0,duration:.45,ease:"expo.out",immediateRender:false}},{t + 1.7:.2f});')
-        for k in range(s["n"]): som("click", t + .45 + k * .2, .16)
-    elif s["t"] == "duelo":
-        h += f'<div class="dA" style="background-image:url(assets/img/{s["a"]});background-position:{s["apos"]}"></div>'
-        h += f'<div class="dB" style="background-image:url(assets/img/{s["b"]});background-position:{s["bpos"]}"></div>'
-        h += f'<div class="nA">{s["na"]}</div><div class="nB">{s["nb"]}</div><div class="fx"><span>{s["faixa"]}</span></div>'
-        J(f'tl.fromTo("#{sid} .dA",{{xPercent:-100}},{{xPercent:0,duration:.45,ease:"expo.out",immediateRender:false}},{t:.2f});')
-        J(f'tl.fromTo("#{sid} .dB",{{xPercent:100}},{{xPercent:0,duration:.45,ease:"expo.out",immediateRender:false}},{t + .08:.2f});')
-        J(f'tl.fromTo(["#{sid} .dA","#{sid} .dB"],{{scale:1.12}},{{scale:1,duration:{d:.2f},ease:"none",immediateRender:false}},{t:.2f});')
-        J(f'tl.fromTo("#{sid} .fx",{{scaleX:0}},{{scaleX:1,duration:.16,ease:"power4.in",immediateRender:false}},{t + .45:.2f});flash({t + .61:.2f},.45);shake({t + .61:.2f});')
-        J(f'tl.fromTo("#{sid} .nA",{{opacity:0,x:-60}},{{opacity:1,x:0,duration:.4,ease:"expo.out",immediateRender:false}},{t + .9:.2f});')
-        J(f'tl.fromTo("#{sid} .nB",{{opacity:0,x:60}},{{opacity:1,x:0,duration:.4,ease:"expo.out",immediateRender:false}},{t + 1.05:.2f});')
-        som("swipe", t, .4); som("impacto", t + .59, .32)
-    elif s["t"] == "live":
-        h += '<img class="lvLogo" src="assets/img/logo-amarelo.png" alt="Canal GOAT">'
-        h += f'<div class="aov"><i></i>AO VIVO</div>' + ln("lv1", s["l1"], 1080) + ln("lv2 am", s["l2"], 1190)
-        J(f'tl.fromTo("#{sid} .lvLogo",{{scale:1.8,opacity:0}},{{scale:1,opacity:1,duration:.18,ease:"power4.in",immediateRender:false}},{t + .05:.2f});flash({t + .23:.2f},.5);shake({t + .23:.2f});')
-        J(f'tl.fromTo("#{sid} .lvLogo",{{y:0}},{{y:-30,duration:{d - .3:.2f},ease:"none",immediateRender:false}},{t + .3:.2f});')
-        J(f'tl.fromTo("#{sid} .aov",{{scaleX:0}},{{scaleX:1,duration:.3,ease:"expo.out",immediateRender:false}},{t + .45:.2f});')
-        J(f'tl.to("#{sid} .aov i",{{keyframes:{{opacity:[1,.15,1]}},duration:.8,repeat:{int(d / .8)},ease:"none"}},{t + .5:.2f});')
-        J(f'tl.fromTo("#{sid} .m span",{{yPercent:110}},{{yPercent:0,duration:.5,stagger:.12,ease:"expo.out",immediateRender:false}},{t + .6:.2f});')
-        som("impacto", t + .21, .32); som("hud", t + .45, .18)
-    elif s["t"] == "capa":
-        h += f'<div class="big bigW">{s["big"]}</div><div class="barra"></div>' + ln("h1 pr", s["l1"], 1040) + ln("h2 pr", s["l2"], 1170)
-        J(f'tl.fromTo("#{sid} .big",{{yPercent:60,opacity:0}},{{yPercent:0,opacity:1,duration:.4,ease:"expo.out",immediateRender:false}},{t + .02:.2f});')
-        J(f'tl.fromTo("#{sid} .big",{{scale:1}},{{scale:1.06,duration:{d:.2f},ease:"none",immediateRender:false}},{t:.2f});')
-        J(f'tl.fromTo("#{sid} .barra",{{scaleX:0}},{{scaleX:1,duration:.4,ease:"expo.out",immediateRender:false}},{t + .25:.2f});')
-        J(f'tl.fromTo("#{sid} .m span",{{yPercent:110}},{{yPercent:0,duration:.45,stagger:.1,ease:"expo.out",immediateRender:false}},{t + .3:.2f});')
-    elif s["t"] == "troca":
-        h += ('<svg class="tr" viewBox="0 0 900 360"><g class="a1"><rect x="60" y="70" width="640" height="34"/><polygon points="700,30 800,87 700,144"/></g>'
-              '<g class="a2"><rect x="200" y="256" width="640" height="34"/><polygon points="200,216 100,273 200,330"/></g></svg>')
-        h += ln("h1 pr", s["l1"], 1000) + ln("h2 pr", s["l2"], 1130)
-        J(f'tl.fromTo("#{sid} .a1",{{x:-500}},{{x:0,duration:.45,ease:"expo.out",immediateRender:false}},{t + .05:.2f});')
-        J(f'tl.fromTo("#{sid} .a2",{{x:500}},{{x:0,duration:.45,ease:"expo.out",immediateRender:false}},{t + .15:.2f});')
-        J(f'tl.to("#{sid} .a1",{{keyframes:{{x:[0,40,0]}},duration:1.2,repeat:{int(d / 1.2)},ease:"sine.inOut"}},{t + .6:.2f});')
-        J(f'tl.to("#{sid} .a2",{{keyframes:{{x:[0,-40,0]}},duration:1.2,repeat:{int(d / 1.2)},ease:"sine.inOut"}},{t + .6:.2f});')
-        J(f'tl.fromTo("#{sid} .m span",{{yPercent:110}},{{yPercent:0,duration:.45,stagger:.1,ease:"expo.out",immediateRender:false}},{t + .25:.2f});')
-        som("swipe", t + .02, .35)
-    elif s["t"] == "imped":
-        h += ('<svg class="cp" viewBox="0 0 900 520"><rect x="4" y="4" width="892" height="512" fill="none" stroke="#3a3a3a" stroke-width="6"/>'
-              '<line x1="450" y1="4" x2="450" y2="516" stroke="#3a3a3a" stroke-width="6"/><circle cx="450" cy="260" r="80" fill="none" stroke="#3a3a3a" stroke-width="6"/>'
-              '<circle class="pd" cx="640" cy="200" r="26" fill="#fff"/><circle class="pa" cx="676" cy="330" r="26" fill="#8a8a8a"/>'
-              '<line class="lim" x1="0" y1="0" x2="0" y2="520" stroke="#FFD318" stroke-width="10"/></svg>')
-        h += ln("h1", s["l1"], 1000) + ln("h2 am", s["l2"], 1120) + f'<div class="sub sb2"><span>{s["l3"]}</span></div>'
-        J(f'tl.fromTo("#{sid} .cp",{{opacity:0,y:40}},{{opacity:1,y:0,duration:.4,ease:"expo.out",immediateRender:false}},{t:.2f});')
-        J(f'tl.fromTo("#{sid} .lim",{{x:120}},{{x:640,duration:.9,ease:"power3.inOut",immediateRender:false}},{t + .35:.2f});')
-        J(f'tl.fromTo("#{sid} .m span",{{yPercent:110}},{{yPercent:0,duration:.45,stagger:.1,ease:"expo.out",immediateRender:false}},{t + .3:.2f});')
-        J(f'tl.fromTo("#{sid} .sub",{{scaleX:0}},{{scaleX:1,duration:.35,ease:"expo.out",immediateRender:false}},{t + 1.2:.2f});')
-        som("hud", t + .35, .16); som("click", t + 1.25, .2)
-    elif s["t"] == "lista":
-        h += ln("tt", s["tit"], 420)
-        for k, n in enumerate(s["itens"]):
-            h += f'<div class="row" style="top:{560 + k * 170}px"><i class="up"></i><b>{n}</b></div>'
-        h += ln("lab am", "RUMO À SÉRIE A", 1110)
-        J(f'tl.fromTo("#{sid} .tt span",{{yPercent:110}},{{yPercent:0,duration:.45,ease:"expo.out",immediateRender:false}},{t + .05:.2f});')
-        J(f'tl.fromTo("#{sid} .row",{{xPercent:110}},{{xPercent:0,duration:.45,stagger:.3,ease:"expo.out",immediateRender:false}},{t + .2:.2f});')
-        J(f'tl.fromTo("#{sid} .lab span",{{yPercent:110}},{{yPercent:0,duration:.45,ease:"expo.out",immediateRender:false}},{t + 1.3:.2f});')
-        for k in range(len(s["itens"])): som("click", t + .2 + k * .3, .2)
-    J(f'tl.to("#{sid} .mq span",{{xPercent:-30,duration:{d:.2f},ease:"none"}},{t:.2f});')
-    logo_at.append((t, {"y": "p", "w": "p"}.get(bg, "0" if s["t"] == "live" else "b")))
-    return f'<div class="sh bg{bg} {s["t"]}" id="{sid}" style="opacity:0">{h}</div>'
+# ---------- cartões ----------
+CHECK = '<svg viewBox="0 0 40 40"><path pathLength="1" d="M9 21L17 29L31 12"/></svg>'
+def cartao(tipo, dado, cid):
+    if tipo == "placar": return "".join(f'<div class="pl"><span>{n}</span><b data-n="{v}">0</b></div>' for n, v in dado)
+    if tipo == "tabela": return "".join(f'<div class="tb{" um" if k == 0 else ""}"><i>{p}</i><span>{n}</span><b>{v}</b></div>' for k, (p, n, v) in enumerate(dado))
+    if tipo == "checks": return '<div class="ck">' + "".join(f'<i>{CHECK}</i>' for _ in range(dado)) + "</div>"
+    if tipo == "linha": return f'<svg class="gr" viewBox="0 0 270 190"><path class="gd" d="M4 60H266M4 110H266M4 160H266"/><path class="gl" pathLength="1" d="M10 166L62 128L104 140L158 84L196 96L250 28"/><path class="gs" d="M218 24L254 22L250 58"/></svg>'
+    if tipo == "calendario": return f'<div class="cal"><em>{dado[1]}</em><b>{dado[0]}</b></div>'
+    if tipo == "relogio": return '<svg class="rl" viewBox="0 0 220 220"><circle cx="110" cy="110" r="98"/><path class="tk" d="M110 24V40M110 180V196M24 110H40M180 110H196"/><path class="ph" d="M110 110V62"/><path class="pm" d="M110 110V38"/></svg>'
+    if tipo == "bola": return '<svg class="bl" viewBox="0 0 220 220"><g class="gb"><circle cx="110" cy="110" r="92"/><path class="pt" d="M110 72L146 98L132 140H88L74 98Z"/><path d="M110 72V20M146 98L195 82M132 140L163 184M88 140L57 184M74 98L25 82"/></g></svg>'
+    if tipo == "troca":
+        c = "M62 14L30 30L12 66L34 78L42 66V140H118V66L126 78L148 66L130 30L98 14C92 28 68 28 62 14Z"
+        return f'<svg class="tc" viewBox="0 0 290 210"><path class="c1" d="{c}"/><path class="c2" transform="translate(130 0)" d="{c}"/><path class="sa" d="M60 176H226M204 158L228 176L204 194"/></svg>'
+    if tipo == "imped": return ('<svg class="im" viewBox="0 0 290 220"><rect class="cp" x="4" y="4" width="282" height="212" rx="10"/><path class="cl" d="M4 60H70V160H4M145 4V216"/><circle class="cl" cx="145" cy="110" r="34"/>'
+                                '<circle class="j1" cx="196" cy="74" r="13"/><circle class="j2" cx="222" cy="142" r="13"/><path class="li" d="M0 6V214"/></svg>')
+    if tipo == "trofeu": return '<svg class="tf" viewBox="0 0 220 230"><path class="al" d="M58 44H22C22 92 40 112 66 116M162 44H198C198 92 180 112 154 116"/><path class="tp" d="M54 20H166V84C166 122 142 146 110 146C78 146 54 122 54 84Z"/><path class="tp" d="M98 146H122V180H98ZM68 180H152V208H68Z"/></svg>'
+    if tipo == "clubes": return "".join(f'<div class="cb"><svg viewBox="0 0 40 40"><path d="M20 34V8M8 19L20 7L32 19"/></svg><span>{n}</span></div>' for n, _ in dado)
 
-# ---------- cenas: tempos de corte pela palavra falada ----------
-falas = []
+# ---------- cenas ----------
+MIN = {"O", "A", "Na", "Ele", "Amanhã"}
+B, tras, frente, circ, falas, herois = [], [], [], [], [], {}
+barras, BR = [], []
+ant = "d"  # a vinheta termina no preto
 for i, c in enumerate(D["cenas"]):
-    LIGA = c["liga"]
-    S = VIN + CENA * i
-    t0 = S + VOZ0
-    falas.append((c["voz"], t0))
-    ws, ini, k = P[c["voz"]], [S], 0
-    for alvo in c["cortes"]:
-        while norm(ws[k][0]) != norm(alvo): k += 1
-        ini.append(t0 + ws[k][1] - 0.06); k += 1
-    ini.append(S + CENA)
-    assert all(b - a > 1.2 for a, b in zip(ini, ini[1:])), (c["voz"], ini)
-    for k2, s in enumerate(c["shots"]):
-        sid = f"c{i}s{k2}"
-        shots_html.append(shot(sid, s, ini[k2], ini[k2 + 1] - ini[k2]))
-        if k2 == 0:
-            J(f'diag({S - 0.3:.2f},"{"#vin" if i == 0 else f"#c{i - 1}s2"}","#{sid}");')
-            som("fino", S - 0.45, .3)
-        else:
-            prev = f"#c{i}s{k2 - 1}"
-            if k2 == 1:  # empurra para o lado
-                J(f'tl.set("#{sid}",{{opacity:1,xPercent:100}},{ini[k2] - .2:.2f});tl.to("#{sid}",{{xPercent:0,duration:.2,ease:"power3.in"}},{ini[k2] - .2:.2f});tl.to("{prev}",{{xPercent:-100,duration:.2,ease:"power3.in"}},{ini[k2] - .2:.2f});tl.set("{prev}",{{opacity:0}},{ini[k2]:.2f});')
-            else:  # corte seco com soco de zoom
-                J(f'tl.set("{prev}",{{opacity:0}},{ini[k2]:.2f});tl.set("#{sid}",{{opacity:1}},{ini[k2]:.2f});tl.fromTo("#{sid}",{{scale:1.15}},{{scale:1,duration:.35,ease:"expo.out",immediateRender:false}},{ini[k2]:.2f});')
-            som("swipe", ini[k2] - .25, .3)
+    S = VIN + CENA * i; t0 = S + VOZ0; ws = P[c["voz"]]; falas.append((c["voz"], t0))
+    n, cur = [norm(w[0]) for w in ws], 0
+    ini = []
+    for b in c["batidas"]:
+        while n[cur] != norm(b["de"]): cur += 1
+        ini.append(cur); cur += 1
+    tx, w = c["barra"]; tb = t0 + next(x[1] for x in ws if norm(x[0]) == norm(w))
+    barras.append(f'<div class="busca" id="ba{i}"><svg viewBox="0 0 40 40"><path d="M20 1C22 14 26 18 39 20C26 22 22 26 20 39C18 26 14 22 1 20C14 18 18 14 20 1Z"/></svg><p>{"".join(f"<s>{x}</s>" for x in tx)}</p><b><svg viewBox="0 0 40 40"><path d="M20 33V8M9 19L20 8L31 19"/></svg></b></div>')
+    BR.append({"t": round(tb, 3), "f": S + CENA, "n": len(tx)}); som("tick", tb + .2, .12); som("click", tb + .3 + .035 * len(tx), .18)
+    for k, b in enumerate(c["batidas"]):
+        bid, a = f"b{i}{k}", ini[k]
+        z = ini[k + 1] if k + 1 < len(ini) else len(ws)
+        em = lambda w, de=a: next((t0 + ws[j][1] for j in range(de, len(ws)) if n[j] == norm(w)), None)
+        t = S if k == 0 else t0 + ws[a][1] - .12
+        fim = t0 + ws[z][1] - .12 if z < len(ws) else S + CENA
+        he = b.get("heroi") or (B[-1]["heroi"] if k else c["heroi"])
+        r = {"id": bid, "t": t, "f": fim, "tema": b["tema"], "z": b["z"], "dx": b.get("dx", 0), "heroi": he, "nova": k == 0, "keys": []}
+        T = F = ""
+        # palavra(s) gigante(s)
+        ks = b["keys"]; tk = []; pos = a
+        for m, (txt, w) in enumerate(ks):
+            j = next(j for j in range(pos, len(ws)) if n[j] == norm(w)); pos = j + 1; tk.append(t0 + ws[j][1]); jk = j if m == 0 else jk
+        for m, (txt, w) in enumerate(ks):
+            kid = f"{bid}k{m}"
+            if txt == "LOGO":
+                T += f'<img class="klogo" id="{kid}" src="assets/img/logo-amarelo.png" alt="Canal GOAT" data-layout-allow-occlusion>'; topo, larg, alt, cy = 290, 700, 420, 505
+            else:
+                h, alt, larg = palavra(kid, txt); T += h; topo = BASE - alt; cy = BASE - alt * .47
+            r["keys"].append({"id": kid, "t": max(tk[m] - .06, t + .02), "out": tk[m + 1] - .1 if m + 1 < len(ks) else 0, "logo": txt == "LOGO"})
+        som("impacto", r["keys"][0]["t"] + .04, .16)
+        if b.get("risco"):
+            tr = r["keys"][0]["t"] + .42; r["risco"] = min(tr, fim - .55); T += risco(bid + "r", larg, alt, cy); som("lapis", r["risco"], .3)
+        # texto pequeno: as palavras faladas até a gigante
+        if b.get("rot") and jk > a:
+            pal = [ws[j] for j in range(a, jk)]
+            lt = [re.sub(r"[.,:;]$", "", w[0]) for w in pal]
+            if pal[0][0] in MIN: lt[0] = lt[0].lower()
+            sp = " ".join(f'<span class="w"><u>{H.escape(x)}</u></span>' for x in lt)
+            lg = [68 + 52 * (INTER.getlength(" ".join(lt[:x + 1])) / 1000 - .02 * len(" ".join(lt[:x + 1]))) for x in range(len(lt))]
+            r["pil"] = [round(100 * (1 - x / lg[-1]), 1) for x in lg] if b["rot"] == "pilula" else 0  # a pílula cresce junto com as palavras
+            T += f'<div class="rot {b["rot"]}" id="{bid}l" style="top:{topo - 104:.0f}px">{sp}</div>'
+            r["rot"] = [round(t0 + w[1], 3) for w in pal]
+        # etiqueta, pílula, cartão e "ao vivo" ficam na frente do atleta
+        if b.get("tag"):
+            tx, w, l, *bx = b["tag"]; li = tx.split("|"); m = max(FT["GiroLarga"].getlength(x) for x in li) / 1000; fs = min(62, int(300 / m))
+            F += f'<div class="tag {l} {"".join(bx)}" id="{bid}t" style="font-size:{fs}px"><p>{"<br>".join(li)}</p><svg viewBox="0 0 300 26" preserveAspectRatio="none"><path pathLength="1" d="M4 16C60 2 110 24 170 12C214 4 250 10 296 8"/></svg></div>'
+            r["tag"] = min(max(em(w), t + .15), fim - .5); som("swipe", r["tag"] - .08, .14)
+        if b.get("cartao"):
+            tp, w, l, *dado = b["cartao"]; dado = dado[0] if dado else None
+            F += f'<div class="card {l} {"alto" if b.get("alto") else ""} k-{tp}" id="{bid}c"><div class="cx">{cartao(tp, dado, bid)}</div></div>'
+            r["card"] = {"tp": tp, "t": min(max(em(w) - .1, t + .1), fim - .6), "l": l}
+            if tp == "clubes": r["card"]["ts"] = [em(x[1]) for x in dado]
+            som("swipe", r["card"]["t"] - .05, .16)
+            for q in (r["card"].get("ts") or []): som("click", q, .16)
+            if tp == "checks": [som("click", r["card"]["t"] + .3 + q * .11, .11) for q in range(dado)]
+        if b.get("vivo"):
+            F += f'<div class="vivo" id="{bid}v"><i></i>AO VIVO</div>'; r["vivo"] = em(b["vivo"]); som("hud", r["vivo"], .16)
+        if b["tema"] != ant: circ.append(f'<div class="circ {b["tema"]}" id="{bid}o" data-layout-ignore></div>'); r["circ"] = 1
+        ant = b["tema"]
+        tras.append(f'<div class="cam tras {b["tema"]}" id="{bid}a">{formas(bid, b.get("alto") or "alto" in b.get("tag", []))}{T}</div>')
+        frente.append(f'<div class="cam frente {b["tema"]}" id="{bid}b">{F}</div>')
+        som("whoosh" if k == 0 else ("fino" if k % 2 else "swipe"), t - (.35 if k == 0 else .22), .3 if k == 0 else .22)
+        herois.setdefault(he, 0); B.append(r)
 
-# ---------- legenda: até 3 palavras numa caixa preta, destaque amarelo na palavra dita ----------
-leg, legjs = [], []
-for vid, t0 in falas:
-    ws, g, grupos = P[vid], [], []
-    for w in ws:
-        g.append(w)
-        if len(g) == 3 or re.search(r"[.,:;!?]$", w[0]): grupos.append(g); g = []
-    if g: grupos.append(g)
-    fim = t0 + ws[-1][2] + 0.25
-    for k, gr in enumerate(grupos):
-        gid = f"g{len(leg)}"
-        leg.append(f'<div class="lg" id="{gid}"><b>' + " ".join(f'<span id="{gid}w{j}">{re.sub(r"[.,:;!?]$", "", w[0])}</span>' for j, w in enumerate(gr)) + "</b></div>")
-        sai = t0 + grupos[k + 1][0][1] if k + 1 < len(grupos) else fim
-        legjs.append(f'tl.set("#{gid}",{{opacity:1}},{t0 + gr[0][1]:.3f});tl.set("#{gid}",{{opacity:0}},{sai:.3f});')
-        for j, w in enumerate(gr):
-            legjs.append(f'tl.set("#{gid}w{j}",{{color:"#FFD318"}},{t0 + w[1]:.3f});')
-            if j + 1 < len(gr): legjs.append(f'tl.set("#{gid}w{j}",{{color:"#fff"}},{t0 + gr[j + 1][1]:.3f});')
-vozes = "\n".join(f'<audio id="v{k}" class="clip" src="assets/voz/{vid}.mp3" data-start="{t0:.3f}" data-duration="{dur(f"assets/voz/{vid}.mp3"):.3f}" data-track-index="5" data-volume="1"></audio>' for k, (vid, t0) in enumerate(falas))
+# regra do dono: a base do recorte fica sempre na base do vídeo, nunca corta o atleta no meio da tela
+for h, v in D["herois"].items():
+    base = v["y"] + DESCE + (Image.open(f"assets/heroi/{h}.webp").height - v["top"]) * v["s"]
+    assert base >= 1932, (h, base)
 
-# logo do canto: branco no escuro, preto no amarelo/branco, some na tomada do logo grande
-logojs = 'tl.set(["#logoB","#logoP"],{opacity:0},0);' + "".join(f'tl.set("#logoB",{{opacity:{1 if m == "b" else 0}}},{t:.2f});tl.set("#logoP",{{opacity:{1 if m == "p" else 0}}},{t:.2f});' for t, m in logo_at)
+# ---------- vinheta ----------
+vh = "".join(f'<div class="vq {tm}" id="vq{k}">{palavra(f"vq{k}g", "GIRO")[0]}<div class="hv" style="left:{D["herois"][h]["x"]}px;top:{D["herois"][h]["y"] + DESCE}px"><img src="assets/heroi/{h}.webp" alt="" style="left:{-D["herois"][h]["cx"]}px;top:{-D["herois"][h]["top"]}px" data-layout-ignore></div></div>' for k, (h, tm) in enumerate(D["vinheta"]))
+vin = f'''<div id="vin">{vh}<div class="vq d" id="vfim"><div id="vcam">
+  <svg id="vanel" viewBox="0 0 1000 1000" data-layout-ignore><defs><path id="arco" d="M500 500m-430 0a430 430 0 1 1 860 0a430 430 0 1 1 -860 0"/></defs><text><textPath href="#arco" textLength="2690">GIRO GOAT DO DIA ✦ GIRO GOAT DO DIA ✦ GIRO GOAT DO DIA ✦ </textPath></text></svg>
+  <div id="vg">{"".join(f"<i>{c}</i>" for c in "GIRO")}</div><img id="vlogo" src="assets/img/logo-amarelo.png" alt="Canal GOAT"><div id="vdia"><span>DO DIA</span></div></div></div></div>'''
+cq = .29
+for k in range(len(D["vinheta"])): som("foto", k * cq, .28)
+T_LOCK = len(D["vinheta"]) * cq
+som("impacto", .02, .3); som("whoosh", T_LOCK - .4, .3); som("impacto-epico", T_LOCK, .42); som("swipe", T_LOCK + .32, .26); som("click", T_LOCK + .55, .2)
 
-# ---------- vinheta: GIRO GOAT DO DIA ----------
-for a, t, v in [("swipe", 0.0, .4), ("impacto", .17, .5), ("fino", .62, .3), ("impacto-epico", .93, .45), ("swipe", 1.42, .35), ("click", 1.75, .2)]:
-    som(a, t, v)
-VINJS = """
-tl.fromTo("#vin .vb",{xPercent:-160},{xPercent:160,duration:.32,stagger:.04,ease:"power2.inOut"},0);
-tl.set("#vY",{opacity:1},.19);
-tl.fromTo("#vGiro",{scale:2.2,opacity:0},{scale:1,opacity:1,duration:.16,ease:"power4.in",immediateRender:false},.03);flash(.19,.6);shake(.19);
-tl.to("#vGiro",{scale:1.08,duration:.75,ease:"none"},.2);
-tl.to("#vin .vmq span",{xPercent:-25,duration:1,ease:"none"},0);
-tl.set("#vY",{opacity:0},.95);tl.set("#vK",{opacity:1},.95);
-tl.fromTo("#vLogo",{scale:1.9},{scale:1.25,duration:.25,ease:"expo.out",immediateRender:false},.95);flash(.95,.8);shake(.95);
-tl.to("#vLogo",{scale:1,y:30,duration:.4,ease:"expo.inOut"},1.45);
-tl.fromTo("#vG2 span",{yPercent:110},{yPercent:0,duration:.4,ease:"expo.out",immediateRender:false},1.55);
-tl.fromTo("#vDia",{scaleX:0},{scaleX:1,duration:.3,ease:"expo.out",immediateRender:false},1.7);
-tl.fromTo("#vDia span",{opacity:0},{opacity:1,duration:.2,immediateRender:false},1.8);
-tl.fromTo("#vin .fio",{scaleX:0},{scaleX:1,duration:.5,ease:"expo.out",immediateRender:false},1.75);
-tl.fromTo("#vData",{opacity:0,y:20},{opacity:1,y:0,duration:.4,ease:"expo.out",immediateRender:false},1.95);
-tl.to("#vK",{scale:1.05,duration:1.1,ease:"none"},1.9);
-"""
-VIN_HTML = f"""<div id="vin" class="sh">
-  <div id="vY"><div class="vmq"><span>GOAT DO DIA · GOAT DO DIA · GOAT DO DIA · GOAT DO DIA · </span></div><div id="vGiro">GIRO</div></div>
-  <div id="vK"><div id="vG2" class="m" style="top:500px"><span>GIRO</span></div><img id="vLogo" src="assets/img/logo-amarelo.png" alt="Canal GOAT"/>
-    <div id="vDia"><span>DO DIA</span></div><i class="fio f1"></i><i class="fio f2"></i><div id="vData">{D["data"]}</div></div>
-  <i class="vb" style="top:300px"></i><i class="vb" style="top:820px"></i><i class="vb" style="top:1340px"></i>
-</div>"""
-
-CSS = open("estilo.css").read()
-html = f'''<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1080, height=1920" />
-    <script src="assets/gsap.min.js"></script>
-    <style>
-{CSS}
-    </style>
-  </head>
-  <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-width="1080" data-height="1920">
-      <div id="cam" class="clip" data-start="0" data-duration="{DUR}" data-track-index="0">
-        {VIN_HTML}
-        {"".join(shots_html)}
-        {"".join(leg)}
-      </div>
-      <img id="logoB" class="clip logo" data-layout-ignore src="assets/img/logo-branco.png" data-start="0" data-duration="{DUR}" data-track-index="3" alt="Canal GOAT" />
-      <img id="logoP" class="clip logo" data-layout-ignore src="assets/img/logo-preto.png" data-start="0" data-duration="{DUR}" data-track-index="7" alt="Canal GOAT" />
-      <div id="cort" class="clip" data-layout-ignore data-start="0" data-duration="{DUR}" data-track-index="4"><i></i></div>
-      <div id="flash" class="clip" data-layout-ignore data-start="0" data-duration="{DUR}" data-track-index="6"></div>
-      {vozes}
-      <audio id="mus1" class="clip" src="assets/music/trilha.mp3" data-start="0" data-duration="{VIN}" data-media-start="0" data-track-index="10" data-volume="0.5" data-fade-in="0.05"></audio>
-      <audio id="mus2" class="clip" src="assets/music/trilha.mp3" data-start="{VIN}" data-duration="{DUR - VIN}" data-media-start="{VIN}" data-track-index="11" data-volume="0.14" data-fade-out="1.5"></audio>
-      {chr(10).join(audios)}
-    </div>
-    <script>
-      window.__timelines = window.__timelines || {{}};
-      const tl = gsap.timeline({{ paused: true }});
-      tl.set("#cort", {{ xPercent: 130 }}, 0);
-      const shake = (t) => tl.to("#cam", {{ keyframes: {{ x: [0, -14, 10, -6, 3, 0], y: [0, 7, -5, 3, 0, 0] }}, duration: 0.3, ease: "none" }}, t);
-      const flash = (t, o = 0.7) => tl.fromTo("#flash", {{ opacity: o }}, {{ opacity: 0, duration: 0.22, ease: "power2.out", immediateRender: false }}, t);
-      // troca de notícia: faixa diagonal amarela com miolo preto cruza a tela
-      const diag = (t, sai, entra) => {{
-        tl.fromTo("#cort", {{ xPercent: 130 }}, {{ xPercent: 0, duration: 0.3, ease: "power3.in", immediateRender: false }}, t);
-        tl.set(sai, {{ opacity: 0 }}, t + 0.3); tl.set(entra, {{ opacity: 1 }}, t + 0.3);
-        tl.to("#cort", {{ xPercent: -130, duration: 0.34, ease: "power3.out" }}, t + 0.3);
-      }};
-      tl.set("#vin", {{ opacity: 1 }}, 0);
-      {VINJS}
-      {chr(10).join(js)}
-      {logojs}
-      {"".join(legjs)}
-      window.__timelines["main"] = tl;
-    </script>
-  </body>
-</html>
+hh = "".join(f'<div class="heroi" id="h-{h}" style="left:{v["x"]}px;top:{v["y"] + DESCE}px"><div class="hb"><img src="assets/heroi/{h}.webp" alt="" style="left:{-v["cx"]}px;top:{-v["top"]}px" data-layout-ignore></div></div>' for h, v in D["herois"].items() if h in herois)
+vozes = "".join(f'<audio id="v{k}" class="clip" src="assets/voz/{v}.mp3" data-start="{t:.3f}" data-duration="{dur(f"assets/voz/{v}.mp3"):.3f}" data-track-index="5" data-volume="1"></audio>' for k, (v, t) in enumerate(falas))
+doc = f'''<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script><style>
+{open("estilo.css").read()}</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-width="1080" data-height="1920">
+<svg width="0" height="0" style="position:absolute"><filter id="borrao" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur id="fb" stdDeviation="0 0"/></filter></svg>
+<div id="palco" class="clip" data-start="0" data-duration="{DUR}" data-track-index="0"><div id="mundo">
+<div id="fundo" class="d"></div>{"".join(circ)}
+{"".join(tras)}
+{hh}
+{"".join(frente)}
+{"".join(barras)}
+{vin}
+</div></div>
+<img id="logoB" class="clip logo" data-layout-ignore src="assets/img/logo-branco.png" data-start="{VIN}" data-duration="{DUR - VIN}" data-track-index="3" alt="Canal GOAT" />
+<img id="logoP" class="clip logo" data-layout-ignore src="assets/img/logo-preto.png" data-start="{VIN}" data-duration="{DUR - VIN}" data-track-index="7" alt="Canal GOAT" />
+{vozes}
+<audio id="mus1" class="clip" src="assets/music/trilha.mp3" data-start="0" data-duration="{VIN}" data-media-start="0" data-track-index="10" data-volume="0.5"></audio>
+<audio id="mus2" class="clip" src="assets/music/trilha.mp3" data-start="{VIN}" data-duration="{DUR - VIN}" data-media-start="{VIN}" data-track-index="11" data-volume="0.15" data-fade-out="1.2"></audio>
+{chr(10).join(audios)}
+</div>
+<script>
+const B = {json.dumps(B, ensure_ascii=False)}, BR = {json.dumps(BR)}, HR = {json.dumps(D["herois"])}, VQ = {json.dumps(D["vinheta"])}, CQ = {cq}, TL = {T_LOCK}, VIN = {VIN}, DUR = {DUR};
+{open("anima.js").read()}</script></body></html>
 '''
-open("index.html", "w").write(html)
-print("ok", DUR, "s,", len(shots_html), "tomadas,", len(leg), "legendas,", len(audios), "efeitos")
+open("index.html", "w").write(doc)
+for b in B: print(b["id"], f'{b["t"]:.2f}-{b["f"]:.2f}', b["tema"], b["heroi"], [round(k["t"], 2) for k in b["keys"]])
+assert all(b["f"] - b["t"] > .6 for b in B)
+print("ok", DUR, "s,", len(B), "batidas,", len(audios), "efeitos")

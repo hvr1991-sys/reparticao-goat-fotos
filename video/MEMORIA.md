@@ -97,7 +97,13 @@ fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já est
 4. Créditos de música e fotos em `CREDITOS.md` e nas notas da entrega (Kevin MacLeod exige crédito no post).
 
 - **Toda edição completa 9:16** segue o padrão do dono descrito em `painel-publico/COMO-PRODUZIR.md` (cortar pausas com zoom alternado nas emendas, fade de áudio nas emendas, SFX leves, ganchos só nos trechos importantes, enquadramento livre).
-- **Giro de notícias (dez/2026)**: a 1ª versão (cartões estáticos, contador "01/06", abertura citando o número de notícias) foi reprovada
-  por parada. Aprovado como rumo: cada notícia em 3 tomadas cortadas na palavra falada (foto oficial → número em fundo amarelo →
-  dado em preto/branco), empurrão lateral e soco de zoom entre tomadas, faixa diagonal entre notícias, vinheta só "GIRO GOAT DO DIA".
-  Fotos: banco `fotos/` (oficiais dos clubes). Projeto: `projetos/giro-2212-film/` (`dados.json` + `gerar.py`).
+- **Giro de notícias (dez/2026)**: reprovadas a 1ª versão (cartões estáticos, contador "01/06", abertura citando o número de notícias)
+  e a 2ª (faixas, empurrão lateral, foto em tela cheia: "não gostei das animações"). A 3ª foi refeita pela referência que o dono mandou
+  (Reel da vyron.media, instagram.com/reels/DgzXBotyvbk): fundo de estúdio que troca entre claro, amarelo e preto, atleta recortado no centro,
+  palavra gigante extra larga ATRÁS da cabeça, texto pequeno com as palavras faladas, rabisco à mão, cartões inclinados com desenho animado,
+  barra de digitação com o assunto, câmera que abre do close e troca com borrão vertical. Aguarda o OK dele.
+  Projeto: `projetos/giro-2212-film/` (`dados.json` + `gerar.py` + `anima.js` + `estilo.css`).
+- **Atleta recortado de foto (regra do dono, dez/2026)**: nunca terminar na cintura ou no peito no meio da tela. A base do recorte encosta na
+  base do vídeo (o `gerar.py` do Giro confere isso); se não der, suavizar MUITO o fim. Cartão nunca cobre rosto: com vários jogadores, vai no alto.
+- **Recorte de foto sem halo**: BiRefNet (onnx fp32, uma foto por processo por causa da memória, ~25 s cada); depois apertar a borda ~1 px,
+  puxar a cor da borda de dentro do atleta e tirar pedaços soltos. Fotos oficiais no banco `fotos/`.

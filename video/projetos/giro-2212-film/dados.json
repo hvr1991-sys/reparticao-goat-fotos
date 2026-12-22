@@ -1,35 +1,590 @@
 {
- "data": "22.12.2026",
+ "herois": {
+  "lev": {
+   "cx": 1164,
+   "top": 111,
+   "s": 1.2,
+   "x": 540,
+   "y": 585
+  },
+  "schick": {
+   "cx": 883,
+   "top": 127,
+   "s": 1.14,
+   "x": 500,
+   "y": 665
+  },
+  "hilal": {
+   "cx": 840,
+   "top": 114,
+   "s": 1.04,
+   "x": 540,
+   "y": 590
+  },
+  "toney": {
+   "cx": 584,
+   "top": 164,
+   "s": 1.14,
+   "x": 420,
+   "y": 585
+  },
+  "cr7": {
+   "cx": 752,
+   "top": 191,
+   "s": 1.17,
+   "x": 530,
+   "y": 600
+  },
+  "novo": {
+   "cx": 654,
+   "top": 91,
+   "s": 0.98,
+   "x": 610,
+   "y": 590
+  },
+  "mirassol": {
+   "cx": 1479,
+   "top": 266,
+   "s": 1.17,
+   "x": 540,
+   "y": 600
+  }
+ },
+ "vinheta": [
+  [
+   "cr7",
+   "d"
+  ],
+  [
+   "schick",
+   "y"
+  ],
+  [
+   "hilal",
+   "l"
+  ],
+  [
+   "toney",
+   "y"
+  ]
+ ],
  "cenas": [
-  {"liga": "BUNDESLIGA", "voz": "n1", "cortes": ["quatro", "liderança"], "shots": [
-    {"t": "foto", "img": "lev.jpg", "pos": "46% 25%", "tag": "BUNDESLIGA", "l1": "LEVERKUSEN", "l2": "CAMPEÃO DE INVERNO"},
-    {"t": "num", "bg": "y", "num": "4×1", "rot": "NO FRANKFURT", "sub": "14ª RODADA"},
-    {"t": "tabela", "bg": "b", "tit": "LIDERANÇA EM 2026", "rows": [["1º", "LEVERKUSEN", "31", 1], ["2º", "DORTMUND", "30", 0]]}
-  ]},
-  {"liga": "BUNDESLIGA", "voz": "n2", "cortes": ["com", "seis"], "shots": [
-    {"t": "foto", "img": "schick.jpg", "pos": "50% 20%", "tag": "BUNDESLIGA", "l1": "PATRIK SCHICK", "l2": "ARTILHEIRO"},
-    {"t": "num", "bg": "y", "num": "14", "rot": "GOLS", "sub": "MAIOR GOLEADOR DA LIGA"},
-    {"t": "rodadas", "bg": "w", "tit": "GOL NAS 6 PRIMEIRAS", "n": 6, "lab": "INÉDITO NO LEVERKUSEN"}
-  ]},
-  {"liga": "SAUDI PRO LEAGUE", "voz": "n3", "cortes": ["goleou", "fecha"], "shots": [
-    {"t": "foto", "img": "hilal.jpg", "pos": "42% 20%", "tag": "SAUDI PRO LEAGUE", "l1": "AL HILAL", "l2": "GOLEADA"},
-    {"t": "num", "bg": "y", "num": "4×0", "rot": "NO AL RIYADH", "sub": "21 DE DEZEMBRO"},
-    {"t": "num", "bg": "b", "num": "1º", "rot": "FECHA 2026 NO TOPO", "sub": "SAUDI PRO LEAGUE"}
-  ]},
-  {"liga": "SUPERCOPA SAUDITA", "voz": "n4", "cortes": ["Nassr,", "com"], "shots": [
-    {"t": "duelo", "a": "ahli.jpg", "apos": "50% 30%", "b": "nassr.jpg", "bpos": "50% 22%", "na": "AL AHLI", "nb": "AL NASSR", "faixa": "FINAL DA SUPERCOPA SAUDITA"},
-    {"t": "num", "bg": "y", "num": "13H", "rot": "AMANHÃ · DE BRASÍLIA", "sub": "QUARTA, 23 DE DEZEMBRO"},
-    {"t": "live", "bg": "b", "l1": "TRANSMISSÃO AO VIVO", "l2": "NO CANAL GOAT"}
-  ]},
-  {"liga": "BRASILEIRÃO", "voz": "n5", "cortes": ["transferências", "impedimento"], "shots": [
-    {"t": "capa", "bg": "w", "big": "2027", "l1": "NOVAS REGRAS", "l2": "DO BRASILEIRÃO"},
-    {"t": "troca", "bg": "y", "l1": "TRANSFERÊNCIAS", "l2": "LIVRES NA SÉRIE A"},
-    {"t": "imped", "bg": "b", "l1": "IMPEDIMENTO", "l2": "SEMIAUTOMÁTICO", "l3": "EM TODOS OS JOGOS"}
-  ]},
-  {"liga": "SÉRIE B", "voz": "n6", "cortes": ["com", "Juventude,"], "shots": [
-    {"t": "foto", "img": "novo.jpg", "pos": "52% 25%", "tag": "SÉRIE B", "l1": "NOVORIZONTINO", "l2": "CAMPEÃO INÉDITO"},
-    {"t": "num", "bg": "y", "num": "73", "rot": "PONTOS", "sub": "PRIMEIRO TÍTULO NACIONAL"},
-    {"t": "lista", "bg": "b", "tit": "TAMBÉM SOBEM", "itens": ["JUVENTUDE", "FORTALEZA", "VILA NOVA"]}
-  ]}
+  {
+   "voz": "n1",
+   "heroi": "lev",
+   "batidas": [
+    {
+     "de": "O",
+     "tema": "l",
+     "z": 1.0,
+     "rot": "pilula",
+     "keys": [
+      [
+       "CAMPEÃO",
+       "campeão"
+      ]
+     ],
+     "risco": 1,
+     "tag": [
+      "DE|INVERNO",
+      "inverno",
+      "e"
+     ]
+    },
+    {
+     "de": "quatro",
+     "tema": "y",
+     "z": 1.16,
+     "keys": [
+      [
+       "4×1",
+       "quatro"
+      ]
+     ],
+     "cartao": [
+      "placar",
+      "quatro",
+      "d",
+      [
+       [
+        "Leverkusen",
+        4
+       ],
+       [
+        "Frankfurt",
+        1
+       ]
+      ]
+     ],
+     "tag": [
+      "NO|FRANKFURT",
+      "Frankfurt",
+      "e"
+     ]
+    },
+    {
+     "de": "liderança",
+     "tema": "l",
+     "z": 1.06,
+     "keys": [
+      [
+       "LIDERANÇA",
+       "liderança"
+      ]
+     ],
+     "risco": 1,
+     "cartao": [
+      "tabela",
+      "trinta",
+      "d",
+      [
+       [
+        "1",
+        "Leverkusen",
+        31
+       ],
+       [
+        "2",
+        "Dortmund",
+        30
+       ]
+      ]
+     ],
+     "tag": [
+      "31|PONTOS",
+      "um",
+      "e"
+     ]
+    }
+   ],
+   "barra": [
+    "Bundesliga",
+    "Bundesliga"
+   ]
+  },
+  {
+   "voz": "n2",
+   "heroi": "schick",
+   "batidas": [
+    {
+     "de": "Patrik",
+     "tema": "y",
+     "z": 1.0,
+     "rot": "pilula",
+     "keys": [
+      [
+       "ARTILHEIRO",
+       "artilheiro"
+      ]
+     ]
+    },
+    {
+     "de": "com",
+     "tema": "d",
+     "z": 1.08,
+     "rot": "barra",
+     "keys": [
+      [
+       "14 GOLS",
+       "catorze"
+      ]
+     ],
+     "risco": 1,
+     "cartao": [
+      "bola",
+      "gols",
+      "d"
+     ]
+    },
+    {
+     "de": "Ele",
+     "tema": "l",
+     "z": 1.0,
+     "rot": "pilula",
+     "keys": [
+      [
+       "6 RODADAS",
+       "seis"
+      ]
+     ],
+     "cartao": [
+      "checks",
+      "seis",
+      "d",
+      6
+     ],
+     "tag": [
+      "PRIMEIRAS",
+      "primeiras",
+      "e"
+     ]
+    },
+    {
+     "de": "algo",
+     "tema": "y",
+     "z": 1.1,
+     "rot": "barra",
+     "keys": [
+      [
+       "INÉDITO",
+       "inédito"
+      ]
+     ],
+     "risco": 1
+    }
+   ],
+   "barra": [
+    "Bundesliga",
+    "Bundesliga"
+   ]
+  },
+  {
+   "voz": "n3",
+   "heroi": "hilal",
+   "batidas": [
+    {
+     "de": "Na",
+     "tema": "d",
+     "z": 1.0,
+     "rot": "barra",
+     "keys": [
+      [
+       "AL HILAL",
+       "Al"
+      ]
+     ],
+     "risco": 1
+    },
+    {
+     "de": "goleou",
+     "tema": "y",
+     "z": 1.12,
+     "rot": "pilula",
+     "keys": [
+      [
+       "4×0",
+       "quatro"
+      ]
+     ],
+     "cartao": [
+      "placar",
+      "quatro",
+      "d",
+      [
+       [
+        "Al Hilal",
+        4
+       ],
+       [
+        "Al Riyadh",
+        0
+       ]
+      ]
+     ],
+     "tag": [
+      "GOLEADA",
+      "quatro",
+      "e",
+      "baixo"
+     ]
+    },
+    {
+     "de": "e",
+     "tema": "d",
+     "z": 1.03,
+     "rot": "barra",
+     "keys": [
+      [
+       "TOPO",
+       "topo"
+      ]
+     ],
+     "risco": 1,
+     "cartao": [
+      "linha",
+      "2026",
+      "d",
+      "2026"
+     ]
+    }
+   ],
+   "barra": [
+    "Saudi Pro League",
+    "Arábia"
+   ]
+  },
+  {
+   "voz": "n4",
+   "heroi": "toney",
+   "batidas": [
+    {
+     "de": "Amanhã",
+     "tema": "l",
+     "z": 1.0,
+     "rot": "pilula",
+     "keys": [
+      [
+       "FINAL",
+       "final"
+      ]
+     ],
+     "risco": 1,
+     "cartao": [
+      "calendario",
+      "tem",
+      "e",
+      [
+       "23",
+       "DEZ"
+      ]
+     ]
+    },
+    {
+     "de": "Al",
+     "tema": "d",
+     "z": 1.1,
+     "keys": [
+      [
+       "AL AHLI",
+       "Al"
+      ]
+     ]
+    },
+    {
+     "de": "e",
+     "tema": "l",
+     "z": 1.0,
+     "heroi": "cr7",
+     "keys": [
+      [
+       "AL NASSR",
+       "Al"
+      ]
+     ]
+    },
+    {
+     "de": "às",
+     "tema": "y",
+     "z": 1.1,
+     "rot": "pilula",
+     "keys": [
+      [
+       "13H",
+       "treze"
+      ]
+     ],
+     "cartao": [
+      "relogio",
+      "treze",
+      "d"
+     ],
+     "tag": [
+      "DE|BRASÍLIA",
+      "horas",
+      "e"
+     ]
+    },
+    {
+     "de": "transmissão",
+     "tema": "d",
+     "z": 1.0,
+     "rot": "barra",
+     "keys": [
+      [
+       "LOGO",
+       "aqui"
+      ]
+     ],
+     "vivo": "ao",
+     "risco": 1
+    }
+   ],
+   "barra": [
+    "Supercopa Saudita",
+    "Supercopa"
+   ]
+  },
+  {
+   "voz": "n5",
+   "heroi": "mirassol",
+   "batidas": [
+    {
+     "de": "A",
+     "tema": "d",
+     "z": 1.0,
+     "dx": 330,
+     "rot": "pilula",
+     "keys": [
+      [
+       "TRANSFERÊNCIAS",
+       "transferências"
+      ]
+     ],
+     "cartao": [
+      "troca",
+      "clubes",
+      "e"
+     ],
+     "tag": [
+      "LIVRES NA|SÉRIE A",
+      "Série",
+      "d",
+      "alto"
+     ],
+     "risco": 1,
+     "alto": 1
+    },
+    {
+     "de": "e",
+     "tema": "l",
+     "z": 1.05,
+     "dx": 0,
+     "rot": "barra",
+     "keys": [
+      [
+       "IMPEDIMENTO",
+       "impedimento"
+      ]
+     ],
+     "cartao": [
+      "imped",
+      "semiautomático",
+      "e"
+     ],
+     "tag": [
+      "SEMI|AUTOMÁTICO",
+      "semiautomático",
+      "d",
+      "alto"
+     ],
+     "alto": 1
+    },
+    {
+     "de": "vale",
+     "tema": "d",
+     "z": 1.0,
+     "dx": -260,
+     "rot": "barra",
+     "keys": [
+      [
+       "TODOS",
+       "todos"
+      ]
+     ],
+     "risco": 1,
+     "tag": [
+      "OS JOGOS",
+      "jogos",
+      "d",
+      "alto"
+     ]
+    }
+   ],
+   "barra": [
+    "Brasileirão Série A",
+    "Série"
+   ]
+  },
+  {
+   "voz": "n6",
+   "heroi": "novo",
+   "batidas": [
+    {
+     "de": "Na",
+     "tema": "l",
+     "z": 1.0,
+     "rot": "pilula",
+     "keys": [
+      [
+       "NOVORIZONTINO",
+       "Novorizontino"
+      ]
+     ]
+    },
+    {
+     "de": "é",
+     "tema": "y",
+     "z": 1.14,
+     "rot": "barra",
+     "keys": [
+      [
+       "CAMPEÃO",
+       "campeão"
+      ]
+     ],
+     "risco": 1,
+     "tag": [
+      "INÉDITO",
+      "inédito",
+      "d",
+      "alto"
+     ]
+    },
+    {
+     "de": "setenta",
+     "tema": "l",
+     "z": 1.05,
+     "keys": [
+      [
+       "73 PONTOS",
+       "setenta"
+      ]
+     ],
+     "risco": 1,
+     "cartao": [
+      "trofeu",
+      "pontos",
+      "d"
+     ]
+    },
+    {
+     "de": "Juventude",
+     "tema": "d",
+     "z": 1.0,
+     "keys": [
+      [
+       "JUVENTUDE",
+       "Juventude"
+      ],
+      [
+       "FORTALEZA",
+       "Fortaleza"
+      ],
+      [
+       "VILA NOVA",
+       "Vila"
+      ],
+      [
+       "SOBEM",
+       "sobem"
+      ]
+     ],
+     "cartao": [
+      "clubes",
+      "Juventude",
+      "e",
+      [
+       [
+        "Juventude",
+        "Juventude"
+       ],
+       [
+        "Fortaleza",
+        "Fortaleza"
+       ],
+       [
+        "Vila Nova",
+        "Vila"
+       ]
+      ]
+     ],
+     "alto": 1
+    }
+   ],
+   "barra": [
+    "Brasileirão Série B",
+    "Série"
+   ]
+  }
  ]
 }
