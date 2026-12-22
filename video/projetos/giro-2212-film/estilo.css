@@ -64,5 +64,5 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0
 #vcam { position: absolute; inset: 0; }
 #vanel { position: absolute; left: 0; top: 390px; width: 1080px; height: 1080px; overflow: visible; } #vanel text { font: 900 64px "GiroLarga"; fill: #FFD318; }
 #vg { position: absolute; left: 0; width: 1080px; top: 640px; text-align: center; font: 900 190px/1 "GiroLarga"; letter-spacing: -.03em; white-space: nowrap; } #vg i { background: linear-gradient(180deg, #fff 30%, #cfcfca 90%); -webkit-background-clip: text; background-clip: text; }
-#vlogo { position: absolute; left: 250px; top: 810px; width: 580px; }
+#vlogo { opacity: 0; position: absolute; left: 250px; top: 810px; width: 580px; }
 #vdia { opacity: 0; position: absolute; left: 430px; top: 1130px; background: #FFD318; color: #0b0b0b; font: 900 84px/1 "GiroLarga"; letter-spacing: -.03em; white-space: nowrap; border-radius: 26px; padding: 22px 32px 18px; }

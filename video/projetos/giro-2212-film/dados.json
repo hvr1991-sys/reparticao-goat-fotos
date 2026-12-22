@@ -132,10 +132,22 @@
        "liderança"
       ]
      ],
+     "risco": 1
+    },
+    {
+     "de": "pontos",
+     "tema": "d",
+     "z": 1.0,
+     "keys": [
+      [
+       "31 PONTOS",
+       "pontos"
+      ]
+     ],
      "risco": 1,
      "cartao": [
       "tabela",
-      "trinta",
+      "pontos",
       "d",
       [
        [
@@ -149,11 +161,6 @@
         30
        ]
       ]
-     ],
-     "tag": [
-      "31|PONTOS",
-      "um",
-      "e"
      ]
     }
    ],
