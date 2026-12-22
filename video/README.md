@@ -35,3 +35,8 @@ Decupagem de referência: `python3 video/tools/decupar_ref.py ref.mp4 ref-decup/
 Montagem da linha do tempo do painel: `python3 video/tools/montar.py linha.json bruto1.mp4 [bruto2.mp4 …] -o montado.mkv` junta os pedaços (`seq`) de um ou mais vídeos na ordem e velocidade marcadas pelo dono (o `rapido.py` faz o mesmo sozinho quando a `tarja` tem `seq`).
 
 HeyGen (catálogo de música e efeitos do HyperFrames): login com `NODE_USE_ENV_PROXY=1 hyperframes auth login --device`; comandos que acessam a HeyGen precisam de `NODE_USE_ENV_PROXY=1` neste ambiente.
+
+## Kit Edita Aí (somado em dez/2026)
+- Skills novas em `.claude/skills/`: motionsmith, anim-* (gráfico, 3D explodido, mapa, minimalista, low-poly, bonequinho), motion-narrado, animacao-saas, ui-para-video, som-do-video, video-referencias, impeccable, estilo-vidro, edita-ai-voz. Regras do GOAT (`CLAUDE.md`, `MEMORIA.md`) mandam quando houver conflito.
+- Motion: cardápio `video/CARDAPIO-MOTION.md`, perfil da marca `MOTIONSMITH.md` (raiz), kit em `.claude/kit/` (preparar uma vez com `bash video/setup-motion.sh`), efeitos CC0 em `video/sfx/motionsmith/`. Os 26 estilos também estão no cardápio do painel (tag `motion`).
+- Voz pt-BR: conector "Edita Aí Vozes" (`.mcp.json`, voz padrão `pt-BR-Chirp3-HD-Achird`). Scripts de som/vídeo do kit em `scripts/`, método em `06-metodo/`.

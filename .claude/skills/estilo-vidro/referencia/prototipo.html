@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edita Aí</title>
+<meta name="claude:search" content="Protótipo funcionando do Edita Aí, um editor de vídeo para redes sociais com agente. A pessoa entra, sobe o vídeo bruto, pede a edição, acompanha o agente montar legenda, gancho e b-roll na linha do tempo, ajusta pelo chat ou à mão e vê os pedidos entregues. Visual escuro em vidro fosco, minimalista e arredondado, parecido com CapCut ou um editor profissional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Barlow;src:url(assets/barlow.ttf) format("truetype");font-weight:700}
+:root{color-scheme:dark;--bg:#0b0b0d;--ink:#f1efeb;--mute:#a19fa6;--dim:#6f6d74;--glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.09);--line:rgba(255,255,255,.09);--acc:#ff5b2e;--acc-ink:#1a0803;--ok:#7fd39b;--warn:#f29b8f;--r:20px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.glass{background:var(--glass);backdrop-filter:blur(28px) saturate(1.4);-webkit-backdrop-filter:blur(28px) saturate(1.4);border:1px solid var(--line);border-radius:var(--r)}
+.mute{color:var(--mute)}
+.btn{height:40px;padding:0 18px;border-radius:999px;background:var(--glass2);border:1px solid var(--line);font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s}
+.btn:hover{background:rgba(255,255,255,.14)}
+.pri{height:40px;padding:0 20px;border-radius:999px;background:var(--acc);color:var(--acc-ink);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,filter .15s}
+.pri:hover{filter:brightness(1.07)}.pri:active{transform:scale(.97)}.pri:disabled{opacity:.45;cursor:default}
+.fld{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:16px}
+.fld:focus{outline:none;border-color:rgba(255,91,46,.6)}
+svg{flex:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#amb{position:fixed;inset:-10%;z-index:-1;background:url(assets/poster.jpg) center/cover;filter:blur(70px) saturate(1.3) brightness(.35);transform:scale(1.1)}
+#amb::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 70% 20%,rgba(255,91,46,.12),transparent 70%),rgba(8,8,10,.55)}
+.logo{font:900 20px Inter;letter-spacing:-.5px;white-space:nowrap}.logo b{background:var(--acc);color:var(--acc-ink);padding:0 6px;border-radius:6px;font-weight:900}
+.app{display:flex;gap:12px;padding:12px;min-height:100vh}
+#rail{flex:0 0 220px;padding:20px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:12px;height:calc(100vh - 24px)}
+#rail .logo{padding:0 12px 22px}
+#rail a{display:flex;align-items:center;gap:12px;height:42px;padding:0 12px;border-radius:14px;color:var(--mute);text-decoration:none}
+#rail a.on{background:var(--glass2);color:var(--ink);font-weight:600}
+#rail a:hover{color:var(--ink)}
+#rail .new{margin-bottom:14px;color:var(--acc-ink);justify-content:center}
+#me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:rgba(255,255,255,.04)}
+.av{width:34px;height:34px;border-radius:17px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:12px;font-weight:600}
+main{flex:1;display:flex;flex-direction:column;gap:12px}
+.view{display:none}.view.on{display:flex}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;transition:.25s;padding:12px 18px;z-index:50;pointer-events:none;font-size:14px}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.app{flex-direction:column;padding:8px 8px 90px}#rail{position:fixed;left:8px;right:8px;bottom:8px;top:auto;height:auto;flex-direction:row;padding:6px;z-index:20;justify-content:space-around}#rail .logo,#me,#rail .lbl{display:none}#rail .new{margin:0;width:48px;padding:0}#rail a{height:48px;padding:0 14px}}
+</style>
+<div id="amb" aria-hidden="true"></div>
+
+<!-- ENTRAR -->
+<style>
+#v-entrar{min-height:100vh;align-items:center;justify-content:center;gap:12px;padding:12px;flex-wrap:wrap}
+#v-entrar .show{flex:1 1 480px;max-width:620px;height:min(860px,calc(100vh - 24px));display:grid;place-items:center;position:relative;overflow:hidden}
+#v-entrar .phone{container-type:inline-size;height:min(640px,80%);aspect-ratio:9/16;border-radius:26px;overflow:hidden;position:relative;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+#v-entrar .phone video{width:100%;height:100%;object-fit:cover;display:block}
+#v-entrar form{flex:0 1 460px;padding:48px 44px;display:flex;flex-direction:column;gap:14px}
+#v-entrar h1{font-size:32px;font-weight:600;letter-spacing:-.03em;margin:28px 0 0;line-height:1.1}
+#v-entrar label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute)}
+#v-entrar .row{display:flex;justify-content:space-between;font-size:14px}
+#v-entrar .row a{color:var(--mute)}
+</style>
+<section class="view" id="v-entrar">
+<div class="show glass"><div class="phone"><video src="assets/bruto.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline></video><div class="cap" data-demo></div></div></div>
+<form class="glass" id="fLogin">
+<span class="logo">Edita <b>AÍ</b></span>
+<h1>Entrar</h1><p class="mute" style="margin:0 0 6px">Use o e-mail que o administrador liberou.</p>
+<label>E-mail<input class="fld" id="lEmail" type="email" value="ana@eutreinei.com.br" autocomplete="username"></label>
+<label>Senha<input class="fld" id="lSenha" type="password" value="demonstracao" autocomplete="current-password"></label>
+<button class="pri" style="height:48px;margin-top:8px">Entrar</button>
+<div class="row"><a href="#" data-toast="Peça ao administrador uma senha nova.">Esqueci a senha</a><a href="#" data-toast="Seu pedido de acesso foi para o administrador.">Pedir acesso</a></div>
+<p class="mute" style="font-size:13px;margin:8px 0 0">Protótipo: qualquer e-mail entra.</p>
+</form>
+</section>
+
+<div class="app" id="app" hidden>
+<nav id="rail" class="glass" aria-label="Áreas">
+<span class="logo">Edita <b>AÍ</b></span>
+<a href="#editar" class="pri new" aria-label="Novo vídeo"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 4v12M4 10h12"/></svg><span class="lbl">Novo vídeo</span></a>
+<a href="#inicio" data-nav="inicio"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l7-6 7 6v8H3z"/></svg><span class="lbl">Início</span></a>
+<a href="#editar" data-nav="editar"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4" width="15" height="12" rx="3"/><path d="M8 8l4 2-4 2z" fill="currentColor"/></svg><span class="lbl">Edição completa</span></a>
+<a href="#rapida" data-nav="rapida"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="14" r="2.5"/><path d="M8 7.5L17 15M8 12.5L17 5"/></svg><span class="lbl">Edição rápida</span></a>
+<a href="#pedidos" data-nav="pedidos"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="14" height="14" rx="3"/><path d="M7 8h6M7 12h4"/></svg><span class="lbl">Pedidos</span></a>
+<div id="me"><span class="av">AS</span><span><b style="display:block;font-weight:600;font-size:14px">Ana Souza</b><span class="mute" style="font-size:12px">EuTreinei · demonstração</span></span></div>
+</nav>
+<main>
+
+<!-- INÍCIO -->
+<style>
+#v-inicio{flex-direction:column;gap:12px}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:22px 26px}
+.top h1{margin:0;font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.srch{display:flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;background:rgba(0,0,0,.25);border:1px solid var(--line);width:min(320px,100%);margin-left:auto;color:var(--mute)}
+.srch input{background:none;border:0;outline:0;flex:1;font-size:15px}
+.hero{display:flex;gap:12px;flex-wrap:wrap}
+#drop{flex:2 1 420px;padding:30px;display:flex;align-items:center;gap:26px;cursor:pointer;transition:background .2s;min-height:210px}
+#drop.over,#drop:hover{background:rgba(255,255,255,.08)}
+#drop .up{width:68px;height:68px;border-radius:34px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;flex:none}
+#drop h2{margin:0 0 6px;font-size:21px;font-weight:600;letter-spacing:-.01em}
+#agora{flex:1 1 280px;padding:22px;display:flex;flex-direction:column;gap:14px}
+#agora h2,.sec h2{margin:0;font-size:16px;font-weight:600}
+.job{display:flex;gap:12px;align-items:center}.job img{width:42px;height:75px;object-fit:cover;border-radius:10px}
+.bar{height:4px;border-radius:2px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:2px;transition:width .4s}
+.sec{padding:22px 26px;display:flex;flex-direction:column;gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;gap:10px;text-align:left;color:inherit}
+.card img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;display:block;transition:transform .2s}
+.card:hover img{transform:translateY(-3px)}
+.card b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-ok{color:var(--ok)}.st-ed{color:#ff9b7a}.st-aj{color:var(--warn)}
+</style>
+<section class="view" id="v-inicio">
+<div class="top glass"><h1>Boa noite, Ana</h1><label class="srch"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4"/></svg><input type="search" id="busca" placeholder="Buscar vídeo" aria-label="Buscar vídeo"></label></div>
+<div class="hero">
+<label id="drop" class="glass"><span class="up"><svg width="26" height="26" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 14V3M6 7l4-4 4 4M3 14v3h14v-3"/></svg></span>
+<span><h2>Solte o vídeo bruto aqui</h2><span class="mute">Ou toque para escolher. Teste com um vídeo seu: ele abre na edição completa.</span></span>
+<input type="file" id="fBruto" accept="video/*" hidden></label>
+<div id="agora" class="glass"><h2>Editando agora</h2><div id="jobs"></div></div>
+</div>
+<div class="sec glass"><div style="display:flex;align-items:baseline;gap:10px"><h2>Recentes</h2><span class="mute" id="nRec"></span><a href="#pedidos" style="margin-left:auto;color:#ff8a66;text-decoration:none;font-size:14px">Ver todos</a></div><div class="grid" id="rec"></div></div>
+</section>
+
+<!-- EDIÇÃO COMPLETA -->
+<style>
+#v-editar,#v-rapida{flex-direction:column;gap:12px}
+.bar2{display:flex;align-items:center;gap:14px;padding:10px 10px 10px 22px;flex-wrap:wrap}
+.bar2 h1{font-size:16px;font-weight:600;margin:0}
+.work{display:flex;gap:12px;flex-wrap:wrap}
+.media{flex:0 1 250px;padding:16px 12px;display:flex;flex-direction:column;gap:6px}
+.media h2,.ped h2{font-size:15px;font-weight:600;margin:0 8px 8px}
+.mi{display:flex;gap:12px;align-items:center;padding:8px;border-radius:14px}.mi.on{background:var(--glass2)}
+.mi img{width:34px;height:60px;object-fit:cover;border-radius:8px;flex:none}
+.mi b{display:block;font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage{flex:999 1 380px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:14px;background:rgba(0,0,0,.18)}
+.scr{container-type:inline-size;height:min(520px,56vh);aspect-ratio:9/16;border-radius:22px;overflow:hidden;position:relative;background:#000;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.scr video,.scr .broll{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scr .broll{opacity:0;transition:opacity .12s}
+.cap{position:absolute;left:4%;right:4%;text-align:center;line-height:.88;text-shadow:0 2px 10px rgba(0,0,0,.45);pointer-events:none;top:62%}
+.cap s{display:block;text-decoration:none;font:600 5cqw Inter;color:#fff}
+.cap b{display:block;font:700 15cqw Barlow,Impact,sans-serif;color:#ffd23f;letter-spacing:-.3px}
+.cap.pop b{animation:pop .22s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(1.25)}}
+.ctl{display:flex;align-items:center;gap:14px;background:var(--glass2);border:1px solid var(--line);border-radius:999px;padding:4px 18px 4px 4px}
+.play{width:38px;height:38px;border-radius:19px;background:var(--ink);color:#0b0b0d;display:grid;place-items:center}
+.tc{font-variant-numeric:tabular-nums;font-size:14px}
+.ped{flex:0 1 340px;display:flex;flex-direction:column;padding-top:16px}
+.ped .body{flex:1;padding:0 18px;display:flex;flex-direction:column;gap:14px}
+.brief{background:rgba(0,0,0,.22);border-radius:14px;padding:14px;font-size:14px}
+.refs{display:flex;gap:8px;margin-top:10px}.refs img{width:42px;height:75px;object-fit:cover;border-radius:8px}
+#log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px}
+#log li{display:grid;grid-template-columns:44px 1fr;gap:8px;color:var(--mute);animation:in .3s ease-out}
+#log li.cur{color:var(--ink);font-weight:600}#log li.me{color:#ffd6c8}
+#log li span:first-child{font-variant-numeric:tabular-nums;color:var(--dim)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.ask{display:flex;gap:8px;padding:12px}
+.ask input{border-radius:999px;height:44px;padding:0 18px}
+.tl{padding:14px 20px 18px}
+.tlh{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tlh h2{margin:0 12px 0 0;font-size:15px;font-weight:600}
+.tlh .btn{height:32px;font-size:13px;padding:0 14px}
+.tracks{position:relative;display:grid;grid-template-columns:70px minmax(0,1fr);row-gap:8px;column-gap:12px;align-items:center;font-size:13px;user-select:none}
+.tracks>span{color:var(--mute)}
+.lane{position:relative;height:24px;border-radius:9px;background:rgba(255,255,255,.04)}
+.lane.v{height:50px;overflow:hidden;cursor:pointer}
+.film{position:absolute;inset:0;display:flex}.film img{height:100%;flex:1;object-fit:cover;min-width:0}
+.blk{position:absolute;top:0;bottom:0;border-radius:9px;font-size:12px;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden;animation:in .35s ease-out}
+.blk.leg{background:rgba(255,210,63,.16);color:#f6dc86}.blk.gan{background:rgba(255,91,46,.2);color:#ffad94}.blk.br{background:rgba(127,211,155,.16);color:#a9e6bd;gap:6px}
+.blk.br img{height:100%;aspect-ratio:1;object-fit:cover;margin-left:-8px;border-radius:9px 0 0 9px}
+.dot{position:absolute;top:6px;width:12px;height:12px;border-radius:6px;background:rgba(255,255,255,.28);animation:in .3s}
+.cutm{position:absolute;top:0;bottom:0;width:3px;background:#0b0b0d;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.wave{width:100%;height:30px;display:block;border-radius:9px;background:rgba(110,157,186,.1)}
+.ph{position:absolute;top:-4px;bottom:-4px;width:2px;border-radius:1px;background:var(--acc);pointer-events:none;left:82px}
+.ph::before{content:"";position:absolute;top:-4px;left:-4px;width:10px;height:10px;border-radius:5px;background:var(--acc)}
+.work-r{position:absolute;top:-6px;bottom:-6px;border-radius:10px;background:rgba(255,91,46,.1);box-shadow:inset 0 0 0 1px rgba(255,91,46,.45);pointer-events:none;transition:left .5s,width .5s;opacity:0}
+.seg{position:absolute;top:0;bottom:0;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.seg.sel{box-shadow:inset 0 0 0 2px var(--acc)}
+.seg.del{background:repeating-linear-gradient(135deg,rgba(11,11,13,.85) 0 6px,rgba(11,11,13,.6) 6px 12px)}
+#dlg{position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,.45);z-index:40}
+#dlg.on{display:grid}
+#dlg .box{width:min(420px,92vw);padding:28px;display:flex;flex-direction:column;gap:14px}
+@media(max-width:900px){.media{display:none}.ped{flex:1 1 100%}.scr{height:min(520px,70vh)}}
+</style>
+<section class="view" id="v-editar">
+<div class="bar2 glass"><h1 id="eTitulo">Legging Sculpt · Reels de lançamento</h1><span class="mute" style="font-size:13px" id="eSalvo">rascunho</span><span style="flex:1"></span><span class="mute" style="font-size:13px">1080×1920 · 30 fps</span><button class="pri" id="bExport" disabled>Exportar vídeo</button></div>
+<div class="work">
+<div class="media glass"><h2>Mídia</h2><div id="midia"></div><label class="btn" style="margin-top:8px;height:44px">Trocar vídeo<input type="file" accept="video/*" hidden data-bruto></label></div>
+<div class="stage glass"><div class="scr" id="scrE"><video id="vE" playsinline preload="auto"></video><img class="broll" id="brE" src="assets/broll-full.jpg" alt="B-roll: close do tecido"><div class="cap" id="capE"></div></div>
+<div class="ctl"><button class="play" id="pE" aria-label="Tocar"></button><span class="tc" id="tcE">0:00 / 0:00</span></div></div>
+<div class="ped glass"><h2>Pedido</h2><div class="body">
+<div class="brief"><span id="briefTxt">Reels de 10 s da legging nova. Começa com "ficou transparente?", mostra o agachamento e fecha com o conjunto. Legenda como o print 1, destaque do print 2 e o close do tecido como b-roll.</span><div class="refs"><img src="assets/ref1.jpg" alt="Print de referência 1"><img src="assets/ref2.jpg" alt="Print de referência 2"></div><div class="mute" style="font-size:12px;margin-top:8px">Ana · 23:38 · 2 prints</div></div>
+<button class="pri" id="bAgente" style="height:46px">Mandar para o agente editar</button>
+<ol id="log"></ol></div>
+<form class="ask" id="fAjuste"><input class="fld" id="ajTxt" placeholder="Pedir um ajuste… ex.: legenda mais pra cima" aria-label="Pedir um ajuste"><button class="pri" style="height:44px">Enviar</button></form>
+</div></div>
+<div class="tl glass"><div class="tlh"><h2>Linha do tempo</h2><span class="mute" style="font-size:13px" id="tlNote">Toque ou arraste para ir a um ponto.</span><span style="flex:1"></span><span style="font-size:13px;color:#ff9b7a" id="agNow"></span></div>
+<div class="tracks" id="trE">
+<span>B-roll</span><div class="lane" id="lnB"></div>
+<span>Vídeo</span><div class="lane v" id="lnV"><div class="film" data-film></div></div>
+<span>Gancho</span><div class="lane" id="lnG"></div>
+<span>Legenda</span><div class="lane" id="lnL"></div>
+<span>Efeitos</span><div class="lane" id="lnS"></div>
+<span>Voz</span><canvas class="wave" data-wave></canvas>
+<span>Trilha</span><div class="lane" id="lnT"></div>
+<div class="work-r" id="wr"></div><div class="ph" id="phE"></div>
+</div></div>
+</section>
+
+<!-- EDIÇÃO RÁPIDA -->
+<style>
+.tools{flex:0 0 96px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.tool{height:68px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;color:var(--mute)}
+.tool.on{background:var(--glass2);color:var(--ink);font-weight:600}
+.insp{flex:0 1 340px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.insp h2{margin:0;font-size:15px;font-weight:600}
+.insp label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute)}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mods button{height:68px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid var(--line);display:grid;place-items:center}
+.mods button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.gan{position:absolute;left:6%;right:6%;text-align:center;cursor:grab;touch-action:none}
+.gan.m0{font:700 14cqw/0.95 Barlow,Impact,sans-serif;color:#ffd23f;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.gan.m1 span{display:inline-block;background:#fff;color:#111;font:600 5.4cqw Inter;padding:7px 12px;border-radius:10px}
+.gan.m2{font:500 5.4cqw Inter;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.gan.sel{outline:1.5px dashed rgba(255,255,255,.75);outline-offset:6px;border-radius:8px}
+@media(max-width:900px){.tools{flex:1 1 100%;flex-direction:row}.tool{flex:1}.insp{flex:1 1 100%}}
+</style>
+<section class="view" id="v-rapida">
+<div class="bar2 glass"><h1>Tecido que não marca</h1><span class="mute" style="font-size:13px">edição rápida · você edita, sem gastar o Claude</span><span style="flex:1"></span><button class="pri" id="bBaixar">Baixar vídeo</button></div>
+<div class="work">
+<nav class="tools glass" aria-label="Ferramentas"><button class="tool" data-tool="cortar"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="14" r="2.5"/><path d="M8 7.5L17 15M8 12.5L17 5"/></svg>Cortar</button><button class="tool on" data-tool="gancho"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h12M10 5v11"/></svg>Gancho</button><button class="tool" data-tool="legenda"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4" width="15" height="12" rx="3"/><path d="M6 11h3M11 11h3"/></svg>Legenda</button></nav>
+<div class="stage glass"><div class="scr" id="scrR"><video id="vR" playsinline preload="auto"></video><div class="gan m0 sel" id="ganR"></div><div class="cap" id="capR" hidden></div></div>
+<div class="ctl"><button class="play" id="pR" aria-label="Tocar"></button><span class="tc" id="tcR">0:00 / 0:00</span></div></div>
+<div class="insp glass" id="insp"></div>
+</div>
+<div class="tl glass"><div class="tlh"><h2>Linha do tempo</h2><button class="btn" id="bDiv">Dividir na agulha</button><button class="btn" id="bDel">Apagar trecho</button><button class="btn" id="bUndo">Desfazer</button><span class="mute" style="font-size:13px" id="rNote">Toque num trecho para selecionar.</span></div>
+<div class="tracks" id="trR">
+<span>Vídeo</span><div class="lane v" id="lnRV"><div class="film" data-film></div><div id="segs"></div></div>
+<span>Gancho</span><div class="lane" id="lnRG"></div>
+<span>Voz</span><canvas class="wave" data-wave></canvas>
+<div class="ph" id="phR"></div>
+</div></div>
+</section>
+
+<!-- PEDIDOS -->
+<style>
+#v-pedidos{gap:12px;flex-wrap:wrap}
+.lst{flex:1 1 380px;padding:22px 14px;display:flex;flex-direction:column;gap:4px}
+.lst h1{margin:0;font-size:30px;font-weight:600;letter-spacing:-.03em}
+.filt{display:flex;gap:8px;padding:6px 10px 12px;flex-wrap:wrap}.filt .btn{height:34px;font-size:13px}.filt .btn[aria-pressed=true]{background:var(--ink);color:#0b0b0d}
+.row{display:flex;gap:14px;align-items:center;padding:10px;border-radius:16px;text-align:left;width:100%}
+.row:hover{background:rgba(255,255,255,.05)}.row.on{background:var(--glass2)}
+.row img{width:44px;height:78px;object-fit:cover;border-radius:9px;flex:none}
+.det{flex:1 1 520px;padding:24px;display:flex;gap:28px;flex-wrap:wrap;align-content:flex-start}
+.det .scr{height:min(540px,64vh)}
+.det .side{flex:1 1 240px;display:flex;flex-direction:column;gap:14px}
+.det h2{margin:0;font-size:23px;font-weight:600;letter-spacing:-.02em}
+.vers{display:flex;flex-direction:column;gap:8px;font-size:14px}.vers div{display:flex;justify-content:space-between;gap:10px}
+</style>
+<section class="view" id="v-pedidos">
+<div class="lst glass"><div style="display:flex;align-items:baseline;gap:10px;padding:0 10px 12px"><h1>Pedidos</h1><span class="mute" id="nPed"></span></div>
+<div class="filt" role="group" aria-label="Filtrar"><button class="btn" data-f="todos" aria-pressed="true">Todos</button><button class="btn" data-f="ed" aria-pressed="false">Em andamento</button><button class="btn" data-f="ok" aria-pressed="false">Prontos</button></div>
+<div id="peds"></div></div>
+<div class="det glass" id="det"></div>
+</section>
+
+</main></div>
+<div id="dlg"><div class="box glass" role="dialog" aria-modal="true" aria-labelledby="dlgT"><h2 id="dlgT" style="margin:0;font-size:20px;font-weight:600">Exportando</h2><p class="mute" id="dlgP" style="margin:0">Montando o vídeo em 1080×1920…</p><div class="bar" style="height:6px"><i id="dlgBar" style="width:0"></i></div><button class="btn" id="dlgOk" hidden>Ver em Pedidos</button></div></div>
+<div id="toast" class="glass"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=t=>{t=Math.max(0,t||0);return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove('on'),2600)};
+const now=()=>new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+const PLAY='<svg width="14" height="14" viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg>',PAUSE='<svg width="14" height="14" viewBox="0 0 20 20"><path d="M6 4h3v12H6zM11 4h3v12h-3z" fill="currentColor"/></svg>';
+
+// legenda de exemplo (no estilo da referência: frase curta + palavra forte)
+let CAPS=[[0,1.8,'ficou','TRANSPARENTE?'],[2,3.6,'olha o','AGACHAMENTO'],[3.8,5.3,'não marca','NADA'],[5.6,7.4,'tecido que','SEGURA'],[7.8,9.9,'conjunto','COMPLETO']];
+const S={src:'assets/bruto.mp4',dur:10,custom:false,capOn:false,capTop:62,capCor:'#ffd23f',capScale:1,brOn:false,run:false,done:false};
+
+// ---------- navegação ----------
+const views=['entrar','inicio','editar','rapida','pedidos'];
+function go(){let v=location.hash.slice(1);if(!views.includes(v))v=S.logged?'inicio':'entrar';if(!S.logged)v='entrar';
+ $('#v-entrar').classList.toggle('on',v==='entrar');$('#app').hidden=v==='entrar';
+ views.slice(1).forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+ $$('#rail a[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===v));
+ [$('#vE'),$('#vR')].forEach(x=>x&&!x.paused&&x.pause());
+ if(v==='editar')setTimeout(()=>drawWaves(),50);if(v==='rapida'){renderInsp();renderSegs();setTimeout(()=>drawWaves(),50)}if(v==='pedidos')renderPeds();if(v==='inicio')renderInicio();window.scrollTo(0,0)}
+addEventListener('hashchange',go);
+$('#fLogin').addEventListener('submit',e=>{e.preventDefault();S.logged=true;location.hash='inicio';go()});
+$$('[data-toast]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast(a.dataset.toast)}));
+try{S.logged=sessionStorage.getItem('ea-in')==='1'}catch{}
+addEventListener('hashchange',()=>{try{S.logged&&sessionStorage.setItem('ea-in','1')}catch{}});
+
+// ---------- dados ----------
+const PEDS=[{id:1,t:'Ficou transparente?',img:'assets/p0.jpg',st:'ok',m:'Hoje, 23:41 · Completa',d:'0:15',video:true,vers:[['Versão 2 · legenda mais alta','23:41'],['Versão 1','23:20']]},
+{id:2,t:'Lançamento da coleção',img:'assets/p5.jpg',st:'ed',m:'Hoje, 23:30 · Completa',d:'0:20',prog:60,etapa:'Colocando legenda · 3 de 5',vers:[]},
+{id:3,t:'Tecido que não marca',img:'assets/p3.jpg',st:'aj',m:'Hoje, 22:10 · Rápida',d:'0:09',vers:[['Versão 1','22:10']]},
+{id:4,t:'Teste do agachamento',img:'assets/p1.jpg',st:'ok',m:'Ontem · Completa',d:'0:12',vers:[['Versão 1','ontem']]},
+{id:5,t:'Conjunto completo',img:'assets/p2.jpg',st:'ok',m:'Ontem · Rápida',d:'0:18',vers:[['Versão 1','ontem']]},
+{id:6,t:'3 jeitos de usar',img:'assets/p4.jpg',st:'ok',m:'Seg · Completa',d:'0:30',vers:[['Versão 1','seg']]}];
+const STL={ok:['Pronto','st-ok'],ed:['Editando','st-ed'],aj:['Precisa de ajuste','st-aj']};
+let selPed=1,filt='todos';
+
+function renderInicio(){const q=($('#busca').value||'').toLowerCase();const it=PEDS.filter(p=>p.t.toLowerCase().includes(q));
+ $('#nRec').textContent=PEDS.length+' vídeos';
+ $('#rec').innerHTML=it.map(p=>`<button class="card" data-ped="${p.id}"><img src="${p.img}" alt=""><span><b>${esc(p.t)}</b><span class="${STL[p.st][1]}" style="font-size:13px">${STL[p.st][0]}</span><span class="mute" style="font-size:13px"> · ${p.d}</span></span></button>`).join('')||'<p class="mute">Nada com esse nome.</p>';
+ $('#jobs').innerHTML=PEDS.filter(p=>p.st==='ed').map(p=>`<div class="job"><img src="${p.img}" alt=""><span style="flex:1"><b style="display:block;font-weight:600">${esc(p.t)}</b><span class="mute" style="font-size:13px">${esc(p.etapa||'Na fila')}</span><div class="bar"><i style="width:${p.prog||5}%"></i></div></span></div>`).join('')||'<p class="mute" style="margin:0">Nada sendo editado agora.</p>'}
+$('#busca').addEventListener('input',renderInicio);
+document.addEventListener('click',e=>{const c=e.target.closest('[data-ped]');if(c){selPed=+c.dataset.ped;location.hash='pedidos'}});
+// a fila "anda" sozinha na demonstração
+setInterval(()=>{const p=PEDS.find(x=>x.id===2);if(p.st!=='ed')return;p.prog=Math.min(100,(p.prog||0)+4);const et=['Cortando pausas','Montando o gancho','Colocando legenda','Posicionando b-roll','Efeitos e trilha'];p.etapa=et[Math.min(4,Math.floor(p.prog/20))]+' · '+(Math.min(4,Math.floor(p.prog/20))+1)+' de 5';
+ if(p.prog>=100){p.st='ok';p.m='Agora · Completa';p.vers=[['Versão 1',now()]];toast('"Lançamento da coleção" ficou pronto.')}
+ if($('#v-inicio').classList.contains('on'))renderInicio();if($('#v-pedidos').classList.contains('on'))renderPeds()},3000);
+
+// ---------- vídeo bruto: o do exemplo ou um seu ----------
+function setSrc(url,name){S.src=url;S.custom=!!name;['#vE','#vR'].forEach(s=>{const v=$(s);v.src=url;v.load()});
+ $('#midia').innerHTML=`<div class="mi on"><img id="miT" src="assets/poster.jpg" alt=""><span><b>${esc(name||'IMG_4821.MOV')}</b><span class="mute" style="font-size:12px" id="miD">vídeo bruto</span></span></div><div class="mi"><img src="assets/ref1.jpg" alt=""><span><b>print-legenda.jpg</b><span class="mute" style="font-size:12px">referência</span></span></div><div class="mi"><img src="assets/ref2.jpg" alt=""><span><b>print-destaque.jpg</b><span class="mute" style="font-size:12px">referência</span></span></div><div class="mi"><img src="assets/broll.jpg" alt=""><span><b>close-tecido.jpg</b><span class="mute" style="font-size:12px">b-roll</span></span></div>`;
+ resetAgent();buildFilm(url);buildWave(url)}
+function pick(f){if(!f)return;if(!f.type.startsWith('video')){toast('Escolha um arquivo de vídeo.');return}setSrc(URL.createObjectURL(f),f.name);$('#eTitulo').textContent=f.name.replace(/\.[^.]+$/,'');location.hash='editar';toast('Vídeo carregado. Mande para o agente editar.')}
+$('#fBruto').addEventListener('change',e=>pick(e.target.files[0]));
+$$('[data-bruto]').forEach(i=>i.addEventListener('change',e=>pick(e.target.files[0])));
+const dz=$('#drop');['dragover','dragenter'].forEach(x=>dz.addEventListener(x,e=>{e.preventDefault();dz.classList.add('over')}));['dragleave','drop'].forEach(x=>dz.addEventListener(x,()=>dz.classList.remove('over')));dz.addEventListener('drop',e=>{e.preventDefault();pick(e.dataTransfer.files[0])});
+
+// quadros da linha do tempo, tirados do próprio vídeo
+async function buildFilm(url){const v=document.createElement('video');v.muted=true;v.src=url;v.preload='auto';v.playsInline=true;
+ await new Promise(r=>{v.onloadeddata=r;v.onerror=r});const d=v.duration||10;S.dur=d;const n=12,c=document.createElement('canvas');c.width=90;c.height=160;const g=c.getContext('2d');const out=[];
+ for(let i=0;i<n;i++){await new Promise(r=>{v.onseeked=r;v.currentTime=Math.min(d-.05,(i+.5)*d/n)});const s=Math.max(c.width/v.videoWidth,c.height/v.videoHeight);g.drawImage(v,(c.width-v.videoWidth*s)/2,(c.height-v.videoHeight*s)/2,v.videoWidth*s,v.videoHeight*s);out.push(c.toDataURL('image/jpeg',.6))}
+ $$('[data-film]').forEach(f=>f.innerHTML=out.map(u=>`<img src="${u}" alt="">`).join(''));if($('#miT'))$('#miT').src=out[2];if($('#miD'))$('#miD').textContent='vídeo bruto · '+fmt(d);S.segs=[{a:0,b:d,del:false}];S.hist=[];renderSegs();renderTlStatic()}
+// onda da voz, calculada do áudio de verdade
+let PEAKS=null;
+async function buildWave(url){try{const b=await (await fetch(url)).arrayBuffer();const ac=new (window.AudioContext||window.webkitAudioContext)();const au=await ac.decodeAudioData(b);const ch=au.getChannelData(0),n=300,st=Math.floor(ch.length/n);PEAKS=[];for(let i=0;i<n;i++){let m=0;for(let j=i*st;j<(i+1)*st;j+=16)m=Math.max(m,Math.abs(ch[j]));PEAKS.push(m)}const mx=Math.max(...PEAKS)||1;PEAKS=PEAKS.map(x=>x/mx);ac.close?.()}catch{PEAKS=Array.from({length:300},(_,i)=>.2+.6*Math.abs(Math.sin(i*.37)*Math.sin(i*.09)))}drawWaves()}
+function drawWaves(){if(!PEAKS)return;$$('[data-wave]').forEach(cv=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;cv.width=w*devicePixelRatio;cv.height=h*devicePixelRatio;const g=cv.getContext('2d');g.scale(devicePixelRatio,devicePixelRatio);g.fillStyle='#7fb0cf';const bw=w/PEAKS.length;PEAKS.forEach((p,i)=>{const bh=Math.max(1,p*(h-6));g.fillRect(i*bw,(h-bh)/2,Math.max(1,bw-.6),bh)})})}
+const ro=new ResizeObserver(drawWaves);$$('[data-wave]').forEach(c=>ro.observe(c));
+
+// ---------- player genérico ----------
+function wire(vid,btn,tc,ph,tracks,lane){const v=$(vid);
+ $(btn).innerHTML=PLAY;$(btn).addEventListener('click',()=>{if(v.paused){if(v.ended||v.currentTime>=(v.duration||0)-.05)v.currentTime=0;v.play().catch(()=>{})}else v.pause()});
+ v.addEventListener('play',()=>$(btn).innerHTML=PAUSE);v.addEventListener('pause',()=>$(btn).innerHTML=PLAY);
+ const seek=e=>{const r=$(lane).getBoundingClientRect();const x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));v.currentTime=x*(v.duration||S.dur)};
+ let drag=false;const tr=$(tracks);tr.addEventListener('pointerdown',e=>{if(e.clientX<$(lane).getBoundingClientRect().left)return;drag=true;tr.setPointerCapture(e.pointerId);seek(e)});tr.addEventListener('pointermove',e=>drag&&seek(e));tr.addEventListener('pointerup',()=>drag=false);
+ return v}
+const vE=wire('#vE','#pE','#tcE','#phE','#trE','#lnV'),vR=wire('#vR','#pR','#tcR','#phR','#trR','#lnRV');
+function placePH(v,ph,lane,tr){const L=$(lane).offsetLeft,W=$(lane).offsetWidth;$(ph).style.left=(L+W*(v.currentTime/(v.duration||S.dur)))+'px'}
+function capHTML(t){const c=CAPS.find(c=>t>=c[0]&&t<c[1]);return c?[c,`<s>${esc(c[2])}</s><b style="color:${S.capCor};font-size:calc(15cqw*${S.capScale})">${esc(c[3])}</b>`]:[null,'']}
+let lastCap=null;
+function tick(){
+ const t=vE.currentTime;$('#tcE').textContent=fmt(t)+' / '+fmt(vE.duration||S.dur);placePH(vE,'#phE','#lnV','#trE');
+ const ce=$('#capE');if(S.capOn){const [c,h]=capHTML(t);ce.style.top=S.capTop+'%';if(c!==lastCap){ce.innerHTML=h;ce.classList.remove('pop');void ce.offsetWidth;c&&ce.classList.add('pop');lastCap=c}}else ce.innerHTML='';
+ $('#brE').style.opacity=(S.brOn&&t>=3.0&&t<4.2)?1:0;
+ // rápida
+ const r=vR.currentTime;$('#tcR').textContent=fmt(keptTime(r))+' / '+fmt(keptTotal());placePH(vR,'#phR','#lnRV','#trR');
+ const sg=(S.segs||[]).find(s=>r>=s.a&&r<s.b);if(sg&&sg.del&&!vR.paused){const nx=S.segs.find(s=>s.a>=sg.b&&!s.del);if(nx)vR.currentTime=nx.a+.001;else{vR.pause();vR.currentTime=sg.a}}
+ const g=$('#ganR');g.style.visibility=(vR.paused||(r>=G.ini&&r<G.ini+G.dur))?'visible':'hidden';
+ const cr=$('#capR');if(!cr.hidden){const [c,h]=capHTML(r);cr.innerHTML=h}
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+
+// ---------- agente (simulado neste protótipo) ----------
+const STEPS=[['Li o pedido e as 2 referências',[.0,1]],['Cortei 6 pausas: 0:16 → 0:10',[0,1],'cut'],['Gancho "ficou transparente?" no estilo do print 1',[0,.2],'gan'],['Legenda palavra a palavra, destaque como no print 2',[.18,.82],'leg'],['Close do tecido como b-roll aos 0:03',[.28,.44],'br'],['Efeitos sonoros e trilha abaixada sob a voz',[0,1],'sfx'],['Pronto. Confira e exporte.',null,'fim']];
+function logAdd(t,cls){const li=document.createElement('li');li.className=cls||'';li.innerHTML=`<span>${now()}</span><span>${esc(t)}</span>`;$$('#log li.cur').forEach(x=>x.classList.remove('cur'));$('#log').append(li);return li}
+function resetAgent(){S.run=S.done=S.capOn=S.brOn=false;$('#log').innerHTML='';['#lnB','#lnG','#lnL','#lnS','#lnT'].forEach(s=>$(s).innerHTML='');$$('#lnV .cutm').forEach(x=>x.remove());$('#bAgente').hidden=false;$('#bAgente').disabled=false;$('#bExport').disabled=true;$('#eSalvo').textContent='rascunho';$('#agNow').textContent='';$('#wr').style.opacity=0}
+function wr(span){const L=$('#lnV').offsetLeft,W=$('#lnV').offsetWidth,w=$('#wr');if(!span){w.style.opacity=0;return}w.style.opacity=1;w.style.left=(L+W*span[0])+'px';w.style.width=(W*(span[1]-span[0]))+'px'}
+function renderTlStatic(){}
+function apply(k){const d=S.dur;const pct=t=>(t/d*100)+'%';
+ if(k==='cut')[.18,.36,.52,.7,.84].forEach(x=>{const m=document.createElement('span');m.className='cutm';m.style.left=x*100+'%';$('#lnV').append(m)});
+ if(k==='gan')$('#lnG').innerHTML=`<span class="blk gan" style="left:0;width:18%">FICOU TRANSPARENTE?</span>`;
+ if(k==='leg'){S.capOn=true;$('#lnL').innerHTML=CAPS.map(c=>`<span class="blk leg" style="left:${pct(c[0])};width:calc(${pct(c[1]-c[0])} - 3px)">${esc(c[3].toLowerCase())}</span>`).join('')}
+ if(k==='br'){S.brOn=true;$('#lnB').innerHTML=`<span class="blk br" style="left:${pct(3)};width:${pct(1.2)}"><img src="assets/broll.jpg" alt="">close do tecido</span>`}
+ if(k==='sfx'){$('#lnS').innerHTML=[0,1.8,2,3,3.8,4.2,5.6,7.8].map(t=>`<span class="dot" style="left:${pct(t)}"></span>`).join('');$('#lnT').innerHTML=`<span class="blk" style="left:0;right:0;background:rgba(183,175,203,.12);color:#c9c2db">batida leve · abaixa sob a voz</span>`}}
+$('#bAgente').addEventListener('click',async()=>{if(S.run)return;S.run=true;$('#bAgente').disabled=true;$('#bAgente').textContent='O agente está editando…';$('#eSalvo').textContent='editando';
+ for(const [t,span,k] of STEPS){const li=logAdd(t,'cur');$('#agNow').textContent=k==='fim'?'':'O agente: '+t.toLowerCase();wr(span);await new Promise(r=>setTimeout(r,k==='fim'?300:1300));if(k)apply(k)}
+ S.run=false;S.done=true;wr(null);$('#bAgente').hidden=true;$('#bExport').disabled=false;$('#eSalvo').textContent='salvo às '+now();vE.currentTime=0;vE.play().catch(()=>{});toast('Edição pronta. Dê play para conferir.')});
+
+// ajustes pelo chat: alguns funcionam de verdade na prévia
+$('#fAjuste').addEventListener('submit',e=>{e.preventDefault();const t=$('#ajTxt').value.trim();if(!t)return;$('#ajTxt').value='';logAdd(t,'me');
+ const q=t.toLowerCase();let r='Anotei o ajuste. Na versão real o agente aplica e mostra aqui.';
+ if(/cima|subir|sobe/.test(q)&&/legenda|texto/.test(q)){S.capTop=Math.max(12,S.capTop-14);r='Subi a legenda.'}
+ else if(/baixo|desce/.test(q)&&/legenda|texto/.test(q)){S.capTop=Math.min(80,S.capTop+12);r='Desci a legenda.'}
+ else if(/laranja/.test(q)){S.capCor='#ff5b2e';r='Destaque agora em laranja.'}
+ else if(/branc/.test(q)){S.capCor='#ffffff';r='Destaque agora em branco.'}
+ else if(/amarel/.test(q)){S.capCor='#ffd23f';r='Destaque de volta ao amarelo.'}
+ else if(/maior|aument/.test(q)){S.capScale=Math.min(1.5,S.capScale+.15);r='Aumentei a palavra de destaque.'}
+ else if(/menor|diminu/.test(q)){S.capScale=Math.max(.6,S.capScale-.15);r='Diminuí a palavra de destaque.'}
+ else if(/b-?roll|close/.test(q)&&/tir|remov|sem/.test(q)){S.brOn=false;$('#lnB').innerHTML='';r='Tirei o b-roll.'}
+ if(!S.done&&!/Anotei/.test(r))S.capOn=true;
+ setTimeout(()=>{logAdd(r);lastCap=-1;vE.currentTime=Math.max(0,vE.currentTime);if(vE.paused){vE.currentTime=.3}},700)});
+
+// exportar (o arquivo final sai no servidor; aqui só mostramos o fluxo)
+$('#bExport').addEventListener('click',()=>{const d=$('#dlg');d.classList.add('on');$('#dlgOk').hidden=true;$('#dlgT').textContent='Exportando';let p=0;const k=setInterval(()=>{p+=7;$('#dlgBar').style.width=Math.min(100,p)+'%';$('#dlgP').textContent=p<40?'Montando o vídeo em 1080×1920…':p<80?'Mixando voz, trilha e efeitos…':'Conferindo o volume final…';
+ if(p>=100){clearInterval(k);$('#dlgT').textContent='Vídeo pronto';$('#dlgP').textContent='Ele já está em Pedidos para baixar. (No protótipo o download fica desligado.)';$('#dlgOk').hidden=false;
+  const t=$('#eTitulo').textContent;if(!PEDS.some(x=>x.t===t))PEDS.unshift({id:Date.now(),t,img:'assets/p0.jpg',st:'ok',m:'Agora · Completa',d:fmt(S.dur),video:true,vers:[['Versão 1',now()]]});selPed=PEDS[0].id}},160)});
+$('#dlgOk').addEventListener('click',()=>{$('#dlg').classList.remove('on');location.hash='pedidos'});
+
+// ---------- edição rápida (funciona de verdade: cortes e gancho) ----------
+const G={txt:'TECIDO QUE NÃO MARCA',mod:0,top:58,ini:.3,dur:2.5};let tool='gancho';
+const keptTotal=()=>(S.segs||[]).filter(s=>!s.del).reduce((a,s)=>a+s.b-s.a,0)||S.dur;
+const keptTime=t=>(S.segs||[]).filter(s=>!s.del&&s.a<t).reduce((a,s)=>a+Math.min(t,s.b)-s.a,0);
+function renderGan(){const g=$('#ganR');g.className='gan m'+G.mod+(tool==='gancho'?' sel':'');g.style.top=G.top+'%';g.innerHTML=G.mod===1?`<span>${esc(G.txt)}</span>`:esc(G.txt);
+ const d=vR.duration||S.dur;$('#lnRG').innerHTML=`<span class="blk gan" style="left:${G.ini/d*100}%;width:${G.dur/d*100}%">${esc(G.txt)}</span>`}
+function renderInsp(){$$('.tool').forEach(b=>b.classList.toggle('on',b.dataset.tool===tool));const i=$('#insp');
+ if(tool==='gancho')i.innerHTML=`<h2>Gancho</h2><label>Texto<textarea class="fld" id="gTxt" rows="2">${esc(G.txt)}</textarea></label><div><span class="mute" style="font-size:13px">Modelo</span><div class="mods" style="margin-top:6px"><button aria-pressed="${G.mod===0}" data-mod="0"><span style="font:700 22px Barlow,Impact;color:#ffd23f">IMPACTO</span></button><button aria-pressed="${G.mod===1}" data-mod="1"><span style="background:#fff;color:#111;font-size:12px;font-weight:600;padding:4px 8px;border-radius:6px">CAIXA</span></button><button aria-pressed="${G.mod===2}" data-mod="2"><span style="font-size:13px">discreto</span></button></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><label>Entra aos (s)<input class="fld" id="gIni" type="number" step="0.1" min="0" value="${G.ini}"></label><label>Fica por (s)<input class="fld" id="gDur" type="number" step="0.5" min="0.5" value="${G.dur}"></label></div><p class="mute" style="font-size:13px;margin:0">Arraste o texto na prévia para mudar a altura.</p>`;
+ if(tool==='cortar')i.innerHTML=`<h2>Cortar</h2><p class="mute" style="margin:0;font-size:14px">Leve a agulha até o ponto e toque em <b style="color:var(--ink)">Dividir na agulha</b>. Toque no trecho que sobra e em <b style="color:var(--ink)">Apagar trecho</b>. O play já pula o que foi apagado.</p><p style="margin:0">Duração final: <b id="kept">${fmt(keptTotal())}</b></p>`;
+ if(tool==='legenda')i.innerHTML=`<h2>Legenda</h2><label style="flex-direction:row;align-items:center;gap:10px;color:var(--ink);font-size:15px"><input type="checkbox" id="lOn" ${$('#capR').hidden?'':'checked'} style="accent-color:var(--acc);width:18px;height:18px">Legenda automática</label><p class="mute" style="margin:0;font-size:13px">Na versão real, a legenda vem da fala transcrita. Aqui usamos a de exemplo.</p>`;
+ renderGan()}
+$('.tools').addEventListener('click',e=>{const b=e.target.closest('.tool');if(b){tool=b.dataset.tool;renderInsp()}});
+$('#insp').addEventListener('input',e=>{const id=e.target.id;if(id==='gTxt')G.txt=e.target.value.toUpperCase();if(id==='gIni')G.ini=Math.max(0,+e.target.value||0);if(id==='gDur')G.dur=Math.max(.5,+e.target.value||.5);if(id==='lOn')$('#capR').hidden=!e.target.checked;renderGan()});
+$('#insp').addEventListener('change',e=>{if(e.target.id==='lOn')$('#capR').hidden=!e.target.checked});
+$('#insp').addEventListener('click',e=>{const b=e.target.closest('[data-mod]');if(b){G.mod=+b.dataset.mod;renderInsp()}});
+{const g=$('#ganR');let dr=false;g.addEventListener('pointerdown',e=>{dr=true;g.setPointerCapture(e.pointerId);tool='gancho';renderInsp()});g.addEventListener('pointermove',e=>{if(!dr)return;const r=$('#scrR').getBoundingClientRect();G.top=Math.min(88,Math.max(4,(e.clientY-r.top)/r.height*100-3));g.style.top=G.top+'%'});g.addEventListener('pointerup',()=>dr=false)}
+function renderSegs(){const d=S.dur;$('#segs').innerHTML=(S.segs||[]).map((s,i)=>`<span class="seg${s.del?' del':''}${i===S.sel?' sel':''}" data-seg="${i}" style="left:${s.a/d*100}%;width:${(s.b-s.a)/d*100}%"></span>`).join('');if($('#kept'))$('#kept').textContent=fmt(keptTotal());$('#bBaixar').textContent='Baixar vídeo · '+fmt(keptTotal())}
+$('#segs').addEventListener('pointerdown',e=>{const s=e.target.closest('[data-seg]');if(!s)return;S.sel=+s.dataset.seg;renderSegs()});
+const snap=()=>{S.hist.push(JSON.stringify(S.segs))};
+$('#bDiv').addEventListener('click',()=>{const t=vR.currentTime,i=S.segs.findIndex(s=>t>s.a+.05&&t<s.b-.05);if(i<0){toast('Leve a agulha para dentro de um trecho.');return}snap();const s=S.segs[i];S.segs.splice(i,1,{a:s.a,b:t,del:s.del},{a:t,b:s.b,del:s.del});S.sel=i+1;renderSegs();$('#rNote').textContent='Dividido em '+fmt(t)+'. Toque num trecho e apague.'});
+$('#bDel').addEventListener('click',()=>{if(S.sel==null){toast('Toque num trecho para selecionar.');return}snap();S.segs[S.sel].del=!S.segs[S.sel].del;renderSegs();$('#rNote').textContent=S.segs[S.sel].del?'Trecho apagado: o play pula ele.':'Trecho restaurado.'});
+$('#bUndo').addEventListener('click',()=>{if(!S.hist.length){toast('Nada para desfazer.');return}S.segs=JSON.parse(S.hist.pop());S.sel=null;renderSegs()});
+$('#bBaixar').addEventListener('click',()=>toast('Na versão real o vídeo sai em segundos, sem usar o Claude. No protótipo o download fica desligado.'));
+
+// ---------- pedidos ----------
+function renderPeds(){$('#nPed').textContent=PEDS.length+' vídeos';$$('.filt .btn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filt));
+ const l=PEDS.filter(p=>filt==='todos'||(filt==='ed'?p.st!=='ok':p.st==='ok'));
+ $('#peds').innerHTML=l.map(p=>`<button class="row${p.id===selPed?' on':''}" data-sel="${p.id}"><img src="${p.img}" alt=""><span style="flex:1;min-width:0"><b style="display:block;font-weight:600">${esc(p.t)}</b><span class="mute" style="font-size:13px">${esc(p.m)}</span></span><span class="${STL[p.st][1]}" style="font-size:13px">${p.st==='ed'?esc(p.etapa||'Editando'):STL[p.st][0]}</span></button>`).join('');
+ const p=PEDS.find(x=>x.id===selPed)||PEDS[0];
+ $('#det').innerHTML=`<div class="scr">${p.video?`<video src="${S.src}" poster="${p.img}" controls playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>`:`<img src="${p.img}" alt="" style="width:100%;height:100%;object-fit:cover">`}</div>
+ <div class="side"><div><h2>${esc(p.t)}</h2><span class="mute">${esc(p.m)} · ${p.d}</span></div>
+ ${p.st==='ed'?`<div><span class="mute" style="font-size:14px">${esc(p.etapa||'Na fila')}</span><div class="bar" style="height:6px"><i style="width:${p.prog||5}%"></i></div></div>`:`<button class="pri" style="height:46px" data-toast2="Download desligado no protótipo.">Baixar MP4 · 24 MB</button><button class="btn" style="height:46px" data-toast2="Download desligado no protótipo.">Baixar sem legenda</button>
+ <form class="glass" style="padding:16px;display:flex;flex-direction:column;gap:10px;background:rgba(0,0,0,.2)" id="fPA"><b style="font-weight:600">Pedir ajuste</b><textarea class="fld" id="paTxt" rows="3" placeholder="Ex.: aos 0:04, segurar mais o agachamento"></textarea><button class="pri">Enviar ajuste</button></form>`}
+ <div class="vers"><b style="font-weight:600">Versões</b>${(p.vers||[]).map(v=>`<div><span>${esc(v[0])}</span><span class="mute">${esc(v[1])}</span></div>`).join('')||'<span class="mute">A primeira sai quando a edição terminar.</span>'}</div></div>`}
+$('#peds').addEventListener('click',e=>{const b=e.target.closest('[data-sel]');if(b){selPed=+b.dataset.sel;renderPeds()}});
+$('.filt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filt=b.dataset.f;renderPeds()}});
+$('#det').addEventListener('click',e=>{const b=e.target.closest('[data-toast2]');if(b)toast(b.dataset.toast2)});
+$('#det').addEventListener('submit',e=>{e.preventDefault();const t=$('#paTxt').value.trim();if(!t)return;const p=PEDS.find(x=>x.id===selPed);p.vers.unshift(['Ajuste: '+t+' (o agente está aplicando)',now()]);p.st='ed';p.etapa='Aplicando ajuste';p.prog=10;renderPeds();toast('Ajuste enviado. O agente aplica no mesmo pedido.');
+ setTimeout(()=>{p.st='ok';p.prog=100;p.vers[0][0]=p.vers[0][0].replace(' (o agente está aplicando)','');p.vers[0][0]='Versão '+(p.vers.length)+' · '+p.vers[0][0].replace('Ajuste: ','');if($('#v-pedidos').classList.contains('on'))renderPeds();toast('"'+p.t+'" ficou pronto de novo.')},6000)});
+
+// demonstração na tela de entrar: legenda tocando sobre o vídeo
+{const dv=$('#v-entrar video'),dc=$('#v-entrar [data-demo]');dc.className='cap';const f=()=>{const c=CAPS.find(c=>dv.currentTime>=c[0]&&dv.currentTime<c[1]);dc.innerHTML=c?`<s>${esc(c[2])}</s><b>${esc(c[3])}</b>`:'';requestAnimationFrame(f)};f()}
+
+setSrc('assets/bruto.mp4');
+go();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

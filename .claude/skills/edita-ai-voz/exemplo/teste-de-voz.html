@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edita Aí · Teste de voz</title>
+<meta name="claude:search" content="Página de teste do conector Edita Aí Voz: lista as vozes em português do Brasil e gera uma narração pelo conector, tocando o áudio na página.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f1efeb;--mute:#a19fa6;--line:rgba(255,255,255,.1);--acc:#ff5b2e;--ok:#7fd39b;--err:#f29b8f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(60% 50% at 20% 0%,rgba(255,91,46,.15),transparent 70%),#0b0b0d;color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;display:grid;place-items:start center;padding:24px 12px}
+.box{width:min(640px,100%);padding:24px;border-radius:22px;background:rgba(255,255,255,.055);border:1px solid var(--line);backdrop-filter:blur(24px);display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em}
+.logo b{background:var(--acc);color:#1a0803;padding:0 6px;border-radius:6px;font-weight:900}
+p{margin:0}.mute{color:var(--mute);font-size:14px}
+textarea,select{width:100%;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;color:inherit}
+textarea{min-height:110px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{height:44px;padding:0 20px;border-radius:999px;border:0;font:inherit;font-weight:600;cursor:pointer}
+.pri{background:var(--acc);color:#1a0803}.sec{background:rgba(255,255,255,.1);color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.5;cursor:default}
+.st{font-size:14px;min-height:1.4em}.st.ok{color:var(--ok)}.st.err{color:var(--err)}
+audio{width:100%}
+ol{margin:0;padding-left:20px;color:var(--mute);font-size:14px}
+code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px;font-size:13px;word-break:break-all}
+</style>
+</head>
+<body>
+<main class="box">
+<span class="logo" style="font:900 18px Inter">Edita <b>AÍ</b></span>
+<h1>Teste do conector de voz</h1>
+<p class="mute">Confere se o app consegue pedir a narração ao conector "Edita Aí Voz" e receber o áudio. Sem a chave do Google, o conector devolve um tom de teste.</p>
+<div class="row"><button class="sec" id="bVozes">1. Listar vozes</button><span class="st" id="stV"></span></div>
+<label class="mute" for="voz">Voz</label>
+<select id="voz"><option value="feminina">feminina (padrão)</option><option value="masculina">masculina</option></select>
+<label class="mute" for="txt">Texto</label>
+<textarea id="txt">Você ainda perde a noite editando Reels? Conheça o Edita Aí. Você pede, o agente edita.</textarea>
+<div class="row"><button class="pri" id="bNarrar">2. Gerar narração</button><span class="st" id="stN"></span></div>
+<audio id="au" controls hidden></audio>
+<p class="mute" id="info"></p>
+<details><summary class="mute" style="cursor:pointer">Se aparecer "conector não encontrado"</summary>
+<ol><li>No claude.ai, vá em Configurações › Conectores › Adicionar conector personalizado.</li>
+<li>Nome: <code>Edita Aí Voz</code></li>
+<li>URL: <code>https://llmigqclpddpzcvpeufi.supabase.co/functions/v1/edita-voz</code></li>
+<li>Salve, volte aqui e recarregue a página.</li></ol></details>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const NOMES=["Edita Aí Vozes","Edita Aí Voz","Llmigqclpddpzcvpeufi MCP"];
+let mcp=null,SERVER=NOMES[0];
+async function acharServidor(){try{const l=await mcp.listTools();const lista=Array.isArray(l)?l:(l?.servers||l?.tools||[]);const txt=JSON.stringify(lista);const n=NOMES.find(x=>txt.includes(x));if(n)SERVER=n}catch{}}
+const set=(el,t,c)=>{el.textContent=t;el.className='st'+(c?' '+c:'')};
+const msgErro=e=>{const c=e?.code||'';return c==='server_not_connected'||c==='unknown_server'?'Conector "Edita Aí Voz" não encontrado. Veja as instruções abaixo.':c==='not_granted'?'Você não liberou o conector para esta página.':(e?.message||String(e))};
+function payload(res){
+  let p=res?.payload;
+  if(typeof p==='string'){try{p=JSON.parse(p)}catch{}}
+  if(!p||typeof p!=='object'){const t=(res?.result?.content||res?.content||[]).find(x=>x.type==='text')?.text;try{p=JSON.parse(t)}catch{p=null}}
+  return p;
+}
+(async()=>{try{mcp=window.claude?await claude.use('mcp'):null}catch{mcp=null}
+ if(mcp)await acharServidor();
+ if(!mcp){set($('#stV'),'O conector só funciona com a página aberta no Claude.','err');$('#bVozes').disabled=$('#bNarrar').disabled=true}})();
+$('#bVozes').addEventListener('click',async()=>{
+ if(!mcp)return;set($('#stV'),'Consultando…');
+ try{const r=await mcp.callTool(SERVER,'vozes',{});const p=payload(r);
+  const vs=(p?.vozes||[]);const sel=$('#voz');sel.innerHTML='';
+  for(const v of vs){const o=document.createElement('option');o.value=v.nome;o.textContent=`${v.nome} · ${v.tipo} · ${v.genero==='FEMALE'?'feminina':v.genero==='MALE'?'masculina':v.genero}`;sel.append(o)}
+  set($('#stV'),`${vs.length} vozes · motor ${p?.motor||'?'}`,'ok')}
+ catch(e){set($('#stV'),msgErro(e),'err')}});
+$('#bNarrar').addEventListener('click',async()=>{
+ if(!mcp)return;const b=$('#bNarrar');b.disabled=true;set($('#stN'),'Gerando…');const t0=performance.now();
+ try{const r=await mcp.callTool(SERVER,'narrar',{texto:$('#txt').value,voz:$('#voz').value});const p=payload(r);
+  if(!p?.content)throw new Error('O conector respondeu sem áudio.');
+  const bin=atob(p.content),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+  const au=$('#au');au.src=URL.createObjectURL(new Blob([u8],{type:p.mimeType||'audio/mpeg'}));au.hidden=false;au.play().catch(()=>{});
+  set($('#stN'),p.teste?'Funcionou: o áudio chegou (tom de teste, falta a chave do Google).':'Funcionou: narração recebida.','ok');
+  $('#info').textContent=`${p.voz} · ${p.caracteres} caracteres · ${(u8.length/1024).toFixed(0)} KB · ${((performance.now()-t0)/1000).toFixed(1)} s`}
+ catch(e){set($('#stN'),msgErro(e),'err')}finally{b.disabled=false}});
+}
+</script>
+</body>
+</html>

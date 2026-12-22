@@ -357,6 +357,35 @@ body[data-v=inicio] #ordem{display:none}
   #login{grid-template-columns:1fr;margin:12px;padding:12px}.loginHero{min-height:200px}.loginHero b{font-size:40px}
 }
 .atualiza{vertical-align:middle;margin-left:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--borda,rgba(255,255,255,.15));background:rgba(255,255,255,.08);color:var(--ink,#fff);display:inline-grid;place-items:center;cursor:pointer}.atualiza:hover{background:rgba(255,255,255,.16)}.atualiza.gira svg{animation:gira .8s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}
+
+/* ---------- estilo vidro + minimalismo (kit Edita Aí, skill estilo-vidro): fundo quase preto, vidro discreto, amarelo só na ação ---------- */
+@font-face{font-family:Inter;font-weight:500;src:url(fonts/inter-500-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-600-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;src:url(fonts/inter-700-normal.woff2) format("woff2")}
+:root{--ink:#f1efeb;--mute:#a19fa6;--p1:rgba(255,255,255,.055);--p2:rgba(255,255,255,.07);--p3:rgba(255,255,255,.11);--hl:rgba(255,255,255,.07);--vidro:rgba(255,255,255,.04);--borda:rgba(255,255,255,.09);--ok:#7fd39b;--err:#f29b8f;--or:#f2c48f}
+html{background:#0b0b0d}
+body{font:14px/1.45 Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+h1,h2,h3{font-family:Inter,-apple-system,system-ui,sans-serif;font-weight:600}
+body::before{background:#0b0b0d url(fundo.jpg) center/cover;filter:blur(70px) saturate(1.3) brightness(.2)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 50% at 80% 0%,rgba(255,211,24,.06),transparent 70%)}
+.grp,.card,.ped{background:var(--p1);border-color:var(--borda);border-radius:20px;-webkit-backdrop-filter:blur(28px) saturate(1.4);backdrop-filter:blur(28px) saturate(1.4)}
+.cols,.pedv,.iniLay,.estudio,#login{background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.insp,.estudio>.tabs,.stage,.tl{background:var(--p1)!important;border:1px solid var(--borda)!important;border-radius:20px}
+.estudio{gap:12px}
+.navc{background:var(--p1);border-color:var(--borda);border-radius:20px}
+.abas button[aria-current],.rail :is(button,a).on,.seg>label:has(input:checked),.seg>button.on{background:rgba(255,255,255,.09);box-shadow:none}
+/* status em texto colorido, sem bloco */
+.chip.producao,.chip.enviado,.chip.pronto,.chip.erro,.chip.ajuste{background:none;padding:3px 0;font-weight:500}
+.chip.producao,.chip.enviado{color:var(--y)}.chip.pronto{color:var(--ok)}.chip.erro{color:var(--err)}.chip.ajuste{color:var(--or)}
+.chip.y{background:rgba(255,211,24,.14);color:var(--y)}
+/* títulos e botões mais calmos */
+.heroC,.hero{background:radial-gradient(70% 120% at 90% 10%,color-mix(in srgb,var(--hc,var(--pc,var(--y))) 12%,transparent),rgba(255,255,255,.03) 70%);border-color:var(--borda);border-radius:20px}
+.heroC h1,.hero .nm{font:600 clamp(26px,2.6vw,34px)/1.1 Inter,system-ui,sans-serif;text-transform:none;color:var(--ink);letter-spacing:-.02em}
+.hero{min-height:280px}.hero .in{padding-top:72px}.hero .num{font-size:40px}
+.go{font-size:15px;min-height:42px;font-weight:600;color:#08080a}
+.ped a.baixar{border-radius:999px;color:#08080a}
+.lbl{font-size:11px;letter-spacing:.04em;color:#6f6d74}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body data-v="inicio">

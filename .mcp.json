@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "edita-ai-vozes": {
+      "type": "http",
+      "url": "https://llmigqclpddpzcvpeufi.supabase.co/functions/v1/edita-voz"
+    }
+  }
+}
