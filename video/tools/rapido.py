@@ -1,5 +1,5 @@
 """Edição rápida GOAT: vídeo bruto + camada da tarja (feita no editor do painel) + mosca + legenda palavra a palavra.
-Uso: python3 rapido.py bruto.mp4 --slug nome --cfg tarja.json [--camada camada.png] [--fixo fixo.png]
+Uso: python3 rapido.py bruto.mp4 [bruto2.mp4 …] --slug nome --cfg tarja.json [--camada camada.png] [--fixo fixo.png]
      [--foto foto.jpg] [--sem-legenda] [--nome arquivo.mp4] [--saida pasta] [--traducao traducao.json]
      python3 rapido.py bruto.mp4 --proxy proxy.mp4   (cópia leve 540p do original, para o painel reeditar os cortes)
 tarja.json é o campo `tarja` do pedido (formato, inicio, duracao, corte, legY, legTam, legCor, cortes, durFonte).
@@ -9,6 +9,8 @@ legEstilo "caixa": cada grupo da legenda ganha uma caixa preta de cantos arredon
 formato "9:16" (Reel, 1080×1920, padrão) ou "16:9" (YouTube, 1920×1080; vídeo em pé ganha as laterais desfocadas).
 cortes = trechos que ficam, em segundos do original ([[a,b],…], feitos na linha do tempo do painel): são aplicados
 primeiro; inicio/duracao da tarja e a legenda já contam no vídeo cortado.
+seq/fontes (linha do tempo nova, vale no lugar de cortes): pedaços [{f,a,b,vel}] de um ou mais brutos (passe os brutos na ordem de
+fontes), montados em ordem e velocidade; quadro e camadas contam no vídeo montado. camadas = [{tipo, arq{url|arquivo}, T0, T1, x, y, w}].
 camada.png e fixo.png são quadros do tamanho do formato (1080×1920 ou 1920×1080), transparentes, desenhados pelo painel (o que o dono viu na prévia).
 Legenda sempre em português: o idioma da fala é identificado sozinho. Fala em outra língua → o script para com código 3
 e pede a tradução de fala.info.json (um texto em português por trecho, na mesma ordem) em traducao.json; rode de novo
@@ -66,6 +68,74 @@ def cortar(bruto, cortes, dur_fonte, dur, hdr):
         sh("ffmpeg", "-y", "-i", bruto, "-filter_complex", filtro_cortes(cortes) + f";[cv]{hdr}setsar=1[cvo]",
            "-map", "[cvo]", "-map", "[ca]", "-c:v", "libx264", "-crf", "14", "-preset", "veryfast", "-pix_fmt", "yuv420p",
            "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-c:a", "pcm_s16le", nome)
+    return os.path.abspath(nome)
+
+
+def dims(caminho):
+    """Largura e altura como o vídeo aparece (celular em pé gravado "deitado" já virado)."""
+    v0 = json.loads(sh("ffprobe", "-v", "error", "-select_streams", "v:0", "-show_streams", "-of", "json", caminho, saida=True))["streams"][0]
+    iw, ih = v0["width"], v0["height"]
+    if any(abs(int(d.get("rotation", 0))) == 90 for d in v0.get("side_data_list", [])):
+        iw, ih = ih, iw
+    return iw, ih
+
+
+def tem_audio(caminho):
+    return bool(sh("ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", caminho, saida=True).strip())
+
+
+def atempo(vel):
+    """Velocidade do áudio sem mudar o tom (atempo aceita 0,5–2 por etapa)."""
+    f = []
+    while vel < 0.5:
+        f.append("atempo=0.5"); vel /= 0.5
+    while vel > 2:
+        f.append("atempo=2"); vel /= 2
+    return ",".join(f + [f"atempo={vel:.4f}"])
+
+
+def filtro_montagem(seq, info, W0, H0, fps, audio, fade=0.02):
+    """Pedaços da linha do tempo ({f,a,b,vel}, segundos de cada bruto) na ordem: mesmo tamanho/taxa, emenda com fade curto."""
+    p, junta = [], ""
+    for k, c in enumerate(seq):
+        f, vel = int(c["f"]), float(c.get("vel") or 1)
+        d, hdr, _ = info[f]
+        a, b = float(c["a"]), min(float(c["b"]), d)
+        dd = (b - a) / vel
+        p.append(f"[{f}:v]trim={a:.3f}:{b:.3f},setpts=(PTS-STARTPTS)/{vel},{hdr}scale={W0}:{H0}:force_original_aspect_ratio=decrease,"
+                 f"pad={W0}:{H0}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps={fps},format=yuv420p[v{k}]")
+        p.append((f"[{f}:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,{atempo(vel)}," if audio[f] else f"anullsrc=r=48000:cl=stereo,atrim=0:{dd:.3f},")
+                 + f"aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d={fade},afade=t=out:st={max(0.0, dd - fade):.3f}:d={fade}[a{k}]")
+        junta += f"[v{k}][a{k}]"
+    return ";".join(p) + f";{junta}concat=n={len(seq)}:v=1:a=1[cv][ca]"
+
+
+def montar(brutos, seq, fontes=None, destino=None):
+    """Monta a linha do tempo do painel (vários brutos, ordem, velocidade) num arquivo só, em SDR, no tamanho do 1º."""
+    info = [sonda(b) for b in brutos]
+    for i, F in enumerate(fontes or []):
+        if F.get("dur") and abs(float(F["dur"]) - info[i][0]) > 0.5:
+            print(f"AVISO: {os.path.basename(brutos[i])} tem {info[i][0]:.1f} s, mas o vídeo {i + 1} da linha do tempo ({F.get('nome')}) tinha "
+                  f"{float(F['dur']):.1f} s: confira se é o mesmo arquivo e a ordem dos brutos.", file=sys.stderr)
+    W0, H0 = (x // 2 * 2 for x in dims(brutos[0]))
+    destino = destino or "montado-" + hashlib.md5(json.dumps([seq, brutos]).encode()).hexdigest()[:10] + ".mkv"
+    if not os.path.exists(destino):
+        entradas = [x for b in brutos for x in ("-i", b)]
+        sh("ffmpeg", "-y", *entradas, "-filter_complex", filtro_montagem(seq, info, W0, H0, info[0][2], [tem_audio(b) for b in brutos]),
+           "-map", "[cv]", "-map", "[ca]", "-c:v", "libx264", "-crf", "14", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+           "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-c:a", "pcm_s16le", destino)
+    return os.path.abspath(destino)
+
+
+def baixar_camada(c, k):
+    """Arquivo de uma camada da linha do tempo: caminho local (arq.arquivo) ou o link assinado do pedido (arq.url)."""
+    a = c["arq"]
+    if a.get("arquivo"):
+        return os.path.abspath(a["arquivo"])
+    import urllib.request
+    nome = f"camada-{k}-" + os.path.basename(a.get("nome") or "arq")
+    if not os.path.exists(nome):
+        urllib.request.urlretrieve(a["url"], nome)
     return os.path.abspath(nome)
 
 
@@ -202,7 +272,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 def main():
     args = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith("--") and not sys.argv[i - 1].startswith("--")]
     ab = lambda v: v and os.path.abspath(v)
-    bruto, slug = ab(args[0]), opt("--slug", "rapido")
+    brutos = [ab(a) for a in args]  # vários vídeos na linha do tempo: na ordem de tarja.fontes
+    bruto, slug = brutos[0], opt("--slug", "rapido")
     if opt("--proxy"):
         return proxy(bruto, ab(opt("--proxy")))
     cfg = json.load(open(opt("--cfg"), encoding="utf-8"))
@@ -216,14 +287,18 @@ def main():
     os.chdir(tmp)  # caminhos relativos no filtro subtitles evitam escapes
 
     dur, hdr, fps = sonda(bruto)
-    if cfg.get("cortes"):  # cortes primeiro: a legenda e o tempo da tarja contam no vídeo já cortado
+    seq = cfg.get("seq")
+    if seq:  # linha do tempo nova: pedaços de um ou mais vídeos, em ordem e velocidade; tarja, legenda e enquadramento contam no montado
+        n = len(cfg.get("fontes") or [0])
+        if len(brutos) != n:
+            sys.exit(f"A linha do tempo usa {n} vídeo(s) ({', '.join(F.get('nome', '?') for F in cfg.get('fontes') or [])}): passe os brutos nessa ordem.")
+        bruto = montar(brutos, seq, cfg.get("fontes"))
+        dur, hdr, fps = sonda(bruto)
+    elif cfg.get("cortes"):  # cortes primeiro: a legenda e o tempo da tarja contam no vídeo já cortado
         bruto = cortar(bruto, cfg["cortes"], float(cfg.get("durFonte") or 0), dur, hdr)
         dur, hdr, fps = sonda(bruto)
     cobrir = lambda h: f"scale={W}:{h}:force_original_aspect_ratio=increase,crop={W}:{h},setsar=1,format=yuv420p"
-    v0 = json.loads(sh("ffprobe", "-v", "error", "-select_streams", "v:0", "-show_streams", "-of", "json", bruto, saida=True))["streams"][0]
-    iw, ih = v0["width"], v0["height"]
-    if any(abs(int(d.get("rotation", 0))) == 90 for d in v0.get("side_data_list", [])):  # celular em pé gravado "deitado"
-        iw, ih = ih, iw
+    iw, ih = dims(bruto)
     kf = cfg.get("quadro") if H > W else None
     if W > H and ih > iw:  # vídeo em pé no 16:9: inteiro no centro, sobre ele mesmo desfocado (no 9:16 continua o recorte)
         def cobrir(h, _c=cobrir):
@@ -232,7 +307,7 @@ def main():
     if kf and iw > ih:  # vídeo horizontal com enquadramento: o recorte vertical anda pelos pontos marcados no painel
         def cobrir(h, _c=cobrir):
             ow = int(ih * W / h) // 2 * 2
-            quadro_cmd(kf, cfg.get("cortes"), dur, fps, iw, ow, f"quadro-{h}.cmd")
+            quadro_cmd(kf, None if seq else cfg.get("cortes"), dur, fps, iw, ow, f"quadro-{h}.cmd")
             return f"sendcmd=f=quadro-{h}.cmd,crop={ow}:{ih}:0:0,scale={W}:{h},setsar=1,format=yuv420p"
 
     vz, vx, vy = float(cfg.get("vz", 100)) / 100, int(cfg.get("vx", 0)), int(cfg.get("vy", 0))
@@ -267,6 +342,19 @@ def main():
         x = "0" if foto or d <= 0 else f"'if(gt(t,{t1}),-w*(t-{t1})/.3,0)'"
         fc += f";[{k}:v]format=rgba[c];[{ult}][c]overlay=x={x}:y=0:enable='between(t,{t0},{t1 + .3})':shortest=1[b1]"
         ult, k = "b1", k + 1
+    # camadas da linha do tempo (texto/imagem: PNG do quadro inteiro; vídeo: por cima, sem som, posição e largura)
+    for j, c in enumerate(cfg.get("camadas") or []):
+        a0, a1, arq = float(c["T0"]), float(c["T1"]), baixar_camada(c, j)
+        if c.get("tipo") == "video":
+            _, hp, _ = sonda(arq)
+            w = max(2, int(float(c.get("w", .5)) * W) // 2 * 2)
+            entradas += ["-i", arq]
+            fc += (f";[{k}:v]{hp}setpts=PTS-STARTPTS+{a0}/TB,scale={w}:-2,format=yuva420p[o{j}];[{ult}][o{j}]overlay="
+                   f"x=main_w*{float(c.get('x', .5))}-overlay_w/2:y=main_h*{float(c.get('y', .5))}-overlay_h/2:enable='between(t,{a0},{a1})':eof_action=pass[bc{j}]")
+        else:
+            entradas += ["-loop", "1", "-i", arq]
+            fc += f";[{k}:v]format=rgba[o{j}];[{ult}][o{j}]overlay=0:0:enable='between(t,{a0},{a1})':shortest=1[bc{j}]"
+        ult, k = f"bc{j}", k + 1
     caixa, lt = cfg.get("legEstilo") == "caixa", int(cfg.get("legTam", 64))
     ly = longe_da_tarja(int(cfg.get("legY", 1090)), lt, cfg.get("faixa") if camada else None, round(lt * 0.65) if caixa else None)
     if legenda:
@@ -336,6 +424,9 @@ def main():
 
 if __name__ == "__main__":
     assert filtro_cortes([[0, 1.5], [3, 4]]).endswith("[v0][a0][v1][a1]concat=n=2:v=1:a=1[cv][ca]") and "afade=t=out:st=0.980" in filtro_cortes([[3, 4]])
+    assert atempo(4) == "atempo=2,atempo=2.0000" and atempo(0.25) == "atempo=0.5,atempo=0.5000"
+    _m = filtro_montagem([{"f": 1, "a": 2, "b": 4, "vel": 2}, {"f": 0, "a": 0, "b": 1}], [(5, "", "30/1"), (9, "", "30/1")], 1080, 1920, "30/1", [True, False])
+    assert "[1:v]trim=2.000:4.000,setpts=(PTS-STARTPTS)/2.0" in _m and "anullsrc" in _m and _m.endswith("[v0][a0][v1][a1]concat=n=2:v=1:a=1[cv][ca]")
     assert quadro_x([[0, .2, "s"], [2, .8, "l"], [4, .5, "c"]], 1) == .5 and quadro_x([[0, .2, "s"], [2, .8, "l"], [4, .5, "c"]], 3.9) == .8 and para_fonte(2, [[1, 2], [5, 9]]) == 6
     _t = traduzidas([{"w": "hello", "start": 1, "end": 1.4, "seg": 0}, {"w": "world", "start": 1.5, "end": 2, "seg": 0}], ["olá mundo"])
     assert [p["w"] for p in _t] == ["olá", "mundo"] and _t[0]["start"] == 1 and _t[-1]["end"] == 2 and _t[0]["end"] == _t[1]["start"]

@@ -4,7 +4,7 @@
 const QD = (() => {
   const v = $("#pvVid"), prev = $("#prev"), lane = $("#tlQuadro");
   let kf = []; // [[t, x, modo]]: x = centro da janela (0–1 da largura); modo de chegar ao ponto: "s" suave, "l" linear, "c" corte seco
-  let sel = -1, arrasto = null, arrastou = false, guardado = null, grav = null, mirando = false;
+  let sel = -1, arrasto = null, arrastou = false, guardado = null, conv = null, grav = null, mirando = false;
 
   const horizontal = () => v.videoWidth > v.videoHeight;
   const ativo = () => !!TL.dur() && horizontal() && fmt() === "9:16"; // no 16:9 o vídeo deitado já cabe inteiro
@@ -136,23 +136,28 @@ const QD = (() => {
     const { face, obj } = await detectores();
     const x = document.createElement("video");
     x.muted = true; x.playsInline = true; x.preload = "auto";
-    if (/^https?:/.test(TL.src())) x.crossOrigin = "anonymous";
-    x.src = TL.src();
-    await new Promise((ok, erro) => { x.onloadeddata = ok; x.onerror = () => erro(new Error("Não deu para ler o vídeo.")); });
-    await x.play().catch(() => {}); x.pause(); // Safari só entrega quadros depois de um play
+    const abre = async (src) => { // cada pedaço pode ser de outro vídeo
+      if (x.dataset.src === src) return; x.dataset.src = src;
+      if (/^https?:/.test(src)) x.crossOrigin = "anonymous"; else x.removeAttribute("crossorigin");
+      x.src = src;
+      await new Promise((ok, erro) => { x.onloadeddata = ok; x.onerror = () => erro(new Error("Não deu para ler o vídeo.")); });
+      await x.play().catch(() => {}); x.pause(); // Safari só entrega quadros depois de um play
+    };
+    const pedacos = TL.trechos(); await abre(pedacos[0].src);
     const W = Math.min(1920, x.videoWidth), H = Math.round((x.videoHeight * W) / x.videoWidth);
     const c = document.createElement("canvas"); c.width = W; c.height = H; const ctx = c.getContext("2d", { willReadFrequently: true });
     const p = document.createElement("canvas"); p.width = 32; p.height = 18; const pc = p.getContext("2d", { willReadFrequently: true });
-    const tempos = TL.trechos().flatMap(([a, b]) => Array.from({ length: Math.max(1, Math.floor((b - a) / 0.5)) }, (_, i) => a + 0.25 + i * 0.5).filter((t) => t < b));
+    // amostra a cada 0,5 s do vídeo montado: s = segundo no arquivo, t = no montado, p = pedaço (troca de pedaço = troca de cena)
+    const tempos = pedacos.flatMap((q, p) => Array.from({ length: Math.max(1, Math.floor((q.b - q.a) / q.vel / 0.5)) }, (_, i) => ({ p, src: q.src, s: q.a + (0.25 + i * 0.5) * q.vel, t: q.T0 + 0.25 + i * 0.5 })).filter((u) => u.s < q.b));
     const out = []; let antes = null, cena = 0;
     const tile = document.createElement("canvas"), tc = tile.getContext("2d");
     for (let n = 0; n < tempos.length; n++) {
-      const t = tempos[n]; await quadroEm(x, t); ctx.drawImage(x, 0, 0, W, H);
+      const { t, s, src } = tempos[n]; await abre(src); await quadroEm(x, s); ctx.drawImage(x, 0, 0, W, H);
       pc.drawImage(c, 0, 0, 32, 18); const px = pc.getImageData(0, 0, 32, 18).data;
       // histograma de cor: muda pouco quando a câmera só gira, muda muito no corte da transmissão
       const hist = new Array(48).fill(0); for (let i = 0; i < 576; i++) for (let k = 0; k < 3; k++) hist[k * 16 + (px[i * 4 + k] >> 4)]++;
       if (antes && hist.reduce((s, h, i) => s + Math.abs(h - antes[i]), 0) / (576 * 3) > 0.5) cena++;
-      if (n && t - tempos[n - 1] > 0.6) cena++; // trecho apagado no meio
+      if (n && tempos[n].p !== tempos[n - 1].p) cena++; // outro pedaço: corte
       antes = hist;
       const faces = modo === "bola" ? [] : face.detect(c).detections.map((d) => ({ x: (d.boundingBox.originX + d.boundingBox.width / 2) / W, h: d.boundingBox.height / H }));
       const achados = [];
@@ -283,7 +288,7 @@ const QD = (() => {
     trilhaQuadro: trilha,
     arrastou: () => { const a = arrastou; arrastou = false; return a; },
     abriu: () => { // vídeo novo: aba só para vídeo horizontal; na reedição, os pontos salvos voltam
-      kf = ativo() && guardado ? guardado.map((k) => [...k]) : []; guardado = null; sel = -1;
+      kf = ativo() && guardado ? guardado.map((k) => [conv ? +conv(k[0]).toFixed(2) : k[0], k[1], k[2]]) : []; guardado = conv = null; sel = -1;
       $("#abaQuadro").hidden = !ativo();
       if (!ativo() && $("#vRapida").dataset.tab === "quadro") document.querySelector(".tabs [data-tab=video]").click();
       $("#qdMsg").textContent = ""; mudou();
@@ -293,7 +298,7 @@ const QD = (() => {
   botoes();
   return {
     estado: () => (ativo() && kf.length ? kf.map(([t, x, m]) => [+t.toFixed(2), +x.toFixed(4), m]) : null),
-    carregar: (l) => { guardado = Array.isArray(l) && l.length ? l : null; },
+    carregar: (l, c = null) => { guardado = Array.isArray(l) && l.length ? l : null; conv = c; },
     resumo: () => (ativo() && kf.length ? `enquadramento com ${kf.length} ponto${kf.length > 1 ? "s" : ""}` : ""),
     planejar, amostrar, xEm: (t) => xEm(t), _pontos: (l) => { kf = l; mudou(); },
   };

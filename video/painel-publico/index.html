@@ -129,7 +129,7 @@ body[data-v=rapida] .soCompleta{display:none}
 .estudio[data-modo=ajuste] .tracks :is(.z,.tns){grid-template-rows:14px auto!important}.estudio[data-modo=ajuste] #sumLinha{display:none!important}
 @media(max-width:820px){.estudio[data-modo=ajuste]>.rail{display:none}}
 #ajNotas li{display:flex;align-items:center;gap:10px}#ajNotas li .tc{flex:none}#ajNotas li span{flex:1;min-width:0}.ajNovo{display:grid;gap:8px}
-.estudio[data-tab=video] [data-pan=video],.estudio[data-tab=tarja] [data-pan=tarja],.estudio[data-tab=textos] [data-pan=textos],.estudio[data-tab=mosca] [data-pan=mosca],.estudio[data-tab=legenda] [data-pan=legenda],.estudio[data-tab=quadro] [data-pan=quadro]{display:block}
+.estudio[data-tab=video] [data-pan=video],.estudio[data-tab=tarja] [data-pan=tarja],.estudio[data-tab=textos] [data-pan=textos],.estudio[data-tab=mosca] [data-pan=mosca],.estudio[data-tab=legenda] [data-pan=legenda],.estudio[data-tab=quadro] [data-pan=quadro],.estudio[data-tab=camadas] [data-pan=camadas]{display:block}
 .tns,.tracks .z{grid-auto-rows:24px}.lane.qd{background:var(--p2)}.lane.qd b{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;transform:rotate(45deg);background:var(--y);border-radius:2px;cursor:pointer}
 .lane.qd b.c{background:#fff}.lane.qd b.on{outline:2px solid #fff;outline-offset:2px}.lane.qd b.auto{width:8px;height:8px;margin:-4px 0 0 -4px;opacity:.8}
 .estudio[data-tab=quadro] #prev{cursor:ew-resize;touch-action:pan-y}.qdModo{width:100%}.qdModo label{flex:1;justify-content:center}#qdGravar.rec{background:#e5484d;color:#fff;border-color:#e5484d}#qdAlvo.on{background:var(--y);color:#000}#qdMira{position:absolute;z-index:3;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid var(--y);border-radius:50%;box-shadow:0 0 0 2px #000;pointer-events:none}.qdBts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -158,7 +158,6 @@ input[type=range]{accent-color:#f5f5f7;width:100%;margin:0}
 .zoom{display:flex;align-items:center;gap:8px;margin-left:8px}.zoom input{width:120px}
 .ruler{position:relative;height:14px}.ruler span{position:absolute;transform:translateX(-50%);font:500 10px/1 var(--mono);color:var(--mute)}.ruler span:first-child{transform:none}
 .lane{position:relative;height:60px;border-radius:6px;background:var(--p2);touch-action:none;cursor:pointer;outline:none}
-#tlFilm{position:absolute;inset:0;width:100%;height:100%;border-radius:6px}
 #tlSegs i{position:absolute;top:0;bottom:0;font-style:normal}
 .fora{background:rgba(0,0,0,.65)}
 .apag{background:repeating-linear-gradient(-45deg,rgba(0,0,0,.78) 0 5px,rgba(0,0,0,.5) 5px 10px);display:grid;place-items:center;font-size:11px;font-weight:600;overflow:hidden}
@@ -171,6 +170,26 @@ input[type=range]{accent-color:#f5f5f7;width:100%;margin:0}
 .tlMsg{color:var(--or);font-size:12px;margin-left:8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}.tlMsg.ok{color:var(--mute)}.tb .bt:disabled{opacity:.35}
 .trim.sel{box-shadow:0 0 12px rgba(255,211,24,.6)}.trim.sel.off{border-color:var(--mute);box-shadow:none}#tlSegs i.div{width:4px;margin-left:-2px;background:#000}
 .tl.vazio .tracks,.tl.vazio .tb button{opacity:.35;pointer-events:none}
+/* clipes, marcadores, camadas (linha.js / camadas.js) */
+.tns,.tracks .z{grid-auto-rows:auto!important}
+#tlSegs .cl{position:absolute;top:0;bottom:0;background-color:#2a2a2e;background-repeat:no-repeat;border-left:2px solid #000;border-right:2px solid #000;border-radius:6px;overflow:hidden;font-style:normal;cursor:pointer}
+#tlSegs .cl.on{cursor:grab}#tlSegs .cl.arr{opacity:.75;z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.6);cursor:grabbing}
+#tlSegs .cl b{position:absolute;right:4px;top:4px;background:var(--y);color:#000;font:700 10px/1 var(--mono);padding:2px 4px;border-radius:4px}
+#tlSegs .cl small{position:absolute;left:5px;bottom:4px;max-width:calc(100% - 10px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;background:rgba(0,0,0,.6);padding:1px 4px;border-radius:3px}
+#tlSegs .mk{position:absolute;top:-7px;width:10px;height:10px;margin-left:-5px;background:#4f8cff;clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none;z-index:2}
+#tlIns{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:var(--y);border-radius:2px;z-index:4;pointer-events:none}
+.tb select.bt{width:auto;padding:0 6px;font:600 13px var(--mono)}
+.lane.cam{position:relative;min-height:22px;cursor:default}.lane.cam b{position:absolute;height:20px;border-radius:5px;background:#4f8cff;color:#fff;font-size:11px;font-weight:600;padding:3px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:grab;touch-action:none;border-left:4px solid rgba(255,255,255,.55);border-right:4px solid rgba(255,255,255,.55)}
+.lane.cam b.img{background:#2f9e6b}.lane.cam b.video{background:#a35cff}.lane.cam b.on{outline:2px solid var(--y)}
+#cmdLayer{position:absolute;inset:0;pointer-events:none;z-index:2}.cmd{position:absolute;pointer-events:auto;cursor:move;touch-action:none;display:block;height:auto}.cmd.on{outline:2px dashed var(--y);outline-offset:2px}
+#pCamadas .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#pCamadas select{background:var(--p2);color:var(--ink);border:0;border-radius:8px;padding:6px 8px;font:inherit}
+/* edição completa: a mesma linha do tempo, sem tarja/legenda */
+#vCompleta .stage{height:min(62vh,600px);padding:12px;border-radius:16px;margin-top:4px}
+#vCompleta :is(#pvCv,#pvBot,.soR,#tlQuadro,#tnQuadro){display:none!important}#vCompleta #pvVid{transform:none!important;object-position:50% 50%!important}
+#vCompleta .tl{border-radius:16px;margin-top:10px;border:1px solid var(--hl)}#vCompleta .tracks :is(.z,.tns){grid-template-rows:14px 60px}
+#vCompleta #pCamadas{margin-top:10px}#vCompleta #pvTop{top:0!important;height:100%!important}
+#vCompleta[data-fmt="16:9"] .prev{aspect-ratio:16/9;height:auto;width:100%;max-height:100%;align-self:center}#vCompleta[data-fmt="4:5"] .prev{aspect-ratio:4/5}#vCompleta[data-fmt="1:1"] .prev{aspect-ratio:1}
+#vCompleta[data-fmt="16:9"] .pv video{object-fit:contain}
 /* ---------- pedidos ---------- */
 .pedv{max-width:860px;margin:0 auto;padding:40px 24px 80px}
 .peds{display:grid;gap:12px;margin-top:20px}
@@ -223,7 +242,7 @@ body[data-v=rapida] #topInfo{display:block}
     --topo:calc(53px + env(safe-area-inset-top));top:calc(var(--vvTop,0px) + var(--topo));height:calc(var(--vvH,100dvh) - var(--topo))}
   body.teclado .top,body.teclado #ordem{display:none}body.teclado #vRapida{--topo:0px}
   .stage{order:0;flex:0 0 calc((100% - 92px) * .42);height:auto;padding:8px;border-bottom:1px solid var(--hl)}body.teclado .stage{flex-basis:44%}
-  .tl{order:1;flex:none;display:none;border:0;background:#000}.estudio:is([data-tab=video],[data-tab=quadro],[data-tab=ajuste]) .tl{display:block}
+  .tl{order:1;flex:none;display:none;border:0;background:#000}.estudio:is([data-tab=video],[data-tab=quadro],[data-tab=ajuste],[data-tab=camadas]) .tl,#vCompleta .tl{display:block}#vCompleta .stage{flex:none;height:52vh}
   .insp{order:2;flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border:0;background:#161616;border-radius:14px 14px 0 0;padding-top:10px}
   body.teclado .insp{padding-bottom:16px}
   .insp .rol{overflow:visible;padding:0 16px 12px}.estudio>.pe{order:4;flex:none;padding:0;border:0}.estudio>.pe #ordem{position:static}
@@ -389,6 +408,9 @@ body[data-v=inicio] #ordem{display:none}
     </div>
     <span class="lbl" id="cBruto">Vídeo bruto</span>
     <div class="grp" data-slot="pBruto"></div>
+    <span class="lbl" id="cMonta">Montagem <i>· opcional</i></span>
+    <p class="nota" style="margin:0 4px 8px">Os vídeos do bruto entram em sequência na linha do tempo. Se quiser, já corte, reordene, mude a velocidade, ponha marcadores com notas e camadas (texto, imagem, vídeo): o Claude parte dessa montagem. Sem mexer, ele monta do zero.</p>
+    <div data-slot="palco"></div><div data-slot="tl"></div><div data-slot="pCamadas"></div>
     <span class="lbl" id="cApoio">Material de apoio</span>
     <div class="grp drop" id="apoioDrop">
       <ul class="items" id="apoioList"></ul>
@@ -425,12 +447,12 @@ body[data-v=inicio] #ordem{display:none}
 
 <!-- ======================= EDIÇÃO RÁPIDA (estúdio) ======================= -->
 <div class="view estudio" id="vRapida" data-tab="video">
-  <nav class="tabs rail" role="tablist" aria-label="Ferramentas da edição"><button type="button" data-tab="video" class="on"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="6" cy="6" r="2.5" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="6" cy="14" r="2.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M8 7l9 8M8 13l9-8" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span>Vídeo</span></button><button type="button" data-tab="tarja"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="11" width="16" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M5 6h10" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span>Tarja</span></button><button type="button" data-tab="textos"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M10 5v11" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span>Textos</span></button><button type="button" data-tab="mosca"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l2 4.5 5 .5-3.8 3.3 1.2 4.9L10 13.6 5.6 16.2l1.2-4.9L3 8l5-.5z" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span>Mosca</span></button><button type="button" data-tab="legenda"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M5 12h6M13 12h2" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span>Legenda</span></button><button type="button" data-tab="quadro" id="abaQuadro" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="2" width="8" height="16" rx="1.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M2 7v6M18 7v6" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span>Enquadrar</span></button><button type="button" data-tab="ajuste" id="abaAjuste" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3l4 4-9 9H4v-4z" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M11 5l4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span>Ajuste</span></button></nav>
-  <div class="stage">
-    <div class="prev" id="prev"><div id="pvTop" class="pv"><video id="pvVid" playsinline preload="auto"></video></div><div id="pvBot" class="pv" hidden></div><i id="qdMira" hidden></i><canvas id="pvCv" width="1080" height="1920" role="img" aria-label="Prévia da tarja"></canvas>
-      <div class="vazioV" id="vazioV"><span>Escolha o vídeo bruto para cortar e montar a tarja.</span><label class="go addf">Escolher vídeo<input type="file" id="stageFile" accept="video/*"></label></div></div>
+  <nav class="tabs rail" role="tablist" aria-label="Ferramentas da edição"><button type="button" data-tab="video" class="on"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="6" cy="6" r="2.5" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="6" cy="14" r="2.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M8 7l9 8M8 13l9-8" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span>Vídeo</span></button><button type="button" data-tab="tarja"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="11" width="16" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M5 6h10" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span>Tarja</span></button><button type="button" data-tab="textos"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M10 5v11" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span>Textos</span></button><button type="button" data-tab="mosca"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l2 4.5 5 .5-3.8 3.3 1.2 4.9L10 13.6 5.6 16.2l1.2-4.9L3 8l5-.5z" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span>Mosca</span></button><button type="button" data-tab="legenda"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M5 12h6M13 12h2" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span>Legenda</span></button><button type="button" data-tab="camadas"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l8 4-8 4-8-4z" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M2 11l8 4 8-4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span>Camadas</span></button><button type="button" data-tab="quadro" id="abaQuadro" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="2" width="8" height="16" rx="1.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M2 7v6M18 7v6" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span>Enquadrar</span></button><button type="button" data-tab="ajuste" id="abaAjuste" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3l4 4-9 9H4v-4z" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M11 5l4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span>Ajuste</span></button></nav>
+  <div data-slot="palco" style="display:contents"><div class="stage" id="palco">
+    <div class="prev" id="prev"><div id="pvTop" class="pv"><video id="pvVid" playsinline preload="auto"></video></div><div id="pvBot" class="pv" hidden></div><i id="qdMira" hidden></i><canvas id="pvCv" width="1080" height="1920" role="img" aria-label="Prévia da tarja"></canvas><div id="cmdLayer"></div>
+      <div class="vazioV" id="vazioV"><span>Escolha os vídeos brutos (um ou vários): eles entram em sequência na linha do tempo.</span><label class="go addf">Escolher vídeos<input type="file" id="stageFile" accept="video/*" multiple></label></div></div>
     <span class="tc" id="stageTc"></span>
-  </div>
+  </div></div>
   <aside class="insp">
     <div class="rol">
       <p class="msg ok" id="reBanner" hidden></p>
@@ -449,7 +471,7 @@ body[data-v=inicio] #ordem{display:none}
         <span class="lbl soNovo">Formato</span><div class="grp soNovo" data-slot="pFmt"></div>
         <p class="nota soNovo">Cole o link do Drive (compartilhado como "qualquer pessoa com o link") ou escolha o arquivo do aparelho: os dois já abrem a prévia e o corte. Arquivo até 50 MB sobe sozinho; maior que isso, use o link do Drive.</p>
         <div class="sls" id="slVideo"></div><button type="button" class="lnk" id="vReset" style="margin:6px 0 10px">Voltar ao tamanho normal</button>
-        <p class="nota">Como num editor: <b>Dividir</b> corta o vídeo na agulha e já seleciona o pedaço da direita; <b>Apagar</b> tira o pedaço selecionado (toque num pedaço para selecionar; num apagado, vira Restaurar). Arraste as alças amarelas do pedaço selecionado para aparar, ou use <b>Tirar antes / Tirar depois</b> para cortar até a agulha. No computador: espaço toca, S divide, Delete apaga, Q/W aparam, Ctrl+Z desfaz, ←/→ andam um quadro. A legenda é feita depois dos cortes.</p>
+        <p class="nota">Como num editor: cada vídeo escolhido entra <b>no fim da sequência</b>. <b>Dividir</b> corta na agulha; <b>Apagar</b> tira o pedaço selecionado e fecha o buraco; toque num pedaço para selecionar e <b>arraste-o para mudar de lugar</b>; as alças amarelas aparam; <b>Duplicar</b>, <b>velocidade</b> (0,25× a 4×) e <b>Marcador</b> valem para o pedaço selecionado (ou o da agulha). A agulha gruda nas emendas (ímã). Camadas (texto, imagem, vídeo por cima) ficam na aba Camadas. No computador: espaço/K/L tocam, J volta, S divide, Delete apaga, Q/W aparam, Ctrl+D duplica, M marca, ↑/↓ pulam emendas, +/− zoom, Ctrl+Z desfaz. A legenda é feita depois da montagem.</p>
       </div>
       <div class="pan" data-pan="tarja">
         <span class="lbl">Modelo</span>
@@ -487,12 +509,13 @@ body[data-v=inicio] #ordem{display:none}
         <p class="nota" style="margin-top:0">Com o vídeo parado, arraste a prévia para criar ou mexer num ponto ◆; entre dois pontos a câmera desliza.</p>
         <div class="row qdBts"><button type="button" class="bt" id="qdCorte">Corte seco neste ponto</button><button type="button" class="bt" id="qdApagar">Apagar ponto</button><button type="button" class="lnk" id="qdLimpar">Apagar todos</button></div>
       </div>
+      <div class="pan" data-pan="camadas"><div data-slot="pCamadas"></div></div>
       <div class="pan" data-pan="mosca"><span class="lbl">Logo</span><div class="grp" data-slot="pMosca"></div><div class="sls" id="slMosca"></div></div>
       <div class="pan" data-pan="legenda"><span class="lbl soNovo">Versões</span><div class="grp soNovo" data-slot="pVers"></div><div class="sls"><div class="slg"><h4>Estilo<select data-k="legEstilo" aria-label="Estilo da legenda"><option value="palavra">Palavra a palavra</option><option value="caixa">Em caixa</option></select></h4></div></div><div class="sls" id="slLeg"></div><p class="nota">Palavra a palavra, com a palavra dita destacada. Nunca encosta na tarja. <b>Em caixa</b>: cada trecho da legenda ganha uma caixa preta de cantos arredondados do tamanho do texto; ajuda a esconder a legenda que já vem no vídeo.</p></div>
     </div>
   </aside>
   <div class="pe" data-slot="ordem"></div>
-  <section class="tl vazio" id="tl" aria-label="Linha do tempo de corte">
+  <div data-slot="tl" style="display:contents"><section class="tl vazio" id="tl" aria-label="Linha do tempo">
     <div class="tb">
       <button type="button" class="bt" id="tlPlay" aria-label="Tocar só o que fica"><svg viewBox="0 0 16 16"><path id="icPlay" d="M5 3l8 5-8 5z" fill="currentColor"/></svg></button>
       <span class="tc" id="tlTc"><b>00:00,00</b> / 00:00,00</span>
@@ -500,21 +523,25 @@ body[data-v=inicio] #ordem{display:none}
       <button type="button" class="bt" id="tlDel" title="Apagar o pedaço selecionado (Delete)"><svg viewBox="0 0 16 16"><path d="M3 4h10M6 4V2.5h4V4M4.5 4l.7 9.5h5.6l.7-9.5"/></svg><span id="tlDelT">Apagar</span></button>
       <button type="button" class="bt" id="tlIni" title="Tirar o começo do pedaço até a agulha (Q)" aria-label="Tirar o começo até a agulha"><svg viewBox="0 0 16 16"><path d="M8 2v12M3 5l3 3-3 3M10 4h4v8h-4"/></svg><span class="rotulo">Tirar antes</span></button>
       <button type="button" class="bt" id="tlFim" title="Tirar o fim do pedaço a partir da agulha (W)" aria-label="Tirar o fim a partir da agulha"><svg viewBox="0 0 16 16"><path d="M8 2v12M13 5l-3 3 3 3M6 4H2v8h4"/></svg><span class="rotulo">Tirar depois</span></button>
+      <button type="button" class="bt" id="tlDup" title="Duplicar o pedaço (Ctrl+D)" aria-label="Duplicar o pedaço"><svg viewBox="0 0 16 16"><rect x="2" y="5" width="8" height="9" rx="1.5"/><path d="M6 5V2.5h8V11h-4"/></svg><span class="rotulo">Duplicar</span></button>
+      <select class="bt" id="tlVel" title="Velocidade do pedaço" aria-label="Velocidade do pedaço"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option></select>
+      <button type="button" class="bt" id="tlMarca" title="Marcador na agulha (M); de novo no mesmo ponto: apaga" aria-label="Marcador"><svg viewBox="0 0 16 16"><path d="M4 2h8v12l-4-3-4 3z"/></svg></button>
       <button type="button" class="bt" id="tlUndo" aria-label="Desfazer" title="Desfazer (Ctrl+Z)"><svg viewBox="0 0 16 16"><path d="M5 7H11a3 3 0 010 6H8M5 7l3-3M5 7l3 3"/></svg></button>
       <button type="button" class="bt" id="tlRedo" aria-label="Refazer" title="Refazer (Ctrl+Shift+Z)"><svg viewBox="0 0 16 16"><path d="M11 7H5a3 3 0 000 6h3M11 7L8 4M11 7l-3 3"/></svg></button>
       <span class="tlMsg" id="tlMsg" role="status"></span>
       <span class="flex"></span><span class="tc" id="tlInfo"></span>
-      <label class="zoom tc">Zoom<input type="range" id="tlZoom" min="1" max="12" step="0.1" value="1" aria-label="Zoom da linha do tempo"></label>
+      <label class="zoom tc">Zoom<input type="range" id="tlZoom" min="1" max="30" step="0.1" value="1" aria-label="Zoom da linha do tempo"></label>
     </div>
     <div class="tracks">
-      <div class="tns"><span></span><span class="tn">Vídeo</span><span class="tn">Tarja</span><span class="tn">Legenda</span><span class="tn" id="tnQuadro" hidden>Enquadr.</span></div>
+      <div class="tns"><span></span><span class="tn">Vídeo</span><span class="tn soR">Tarja</span><span class="tn soR">Legenda</span><span class="tn" id="tnQuadro" hidden>Enquadr.</span><span class="tn" id="tnCam">Camadas</span></div>
       <div class="rolo" id="tlRolo"><div class="z" id="tlZ"><div class="ruler" id="tlRuler"></div>
-      <div class="lane" id="tlLane" tabindex="0" role="slider" aria-label="Agulha da linha do tempo (as setas movem)" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><canvas id="tlFilm" width="1" height="1"></canvas><div id="tlSegs"></div><div class="trim" id="tlTrim"></div><div class="agulha" id="tlPh"></div></div>
-      <div class="lane l2"><div class="clip" id="tlTarja"></div></div>
-      <div class="lane l2"><div class="clip leg" id="tlLeg"></div></div>
-      <div class="lane l2 qd" id="tlQuadro" hidden></div></div></div>
+      <div class="lane" id="tlLane" tabindex="0" role="slider" aria-label="Agulha da linha do tempo (as setas movem)" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><div id="tlSegs"></div><div class="trim" id="tlTrim"></div><i id="tlIns" hidden></i><div class="agulha" id="tlPh"></div></div>
+      <div class="lane l2 soR"><div class="clip" id="tlTarja"></div></div>
+      <div class="lane l2 soR"><div class="clip leg" id="tlLeg"></div></div>
+      <div class="lane l2 qd" id="tlQuadro" hidden></div>
+      <div class="lane l2 cam" id="tlCam" aria-label="Camadas: arraste para mudar o tempo"></div></div></div>
     </div>
-  </section>
+  </section></div>
 </div>
 </form>
 
@@ -555,6 +582,21 @@ body[data-v=inicio] #ordem{display:none}
 
 <!-- peças que mudam de lugar entre a edição completa e a rápida (vista() em app.js) -->
 <div hidden>
+  <div id="pCamadas">
+    <div class="row"><button type="button" class="bt" id="cmTexto">+ Texto</button><label class="bt addf">+ Imagem ou vídeo<input type="file" id="cmArq" accept="image/*,video/*"></label></div>
+    <p class="nota">Entra na agulha e dura 4 s. Arraste na prévia para posicionar; na trilha Camadas, arraste o bloco para mudar o tempo ou as pontas para a entrada/saída. Vídeo por cima vai sem som (até 50 MB).</p>
+    <p class="msg" id="cmMsg" role="status"></p>
+    <div id="cmEd" hidden>
+      <span class="lbl" id="cmTit">Camada</span>
+      <textarea class="campo" id="cmTx" rows="2" data-so="texto" aria-label="Texto da camada (Enter quebra a linha)"></textarea>
+      <div class="slg" data-so="texto"><h4>Tamanho</h4><input type="range" id="cmTam" min="20" max="400" step="1" aria-label="Tamanho do texto"></div>
+      <div class="slg" data-so="midia"><h4>Largura</h4><input type="range" id="cmLarg" min="5" max="100" step="1" aria-label="Largura da imagem ou vídeo"></div>
+      <div class="row" data-so="texto"><label>Cor <select id="cmCor"><option value="#ffffff">Branco</option><option value="#FFD318">Amarelo</option><option value="#0b0b0b">Preto</option></select></label>
+        <label>Fundo <select id="cmFundo"><option value="">Nenhum</option><option value="#0b0b0b">Preto</option><option value="#FFD318">Amarelo</option><option value="#ffffff">Branco</option></select></label></div>
+      <div class="row"><button type="button" class="bt" id="cmIn">Entra na agulha</button><button type="button" class="bt" id="cmOut">Sai na agulha</button><button type="button" class="bt" id="cmCentro">Centralizar</button><button type="button" class="lnk" id="cmDel">Apagar camada</button></div>
+      <p class="nota tc" id="cmTempo"></p>
+    </div>
+  </div>
   <label class="cell" id="pTitulo"><span class="k">Título</span><input type="text" id="titulo" placeholder="Ceará 1994, a final da Copa do Brasil" required form="f"></label>
   <div id="pBruto" class="drop"><ul class="items" id="brutoList"></ul>
     <div class="cell"><input type="url" id="brutoLink" placeholder="Colar link do Google Drive" aria-label="Link do Google Drive do vídeo bruto" form="f"><button type="button" class="acao" id="brutoAdd">Adicionar</button><label class="acao addf">+ Arquivo<input type="file" id="brutoFile" multiple accept="video/*,image/*,audio/*" form="f"></label></div></div>
@@ -580,7 +622,7 @@ body[data-v=inicio] #ordem{display:none}
 </div>
 </div>
 <script src="app.js"></script>
-<script src="linha.js"></script>
+<script src="linha.js"></script><script src="camadas.js"></script>
 <script src="quadro.js"></script><script src="editor.js"></script>
 </body>
 </html>

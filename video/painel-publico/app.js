@@ -53,7 +53,11 @@ function renderList(key) {
   }).join("");
   renderSum();
 }
-document.addEventListener("click", (e) => { const b = e.target.closest(".x"); if (!b) return; S[b.dataset.k].splice(+b.dataset.i, 1); renderList(b.dataset.k); });
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".x"); if (!b) return;
+  const [it] = S[b.dataset.k].splice(+b.dataset.i, 1); renderList(b.dataset.k);
+  if (b.dataset.k === "bruto" && it) TL.remover(it.url || it.nome); // some também da linha do tempo
+});
 function addLink(key) {
   const inp = $("#" + key + "Link"), u = inp.value.trim();
   if (!okUrl(u)) { inp.setCustomValidity("Use um link que comece com https://"); inp.reportValidity(); inp.focus(); return; }
@@ -61,40 +65,38 @@ function addLink(key) {
 }
 $("#brutoAdd").onclick = () => { addLink("bruto"); driveVer(); };
 // edição rápida só com link do Drive: a função repassa o vídeo para a prévia e a linha do tempo
+// links do bruto (Drive, X, Instagram) também abrem na linha do tempo, cada um no fim da sequência
 async function driveVer() {
-  const l = S.bruto.find((i) => /drive\.google\.com/.test(i.url || ""));
-  const ig = !l && S.bruto.find((i) => /instagram\.com|instagr\.am/.test(i.url || ""));
-  if (rapida() && ig && !S.pvVideo && !S.reedita) { // o navegador não abre vídeo do Instagram: uma sessão do Claude baixa e o arquivo vira o bruto
-    if (S.igPrevia === ig) return;
-    S.igPrevia = ig;
-    const msg = $("#goMsg"); msg.className = "msg"; msg.textContent = "Baixando o vídeo do Instagram para a prévia (leva de 1 a 3 minutos; pode ir escrevendo a tarja)…";
+  if (S.reedita || S.ajusta) return;
+  const msg = $("#goMsg");
+  for (const it of S.bruto) {
+    const ref = it.url || it.nome;
+    if (!it.url || it.abrindo || TL.tem(ref)) continue;
+    const drive = /drive\.google\.com/.test(it.url), x = /(^|[/.])(x|twitter)\.com\/[^/]+\/status/.test(it.url), ig = /instagram\.com|instagr\.am/.test(it.url);
+    if (!drive && !x && !(ig && rapida())) continue; // Instagram baixa por uma sessão do Claude: só na rápida
+    it.abrindo = true; msg.className = "msg";
     try {
-      const { id } = await api("igPrevia", { url: ig.url });
-      for (;;) {
-        await new Promise((ok) => setTimeout(ok, 5000));
-        if (S.igPrevia !== ig || !S.bruto.includes(ig)) return; // link removido ou formulário enviado/limpo
-        const r = await api("igPreviaVer", { id });
-        if (r.status === "baixando") continue;
-        if (r.status === "erro") throw new Error(r.erro);
-        Object.assign(ig, { path: r.path, tipo: "video/mp4", url: undefined }); // o pedido usa o arquivo já baixado
-        renderList("bruto");
-        if (!S.pvVideo) { S.pvVideo = r.src; TL.carregar(r.src); ED.desenhar(); }
-        msg.textContent = ""; return;
+      if (ig) {
+        msg.textContent = "Baixando o vídeo do Instagram para a prévia (leva de 1 a 3 minutos; pode ir escrevendo a tarja)…";
+        const { id } = await api("igPrevia", { url: it.url });
+        for (;;) {
+          await new Promise((ok) => setTimeout(ok, 5000));
+          if (!S.bruto.includes(it)) return; // link removido ou formulário enviado/limpo
+          const r = await api("igPreviaVer", { id });
+          if (r.status === "baixando") continue;
+          if (r.status === "erro") throw new Error(r.erro);
+          Object.assign(it, { path: r.path, tipo: "video/mp4", url: undefined }); // o pedido usa o arquivo já baixado (nome = o link)
+          renderList("bruto"); TL.adicionar(r.src, { nome: it.nome, ref }); break;
+        }
+      } else {
+        msg.textContent = drive ? "Abrindo o vídeo do Drive…" : "Abrindo o vídeo do X…";
+        const r = await api(drive ? "driveVer" : "xVer", { url: it.url });
+        if (S.bruto.includes(it)) TL.adicionar(r.src, { nome: it.nome, ref });
       }
+      ED.desenhar(); msg.textContent = "";
     } catch (e) { msg.className = "msg err"; msg.textContent = e.message + " Para ver a prévia, escolha o arquivo do aparelho (o pedido segue com o link)."; }
-    return;
+    finally { delete it.abrindo; }
   }
-  const x = !l && S.bruto.find((i) => /(^|[/.])(x|twitter)\.com\/[^/]+\/status/.test(i.url || ""));
-  if (rapida() && x && !S.pvVideo && !S.reedita) { // post do X: a função acha o vídeo e repassa para a prévia
-    const msg = $("#goMsg"); msg.className = "msg"; msg.textContent = "Abrindo o vídeo do X…";
-    try { const r = await api("xVer", { url: x.url }); if (S.pvVideo) return; S.pvVideo = r.src; TL.carregar(r.src); ED.desenhar(); msg.textContent = ""; }
-    catch (e) { msg.className = "msg err"; msg.textContent = e.message + " Para ver a prévia, escolha o arquivo do aparelho."; }
-    return;
-  }
-  if (!rapida() || !l || S.pvVideo || S.reedita) return;
-  const msg = $("#goMsg"); msg.className = "msg"; msg.textContent = "Abrindo o vídeo do Drive…";
-  try { const r = await api("driveVer", { url: l.url }); if (S.pvVideo) return; S.pvVideo = r.src; TL.carregar(r.src); ED.desenhar(); msg.textContent = ""; }
-  catch (e) { msg.className = "msg err"; msg.textContent = e.message; }
 }
 $("#apoioAdd").onclick = () => addLink("apoio");
 async function upload(files, key, lista = S[key], render = () => renderList(key)) {
@@ -116,7 +118,7 @@ async function upload(files, key, lista = S[key], render = () => renderList(key)
   }
 }
 // bruto: na edição rápida o arquivo também abre na hora na prévia e na linha do tempo (ED.local)
-const addBruto = (fs) => { fs = [...fs]; if (rapida()) ED.local(fs); upload(fs, "bruto"); };
+const addBruto = (fs) => { fs = [...fs]; ED.local(fs); upload(fs, "bruto"); }; // as duas edições: cada vídeo entra no fim da linha do tempo
 for (const [key, drop] of [["bruto", $("#pBruto")], ["apoio", $("#apoioDrop")], ["bruto", $("#prev")]]) {
   const enviar = (fs) => (key === "bruto" ? addBruto(fs) : upload([...fs], key));
   drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("on"); });
@@ -412,7 +414,7 @@ $("#go").onclick = async () => {
   try {
     const r = await api("criarPedido", { titulo, roteiro,
       // estilo de trilha vai junto do briefing: a sessão do Claude já lê o briefing inteiro
-      briefing: [briefing, !rapida() && ($("#trilha").value || $("#trilhaObs").value.trim()) ? `Trilha: ${$("#trilha").value || "o editor escolhe"}${$("#trilhaObs").value.trim() ? " — " + $("#trilhaObs").value.trim() : ""}` : ""].filter(Boolean).join("\n\n"), bruto: S.bruto, apoio: S.apoio, referencias: [...S.sel], formato: fmt(), mosca: moscaSel(), moscaArquivo: S.mosca, vinheta: fmt() === "16:9" && $("#vinheta").checked, comLegenda: $("#comLeg").checked, semLegenda: $("#semLeg").checked, tarja: rapida() ? await ED.exportar() : null });
+      briefing: [briefing, !rapida() && ($("#trilha").value || $("#trilhaObs").value.trim()) ? `Trilha: ${$("#trilha").value || "o editor escolhe"}${$("#trilhaObs").value.trim() ? " — " + $("#trilhaObs").value.trim() : ""}` : ""].filter(Boolean).join("\n\n"), bruto: S.bruto, apoio: S.apoio, referencias: [...S.sel], formato: fmt(), mosca: moscaSel(), moscaArquivo: S.mosca, vinheta: fmt() === "16:9" && $("#vinheta").checked, comLegenda: $("#comLeg").checked, semLegenda: $("#semLeg").checked, tarja: rapida() ? await ED.exportar() : null, linha: rapida() ? null : await montagem() });
     msg.className = r.disparado ? "msg ok" : "msg err";
     msg.textContent = r.disparado ? "Pedido enviado. O Claude já começou: acompanhe em Pedidos." : `Pedido salvo, mas ${r.motivo}`;
     if (r.disparado) { const tipo = rapida() ? "rapida" : "completa"; $("#f").reset(); document.querySelector(`input[name=tipo][value=${tipo}]`).checked = true; S.bruto = []; S.apoio = []; S.sel.clear(); S.mosca = null; $("#moscaDrop").hidden = true; $("#moscaMsg").textContent = "PNG com fundo transparente"; mostrarTipo(); ED.limpar(); renderList("bruto"); renderList("apoio"); }
@@ -421,6 +423,12 @@ $("#go").onclick = async () => {
   $("#go").disabled = false;
 };
 
+// edição completa: a montagem feita na linha do tempo vai junto (o Claude parte dela); sem mexer, não vai nada
+async function montagem() {
+  const l = TL.estado(); if (!l.seq) return null;
+  const mexeu = l.seq.length !== l.fontes.length || l.seq.some((c, i) => c.f !== i || c.a > 0.05 || c.b < l.fontes[i].dur - 0.05 || c.vel !== 1) || l.marcas.length || TL.camadas().length;
+  return mexeu ? { ...l, camadas: await CM.exportar() } : null;
+}
 let timer = null;
 async function abrir() {
   $("#login").hidden = true; $("#app").hidden = false;

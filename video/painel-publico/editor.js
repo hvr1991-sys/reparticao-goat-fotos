@@ -172,11 +172,7 @@ const ED = (() => {
   // abas do estúdio (no celular viram a barra de ferramentas debaixo da prévia)
   const aba = (t) => { $("#vRapida").dataset.tab = t; document.querySelectorAll(".tabs [data-tab]").forEach((b) => b.classList.toggle("on", b.dataset.tab === t)); };
   document.querySelector(".tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (b) aba(b.dataset.tab); });
-  // barra de espaço toca/pausa a linha do tempo (fora de campos de texto)
-  document.addEventListener("keydown", (e) => {
-    if (e.code !== "Space" || e.repeat || document.body.dataset.v !== "rapida" || e.target.closest("input:not([type=range]),textarea,select,[contenteditable]")) return;
-    e.preventDefault(); $("#tlPlay").click();
-  });
+  // barra de espaço e demais atalhos: linha.js
   document.querySelectorAll("input[name=fmt]").forEach((r) => r.addEventListener("change", desenhar));
   // no 16:9 cada mosca tem o seu lugar padrão (o do quadro horizontal do dono)
   document.querySelectorAll("input[name=mosca]").forEach((r) => r.addEventListener("change", () => { if (F === "16:9") [C.mx, C.my, C.mw] = POS16[moscaSel()]; sincronizar(); }));
@@ -184,7 +180,8 @@ const ED = (() => {
 
   // prévias locais: o arquivo escolhido abre na hora na prévia e na linha do tempo, sem esperar subir
   const primeiro = (fs, tipo) => [...(fs || [])].find((f) => (f.type || (/\.(mov|mp4|m4v|webm)$/i.test(f.name) ? "video/" : "")).startsWith(tipo));
-  const local = (fs) => { const f = primeiro(fs, "video/"); if (f) { if (S.pvVideo?.startsWith("blob:")) URL.revokeObjectURL(S.pvVideo); S.pvVideo = URL.createObjectURL(f); TL.carregar(S.pvVideo); desenhar(); } };
+  // vários vídeos: cada um entra no fim da sequência da linha do tempo, na ordem em que foram escolhidos
+  const local = (fs) => { for (const f of [...(fs || [])].filter((f) => primeiro([f], "video/"))) { S.pvVideo = S.pvVideo || "local"; TL.adicionar(URL.createObjectURL(f), { nome: f.name, ref: f.name }); } desenhar(); };
   $("#moscaDrop").addEventListener("change", (e) => { const f = primeiro(e.target.files, "image/"); if (f) { S.moscaPrev = URL.createObjectURL(f); desenhar(); } }, true);
   $("#fotoFile").onchange = async () => {
     const f = $("#fotoFile").files[0], m = $("#fotoMsg"); $("#fotoFile").value = "";
@@ -209,7 +206,8 @@ const ED = (() => {
     await prontas(); afastaLegenda();
     const camada = await subir(await png((x) => tarja(x)), "camada.png");
     const fixo = moscaSel() === "sem" ? null : IM[moscaSrc()] ? await subir(await png(mosca), "fixo.png") : C.fixo ?? null; // mosca própria sem arquivo à mão: mantém a anterior
-    return { ...C, ...TL.estado(), formato: F, vinheta: F === "16:9" && $("#vinheta").checked, quadro: F === "9:16" ? QD.estado() : null, corte: corte(), faixa: faixa(), camada, fixo, foto: div() ? (S.foto?.path ? S.foto : C.foto ?? null) : null };
+    const linha = TL.estado();
+    return { ...C, ...linha, camadas: TL.total() ? await CM.exportar() : linha.camadas ?? null, formato: F, vinheta: F === "16:9" && $("#vinheta").checked, quadro: F === "9:16" ? QD.estado() : null, corte: corte(), faixa: faixa(), camada, fixo, foto: div() ? (S.foto?.path ? S.foto : C.foto ?? null) : null };
   }
 
   function sairReedicao() {
@@ -235,8 +233,15 @@ const ED = (() => {
     $("#vinheta").checked = !!p.tarja.vinheta; $("#vinCell").hidden = p.tarja.formato !== "16:9";
     formato();
     S.reedita = p.id; S.foto = null; S.pvVideo = md.fundo || null; S.pvFoto = md.foto || null; S.moscaPrev = md.mosca || null;
-    QD.carregar(p.tarja.quadro || null);
-    TL.carregar(S.pvVideo, p.tarja.cortes || null, p.tarja.durFonte || 0);
+    const t = p.tarja;
+    QD.carregar(t.quadro || null, t.seq ? null : TL.deFonte); // modelo antigo: enquadramento em segundos do original
+    if (t.seq) { // linha do tempo nova: um endereço por vídeo (md.fundos) ou o único (md.fundo)
+      const srcs = md.fundos || [md.fundo];
+      S.pvVideo = srcs.every(Boolean) ? srcs[0] : null;
+      const guardado = { fontes: t.fontes, seq: t.seq, marcas: t.marcas, camadas: t.camadas, cortes: null, durFonte: null };
+      if (S.pvVideo) TL.abrir(t.fontes.map((F, i) => ({ src: srcs[i], nome: F.nome, ref: F.ref, durOrig: F.dur })), t.seq, { marcas: t.marcas || [], camadas: CM.restaurar(t.camadas, md.camadas), guardado });
+      else { TL.limpar(); TL.abrir([], null, { guardado }); }
+    } else TL.carregar(S.pvVideo, t.cortes || null, t.durFonte || 0);
     C = { ...padrao(p.tarja.modelo, p.tarja), ...p.tarja, textos: p.tarja.textos.map((t) => ({ ...t })) };
     while (C.textos.length < 2) C.textos.push({ ...padrao(C.modelo).textos[C.textos.length] });
     $("#f").classList.add("reed"); $("#reBanner").hidden = false;
@@ -270,14 +275,15 @@ const ED = (() => {
     TL.carregar(e.previa || e.url); vista(); aba("ajuste");
   }
   async function enviarAjuste() {
-    const msg = $("#goMsg"), { cortes } = TL.estado(), dur = TL.dur(), geral = $("#ajGeral").value.trim();
+    const msg = $("#goMsg"), cortes = TL.cortesSimples(), dur = TL.estado().fontes?.[0]?.dur || TL.dur(), montagem = cortes ? null : TL.descricao(), geral = $("#ajGeral").value.trim();
     const pend = $("#ajNota").value.trim(); if (pend) $("#ajMarcar").click(); // nota escrita e não anotada: vale no ponto da agulha
     const L = [];
-    if (cortes) L.push(`Cortes (tempos do vídeo entregue, que tem ${TL.tc(dur)}): manter só ${cortes.map(([a, b]) => TL.tc(a) + "–" + TL.tc(b)).join(", ")}; o resto sai.`);
+    if (montagem) L.push(`Montagem nova (tempos do vídeo entregue, que tem ${TL.tc(dur)}), na ordem: ${montagem}; o resto sai.`);
+    if (cortes && !(cortes.length === 1 && cortes[0][0] < 0.05 && cortes[0][1] > dur - 0.05)) L.push(`Cortes (tempos do vídeo entregue, que tem ${TL.tc(dur)}): manter só ${cortes.map(([a, b]) => TL.tc(a) + "–" + TL.tc(b)).join(", ")}; o resto sai.`);
     for (const n of notas.slice(0, 30)) L.push(`Aos ${TL.tc(n.t)}: ${n.texto}`);
     if (geral) L.push("Geral: " + geral);
     msg.className = "msg err"; if (!L.length) { msg.textContent = "Corte algum trecho ou deixe uma nota."; return; }
-    const texto = ("Ajuste feito na linha do tempo do painel.\n" + L.join("\n")).slice(0, 3300) + "\nLINHA_TEMPO=" + JSON.stringify({ dur: +dur.toFixed(3), cortes, notas: notas.slice(0, 30).map((n) => [n.t, n.texto.slice(0, 80)]) }).slice(0, 590);
+    const texto = ("Ajuste feito na linha do tempo do painel.\n" + L.join("\n")).slice(0, 3300) + "\nLINHA_TEMPO=" + JSON.stringify({ dur: +dur.toFixed(3), cortes, seq: cortes ? undefined : TL.estado().seq, notas: notas.slice(0, 30).map((n) => [n.t, n.texto.slice(0, 80)]) }).slice(0, 590);
     $("#go").disabled = true; msg.className = "msg"; msg.textContent = "Enviando o ajuste…";
     try {
       const r = await api("pedirAjuste", { pedido: S.ajusta, texto });

@@ -63,6 +63,20 @@ arquivo errado: `erro` pedindo o link do mesmo vídeo que o dono abriu no painel
 contam no vídeo cortado. **Cópia leve** (só quando o bruto veio por link do Drive e `tarja.proxy` ainda não existe):
 `python3 video/tools/rapido.py bruto.mp4 --proxy proxy.mp4` → `w_upload {nome:"proxy.mp4"}` → PUT → `w_entregue
 {path, nome:"proxy.mp4"}` (não vira entrega: é o que o painel mostra para o dono reeditar os cortes).
+**Linha do tempo nova (dez/2026; vale no lugar de `cortes`)**: `tarja.fontes` = os vídeos que o dono pôs na linha do
+tempo, na ordem (`{nome, ref, dur}`; `ref` = link ou nome do arquivo em `bruto`; `dur` confere o arquivo) e `tarja.seq` =
+pedaços `{f, a, b, vel}` (vídeo `f`, de `a` a `b` segundos dele, velocidade `vel`), já na ordem final (reordenados,
+duplicados, acelerados). Baixe **todos** os brutos e passe-os **na ordem de `fontes`**:
+`python3 video/tools/rapido.py bruto1.mp4 bruto2.mp4 … --slug … --cfg tarja.json …` (o `rapido.py` monta, confere as
+durações e para se faltar vídeo). Com `seq`, `quadro`, `inicio`/`duracao` e `camadas` contam no vídeo **montado**.
+`tarja.camadas` = textos/imagens/vídeos que o dono pôs por cima (`{tipo, T0, T1, arq{url}}`; texto e imagem já vêm como
+PNG do quadro inteiro, vídeo com `x`, `y` (centro 0–1) e `w` (largura 0–1)): o `rapido.py` baixa e aplica sozinho, acima da
+tarja e abaixo da legenda/mosca. `tarja.marcas` = marcadores `{t, texto}` (notas do dono no tempo do montado): leia e atenda.
+**Edição completa com `linha`** (o dono já montou na linha do tempo do painel): comece por
+`python3 video/tools/montar.py linha.json bruto1.mp4 [bruto2.mp4 …] -o montado.mkv` (brutos na ordem de `linha.fontes`)
+e edite a partir do `montado.mkv`, respeitando a ordem, os cortes e as velocidades dele. `linha.marcas` são notas do dono
+no tempo do montado; `linha.camadas` são textos/imagens/vídeos que ele quer naquele tempo e lugar (`texto`, `x`, `y`,
+`w`, `T0`–`T1`; arquivos em `arq.url`/`fonte.url`): recrie no estilo GOAT/da referência, no mesmo tempo e lugar.
 **Enquadramento** (`tarja.quadro`, só em vídeo deitado: `[[segundo do original, centro 0–1, modo]]` marcados no
 painel à mão ou pelo "Enquadrar sozinho" com rostos/bola): o `rapido.py` aplica sozinho, movendo o recorte 9:16 ao
 longo do vídeo (modo `s` suave, `l` linear, `c` corte seco). Sem `quadro`, o recorte fica no centro, como antes.

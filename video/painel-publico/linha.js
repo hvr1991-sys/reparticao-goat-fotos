@@ -1,261 +1,389 @@
-// Linha do tempo de corte da edição rápida. O navegador abre o arquivo do próprio aparelho (nada sobe para cortar)
-// e devolve os trechos que ficam, em segundos do vídeo original: {cortes:[[a,b],…], durFonte}. O Claude aplica esses
-// cortes no original (arquivo enviado ou link do Drive) antes da legenda; ver video/tools/rapido.py.
+// Linha do tempo das duas edições, como num editor: cada vídeo que entra vira um pedaço no fim da sequência; cada pedaço
+// ("clipe") tem começo/fim no seu arquivo e velocidade. Dividir, apagar (fecha o buraco), aparar, duplicar, reordenar
+// arrastando, velocidade, marcadores, camadas por cima (camadas.js), ímã, zoom e desfazer/refazer.
+// Sai {fontes:[{nome,ref,dur}], seq:[{f,a,b,vel}], marcas}; video/tools/rapido.py e montar.py aplicam no original.
+// O resto do painel (tarja, enquadramento, notas) conta no tempo do vídeo montado: v.currentTime aqui devolve esse tempo.
 const TL = (() => {
-  const v = $("#pvVid"), lane = $("#tlLane"), film = $("#tlFilm"), MIN = 0.2;
-  const G = {}; // ganchos que o editor de tarjas preenche: tarja() → posição na trilha, cortou() → atualizar o resumo
-  const rolo = $("#tlRolo");
-  let dur = 0, segs = [], hist = [], fut = [], sel = -1, src = "", guardado = null, arrasto = null, zoom = 1, geracao = 0, tirasT = 0;
+  const v = $("#pvVid"), lane = $("#tlLane"), rolo = $("#tlRolo"), cam = $("#tlCam"), MIN = 0.2;
+  const G = {}; // ganchos: tarja(), cortou(), abriu(), quadro(), trilhaQuadro(), camadas(T), selCam(i)
+  const nat = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, "currentTime");
+  const natT = () => nat.get.call(v), natIr = (t) => nat.set.call(v, t);
+  let fontes = [], clips = [], marcas = [], camadas = [], ini = [], T_ = 0, hist = [], fut = [], sel = -1, selC = -1;
+  let arrasto = null, arrastoC = null, zoom = 1, cur = -1, alvoT = 0, trocando = false, querTocar = false, srcAtual = "";
+  let fila = Promise.resolve(), filaT = Promise.resolve(), geracao = 0, pend = 0, guardado = null, avisarAbriu = false;
   const dedos = new Map(); let pinca = null;
 
   const tc = (s) => { s = Math.max(0, s || 0); const m = Math.floor(s / 60); return `${String(m).padStart(2, "0")}:${(s - m * 60).toFixed(2).padStart(5, "0").replace(".", ",")}`; };
-  // trechos que ficam, emendando os vizinhos
-  const kept = () => segs.reduce((k, s) => { if (!s.off) { const l = k[k.length - 1]; if (l && Math.abs(l[1] - s.a) < 1e-6) l[1] = s.b; else k.push([s.a, s.b]); } return k; }, []);
-  const total = () => (dur ? kept().reduce((a, [x, y]) => a + y - x, 0) : 0);
-  const paraEditado = (t) => kept().reduce((a, [x, y]) => a + Math.max(0, Math.min(t, y) - x), 0);
-  const paraFonte = (e) => { const k = kept(); for (const [x, y] of k) { if (e <= y - x) return x + e; e -= y - x; } return k.length ? k[k.length - 1][1] : 0; };
-  const pct = (t) => (dur ? (t / dur) * 100 : 0) + "%";
-  const ini = () => segs[0].a, fim = () => segs[segs.length - 1].b;
-  const aqui = () => { const t = v.currentTime; return segs.findIndex((s, i) => t >= s.a && (t < s.b || (i === segs.length - 1 && t <= s.b))); };
-  const guardar = () => { hist.push(JSON.stringify(segs)); if (hist.length > 60) hist.shift(); fut = []; };
-  const naAgulha = () => (sel >= 0 && segs[sel] ? sel : aqui());
-  // tira pedaços vazios e junta apagados vizinhos (trechos que ficam continuam separados: são as divisões)
-  const arruma = () => { segs = segs.filter((x) => x.b - x.a > 1e-3).reduce((l, x) => { const u = l[l.length - 1]; if (u && u.off && x.off) u.b = x.b; else l.push(x); return l; }, []); if (sel >= segs.length) sel = -1; };
-  // move a borda de segs[i] ("a" = começo, "b" = fim) para t: apagado vizinho encolhe/cresce; encolhendo junto a um
-  // trecho que fica, o pedaço vira apagado; crescendo, come apagados até o próximo trecho que fica
-  function borda(i, lado, t) {
-    const c = segs[i], d = lado === "b" ? 1 : -1;
-    let lim = d > 0 ? dur : 0;
-    for (let k = i + d; k >= 0 && k < segs.length; k += d) if (!segs[k].off) { lim = d > 0 ? segs[k].b - MIN : segs[k].a + MIN; break; }
-    if (d > 0) {
-      t = Math.min(Math.max(t, c.a + MIN), lim);
-      const n = segs[i + 1];
-      if (t < c.b && n && !n.off) segs.splice(i + 1, 0, { a: t, b: c.b, off: true });
-      for (let k = i + 1; k < segs.length && segs[k].a < t; k++) segs[k].a = Math.min(t, segs[k].b);
-      c.b = t;
+  const len = (c) => (c.b - c.a) / c.vel;
+  const calc = () => { ini = []; let s = 0; for (const c of clips) { ini.push(s); s += len(c); } return (T_ = s); };
+  const pct = (t) => (T_ ? (t / T_) * 100 : 0) + "%";
+  const achar = (T) => { for (let i = clips.length - 1; i >= 0; i--) if (T >= ini[i] - 1e-6) return i; return clips.length ? 0 : -1; };
+  const aqui = () => achar(v.currentTime), alvo = () => (sel >= 0 && clips[sel] ? sel : aqui());
+  const limita = (x, a, b) => Math.min(b, Math.max(a, x));
+  const foto = () => JSON.stringify({ clips, marcas, camadas });
+  const guardar = () => { hist.push(foto()); if (hist.length > 80) hist.shift(); fut = []; };
+
+  // ---------- o player: tempo montado → pedaço → arquivo (troca o arquivo do <video> quando o pedaço é de outro) ----------
+  function posicionar(T, tocar = !v.paused) {
+    if (!clips.length) return;
+    T = limita(T, 0, T_); alvoT = T;
+    const i = achar(T), c = clips[i], F = fontes[c.f], t = c.a + Math.min((T - ini[i]) * c.vel, c.b - c.a);
+    cur = i; querTocar = tocar;
+    if (F.src !== srcAtual) {
+      srcAtual = F.src; trocando = true;
+      if (/^https?:/.test(F.src)) v.crossOrigin = "anonymous"; else v.removeAttribute("crossorigin");
+      v.preload = /[?&](drive|midia)=/.test(F.src) ? "metadata" : "auto"; // Drive: só baixa o que for tocado
+      v.src = F.src;
+      v.addEventListener("loadedmetadata", () => {
+        if (srcAtual !== F.src) return;
+        natIr(t); trocando = false; v.playbackRate = clips[cur]?.vel || 1;
+        if (avisarAbriu) { avisarAbriu = false; G.abriu?.(); }
+        if (querTocar) v.play().then(() => requestAnimationFrame(passo)).catch(() => {}); else agulha();
+      }, { once: true });
     } else {
-      t = Math.max(Math.min(t, c.b - MIN), lim);
-      const n = segs[i - 1];
-      if (t > c.a && n && !n.off) { segs.splice(i, 0, { a: c.a, b: t, off: true }); i++; }
-      for (let k = i - 1; k >= 0 && segs[k].b > t; k--) segs[k].b = Math.max(t, segs[k].a);
-      c.a = t;
+      natIr(t); v.playbackRate = c.vel;
+      if (tocar && v.paused) v.play().then(() => requestAnimationFrame(passo)).catch(() => {});
     }
-    const alvo = segs[i]; arruma(); return segs.indexOf(alvo);
   }
-  const deLista = (cortes) => { // reedição: trechos que ficaram → segmentos (os buracos entre eles voltam como "apagado")
-    const c = cortes.map(([a, b]) => [Math.min(a, dur), Math.min(b, dur)]).filter(([a, b]) => b - a > 0.05);
-    if (!c.length) return [{ a: 0, b: dur, off: false }];
-    return c.flatMap(([a, b], i) => (i ? [{ a: c[i - 1][1], b: a, off: true }] : []).concat({ a, b, off: false })).filter((s) => s.b - s.a > 1e-3);
-  };
-
-  function agulha() {
-    const e = paraEditado(v.currentTime), T = total();
-    $("#tlPh").style.left = pct(v.currentTime);
-    $("#tlTc").innerHTML = `<b>${tc(e)}</b> / ${tc(T)}`;
-    $("#stageTc").innerHTML = dur ? `<b>${tc(e)}</b> / ${tc(T)}` : "";
-    lane.setAttribute("aria-valuenow", v.currentTime.toFixed(1)); lane.setAttribute("aria-valuetext", `${tc(e)} de ${tc(T)}`);
-    const i = naAgulha(); $("#tlDelT").textContent = i >= 0 && segs[i].off ? "Restaurar" : "Apagar";
-    $("#icPlay").setAttribute("d", v.paused ? "M5 3l8 5-8 5z" : "M4 3h3v10H4zM9 3h3v10H9z");
-    G.quadro?.();
-  }
-  function trilhas() { // tarja e legenda desenhadas no tempo do vídeo original, como o resto da linha
-    const t = G.tarja?.();
-    $("#tlTarja").hidden = !t || !dur;
-    if (t && dur) {
-      const a = paraFonte(t.a), b = t.b == null ? fim() : paraFonte(Math.min(t.b, total()));
-      Object.assign($("#tlTarja").style, { left: pct(a), width: pct(Math.max(0, b - a)) }); $("#tlTarja").textContent = t.rotulo;
-    }
-    const leg = $("#comLeg").checked;
-    $("#tlLeg").hidden = !dur;
-    if (dur) { Object.assign($("#tlLeg").style, { left: pct(ini()), width: pct(fim() - ini()) }); $("#tlLeg").textContent = leg ? "Automática, palavra a palavra · feita depois dos cortes" : "Sem legenda"; }
-    G.trilhaQuadro?.();
-  }
-  function render() {
-    $("#tl").classList.toggle("vazio", !dur);
-    $("#vazioV").hidden = !!src;
-    if (!dur) { $("#tlSegs").innerHTML = ""; $("#tlRuler").innerHTML = ""; $("#tlTrim").hidden = true; $("#tlInfo").textContent = ""; trilhas(); agulha(); return; }
-    $("#tlTrim").hidden = false;
-    $("#tlSegs").innerHTML = `<i class="fora" style="left:0;width:${pct(ini())}"></i><i class="fora" style="left:${pct(fim())};right:0"></i>` +
-      segs.map((s, i) => (s.off ? `<i class="apag" style="left:${pct(s.a)};width:${pct(s.b - s.a)}"></i>` : "") + (i ? `<i class="div" style="left:${pct(s.a)}"></i>` : "")).join("");
-    const m = segs[sel]; // moldura amarela: o pedaço selecionado (ou o vídeo todo)
-    Object.assign($("#tlTrim").style, { left: pct(m ? m.a : ini()), width: pct(m ? m.b - m.a : fim() - ini()) });
-    $("#tlTrim").classList.toggle("sel", !!m); $("#tlTrim").classList.toggle("off", !!m?.off);
-    $("#tlRedo").disabled = !fut.length; $("#tlUndo").disabled = !hist.length;
-    const passo = [0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600].find((p) => dur / p <= 10 * zoom) || 1200;
-    $("#tlRuler").innerHTML = Array.from({ length: Math.floor(dur / passo) + 1 }, (_, i) => `<span style="left:${pct(i * passo)}">${i ? (passo >= 60 ? i * passo / 60 + "min" : i * passo) : "0s"}</span>`).join("");
-    $("#tlInfo").textContent = `original ${tc(dur)} · fica ${tc(total())}`;
-    lane.setAttribute("aria-valuemax", dur.toFixed(1));
-    trilhas(); agulha();
-  }
-  const mudou = () => { render(); G.cortou?.(); };
-
-  // miniaturas: uma cópia leve feita no próprio navegador, quadro a quadro
-  // (com zoom, refaz com mais quadros num canvas à parte e troca no fim, sem piscar)
-  async function tiras(url, refazer = false) {
-    const remoto = /[?&](drive|midia)=/.test(url); // Drive passa pelo servidor e gasta a cota de transferência: poucas miniaturas
-    if (remoto && refazer) return;
-    const g = ++geracao, n = Math.max(6, Math.min(remoto ? 8 : 60, Math.round(lane.clientWidth / 64) || 12)), cw = 72, ch = 128;
-    const alvo = refazer ? document.createElement("canvas") : film;
-    alvo.width = n * cw; alvo.height = ch;
-    const ctx = alvo.getContext("2d"), x = document.createElement("video");
-    x.muted = true; x.playsInline = true; x.preload = remoto ? "metadata" : "auto";
-    if (/^https?:/.test(url)) x.crossOrigin = "anonymous";
-    x.src = url;
-    const espera = (ev) => new Promise((ok) => { x.addEventListener(ev, ok, { once: true }); x.addEventListener("error", ok, { once: true }); setTimeout(ok, 4000); });
-    await espera("loadeddata");
-    await x.play().catch(() => {}); x.pause(); // Safari no iPhone só entrega quadros depois de um play
-    try {
-      for (let i = 0; i < n && src === url && g === geracao && x.videoWidth; i++) {
-        x.currentTime = ((i + 0.5) * dur) / n; await espera("seeked");
-        const s = Math.max(cw / x.videoWidth, ch / x.videoHeight), w = x.videoWidth * s, h = x.videoHeight * s;
-        ctx.save(); ctx.beginPath(); ctx.rect(i * cw, 0, cw, ch); ctx.clip();
-        ctx.drawImage(x, i * cw + (cw - w) / 2, (ch - h) / 2, w, h); ctx.restore();
-      }
-      if (refazer && g === geracao && src === url) { film.width = alvo.width; film.height = ch; film.getContext("2d").drawImage(alvo, 0, 0); }
-    } catch { /* vídeo de outro site sem permissão de leitura: a linha fica sem miniaturas, o corte funciona igual */ }
-    x.removeAttribute("src"); x.load();
-  }
-
-  // abre um vídeo (arquivo do aparelho ou cópia leve da reedição); cortes = trechos que ficaram na edição anterior
-  function carregar(url, cortes = null, durFonte = 0) {
-    if (url === src && !cortes) return;
-    v.pause(); src = url || ""; dur = 0; segs = []; hist = []; fut = []; sel = -1; guardado = cortes ? { cortes, durFonte } : null; geracao++;
-    zoom = 1; $("#tlZ").style.setProperty("--z", 1); $("#tlZoom").value = 1; rolo.scrollLeft = 0;
-    film.getContext("2d").clearRect(0, 0, film.width, film.height);
-    if (!url) { v.removeAttribute("src"); v.load(); render(); G.cortou?.(); G.abriu?.(); return; }
-    if (/^https?:/.test(url)) v.crossOrigin = "anonymous"; else v.removeAttribute("crossorigin");
-    v.preload = /[?&](drive|midia)=/.test(url) ? "metadata" : "auto"; // Drive: só baixa o que for tocado
-    v.src = url;
-    v.onloadedmetadata = () => {
-      if (!isFinite(v.duration) || src !== url) return;
-      dur = v.duration; segs = cortes ? deLista(cortes) : [{ a: 0, b: dur, off: false }];
-      v.currentTime = ini() + 0.01; mudou(); tiras(url); G.abriu?.();
-    };
-    v.onerror = () => { if (src === url) { $("#goMsg").className = "msg err"; $("#goMsg").textContent = /[?&](drive|midia)=/.test(url) ? "Não deu para abrir o vídeo do Drive: deixe o link como \"qualquer pessoa com o link\" ou escolha o arquivo do aparelho (o pedido segue com o vídeo inteiro)." : "Este navegador não abre esse vídeo para a prévia (tente o Safari ou o Chrome atualizado). O corte fica indisponível, mas o pedido segue com o vídeo inteiro."; } };
-    render();
-  }
-  // o que vai no pedido: null = vídeo inteiro
-  function estado() {
-    if (!dur) return guardado ? { cortes: guardado.cortes, durFonte: guardado.durFonte } : { cortes: null, durFonte: null };
-    const k = kept().map(([a, b]) => [+a.toFixed(3), +b.toFixed(3)]);
-    const inteiro = k.length === 1 && k[0][0] < 0.05 && k[0][1] > dur - 0.05;
-    return { cortes: inteiro ? null : k, durFonte: +(guardado?.durFonte || dur).toFixed(3) }; // reedição: vale a duração do original, não a da cópia leve
-  }
-
-  // ---------- tocar só o que fica ----------
+  Object.defineProperty(v, "currentTime", {
+    configurable: true,
+    get() { const c = clips[cur]; if (!c || trocando) return alvoT; return (alvoT = ini[cur] + (limita(natT(), c.a, c.b) - c.a) / c.vel); },
+    set(T) { posicionar(+T || 0, false); },
+  });
+  v.onerror = () => { if (srcAtual) erro(srcAtual); };
+  const erro = (src) => { $("#goMsg").className = "msg err"; $("#goMsg").textContent = /[?&](drive|midia)=/.test(src) ? "Não deu para abrir um vídeo do Drive: deixe o link como \"qualquer pessoa com o link\" ou escolha o arquivo do aparelho (o pedido segue com o vídeo inteiro)." : "Este navegador não abre um dos vídeos para a prévia (tente o Safari ou o Chrome atualizado). O pedido segue com o vídeo inteiro."; };
+  // tocar: no fim de cada pedaço pula para o próximo (mesmo arquivo emendado continua sem pular)
   function passo() {
-    if (v.paused) { agulha(); return; }
-    const t = v.currentTime, i = aqui();
-    if (t >= fim() - 0.02 || t < ini() - 0.05) { v.pause(); v.currentTime = ini(); }
-    else if (i >= 0 && segs[i].off) { const n = segs.slice(i).find((s) => !s.off); if (n) v.currentTime = n.a; else { v.pause(); v.currentTime = ini(); } }
+    if (trocando) return void requestAnimationFrame(passo);
+    if (v.paused) return agulha();
+    const c = clips[cur];
+    if (c && natT() >= c.b - 0.03) {
+      const n = clips[cur + 1];
+      if (!n) { v.pause(); posicionar(0, false); return agulha(); }
+      if (n.f === c.f && Math.abs(n.a - c.b) < 0.05 && n.vel === c.vel) cur++; else posicionar(ini[cur + 1], true);
+    }
     agulha(); seguir(); requestAnimationFrame(passo);
   }
-  // com zoom, a tela acompanha a agulha enquanto toca
-  function seguir() {
-    const x = (v.currentTime / dur) * lane.clientWidth;
-    if (zoom > 1 && (x < rolo.scrollLeft || x > rolo.scrollLeft + rolo.clientWidth - 30)) rolo.scrollLeft = x - rolo.clientWidth * 0.2;
-  }
-
-  // ---------- zoom: régua, gesto de pinca (celular/trackpad) e Ctrl + rodinha; o ponto da agulha fica parado na tela ----------
-  function zoomPara(z, xTela = null) {
-    z = Math.min(12, Math.max(1, z)); if (!dur || Math.abs(z - zoom) < 0.01) return;
-    if (xTela == null) { const x = (v.currentTime / dur) * lane.clientWidth - rolo.scrollLeft; xTela = x >= 0 && x <= rolo.clientWidth ? x : rolo.clientWidth / 2; }
-    const frac = (rolo.scrollLeft + xTela) / lane.clientWidth;
-    zoom = z; $("#tlZ").style.setProperty("--z", z); $("#tlZoom").value = z;
-    rolo.scrollLeft = frac * lane.clientWidth - xTela;
-    render(); clearTimeout(tirasT); tirasT = setTimeout(() => dur && tiras(src, true), 500);
-  }
-  $("#tlZoom").addEventListener("input", (e) => zoomPara(+e.target.value));
-  rolo.addEventListener("wheel", (e) => { if (!e.ctrlKey || !dur) return; e.preventDefault(); zoomPara(zoom * Math.exp(-e.deltaY * 0.01), e.clientX - rolo.getBoundingClientRect().left); }, { passive: false });
+  v.addEventListener("ended", () => { if (clips[cur + 1] && !trocando) posicionar(ini[cur + 1], true); });
   function tocar() {
-    if (!dur) return;
+    if (!T_) return;
+    if (trocando) { querTocar = !querTocar; return; }
     if (!v.paused) { v.pause(); return; }
-    if (v.currentTime >= fim() - 0.05 || v.currentTime < ini()) v.currentTime = ini();
+    if (v.currentTime >= T_ - 0.05) posicionar(0, false);
     v.muted = false; v.play().then(() => requestAnimationFrame(passo)).catch(() => {});
   }
+
+  // ---------- abrir vídeos ----------
+  const meta = (src) => new Promise((ok) => {
+    const x = document.createElement("video"); let feito = false;
+    const fim = (d) => { if (feito) return; feito = true; x.removeAttribute("src"); x.load(); ok(d); };
+    x.preload = "metadata"; x.muted = true; if (/^https?:/.test(src)) x.crossOrigin = "anonymous";
+    x.onloadedmetadata = () => fim(isFinite(x.duration) ? x.duration : 0); x.onerror = () => fim(0); setTimeout(() => fim(0), 30000);
+    x.src = src;
+  });
+  // vídeo novo vai para o fim da sequência (um de cada vez, na ordem em que foram escolhidos)
+  function adicionar(src, info = {}) {
+    if (!src || fontes.some((F) => F.src === src)) return fila;
+    const g = geracao; pend++; render();
+    return (fila = fila.then(async () => {
+      const dur = await meta(src); pend--;
+      if (g !== geracao) return;
+      if (!dur) { erro(src); render(); return; }
+      const f = fontes.push({ src, nome: info.nome || `Vídeo ${fontes.length + 1}`, ref: info.ref || info.nome || "", dur }) - 1;
+      clips.push({ f, a: 0, b: dur, vel: 1 });
+      if (f === 0) avisarAbriu = true;
+      mudou(f === 0 ? 0 : alvoT); tiras(f);
+      if (f > 0) aviso(`${info.nome || "Vídeo"} entrou no fim da sequência.`, true);
+    }));
+  }
+  // reedição/legado: vários vídeos de uma vez, com a montagem salva
+  function abrir(lista, seq = null, extra = {}) {
+    limpar(); guardado = extra.guardado || null;
+    const g = geracao; pend++; render();
+    return (fila = fila.then(async () => {
+      const F = [];
+      for (const x of lista) { const d = x.src ? await meta(x.src) : 0; if (g !== geracao) return; if (!d) { pend--; if (x.src) erro(x.src); render(); return; } F.push({ src: x.src, nome: x.nome || `Vídeo ${F.length + 1}`, ref: x.ref || "", dur: d, durOrig: x.durOrig || 0 }); }
+      pend--; if (!F.length) return render(); // nada para abrir: fica o que estava salvo (guardado)
+      guardado = null; fontes = F;
+      clips = (seq || []).filter((c) => F[c.f] && c.b - c.a > 0.05).map((c) => ({ f: c.f, a: Math.min(c.a, F[c.f].dur), b: Math.min(c.b, F[c.f].dur), vel: c.vel || 1 }));
+      if (!clips.length) clips = F.map((x, f) => ({ f, a: 0, b: x.dur, vel: 1 }));
+      marcas = extra.marcas || []; camadas = extra.camadas || [];
+      avisarAbriu = true; mudou(0); F.forEach((_, f) => tiras(f));
+    }));
+  }
+  // compatível com o modelo antigo: um vídeo e trechos que ficam
+  function carregar(url, cortes = null, durFonte = 0) {
+    if (!url) return limpar();
+    abrir([{ src: url, durOrig: durFonte }], cortes ? cortes.map(([a, b]) => ({ f: 0, a, b, vel: 1 })) : null, { guardado: cortes ? { cortes, durFonte, fontes: null, seq: null } : null });
+  }
+  function limpar() {
+    v.pause(); geracao++; fontes = []; clips = []; marcas = []; camadas = []; hist = []; fut = []; sel = selC = cur = -1;
+    alvoT = 0; T_ = 0; srcAtual = ""; trocando = false; guardado = null; pend = 0; fila = Promise.resolve();
+    zoom = 1; $("#tlZ").style.setProperty("--z", 1); $("#tlZoom").value = 1; rolo.scrollLeft = 0;
+    $("#tlSegs").removeAttribute("style"); v.removeAttribute("src"); v.load();
+    render(); G.cortou?.(); G.abriu?.();
+  }
+  // tira o vídeo (removido da lista de bruto): some da sequência
+  function remover(ref) {
+    const fs = fontes.map((F, i) => (F.ref === ref ? i : -1)).filter((i) => i >= 0); if (!fs.length) return;
+    const resto = clips.filter((c) => !fs.includes(c.f));
+    if (!resto.length) return limpar();
+    guardar(); clips = resto; sel = -1; mudou(0);
+  }
+
+  // miniaturas: uma tira por vídeo, feita no navegador; cada pedaço mostra a sua parte da tira
+  function tiras(f) {
+    const g = geracao;
+    filaT = filaT.then(async () => {
+      const F = fontes[f]; if (!F || g !== geracao) return;
+      const remoto = /[?&](drive|midia)=/.test(F.src), n = Math.max(4, Math.min(remoto ? 8 : 40, Math.round(F.dur / 2))), cw = 72, ch = 128;
+      const cv = document.createElement("canvas"); cv.width = n * cw; cv.height = ch;
+      const ctx = cv.getContext("2d"), x = document.createElement("video");
+      x.muted = true; x.playsInline = true; x.preload = remoto ? "metadata" : "auto";
+      if (/^https?:/.test(F.src)) x.crossOrigin = "anonymous";
+      x.src = F.src;
+      const espera = (ev) => new Promise((ok) => { x.addEventListener(ev, ok, { once: true }); x.addEventListener("error", ok, { once: true }); setTimeout(ok, 4000); });
+      await espera("loadeddata");
+      await x.play().catch(() => {}); x.pause(); // Safari no iPhone só entrega quadros depois de um play
+      try {
+        for (let i = 0; i < n && g === geracao && x.videoWidth; i++) {
+          x.currentTime = ((i + 0.5) * F.dur) / n; await espera("seeked");
+          const s = Math.max(cw / x.videoWidth, ch / x.videoHeight), w = x.videoWidth * s, h = x.videoHeight * s;
+          ctx.save(); ctx.beginPath(); ctx.rect(i * cw, 0, cw, ch); ctx.clip(); ctx.drawImage(x, i * cw + (cw - w) / 2, (ch - h) / 2, w, h); ctx.restore();
+        }
+        if (g === geracao) $("#tlSegs").style.setProperty("--f" + f, `url(${cv.toDataURL("image/jpeg", 0.6)})`);
+      } catch { /* vídeo de outro site sem permissão de leitura: sem miniaturas, o corte funciona igual */ }
+      x.removeAttribute("src"); x.load();
+    });
+  }
+
+  // ---------- desenho ----------
+  function agulha() {
+    const T = v.currentTime;
+    $("#tlPh").style.left = pct(T);
+    $("#tlTc").innerHTML = `<b>${tc(T)}</b> / ${tc(T_)}`;
+    $("#stageTc").innerHTML = T_ ? `<b>${tc(T)}</b> / ${tc(T_)}` : "";
+    lane.setAttribute("aria-valuenow", T.toFixed(1)); lane.setAttribute("aria-valuetext", `${tc(T)} de ${tc(T_)}`);
+    const c = clips[alvo()]; if (c && document.activeElement !== $("#tlVel")) $("#tlVel").value = String(c.vel);
+    $("#icPlay").setAttribute("d", v.paused && !querTocar ? "M5 3l8 5-8 5z" : "M4 3h3v10H4zM9 3h3v10H9z");
+    G.quadro?.(); G.camadas?.(T);
+  }
+  function trilhas() { // tarja e legenda no tempo do vídeo montado
+    const t = G.tarja?.();
+    $("#tlTarja").hidden = !t || !T_;
+    if (t && T_) { const b = t.b == null ? T_ : Math.min(t.b, T_); Object.assign($("#tlTarja").style, { left: pct(t.a), width: pct(Math.max(0, b - t.a)) }); $("#tlTarja").textContent = t.rotulo; }
+    $("#tlLeg").hidden = !T_;
+    if (T_) { Object.assign($("#tlLeg").style, { left: "0%", width: "100%" }); $("#tlLeg").textContent = $("#comLeg").checked ? "Automática, palavra a palavra · feita depois dos cortes" : "Sem legenda"; }
+    G.trilhaQuadro?.();
+  }
+  const nomeCam = (c) => (c.tipo === "texto" ? (c.texto || "Texto").replace(/\n/g, " ") : c.nome || (c.tipo === "video" ? "Vídeo" : "Imagem"));
+  function render() {
+    $("#tl").classList.toggle("vazio", !T_);
+    $("#vazioV").hidden = !!(fontes.length || pend || guardado);
+    if (!T_) { $("#tlSegs").innerHTML = ""; $("#tlRuler").innerHTML = ""; $("#tlTrim").hidden = true; $("#tlInfo").textContent = pend ? "abrindo…" : ""; cam.innerHTML = ""; trilhas(); agulha(); return; }
+    $("#tlTrim").hidden = false;
+    const varios = fontes.length > 1;
+    $("#tlSegs").innerHTML = clips.map((c, i) => {
+      const F = fontes[c.f], k = c.b - c.a, sobra = F.dur - k;
+      return `<i class="cl${i === sel ? " on" : ""}" data-i="${i}" style="left:${pct(ini[i])};width:${pct(len(c))};background-image:var(--f${c.f});background-size:${(F.dur / k) * 100}% 100%;background-position:${sobra > 0.01 ? (c.a / sobra) * 100 : 0}% 0">${c.vel !== 1 ? `<b>${String(c.vel).replace(".", ",")}×</b>` : ""}${varios ? `<small>${esc(F.nome)}</small>` : ""}</i>`;
+    }).join("") + marcas.map((m) => `<u class="mk" style="left:${pct(m.t)}" title="${esc(m.texto || "Marcador")} · ${tc(m.t)}"></u>`).join("");
+    const i0 = sel >= 0 ? sel : 0, i1 = sel >= 0 ? sel : clips.length - 1; // moldura amarela: o pedaço selecionado (ou a sequência toda)
+    Object.assign($("#tlTrim").style, { left: pct(ini[i0]), width: pct(ini[i1] + len(clips[i1]) - ini[i0]) });
+    $("#tlTrim").classList.toggle("sel", sel >= 0);
+    $("#tlRedo").disabled = !fut.length; $("#tlUndo").disabled = !hist.length;
+    const passo = [0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600].find((p) => T_ / p <= 10 * zoom) || 1200;
+    $("#tlRuler").innerHTML = Array.from({ length: Math.floor(T_ / passo) + 1 }, (_, i) => `<span style="left:${pct(i * passo)}">${i ? (passo >= 60 ? i * passo / 60 + "min" : i * passo) : "0s"}</span>`).join("");
+    $("#tlInfo").textContent = `${varios ? fontes.length + " vídeos · " : ""}${clips.length} pedaço${clips.length > 1 ? "s" : ""} · fica ${tc(T_)}`;
+    lane.setAttribute("aria-valuemax", T_.toFixed(1));
+    // camadas: blocos em linhas, sem sobrepor
+    const fins = [], ord = camadas.map((c, i) => i).sort((p, q) => camadas[p].T0 - camadas[q].T0), lin = [];
+    for (const i of ord) { let r = fins.findIndex((f) => f <= camadas[i].T0 + 1e-3); if (r < 0) r = fins.push(0) - 1; fins[r] = camadas[i].T1; lin[i] = r; }
+    cam.innerHTML = camadas.map((c, i) => `<b data-c="${i}" class="${c.tipo}${i === selC ? " on" : ""}" style="left:${pct(c.T0)};width:${pct(c.T1 - c.T0)};top:${lin[i] * 22}px">${esc(nomeCam(c))}</b>`).join("");
+    const h = Math.max(1, fins.length) * 22 + "px"; cam.style.height = h; $("#tnCam").style.height = h;
+    trilhas(); agulha();
+  }
+  function mudou(T) {
+    calc(); if (sel >= clips.length) sel = -1; if (selC >= camadas.length) selC = -1;
+    for (const c of camadas) { c.T1 = Math.min(c.T1, T_); c.T0 = Math.min(c.T0, Math.max(0, c.T1 - MIN)); }
+    posicionar(T ?? alvoT, false); render(); G.cortou?.(); G.selCam?.(selC);
+  }
+
+  // ---------- zoom: régua, pinça (celular/trackpad) e Ctrl + rodinha; o ponto da agulha fica parado na tela ----------
+  function seguir() { const x = (v.currentTime / T_) * lane.clientWidth; if (zoom > 1 && (x < rolo.scrollLeft || x > rolo.scrollLeft + rolo.clientWidth - 30)) rolo.scrollLeft = x - rolo.clientWidth * 0.2; }
+  function zoomPara(z, xTela = null) {
+    z = limita(z, 1, 30); if (!T_ || Math.abs(z - zoom) < 0.01) return;
+    if (xTela == null) { const x = (v.currentTime / T_) * lane.clientWidth - rolo.scrollLeft; xTela = x >= 0 && x <= rolo.clientWidth ? x : rolo.clientWidth / 2; }
+    const frac = (rolo.scrollLeft + xTela) / lane.clientWidth;
+    zoom = z; $("#tlZ").style.setProperty("--z", z); $("#tlZoom").value = z;
+    rolo.scrollLeft = frac * lane.clientWidth - xTela; render();
+  }
+  $("#tlZoom").addEventListener("input", (e) => zoomPara(+e.target.value));
+  rolo.addEventListener("wheel", (e) => { if (!e.ctrlKey || !T_) return; e.preventDefault(); zoomPara(zoom * Math.exp(-e.deltaY * 0.01), e.clientX - rolo.getBoundingClientRect().left); }, { passive: false });
   $("#tlPlay").onclick = tocar;
-  $("#prev").addEventListener("click", (e) => { if (!e.target.closest(".vazioV") && !G.arrastou?.()) tocar(); });
+  $("#prev").addEventListener("click", (e) => { if (!e.target.closest(".vazioV,.cmd") && !G.arrastou?.()) tocar(); });
   v.addEventListener("pause", agulha);
   v.addEventListener("seeked", () => { if (v.paused) agulha(); });
 
-  // ---------- arrastar: pontas do corte ou agulha ----------
-  const ir = (t) => { v.pause(); v.currentTime = Math.min(dur, Math.max(0, t)); agulha(); };
-  const tempoX = (x) => { const r = lane.getBoundingClientRect(); return Math.min(dur, Math.max(0, ((x - r.left) / r.width) * dur)); };
+  // ---------- arrastar na trilha do vídeo: alças (aparar), pedaço selecionado (mudar de lugar) ou agulha (com ímã) ----------
+  const ir = (t) => { v.pause(); v.currentTime = limita(t, 0, T_); agulha(); };
+  const tempoX = (x) => { const r = lane.getBoundingClientRect(); return limita(((x - r.left) / r.width) * T_, 0, T_); };
   lane.addEventListener("pointerdown", (e) => {
-    if (!dur) return;
+    if (!T_) return;
     dedos.set(e.pointerId, e.clientX);
-    if (dedos.size === 2) { // dois dedos: pinca de zoom (desfaz o que o primeiro dedo começou a arrastar)
-      if (arrasto?.lado) segs = JSON.parse(hist.pop());
-      const [a, b] = [...dedos.values()]; pinca = { d: Math.abs(a - b) || 1, z: zoom }; arrasto = null; render(); return;
+    if (dedos.size === 2) { // dois dedos: pinça de zoom (desfaz o que o primeiro dedo começou)
+      if (arrasto?.lado) ({ clips } = JSON.parse(hist.pop()));
+      const [a, b] = [...dedos.values()]; pinca = { d: Math.abs(a - b) || 1, z: zoom }; arrasto = null; mudou(); return;
     }
-    const r = lane.getBoundingClientRect(), px = (t) => r.left + (t / dur) * r.width;
-    const m = segs[sel], i0 = m ? sel : 0, i1 = m ? sel : segs.length - 1; // alças da moldura: pedaço selecionado ou o vídeo todo
-    const dI = e.clientX - px(segs[i0].a), dF = px(segs[i1].b) - e.clientX; // as alças ficam por dentro da moldura
+    const r = lane.getBoundingClientRect(), px = (t) => r.left + (t / T_) * r.width;
+    const i0 = sel >= 0 ? sel : 0, i1 = sel >= 0 ? sel : clips.length - 1;
+    const dI = e.clientX - px(ini[i0]), dF = px(ini[i1] + len(clips[i1])) - e.clientX; // as alças ficam por dentro da moldura
     const lado = dI > -10 && dI < 24 && dI <= dF ? "a" : dF > -10 && dF < 24 ? "b" : null;
-    arrasto = lado ? { lado, i: lado === "a" ? i0 : i1, snap: JSON.stringify(segs), sel } : { agulha: true, x0: e.clientX };
-    if (lado) guardar();
-    v.pause(); lane.setPointerCapture(e.pointerId); mover(e);
+    if (lado) { const i = lado === "a" ? i0 : i1; arrasto = { lado, i, c0: { ...clips[i] }, ini0: ini[i], len0: len(clips[i]), snap: foto() }; guardar(); }
+    else if (sel >= 0 && achar(tempoX(e.clientX)) === sel) arrasto = { mover: sel, x0: e.clientX };
+    else arrasto = { agulha: true, x0: e.clientX };
+    v.pause(); querTocar = false; lane.setPointerCapture(e.pointerId); mover(e);
   });
   function mover(e) {
     if (dedos.has(e.pointerId)) dedos.set(e.pointerId, e.clientX);
     if (pinca && dedos.size === 2) { const [a, b] = [...dedos.values()]; zoomPara(pinca.z * Math.abs(a - b) / pinca.d, (a + b) / 2 - rolo.getBoundingClientRect().left); return; }
     if (!arrasto) return;
-    const r = rolo.getBoundingClientRect(); // arrastando perto da borda, a linha anda junto
+    const r = rolo.getBoundingClientRect();
     if (zoom > 1) rolo.scrollLeft += e.clientX > r.right - 30 ? 14 : e.clientX < r.left + 30 ? -14 : 0;
-    const t = tempoX(e.clientX);
-    if (arrasto.lado) { // sempre a partir do estado do começo do arrasto: ir e voltar não deixa sobras
-      segs = JSON.parse(arrasto.snap); const j = borda(arrasto.i, arrasto.lado, t); if (arrasto.sel >= 0) sel = j;
-      v.currentTime = arrasto.lado === "a" ? segs[j].a : Math.max(segs[j].a, segs[j].b - 0.04); render();
-    } else { if (Math.abs(e.clientX - arrasto.x0) > 4) arrasto.moveu = true; v.currentTime = t; agulha(); }
+    const T = tempoX(e.clientX);
+    if (arrasto.lado) { // sempre a partir do começo do arrasto: ir e voltar não deixa sobras
+      ({ clips } = JSON.parse(arrasto.snap)); const c = clips[arrasto.i], k = arrasto.c0;
+      if (arrasto.lado === "a") c.a = limita(k.a + (T - arrasto.ini0) * c.vel, 0, c.b - MIN * c.vel);
+      else c.b = limita(k.b + (T - arrasto.ini0 - arrasto.len0) * c.vel, c.a + MIN * c.vel, fontes[c.f].dur);
+      calc(); posicionar(arrasto.lado === "a" ? ini[arrasto.i] : ini[arrasto.i] + len(c) - 0.04, false); render();
+    } else if (arrasto.mover != null) {
+      if (!arrasto.moveu && Math.abs(e.clientX - arrasto.x0) < 6) return;
+      arrasto.moveu = true;
+      let j = clips.findIndex((c, k) => k !== arrasto.mover && ini[k] + len(c) / 2 > T); if (j < 0) j = clips.length;
+      arrasto.para = j; $("#tlIns").hidden = false; $("#tlIns").style.left = pct(j < clips.length ? ini[j] : T_);
+      const el = $(`#tlSegs .cl[data-i="${arrasto.mover}"]`); if (el) { el.style.transform = `translateX(${e.clientX - arrasto.x0}px)`; el.classList.add("arr"); }
+    } else {
+      if (Math.abs(e.clientX - arrasto.x0) > 4) arrasto.moveu = true;
+      const tol = (8 / lane.getBoundingClientRect().width) * T_, ima = [...ini, T_, ...marcas.map((m) => m.t), ...camadas.flatMap((c) => [c.T0, c.T1])].find((p) => Math.abs(p - T) < tol);
+      v.currentTime = ima ?? T; agulha();
+    }
   }
   lane.addEventListener("pointermove", mover);
   const solta = (e) => {
     dedos.delete(e.pointerId); if (dedos.size < 2) pinca = null;
-    if (arrasto?.lado) mudou();
-    else if (arrasto && !arrasto.moveu && e.type === "pointerup") { const i = aqui(); sel = i === sel ? -1 : i; render(); } // toque: seleciona o pedaço (de novo: solta)
-    arrasto = null;
+    const a = arrasto; arrasto = null; $("#tlIns").hidden = true;
+    if (!a) return;
+    if (a.lado) return mudou();
+    if (a.mover != null) {
+      if (a.moveu && a.para != null) {
+        let j = a.para; const i = a.mover;
+        if (j === i || j === i + 1) return render();
+        guardar(); const [c] = clips.splice(i, 1); if (j > i) j--; clips.splice(j, 0, c); sel = j; calc(); return mudou(ini[j]);
+      }
+      if (e.type === "pointerup") { sel = -1; v.currentTime = tempoX(e.clientX); render(); } // toque no selecionado: solta
+      return;
+    }
+    if (!a.moveu && e.type === "pointerup") { const i = aqui(); sel = i === sel ? -1 : i; render(); } // toque: seleciona o pedaço
   };
   lane.addEventListener("pointerup", solta); lane.addEventListener("pointercancel", solta);
 
-  // ---------- ferramentas: dividir, apagar/restaurar, aparar até a agulha, desfazer/refazer ----------
+  // ---------- trilha das camadas: tocar seleciona, arrastar muda o tempo, pontas mudam entrada/saída ----------
+  cam.addEventListener("pointerdown", (e) => {
+    if (!T_) return;
+    const b = e.target.closest("b[data-c]");
+    if (!b) { selC = -1; render(); G.selCam?.(-1); return; }
+    const i = +b.dataset.c, c = camadas[i], r = b.getBoundingClientRect();
+    arrastoC = { i, modo: e.clientX - r.left < 12 ? "T0" : r.right - e.clientX < 12 ? "T1" : "mover", x0: e.clientX, T0: c.T0, T1: c.T1, snap: foto() };
+    selC = i; G.selCam?.(i); v.pause(); cam.setPointerCapture(e.pointerId); render();
+  });
+  cam.addEventListener("pointermove", (e) => {
+    const a = arrastoC; if (!a) return;
+    if (!a.moveu && Math.abs(e.clientX - a.x0) < 4) return;
+    if (!a.moveu) { a.moveu = true; hist.push(a.snap); fut = []; }
+    const c = camadas[a.i], dT = ((e.clientX - a.x0) / lane.clientWidth) * T_, d = a.T1 - a.T0;
+    if (a.modo === "mover") { c.T0 = limita(a.T0 + dT, 0, T_ - d); c.T1 = c.T0 + d; }
+    else if (a.modo === "T0") c.T0 = limita(a.T0 + dT, 0, c.T1 - MIN); else c.T1 = limita(a.T1 + dT, c.T0 + MIN, T_);
+    render();
+  });
+  const soltaC = () => {
+    const a = arrastoC; arrastoC = null; if (!a) return;
+    const c = camadas[a.i]; if (a.moveu) mudou(c.T0 + 0.01); else if (v.currentTime < c.T0 || v.currentTime >= c.T1) ir(c.T0 + 0.01);
+  };
+  cam.addEventListener("pointerup", soltaC); cam.addEventListener("pointercancel", soltaC);
+
+  // ---------- ferramentas ----------
   let avisoT = 0;
   const aviso = (t, ok) => { const el = $("#tlMsg"); el.textContent = t; el.className = "tlMsg" + (ok ? " ok" : ""); clearTimeout(avisoT); avisoT = setTimeout(() => (el.textContent = ""), 4000); };
   function dividir() {
-    const i = aqui(), t = v.currentTime; if (!dur) return; if (i < 0) return aviso("Ponha a agulha dentro do vídeo para dividir.");
-    const s = segs[i]; if (t - s.a < MIN || s.b - t < MIN) return aviso("Muito perto de uma divisão: mova a agulha um pouco.");
-    guardar(); segs.splice(i, 1, { a: s.a, b: t, off: s.off }, { a: t, b: s.b, off: s.off }); sel = i + 1; mudou();
+    if (!T_) return; const T = v.currentTime, i = aqui(), c = clips[i];
+    if (T - ini[i] < MIN || ini[i] + len(c) - T < MIN) return aviso("Muito perto de uma divisão: mova a agulha um pouco.");
+    const t = c.a + (T - ini[i]) * c.vel;
+    guardar(); clips.splice(i, 1, { ...c, b: t }, { ...c, a: t }); sel = i + 1; mudou(T);
     aviso("Dividido. O pedaço da direita ficou selecionado: Apagar tira ele (ou toque em outro pedaço).", true);
   }
   function apagar() {
-    const i = naAgulha(); if (!dur) return; if (i < 0) return aviso("Toque no pedaço que quer apagar.");
-    if (!segs[i].off && segs.filter((s) => !s.off).length === 1) return aviso(segs.length === 1 ? "Divida antes (ou arraste as pontas amarelas) para separar o que vai sair." : "Precisa sobrar pelo menos um pedaço.");
-    guardar(); const x = segs[i]; x.off = !x.off; sel = -1; arruma(); mudou();
-    if (x.off) { const n = segs.find((s) => !s.off && s.a >= x.b) || segs.find((s) => !s.off); if (n) v.currentTime = n.a; agulha(); }
+    if (selC >= 0) { guardar(); camadas.splice(selC, 1); selC = -1; return mudou(); } // camada selecionada: apaga ela
+    if (!T_) return; const i = alvo();
+    if (clips.length === 1) return aviso("Precisa sobrar pelo menos um pedaço. Divida antes (ou arraste as pontas amarelas).");
+    guardar(); clips.splice(i, 1); sel = -1; calc(); mudou(ini[Math.min(i, clips.length - 1)]);
+    aviso("Pedaço apagado e o buraco fechado. Ctrl+Z desfaz.", true);
   }
-  function aparar(lado) { // [ / ]: tira do pedaço da agulha tudo antes (ou depois) dela
-    const i = naAgulha(), t = v.currentTime; if (!dur || i < 0 || segs[i].off) return aviso("Ponha a agulha sobre um pedaço que fica.");
-    if (lado === "a" ? t - segs[i].a < MIN : segs[i].b - t < MIN) return aviso("A agulha está colada na ponta do pedaço.");
-    guardar(); const j = borda(i, lado, t); if (sel >= 0) sel = j; mudou();
+  function aparar(lado) { // Q / W: tira do pedaço da agulha tudo antes (ou depois) dela
+    if (!T_) return; const T = v.currentTime, i = aqui(), c = clips[i];
+    if (lado === "a" ? T - ini[i] < MIN : ini[i] + len(c) - T < MIN) return aviso("A agulha está colada na ponta do pedaço.");
+    const t = c.a + (T - ini[i]) * c.vel;
+    guardar(); if (lado === "a") c.a = t; else c.b = t; calc(); mudou(lado === "a" ? ini[i] : T - 0.04);
   }
-  const volta = (de, para) => { if (!de.length) return; para.push(JSON.stringify(segs)); segs = JSON.parse(de.pop()); sel = -1; mudou(); };
-  $("#tlDiv").onclick = dividir; $("#tlDel").onclick = apagar;
+  function duplicar() { if (!T_) return; const i = alvo(); guardar(); clips.splice(i + 1, 0, { ...clips[i] }); sel = i + 1; calc(); mudou(ini[i + 1]); aviso("Pedaço duplicado logo depois dele.", true); }
+  function velocidade(x) {
+    if (!T_) return; const i = alvo(); if (clips[i].vel === x) return;
+    guardar(); clips[i].vel = x; calc(); mudou(ini[i]); aviso(`Pedaço em ${String(x).replace(".", ",")}× (${tc(len(clips[i]))}).`, true);
+  }
+  function marcar() {
+    if (!T_) return; const T = v.currentTime, j = marcas.findIndex((m) => Math.abs(m.t - T) < 0.15);
+    if (j >= 0) { guardar(); marcas.splice(j, 1); return mudou(T); }
+    const texto = prompt("Nota do marcador (opcional; o editor lê):", ""); if (texto === null) return;
+    guardar(); marcas.push({ t: T, texto: texto.trim().slice(0, 200) }); marcas.sort((a, b) => a.t - b.t); mudou(T);
+  }
+  const pular = (d) => { const T = v.currentTime, ps = [...new Set([...ini, T_, ...marcas.map((m) => m.t)])].sort((a, b) => a - b); const p = d > 0 ? ps.find((x) => x > T + 0.02) : ps.reverse().find((x) => x < T - 0.02); if (p != null) ir(p); };
+  const volta = (de, para) => { if (!de.length) return; para.push(foto()); ({ clips, marcas, camadas } = JSON.parse(de.pop())); sel = selC = -1; mudou(); };
+  $("#tlDiv").onclick = dividir; $("#tlDel").onclick = apagar; $("#tlDup").onclick = duplicar; $("#tlMarca").onclick = marcar;
   $("#tlIni").onclick = () => aparar("a"); $("#tlFim").onclick = () => aparar("b");
+  $("#tlVel").onchange = (e) => velocidade(+e.target.value);
   $("#tlUndo").onclick = () => volta(hist, fut); $("#tlRedo").onclick = () => volta(fut, hist);
-  // atalhos de editor (computador): S dividir, Delete apagar, Q/W aparar, Ctrl+Z / Ctrl+Shift+Z, ←/→ quadro a quadro
+  // atalhos (computador): espaço/K/L tocar, J volta 2 s, S dividir, Delete apagar, Q/W aparar, Ctrl+D duplicar, M marcador,
+  // ↑/↓ pedaço ou marcador anterior/seguinte, ←/→ quadro a quadro (Shift: 1 s), +/− zoom, Ctrl+Z / Ctrl+Shift+Z
   document.addEventListener("keydown", (e) => {
-    if (!dur || document.body.dataset.v !== "rapida" || e.target.closest("input:not([type=range]),textarea,select,[contenteditable]") || e.altKey) return;
+    if (!T_ || e.repeat && e.key === " " || !["rapida", "completa"].includes(document.body.dataset.v) || e.target.closest("input:not([type=range]),textarea,select,[contenteditable]") || e.altKey) return;
     const k = e.key.toLowerCase(), cmd = e.ctrlKey || e.metaKey;
-    const f = cmd ? (k === "z" ? (e.shiftKey ? $("#tlRedo").onclick : $("#tlUndo").onclick) : k === "y" ? $("#tlRedo").onclick : null)
-      : { s: dividir, delete: apagar, backspace: apagar, q: () => aparar("a"), w: () => aparar("b"), escape: () => { sel = -1; render(); },
-          arrowleft: () => ir(v.currentTime - (e.shiftKey ? 1 : 1 / 30)), arrowright: () => ir(v.currentTime + (e.shiftKey ? 1 : 1 / 30)), home: () => ir(ini()), end: () => ir(fim() - 0.04) }[k];
+    const f = cmd ? { z: e.shiftKey ? $("#tlRedo").onclick : $("#tlUndo").onclick, y: $("#tlRedo").onclick, d: duplicar }[k]
+      : { " ": tocar, k: () => v.pause(), l: () => v.paused && tocar(), j: () => ir(v.currentTime - 2), s: dividir, delete: apagar, backspace: apagar,
+          q: () => aparar("a"), w: () => aparar("b"), m: marcar, escape: () => { sel = selC = -1; render(); G.selCam?.(-1); },
+          arrowup: () => pular(-1), arrowdown: () => pular(1), "+": () => zoomPara(zoom * 1.5), "=": () => zoomPara(zoom * 1.5), "-": () => zoomPara(zoom / 1.5),
+          arrowleft: () => ir(v.currentTime - (e.shiftKey ? 1 : 1 / 30)), arrowright: () => ir(v.currentTime + (e.shiftKey ? 1 : 1 / 30)), home: () => ir(0), end: () => ir(T_ - 0.04) }[k];
     if (f) { e.preventDefault(); f(); }
   });
-  new ResizeObserver(() => dur && render()).observe(lane);
+  new ResizeObserver(() => T_ && render()).observe(lane);
 
-  // tempo da agulha no vídeo já cortado (para "Entrar no ponto da agulha")
-  const agora = () => (dur ? paraEditado(v.currentTime) : 0);
+  // ---------- o que vai no pedido ----------
+  function estado() {
+    if (!T_) return guardado || { fontes: null, seq: null, marcas: null, cortes: null, durFonte: null };
+    const usadas = [...new Set(clips.map((c) => c.f))].sort((a, b) => a - b), idx = new Map(usadas.map((f, i) => [f, i])), r3 = (x) => +x.toFixed(3);
+    return { fontes: usadas.map((f) => ({ nome: fontes[f].nome, ref: fontes[f].ref, dur: r3(fontes[f].durOrig || fontes[f].dur) })),
+      seq: clips.map((c) => ({ f: idx.get(c.f), a: r3(c.a), b: r3(c.b), vel: c.vel })), marcas: marcas.map((m) => ({ t: r3(m.t), texto: m.texto })), cortes: null, durFonte: null };
+  }
+  // um vídeo, em ordem, sem velocidade: vira a lista simples de trechos que ficam (ajuste de vídeo entregue)
+  const cortesSimples = () => (fontes.length === 1 && clips.every((c, i) => c.vel === 1 && (!i || c.a >= clips[i - 1].b - 1e-3)) ? clips.map((c) => [+c.a.toFixed(3), +c.b.toFixed(3)]) : null);
+  // tempo de fonte 0 (modelo antigo: enquadramento salvo em segundos do original) → tempo montado
+  const deFonte = (t) => { for (let i = 0; i < clips.length; i++) { const c = clips[i]; if (c.f === 0 && t >= c.a && t <= c.b) return ini[i] + (t - c.a) / c.vel; } return limita(t, 0, T_); };
   render();
-  return { G, carregar, estado, total, agora, tc, pct, ir, dur: () => dur, src: () => src, trechos: () => (dur ? kept() : []), render: () => dur && trilhas() };
+  return {
+    G, carregar, abrir, adicionar, remover, limpar, estado, cortesSimples, deFonte, total: () => T_, agora: () => (T_ ? v.currentTime : 0), tc, pct, ir,
+    dur: () => T_, src: () => srcAtual, tem: (ref) => fontes.some((F) => F.ref === ref),
+    trechos: () => clips.map((c, i) => ({ src: fontes[c.f].src, a: c.a, b: c.b, vel: c.vel, T0: ini[i] })),
+    descricao: () => clips.map((c, i) => `${fontes.length > 1 ? fontes[c.f].nome + " " : ""}${tc(c.a)}–${tc(c.b)}${c.vel !== 1 ? ` a ${c.vel}×` : ""}`).join(", "),
+    camadas: () => camadas, selC: () => selC, guardar, mexeuCam: () => mudou(), selecionarCam: (i) => { selC = i; sel = -1; render(); G.selCam?.(i); },
+    render: () => T_ && trilhas(),
+  };
 })();
 
 // conferência rápida da conta de tempo (roda no carregamento; erro aparece no console)

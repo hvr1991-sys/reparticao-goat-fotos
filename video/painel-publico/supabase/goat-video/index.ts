@@ -50,6 +50,21 @@ function cortesCfg(v: unknown) {
   }
   return out;
 }
+// linha do tempo (as duas edições): vídeos na ordem em que entraram, pedaços [{f,a,b,vel}] em segundos de cada vídeo,
+// marcadores e camadas por cima (texto/imagem = PNG do quadro inteiro; vídeo = arquivo com posição e largura)
+function linhaCfg(t: any) {
+  if (!t || typeof t !== "object") return null;
+  const fontes = (Array.isArray(t.fontes) ? t.fontes : []).slice(0, 20).map((f: any) => ({ nome: txt(f?.nome, 200), ref: txt(f?.ref, 1000), dur: num(f?.dur, 0, 36000, 0) }));
+  const seq = (Array.isArray(t.seq) ? t.seq : []).slice(0, 500).map((c: any) => ({ f: Math.round(num(c?.f, 0, 19, 0)), a: num(c?.a, 0, 36000, 0), b: num(c?.b, 0, 36000, 0), vel: num(c?.vel, 0.25, 4, 1) }))
+    .filter((c: any) => c.f < fontes.length && c.b - c.a >= 0.05);
+  const marcas = (Array.isArray(t.marcas) ? t.marcas : []).slice(0, 100).map((m: any) => ({ t: num(m?.t, 0, 36000, 0), texto: txt(m?.texto, 200) }));
+  const camadas = (Array.isArray(t.camadas) ? t.camadas : []).slice(0, 30).map((c: any) => ({
+    tipo: ["texto", "img", "video"].includes(c?.tipo) ? c.tipo : "texto", arq: arq(c?.arq), fonte: arq(c?.fonte),
+    T0: num(c?.T0, 0, 36000, 0), T1: num(c?.T1, 0, 36000, 0), x: num(c?.x, -1, 2, 0.5), y: num(c?.y, -1, 2, 0.5), w: num(c?.w, 0.02, 3, 0.5),
+    texto: txt(c?.texto, 300), tam: num(c?.tam, 8, 600, 90), cor: txt(c?.cor, 20), fundo: txt(c?.fundo, 20),
+  })).filter((c: any) => c.arq && c.T1 - c.T0 >= 0.1);
+  return seq.length ? { fontes, seq, marcas, camadas } : null;
+}
 function tarjaCfg(t: any) {
   if (!t || typeof t !== "object") return null;
   const modelo = ["aspas", "simples", "dividida", "dividida-sem", "sem"].includes(t.modelo) ? t.modelo : "simples";
@@ -69,6 +84,7 @@ function tarjaCfg(t: any) {
     inicio: num(t.inicio, 0, 3600, 0), duracao: num(t.duracao, 0, 3600, 6), corte: num(t.corte, 200, 1720, 960),
     faixa: Array.isArray(t.faixa) ? [num(t.faixa[0], -2000, 3000, 0), num(t.faixa[1], -2000, 3000, 0)] : null,
     camada, fixo: arq(t.fixo), foto: modelo.startsWith("dividida") ? arq(t.foto) : null,
+    ...(linhaCfg(t) ?? { fontes: null, seq: null, marcas: null, camadas: null }),
     cortes, durFonte: cortes ? num(t.durFonte, 0, 36000, 0) : null, formato: t.formato === "16:9" ? "16:9" : "9:16", vinheta: t.formato === "16:9" && t.vinheta === true, quadro: t.formato === "16:9" ? null : quadroCfg(t.quadro),
   };
 }
@@ -87,7 +103,9 @@ const limparOrfaos = async () => {
   const { data } = await sb.rpc("goat_orfaos", { horas: 24 });
   if (data?.length) await sb.storage.from(BUCKET).remove(data as string[]);
 };
-const arquivosTarja = (t: any) => (t ? [t.camada, t.fixo, t.foto, t.proxy].filter((i: any) => i?.path) : []);
+const arquivosTarja = (t: any) => (t ? [t.camada, t.fixo, t.foto, t.proxy, ...(t.camadas ?? []).flatMap((c: any) => [c.arq, c.fonte])].filter((i: any) => i?.path) : []);
+// camadas com link assinado (a sessão do Claude baixa; o painel mostra na reedição)
+const camadasUrl = (l: any) => Promise.all((l ?? []).map(async (c: any) => ({ ...c, ...Object.fromEntries(await Promise.all(["arq", "fonte"].filter((k) => c[k]?.path).map(async (k) => [k, { ...c[k], url: await assinar(c[k].path, 6 * 3600) }]))) })));
 
 // Vídeo do Drive para a prévia/linha do tempo do painel: o navegador não lê o Drive direto (CORS), então a função
 // repassa os bytes (com Range, para o player pular para qualquer ponto). Só com assinatura curta, nunca proxy aberto.
@@ -236,9 +254,10 @@ Deno.serve(async (req) => {
         const comUrl = async (l: any[]) => Promise.all(l.map(async (i) => (i.path ? { ...i, url: await assinar(i.path, 6 * 3600) } : i)));
         const { worker_token: _t, ...pub } = p;
         const mosca_arquivo = p.mosca_arquivo?.path ? { ...p.mosca_arquivo, url: await assinar(p.mosca_arquivo.path, 6 * 3600) } : null;
-        const tarja = p.tarja ? { ...p.tarja, ...Object.fromEntries(await Promise.all(["camada", "fixo", "foto"].filter((k) => p.tarja[k]?.path).map(async (k) => [k, { ...p.tarja[k], url: await assinar(p.tarja[k].path, 6 * 3600) }]))) } : null;
+        const tarja = p.tarja ? { ...p.tarja, camadas: p.tarja.camadas ? await camadasUrl(p.tarja.camadas) : null, ...Object.fromEntries(await Promise.all(["camada", "fixo", "foto"].filter((k) => p.tarja[k]?.path).map(async (k) => [k, { ...p.tarja[k], url: await assinar(p.tarja[k].path, 6 * 3600) }]))) } : null;
+        const linha = p.linha ? { ...p.linha, camadas: await camadasUrl(p.linha.camadas) } : null;
         const { data: licoes } = await sb.from("goat_licoes").select("texto,titulo,criado_em").order("criado_em");
-        return json({ pedido: { ...pub, tarja, bruto: await comUrl(p.bruto), apoio: await comUrl(p.apoio), mosca_arquivo, ajustes: await Promise.all(p.ajustes.map(async (x: any) => ({ ...x, anexos: await comUrl(x.anexos ?? []) }))) }, referencias: refs ?? [], licoes: licoes ?? [] });
+        return json({ pedido: { ...pub, tarja, linha, bruto: await comUrl(p.bruto), apoio: await comUrl(p.apoio), mosca_arquivo, ajustes: await Promise.all(p.ajustes.map(async (x: any) => ({ ...x, anexos: await comUrl(x.anexos ?? []) }))) }, referencias: refs ?? [], licoes: licoes ?? [] });
       }
       if (acao === "w_licao") { // aprendizado tirado de um ajuste do dono: vale para todos os próximos pedidos
         const texto = txt(b.texto, 600);
@@ -315,6 +334,12 @@ Deno.serve(async (req) => {
           fundo: p.tarja.proxy?.path ? await assinar(p.tarja.proxy.path, 12 * 3600)
             : bruto.find((i: any) => i.path && /^video\//.test(i.tipo)) ? await assinar(bruto.find((i: any) => i.path && /^video\//.test(i.tipo)).path, 12 * 3600)
             : await driveSrc(bruto.find((i: any) => driveId(i.url))?.url) ?? await xSrc(bruto.find((i: any) => xId(i.url))?.url).catch(() => null),
+          // vários vídeos na linha do tempo: um endereço por vídeo, na ordem de tarja.fontes
+          fundos: (p.tarja.fontes?.length ?? 0) > 1 ? await Promise.all(p.tarja.fontes.map(async (F: any) => {
+            const i = bruto.find((x: any) => (x.url && x.url === F.ref) || x.nome === F.ref || x.nome === F.nome);
+            return !i ? null : i.path ? await assinar(i.path, 12 * 3600) : (await driveSrc(i.url)) ?? (await xSrc(i.url).catch(() => null));
+          })) : undefined,
+          camadas: p.tarja.camadas?.length ? await Promise.all(p.tarja.camadas.map((c: any) => (c.fonte?.path ? assinar(c.fonte.path, 12 * 3600) : null))) : undefined,
           foto: p.tarja.foto?.path ? await assinar(p.tarja.foto.path, 12 * 3600) : null,
           mosca: mosca_arquivo?.path ? await assinar(mosca_arquivo.path, 12 * 3600) : null,
         } : undefined,
@@ -393,7 +418,7 @@ Deno.serve(async (req) => {
         com_legenda: b.comLegenda !== false, sem_legenda: b.semLegenda === true,
         mosca: ["unifor", "goat", "amarelo", "propria", "sem"].includes(b.mosca) ? b.mosca : "goat",
         mosca_arquivo: b.mosca === "propria" ? (itens([b.moscaArquivo]) as any[])[0] ?? null : null,
-        tarja, dono: quem.id, formato: tarja ? tarja.formato : (["9:16", "4:5", "1:1", "16:9"].includes(b.formato) ? b.formato : "9:16"),
+        tarja, linha: tarja ? null : linhaCfg(b.linha), dono: quem.id, formato: tarja ? tarja.formato : (["9:16", "4:5", "1:1", "16:9"].includes(b.formato) ? b.formato : "9:16"),
         vinheta: b.vinheta === true && (tarja ? tarja.formato : b.formato) === "16:9",
       }).select("id,worker_token").single();
       if (error) return fail("Não deu para salvar o pedido.", 500);
@@ -443,7 +468,7 @@ Deno.serve(async (req) => {
       const { data: ents } = await sb.storage.from(BUCKET).list(`entregas/${p.id}`, { limit: 1000 });
       const paths = [
         ...(ents ?? []).map((o) => `entregas/${p.id}/${o.name}`),
-        ...[...p.bruto, ...p.apoio, ...p.ajustes.flatMap((a: any) => a.anexos ?? []), p.mosca_arquivo, ...arquivosTarja(p.tarja)].filter((i: any) => i?.path).map((i: any) => i.path),
+        ...[...p.bruto, ...p.apoio, ...p.ajustes.flatMap((a: any) => a.anexos ?? []), p.mosca_arquivo, ...arquivosTarja(p.tarja), ...arquivosTarja(p.linha ? { camadas: p.linha.camadas } : null)].filter((i: any) => i?.path).map((i: any) => i.path),
       ];
       if (paths.length) {
         const { error } = await sb.storage.from(BUCKET).remove(paths);
