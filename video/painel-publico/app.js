@@ -261,7 +261,7 @@ function renderMini(list) {
     return `<button type="button" data-ir="${esc(p.id)}">${capa ? `<img src="${esc(capa.url)}" alt="">` : '<span class="th"></span>'}<span><b>${esc(p.titulo)}</b><small>${p.tarja ? "Rápida" : "Completa"} · ${quando(p.criado_em)}</small></span><span class="chip ${st}">${STAT[st]}</span></button>`;
   }).join("") || '<p class="empty" style="padding:8px 0">Nenhum pedido ainda.</p>';
 }
-for (const el of ["#miniPeds", "#iniHoje", "#iniProntos"]) $(el).addEventListener("click", (e) => { const b = e.target.closest("[data-ir]"); if (!b) return; S.aberto.add(b.dataset.ir); assinatura = ""; vista("pedidos"); document.getElementById("ped-" + b.dataset.ir)?.scrollIntoView({ block: "start" }); });
+for (const el of ["#miniPeds", "#iniGrade"]) $(el).addEventListener("click", (e) => { const b = e.target.closest("[data-ir]"); if (!b) return; S.aberto.add(b.dataset.ir); assinatura = ""; vista("pedidos"); document.getElementById("ped-" + b.dataset.ir)?.scrollIntoView({ block: "start" }); });
 // lembra quais pedidos estão abertos (a lista é redesenhada quando o status muda); fechar pausa o vídeo
 $("#peds").addEventListener("toggle", (e) => { const d = e.target.closest?.("details.ped"); if (!d) return; if (d.open) S.aberto.add(d.dataset.id); else { S.aberto.delete(d.dataset.id); d.querySelectorAll("video").forEach((v) => v.pause()); } }, true);
 
@@ -481,38 +481,25 @@ new ResizeObserver(([e]) => document.body.style.setProperty("--ordemH", e.target
 
 
 // ---------- início: destaque que gira entre as áreas, pedidos de hoje e estilos do cardápio ----------
-const INI = { at: 0, x0: null };
+const INI = { f: "todos" };
 function renderInicio() {
-  const peds = (S.peds || []).filter((p) => !p.arquivado), hoje = new Date().toDateString();
-  const prontos = (rap) => peds.filter((p) => p.status === "pronto" && !!p.tarja === rap).length;
-  const deHoje = peds.filter((p) => new Date(p.criado_em).toDateString() === hoje);
-  const itens = [
-    { v: "completa", nm: "Edição completa", c: "#FFD318", n: prontos(false), nl: "entregues", ds: "Do bruto ao post: recorte do apresentador nos ganchos, legenda palavra a palavra, trilha e efeitos do banco do canal.", tags: ["Gancho", "Legenda", "Som"] },
-    { v: "rapida", nm: "Edição rápida", c: "#E5484D", n: prontos(true), nl: "entregues", ds: "Você monta a tarja, os cortes e a legenda na hora; o vídeo sai pronto em poucos minutos.", tags: ["Tarja", "Corte", "9:16 e 16:9"] },
-    { v: "pedidos", nm: "Pedidos", c: "#3E63DD", n: deHoje.filter((p) => p.status === "pronto").length, nl: "prontos hoje", ds: "Assista a prévia, baixe o vídeo final ou peça um ajuste sem sair da lista.", tags: ["Prévia", "Download", "Ajuste"] },
-    { v: "estilos", nm: "Estilos", c: "#30A46C", n: (S.refs || []).length, nl: "no cardápio", ds: "Referências com receita e vídeo original para guiar cada pedido.", tags: ["Motion", "Apresentador", "VSL"] },
-  ];
-  const it = itens[INI.at = (INI.at + itens.length) % itens.length];
-  document.body.style.setProperty("--brilho", it.c);
-  $("#iniHero").style.setProperty("--pc", it.c);
-  $("#iniHero").innerHTML = `<span class="selo">Um original GOAT</span><div class="num">${it.n}<small>${it.nl}</small></div>
-    <div class="in"><div class="tags">${it.tags.map((t) => `<span class="chip">${t}</span>`).join("")}</div><div class="nm">${it.nm}</div><p>${it.ds}</p>
-    <div class="acts"><button type="button" class="btW" data-abre="${it.v}"><svg viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg>Abrir</button><button type="button" class="btO" data-vista="pedidos">Ver pedidos</button></div></div>
-    <div class="nav"><button type="button" aria-label="Anterior" data-d="-1">‹</button><button type="button" aria-label="Próximo" data-d="1">›</button></div>`;
-  $("#iniDots").innerHTML = itens.map((x, i) => `<button type="button" class="${i === INI.at ? "on" : ""}" data-i="${i}" aria-label="${x.nm}"></button>`).join("");
-  $("#iniData").textContent = new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
-  const linha = (p) => { const st = STAT[p.status] ? p.status : "enviado", d = new Date(p.criado_em);
-    return `<button type="button" data-ir="${esc(p.id)}"><span class="th">${esc((p.titulo || "?").split(/\s+/).filter((w) => /^\p{Lu}/u.test(w)).map((w) => w[0]).join("").slice(0, 3) || "•")}</span><span><b>${esc(p.titulo)}</b><small>${p.tarja ? "Rápida" : "Completa"} · ${d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</small></span><span class="chip ${st}">${STAT[st]}</span></button>`; };
-  $("#iniHoje").innerHTML = deHoje.slice(0, 6).map(linha).join("") || '<p class="empty" style="padding:8px 0">Nenhum pedido hoje.</p>';
-  $("#iniProntos").innerHTML = peds.filter((p) => p.status === "pronto").slice(0, 4).map(linha).join("") || '<p class="empty" style="padding:8px 0">Nada entregue ainda.</p>';
+  const peds = (S.peds || []).filter((p) => !p.arquivado), ativo = (p) => ["enviado", "producao", "ajuste"].includes(p.status);
+  const h = new Date().getHours(), prod = peds.filter(ativo).length, prontoHoje = peds.filter((p) => p.status === "pronto" && new Date(p.criado_em).toDateString() === new Date().toDateString()).length;
+  $("#iniOla").textContent = `${h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite"}${S.quem?.nome ? ", " + S.quem.nome.split(" ")[0] : ""}`;
+  $("#iniRes").textContent = [prod ? `${prod} em produção` : "Nada em produção", prontoHoje ? `${prontoHoje} pronto${prontoHoje > 1 ? "s" : ""} hoje` : ""].filter(Boolean).join(" · ");
+  const f = INI.f || "todos", lista = peds.filter((p) => f === "todos" || (f === "prod" ? ativo(p) : p.por && p.por === S.quem?.nome)).slice(0, 12);
+  $("#iniGrade").innerHTML = lista.map((p) => {
+    const st = STAT[p.status] ? p.status : "enviado", ents = (p.entregas || []).filter((e) => okUrl(e.url));
+    const capa = ents.filter((e) => ehImg(e.nome)).pop(), vid = ents.filter((e) => /\.(mp4|mov|webm)$/i.test(e.nome)).pop();
+    const ini = esc((p.titulo || "?").split(/\s+/).filter((w) => /^\p{Lu}/u.test(w)).map((w) => w[0]).join("").slice(0, 3) || "•");
+    const cv = capa ? `<img src="${esc(capa.url)}" alt="" loading="lazy">` : vid ? `<video src="${esc(vid.previa || vid.url)}#t=1" preload="metadata" muted playsinline></video>` : ini;
+    return `<button type="button" class="rec${ativo(p) ? " prod" : ""}" data-ir="${esc(p.id)}"><span class="cv">${cv}<em>${p.tarja ? "Rápida" : "Completa"}</em></span><b>${esc(p.titulo)}</b><small><span class="chip ${st}">${STAT[st]}</span>· ${quando(p.criado_em)}</small></button>`;
+  }).join("") || `<p class="empty">${f === "todos" ? "Nenhum pedido ainda." : "Nada aqui."}</p>`;
   $("#iniEst").innerHTML = (S.refs || []).filter((r) => r.notas).slice(0, 4).map((r) => `<button type="button" class="est" data-ref="${esc(r.id)}">${r.tags?.[0] ? `<span class="chip">${esc(r.tags[0])}</span>` : ""}<b>${esc(r.nome)}</b><small>${esc(r.notas)}</small></button>`).join("");
 }
 const abrirEstilos = (id) => { if (id) { S.sel.add(id); renderRefs(); } vista("completa"); $("#refDrop").open = true; $("#cEstilo").scrollIntoView({ block: "start" }); };
-$("#iniHero").addEventListener("click", (e) => { const d = e.target.closest("[data-d]"); if (d) { INI.at += +d.dataset.d; renderInicio(); } const a = e.target.closest("[data-abre]"); if (a) a.dataset.abre === "estilos" ? abrirEstilos() : vista(a.dataset.abre); });
-$("#iniDots").addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (b) { INI.at = +b.dataset.i; renderInicio(); } });
-$("#iniHero").addEventListener("pointerdown", (e) => (INI.x0 = e.clientX));
-$("#iniHero").addEventListener("pointerup", (e) => { if (INI.x0 != null && Math.abs(e.clientX - INI.x0) > 50) { INI.at += e.clientX < INI.x0 ? 1 : -1; renderInicio(); } INI.x0 = null; });
-$("#iniHero").addEventListener("keydown", (e) => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { INI.at += e.key === "ArrowRight" ? 1 : -1; renderInicio(); } });
+$("#iniFiltro").addEventListener("click", (e) => { const b = e.target.closest("[data-f]"); if (!b) return; INI.f = b.dataset.f; $("#iniFiltro").querySelectorAll("button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); renderInicio(); });
+$("#iniEstilos").onclick = () => abrirEstilos();
 $("#iniEst").addEventListener("click", (e) => { const b = e.target.closest("[data-ref]"); if (b) abrirEstilos(b.dataset.ref); });
 $("#iniVerEst").onclick = () => abrirEstilos();
 // menu do usuário (pílula da barra de cima)

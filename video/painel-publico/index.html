@@ -526,6 +526,28 @@ h1{font-size:22px;font-weight:500}h3{font-size:14px;font-weight:600}
   #vPedidos footer{padding:16px 20px}
   #vPessoas{max-width:900px;margin:0;padding:24px 32px 60px;background:none;border:0;border-radius:0}
 }
+/* ---------- início no layout de editor: começar à esquerda, recentes em miniaturas 9:16 ---------- */
+.iniOla{font:600 20px/1.2 Inter,system-ui,sans-serif;letter-spacing:-.01em;margin:8px 0 2px;color:var(--ink)}.iniRes{margin:0 0 14px;color:var(--mute)}
+.iniVai{display:grid;grid-template-columns:40px minmax(0,1fr) 14px;gap:14px;align-items:center;width:100%;padding:14px;margin-bottom:10px;border:1px solid var(--s3);border-radius:8px;background:none;color:var(--ink);text-align:left;cursor:pointer}
+.iniVai:hover{background:var(--s1)}.iniVai.on{border-color:var(--y);background:var(--s1)}
+.iniVai i{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;background:var(--s2);color:var(--y)}.iniVai.on i{background:var(--y);color:#0b0b0b}
+.iniVai i svg{width:18px;height:18px}.iniVai .seta{width:14px;height:14px;color:var(--mute)}
+.iniVai b{display:block;font-weight:600}.iniVai small{display:block;margin-top:2px;font-size:12px;color:var(--mute)}
+.iniAt{margin-top:22px}.iniAt .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.iniAt small{color:var(--mute);font-size:12px}
+.iniAt>div:not(.hd){display:flex;justify-content:space-between;align-items:center;padding:4px 0;color:var(--ink)}
+.iniAt kbd{font:500 11px var(--mono);background:var(--s2);border:1px solid var(--s3);border-radius:4px;padding:1px 6px;color:var(--ink)}
+.iniHd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.iniHd .seg>button{font-size:12px;padding:4px 10px;min-height:26px}
+.iniGrade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 16px}
+.rec{display:grid;gap:8px;padding:0;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;min-width:0}
+.rec .cv{position:relative;aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:var(--s1);border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font:600 22px/1 Inter,sans-serif}
+.rec:hover .cv{border-color:var(--s3)}.rec.prod .cv{border-color:var(--y)}
+.rec .cv :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rec .cv em{position:absolute;right:6px;bottom:6px;font:500 11px var(--mono);font-style:normal;background:rgba(0,0,0,.72);color:#fff;padding:1px 5px;border-radius:3px}
+.rec b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rec small{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--mute)}
+.inicio .hd h3{margin:0}
+@media(min-width:821px){.iniCol{padding:24px;order:0}}
+@media(max-width:820px){.iniAt{display:none}.iniGrade{grid-template-columns:repeat(2,minmax(0,1fr))}.iniLay{grid-template-columns:minmax(0,1fr)!important}.iniCol{order:0!important;padding:4px 4px 12px}}
 </style>
 </head>
 <body data-v="inicio">
@@ -726,13 +748,17 @@ h1{font-size:22px;font-weight:500}h3{font-size:14px;font-weight:600}
 <section class="view inicio" id="vInicio">
   <div class="iniLay">
     <div class="iniCol">
-      <div class="card"><div class="hd"><h3>Hoje</h3><small class="tc" id="iniData"></small></div><div class="mini" id="iniHoje"></div></div>
-      <div class="card"><div class="hd"><h3>Últimas entregas</h3><button type="button" class="lnkY" data-vista="pedidos">Ver todos</button></div><div class="mini" id="iniProntos"></div></div>
+      <h1 class="iniOla" id="iniOla">Olá</h1><p class="iniRes" id="iniRes"></p>
+      <button type="button" class="iniVai on" data-vista="rapida"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3a2 2 0 100 4 2 2 0 000-4zM5 13a2 2 0 100 4 2 2 0 000-4zM7 6l10 9M7 14l10-9" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></i><span><b>Edição rápida</b><small>Cortes, tarja, legenda e logo. Pronto em minutos, sem gastar o Claude.</small></span><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+      <button type="button" class="iniVai" data-vista="completa"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16v10H2zM2 8h16M6 5v3M10 5v3M14 5v3" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></i><span><b>Edição completa</b><small>Briefing, referência e montagem. O Claude edita no estilo do canal.</small></span><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+      <button type="button" class="iniVai" id="iniEstilos"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></i><span><b>Cardápio de estilos</b><small>Referências com receita para guiar cada pedido.</small></span><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+      <div class="iniAt"><div class="hd"><h3>Atalhos</h3><small>na linha do tempo</small></div>
+        <div><span>Tocar e pausar</span><kbd>Espaço</kbd></div><div><span>Dividir na agulha</span><kbd>S</kbd></div><div><span>Aparar começo / fim</span><kbd>Q · W</kbd></div><div><span>Nota na agulha</span><kbd>M</kbd></div><div><span>Quadro a quadro</span><kbd>← →</kbd></div><div><span>Desfazer</span><kbd>Ctrl Z</kbd></div></div>
     </div>
-    <div>
-      <div class="hero" id="iniHero" tabindex="0" aria-roledescription="carrossel" aria-label="Áreas do painel"></div>
-      <div class="dots" id="iniDots"></div>
-      <div class="hd" style="margin:20px 4px 12px"><h3>Estilos do cardápio</h3><button type="button" class="lnkY" id="iniVerEst">Ver todos</button></div>
+    <div class="iniMain">
+      <div class="hd iniHd"><h3>Recentes</h3><div class="seg" id="iniFiltro" role="group" aria-label="Filtrar recentes"><button type="button" class="on" data-f="todos" aria-pressed="true">Todos</button><button type="button" data-f="meus" aria-pressed="false">Meus</button><button type="button" data-f="prod" aria-pressed="false">Em produção</button></div></div>
+      <div class="iniGrade" id="iniGrade"></div>
+      <div class="hd" style="margin:32px 0 12px"><h3>Estilos do cardápio</h3><button type="button" class="lnkY" id="iniVerEst">Ver todos</button></div>
       <div class="cards" id="iniEst"></div>
     </div>
   </div>
