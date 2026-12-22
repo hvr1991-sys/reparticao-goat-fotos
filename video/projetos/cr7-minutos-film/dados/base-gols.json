@@ -1,0 +1,9442 @@
+{
+"resumo": {
+"total": 991,
+"times": {
+"Sporting CP": 5,
+"Manchester United": 145,
+"Real Madrid": 450,
+"Juventus FC": 101,
+"Al Nassr": 144,
+"Portugal": 146
+},
+"periodos": {
+"1T": 418,
+"acréscimos 2T": 37,
+"2T": 515,
+"acréscimos 1T": 13,
+"prorrogação": 8
+},
+"regulamentar": {
+"1": 1,
+"2": 7,
+"3": 10,
+"4": 10,
+"5": 5,
+"6": 8,
+"7": 5,
+"8": 8,
+"9": 6,
+"10": 10,
+"11": 8,
+"12": 10,
+"13": 14,
+"14": 10,
+"15": 7,
+"16": 4,
+"17": 9,
+"18": 9,
+"19": 8,
+"20": 7,
+"21": 10,
+"22": 12,
+"23": 16,
+"24": 7,
+"25": 13,
+"26": 14,
+"27": 9,
+"28": 10,
+"29": 7,
+"30": 11,
+"31": 9,
+"32": 10,
+"33": 6,
+"34": 11,
+"35": 14,
+"36": 8,
+"37": 9,
+"38": 13,
+"39": 11,
+"40": 6,
+"41": 8,
+"42": 10,
+"43": 9,
+"44": 13,
+"45": 16,
+"46": 5,
+"47": 8,
+"48": 7,
+"49": 13,
+"50": 15,
+"51": 11,
+"52": 11,
+"53": 9,
+"54": 8,
+"55": 11,
+"56": 8,
+"57": 13,
+"58": 12,
+"59": 11,
+"60": 9,
+"61": 13,
+"62": 11,
+"63": 10,
+"64": 14,
+"65": 19,
+"66": 7,
+"67": 10,
+"68": 17,
+"69": 11,
+"70": 14,
+"71": 6,
+"72": 9,
+"73": 10,
+"74": 11,
+"75": 8,
+"76": 18,
+"77": 8,
+"78": 14,
+"79": 12,
+"80": 12,
+"81": 17,
+"82": 15,
+"83": 9,
+"84": 7,
+"85": 6,
+"86": 10,
+"87": 17,
+"88": 14,
+"89": 17,
+"90": 18
+},
+"de76": 231
+},
+"gols": [
+{
+"n": 1,
+"temporada": "2/3",
+"time": "Sporting CP",
+"jogo": "Moreirense FC (H) 3:0",
+"comp": "Liga Portugal",
+"minuto": "34",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 2,
+"temporada": "2/3",
+"time": "Sporting CP",
+"jogo": "Moreirense FC (H) 3:0",
+"comp": "Liga Portugal",
+"minuto": "90+5",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 2T"
+},
+{
+"n": 3,
+"temporada": "2/3",
+"time": "Sporting CP",
+"jogo": "Boavista FC (A) 1:2",
+"comp": "Liga Portugal",
+"minuto": "88",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 4,
+"temporada": "2/3",
+"time": "Sporting CP",
+"jogo": "CD Estarreja (H) 4:1",
+"comp": "TaÃ§a de Portugal Placard",
+"minuto": "67",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 5,
+"temporada": "2/3",
+"time": "Sporting CP",
+"jogo": "FC Oliveira do Hospital (H) 8:1",
+"comp": "TaÃ§a de Portugal Placard",
+"minuto": "13",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 6,
+"temporada": "3/4",
+"time": "Manchester United",
+"jogo": "Portsmouth FC (H) 3:0",
+"comp": "Premier League",
+"minuto": "80",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 7,
+"temporada": "3/4",
+"time": "Manchester United",
+"jogo": "Manchester City (H) 4:2",
+"comp": "FA Cup",
+"minuto": "74",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 8,
+"temporada": "3/4",
+"time": "Manchester United",
+"jogo": "Tottenham Hotspur (H) 3:0",
+"comp": "Premier League",
+"minuto": "89",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 9,
+"temporada": "3/4",
+"time": "Manchester United",
+"jogo": "Birmingham City (A) 1:2",
+"comp": "Premier League",
+"minuto": "60",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 10,
+"temporada": "3/4",
+"time": "Manchester United",
+"jogo": "Aston Villa (A) 0:2",
+"comp": "Premier League",
+"minuto": "4",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 11,
+"temporada": "3/4",
+"time": "Manchester United",
+"jogo": "Millwall FC (H) 3:0",
+"comp": "FA Cup",
+"minuto": "44",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 12,
+"temporada": "4/5",
+"time": "Manchester United",
+"jogo": "Southampton FC (H) 3:0",
+"comp": "Premier League",
+"minuto": "87",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 13,
+"temporada": "4/5",
+"time": "Manchester United",
+"jogo": "Exeter City (A) 0:2",
+"comp": "FA Cup",
+"minuto": "9",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 14,
+"temporada": "4/5",
+"time": "Manchester United",
+"jogo": "Aston Villa (H) 3:1",
+"comp": "Premier League",
+"minuto": "8",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 15,
+"temporada": "4/5",
+"time": "Manchester United",
+"jogo": "Arsenal FC (A) 2:4",
+"comp": "Premier League",
+"minuto": "54",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 16,
+"temporada": "4/5",
+"time": "Manchester United",
+"jogo": "Arsenal FC (A) 2:4",
+"comp": "Premier League",
+"minuto": "58",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 17,
+"temporada": "4/5",
+"time": "Manchester United",
+"jogo": "Everton FC (A) 0:2",
+"comp": "FA Cup",
+"minuto": "58",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 18,
+"temporada": "4/5",
+"time": "Manchester United",
+"jogo": "Southampton FC (A) 0:4",
+"comp": "FA Cup",
+"minuto": "45+1",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 1T"
+},
+{
+"n": 19,
+"temporada": "4/5",
+"time": "Manchester United",
+"jogo": "Fulham FC (H) 1:0",
+"comp": "Premier League",
+"minuto": "21",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 20,
+"temporada": "4/5",
+"time": "Manchester United",
+"jogo": "Newcastle United (A) 1:4",
+"comp": "FA Cup",
+"minuto": "76",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 21,
+"temporada": "5/6",
+"time": "Manchester United",
+"jogo": "Debreceni VSC (H) 3:0",
+"comp": "UEFA Champions League Qualifying",
+"minuto": "63",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 22,
+"temporada": "5/6",
+"time": "Manchester United",
+"jogo": "Middlesbrough FC (A) 4:1",
+"comp": "Premier League",
+"minuto": "90",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 23,
+"temporada": "5/6",
+"time": "Manchester United",
+"jogo": "West Bromwich Albion (H) 3:1",
+"comp": "EFL Cup",
+"minuto": "12",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 24,
+"temporada": "5/6",
+"time": "Manchester United",
+"jogo": "Bolton Wanderers (H) 4:1",
+"comp": "Premier League",
+"minuto": "68",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 25,
+"temporada": "5/6",
+"time": "Manchester United",
+"jogo": "Bolton Wanderers (H) 4:1",
+"comp": "Premier League",
+"minuto": "90",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 26,
+"temporada": "5/6",
+"time": "Manchester United",
+"jogo": "Fulham FC (H) 4:2",
+"comp": "Premier League",
+"minuto": "14",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 27,
+"temporada": "5/6",
+"time": "Manchester United",
+"jogo": "Fulham FC (H) 4:2",
+"comp": "Premier League",
+"minuto": "87",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 28,
+"temporada": "5/6",
+"time": "Manchester United",
+"jogo": "Portsmouth FC (A) 1:3",
+"comp": "Premier League",
+"minuto": "38",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 29,
+"temporada": "5/6",
+"time": "Manchester United",
+"jogo": "Portsmouth FC (A) 1:3",
+"comp": "Premier League",
+"minuto": "45",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 30,
+"temporada": "5/6",
+"time": "Manchester United",
+"jogo": "Wigan Athletic (H) 4:0",
+"comp": "EFL Cup",
+"minuto": "59",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 31,
+"temporada": "5/6",
+"time": "Manchester United",
+"jogo": "Wigan Athletic (A) 1:2",
+"comp": "Premier League",
+"minuto": "74",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 32,
+"temporada": "5/6",
+"time": "Manchester United",
+"jogo": "Charlton Athletic (H) 4:0",
+"comp": "Premier League",
+"minuto": "23",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 33,
+"temporada": "6/7",
+"time": "Manchester United",
+"jogo": "Fulham FC (H) 5:1",
+"comp": "Premier League",
+"minuto": "19",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 34,
+"temporada": "6/7",
+"time": "Manchester United",
+"jogo": "Reading FC (A) 1:1",
+"comp": "Premier League",
+"minuto": "73",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 35,
+"temporada": "6/7",
+"time": "Manchester United",
+"jogo": "Bolton Wanderers (A) 0:4",
+"comp": "Premier League",
+"minuto": "82",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 36,
+"temporada": "6/7",
+"time": "Manchester United",
+"jogo": "Portsmouth FC (H) 3:0",
+"comp": "Premier League",
+"minuto": "10",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 37,
+"temporada": "6/7",
+"time": "Manchester United",
+"jogo": "Everton FC (H) 3:0",
+"comp": "Premier League",
+"minuto": "39",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 38,
+"temporada": "6/7",
+"time": "Manchester United",
+"jogo": "Manchester City (H) 3:1",
+"comp": "Premier League",
+"minuto": "84",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 39,
+"temporada": "6/7",
+"time": "Manchester United",
+"jogo": "Aston Villa (A) 0:3",
+"comp": "Premier League",
+"minuto": "58",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 40,
+"temporada": "6/7",
+"time": "Manchester United",
+"jogo": "Aston Villa (A) 0:3",
+"comp": "Premier League",
+"minuto": "85",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 41,
+"temporada": "6/7",
+"time": "Manchester United",
+"jogo": "Wigan Athletic (H) 3:1",
+"comp": "Premier League",
+"minuto": "47",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 42,
+"temporada": "6/7",
+"time": "Manchester United",
+"jogo": "Wigan Athletic (H) 4:1",
+"comp": "Premier League",
+"minuto": "50",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 43,
+"temporada": "6/7",
+"time": "Manchester United",
+"jogo": "Reading FC (H) 3:2",
+"comp": "Premier League",
+"minuto": "58",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 44,
+"temporada": "6/7",
+"time": "Manchester United",
+"jogo": "Reading FC (H) 3:2",
+"comp": "Premier League",
+"minuto": "77",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 45,
+"temporada": "6/7",
+"time": "Manchester United",
+"jogo": "Aston Villa (H) 3:1",
+"comp": "Premier League",
+"minuto": "34",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 46,
+"temporada": "6/7",
+"time": "Manchester United",
+"jogo": "Watford FC (H) 4:0",
+"comp": "Premier League",
+"minuto": "12",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 47,
+"temporada": "6/7",
+"time": "Manchester United",
+"jogo": "Tottenham Hotspur (A) 0:4",
+"comp": "Premier League",
+"minuto": "45",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 48,
+"temporada": "6/7",
+"time": "Manchester United",
+"jogo": "Fulham FC (A) 1:2",
+"comp": "Premier League",
+"minuto": "88",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 49,
+"temporada": "6/7",
+"time": "Manchester United",
+"jogo": "Middlesbrough FC (A) 2:2",
+"comp": "FA Cup",
+"minuto": "68",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 50,
+"temporada": "6/7",
+"time": "Manchester United",
+"jogo": "Middlesbrough FC (H) 1:0",
+"comp": "FA Cup",
+"minuto": "76",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 51,
+"temporada": "6/7",
+"time": "Manchester United",
+"jogo": "AS Roma (H) 7:1",
+"comp": "UEFA Champions League",
+"minuto": "44",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 52,
+"temporada": "6/7",
+"time": "Manchester United",
+"jogo": "AS Roma (H) 8:1",
+"comp": "UEFA Champions League",
+"minuto": "49",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 53,
+"temporada": "6/7",
+"time": "Manchester United",
+"jogo": "Watford FC (A) 1:4",
+"comp": "FA Cup",
+"minuto": "28",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 54,
+"temporada": "6/7",
+"time": "Manchester United",
+"jogo": "AC Milan (H) 3:2",
+"comp": "UEFA Champions League",
+"minuto": "5",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 55,
+"temporada": "6/7",
+"time": "Manchester United",
+"jogo": "Manchester City (A) 0:1",
+"comp": "Premier League",
+"minuto": "34",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 56,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Sporting CP (A) 0:1",
+"comp": "UEFA Champions League",
+"minuto": "62",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 57,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Birmingham City (A) 0:1",
+"comp": "Premier League",
+"minuto": "51",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 58,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Wigan Athletic (H) 4:0",
+"comp": "Premier League",
+"minuto": "59",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 59,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Wigan Athletic (H) 4:0",
+"comp": "Premier League",
+"minuto": "76",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 60,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Dynamo Kyiv (A) 2:4",
+"comp": "UEFA Champions League",
+"minuto": "41",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 61,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Dynamo Kyiv (A) 2:4",
+"comp": "UEFA Champions League",
+"minuto": "68",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 62,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Arsenal FC (A) 2:2",
+"comp": "Premier League",
+"minuto": "82",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 63,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Dynamo Kyiv (H) 4:0",
+"comp": "UEFA Champions League",
+"minuto": "88",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 64,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Blackburn Rovers (H) 2:0",
+"comp": "Premier League",
+"minuto": "34",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 65,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Blackburn Rovers (H) 2:0",
+"comp": "Premier League",
+"minuto": "35",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 66,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Sporting CP (H) 2:1",
+"comp": "UEFA Champions League",
+"minuto": "90+3",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 2T"
+},
+{
+"n": 67,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Fulham FC (H) 2:0",
+"comp": "Premier League",
+"minuto": "10",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 68,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Fulham FC (H) 2:0",
+"comp": "Premier League",
+"minuto": "58",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 69,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Derby County (H) 4:1",
+"comp": "Premier League",
+"minuto": "90",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 70,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Everton FC (H) 2:1",
+"comp": "Premier League",
+"minuto": "22",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 71,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Everton FC (H) 2:1",
+"comp": "Premier League",
+"minuto": "87",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 72,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Sunderland AFC (A) 0:4",
+"comp": "Premier League",
+"minuto": "45",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 73,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "West Ham United (A) 2:1",
+"comp": "Premier League",
+"minuto": "14",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 74,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Aston Villa (A) 0:2",
+"comp": "FA Cup",
+"minuto": "81",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 75,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Newcastle United (H) 6:0",
+"comp": "Premier League",
+"minuto": "48",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 76,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Newcastle United (H) 6:0",
+"comp": "Premier League",
+"minuto": "70",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 77,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Newcastle United (H) 6:0",
+"comp": "Premier League",
+"minuto": "88",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 78,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Reading FC (A) 0:2",
+"comp": "Premier League",
+"minuto": "90+2",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 2T"
+},
+{
+"n": 79,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Tottenham Hotspur (H) 3:1",
+"comp": "FA Cup",
+"minuto": "69",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 80,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Tottenham Hotspur (H) 3:1",
+"comp": "FA Cup",
+"minuto": "88",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 81,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Portsmouth FC (H) 2:0",
+"comp": "Premier League",
+"minuto": "10",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 82,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Portsmouth FC (H) 2:0",
+"comp": "Premier League",
+"minuto": "12",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 83,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Newcastle United (A) 1:5",
+"comp": "Premier League",
+"minuto": "45",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 84,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Newcastle United (A) 1:5",
+"comp": "Premier League",
+"minuto": "56",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 85,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Olympique Lyon (H) 1:0",
+"comp": "UEFA Champions League",
+"minuto": "41",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 86,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Derby County (A) 0:1",
+"comp": "Premier League",
+"minuto": "76",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 87,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Bolton Wanderers (H) 2:0",
+"comp": "Premier League",
+"minuto": "8",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 88,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Bolton Wanderers (H) 2:0",
+"comp": "Premier League",
+"minuto": "19",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 89,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Liverpool FC (H) 3:0",
+"comp": "Premier League",
+"minuto": "79",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 90,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Aston Villa (H) 4:0",
+"comp": "Premier League",
+"minuto": "16",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 91,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "AS Roma (A) 0:2",
+"comp": "UEFA Champions League",
+"minuto": "39",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 92,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Middlesbrough FC (A) 2:2",
+"comp": "Premier League",
+"minuto": "9",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 93,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Arsenal FC (H) 2:1",
+"comp": "Premier League",
+"minuto": "53",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 94,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "West Ham United (H) 4:1",
+"comp": "Premier League",
+"minuto": "3",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 95,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "West Ham United (H) 4:1",
+"comp": "Premier League",
+"minuto": "24",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 96,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Wigan Athletic (A) 0:2",
+"comp": "Premier League",
+"minuto": "32",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 97,
+"temporada": "7/8",
+"time": "Manchester United",
+"jogo": "Chelsea FC (H) 6:5 on pens",
+"comp": "UEFA Champions League",
+"minuto": "26",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 98,
+"temporada": "8/9",
+"time": "Manchester United",
+"jogo": "Middlesbrough FC (H) 3:1",
+"comp": "EFL Cup",
+"minuto": "25",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 99,
+"temporada": "8/9",
+"time": "Manchester United",
+"jogo": "Bolton Wanderers (H) 2:0",
+"comp": "Premier League",
+"minuto": "59",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 100,
+"temporada": "8/9",
+"time": "Manchester United",
+"jogo": "West Bromwich Albion (H) 4:0",
+"comp": "Premier League",
+"minuto": "69",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 101,
+"temporada": "8/9",
+"time": "Manchester United",
+"jogo": "West Ham United (H) 2:0",
+"comp": "Premier League",
+"minuto": "14",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 102,
+"temporada": "8/9",
+"time": "Manchester United",
+"jogo": "West Ham United (H) 2:0",
+"comp": "Premier League",
+"minuto": "30",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 103,
+"temporada": "8/9",
+"time": "Manchester United",
+"jogo": "Hull City (H) 4:3",
+"comp": "Premier League",
+"minuto": "3",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 104,
+"temporada": "8/9",
+"time": "Manchester United",
+"jogo": "Hull City (H) 4:3",
+"comp": "Premier League",
+"minuto": "43",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 105,
+"temporada": "8/9",
+"time": "Manchester United",
+"jogo": "Stoke City (H) 5:0",
+"comp": "Premier League",
+"minuto": "3",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 106,
+"temporada": "8/9",
+"time": "Manchester United",
+"jogo": "Stoke City (H) 5:0",
+"comp": "Premier League",
+"minuto": "88",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 107,
+"temporada": "8/9",
+"time": "Manchester United",
+"jogo": "Gamba Osaka (A) 3:5",
+"comp": "FIFA Club World Cup",
+"minuto": "45+1",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 1T"
+},
+{
+"n": 108,
+"temporada": "8/9",
+"time": "Manchester United",
+"jogo": "Derby County (H) 4:2",
+"comp": "EFL Cup",
+"minuto": "89",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 109,
+"temporada": "8/9",
+"time": "Manchester United",
+"jogo": "West Bromwich Albion (A) 0:5",
+"comp": "Premier League",
+"minuto": "65",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 110,
+"temporada": "8/9",
+"time": "Manchester United",
+"jogo": "West Bromwich Albion (A) 0:5",
+"comp": "Premier League",
+"minuto": "73",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 111,
+"temporada": "8/9",
+"time": "Manchester United",
+"jogo": "Everton FC (H) 1:0",
+"comp": "Premier League",
+"minuto": "43",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 112,
+"temporada": "8/9",
+"time": "Manchester United",
+"jogo": "Derby County (A) 1:4",
+"comp": "FA Cup",
+"minuto": "68",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 113,
+"temporada": "8/9",
+"time": "Manchester United",
+"jogo": "Blackburn Rovers (H) 2:1",
+"comp": "Premier League",
+"minuto": "60",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 114,
+"temporada": "8/9",
+"time": "Manchester United",
+"jogo": "FC Internazionale (H) 2:0",
+"comp": "UEFA Champions League",
+"minuto": "49",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 115,
+"temporada": "8/9",
+"time": "Manchester United",
+"jogo": "Liverpool FC (H) 1:4",
+"comp": "Premier League",
+"minuto": "22",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 116,
+"temporada": "8/9",
+"time": "Manchester United",
+"jogo": "Aston Villa (H) 3:2",
+"comp": "Premier League",
+"minuto": "11",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 117,
+"temporada": "8/9",
+"time": "Manchester United",
+"jogo": "Aston Villa (H) 3:2",
+"comp": "Premier League",
+"minuto": "80",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 118,
+"temporada": "8/9",
+"time": "Manchester United",
+"jogo": "FC Porto (A) 0:1",
+"comp": "UEFA Champions League",
+"minuto": "6",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 119,
+"temporada": "8/9",
+"time": "Manchester United",
+"jogo": "Tottenham Hotspur (H) 5:2",
+"comp": "Premier League",
+"minuto": "57",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 120,
+"temporada": "8/9",
+"time": "Manchester United",
+"jogo": "Tottenham Hotspur (H) 5:2",
+"comp": "Premier League",
+"minuto": "68",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 121,
+"temporada": "8/9",
+"time": "Manchester United",
+"jogo": "Arsenal FC (A) 1:3",
+"comp": "UEFA Champions League",
+"minuto": "11",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 122,
+"temporada": "8/9",
+"time": "Manchester United",
+"jogo": "Arsenal FC (A) 1:3",
+"comp": "UEFA Champions League",
+"minuto": "61",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 123,
+"temporada": "8/9",
+"time": "Manchester United",
+"jogo": "Manchester City (H) 2:0",
+"comp": "Premier League",
+"minuto": "17",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 124,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "Deportivo de La CoruÃ±a (H) 3:2",
+"comp": "LaLiga",
+"minuto": "35",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 125,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "RCD Espanyol Barcelona (A) 0:3",
+"comp": "LaLiga",
+"minuto": "90",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 126,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "FC ZÃ¼rich (A) 2:5",
+"comp": "UEFA Champions League",
+"minuto": "27",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 127,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "FC ZÃ¼rich (A) 2:5",
+"comp": "UEFA Champions League",
+"minuto": "89",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 128,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "Xerez CD (H) 5:0",
+"comp": "LaLiga",
+"minuto": "1",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 129,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "Xerez CD (H) 5:0",
+"comp": "LaLiga",
+"minuto": "75",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 130,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "Villarreal CF (A) 0:2",
+"comp": "LaLiga",
+"minuto": "2",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 131,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "Olympique Marseille (H) 3:0",
+"comp": "UEFA Champions League",
+"minuto": "58",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 132,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "Olympique Marseille (H) 3:0",
+"comp": "UEFA Champions League",
+"minuto": "64",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 133,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "UD AlmerÃ­a (H) 4:2",
+"comp": "LaLiga",
+"minuto": "84",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 134,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "Olympique Marseille (A) 1:3",
+"comp": "UEFA Champions League",
+"minuto": "5",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 135,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "Olympique Marseille (A) 1:3",
+"comp": "UEFA Champions League",
+"minuto": "80",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 136,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "Real Zaragoza (H) 6:0",
+"comp": "LaLiga",
+"minuto": "50",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 137,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "Malaga CF (H) 2:0",
+"comp": "LaLiga",
+"minuto": "35",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 138,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "Malaga CF (H) 2:0",
+"comp": "LaLiga",
+"minuto": "39",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 139,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "Xerez CD (A) 0:3",
+"comp": "LaLiga",
+"minuto": "69",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 140,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "Xerez CD (A) 0:3",
+"comp": "LaLiga",
+"minuto": "71",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 141,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "Villarreal CF (H) 6:2",
+"comp": "LaLiga",
+"minuto": "18",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 142,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "CD Tenerife (A) 1:5",
+"comp": "LaLiga",
+"minuto": "78",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 143,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "Sevilla FC (H) 3:2",
+"comp": "LaLiga",
+"minuto": "59",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 144,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "Olympique Lyon (H) 1:1",
+"comp": "UEFA Champions League",
+"minuto": "6",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 145,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "Real Valladolid CF (A) 1:4",
+"comp": "LaLiga",
+"minuto": "29",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 146,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "Getafe CF (A) 2:4",
+"comp": "LaLiga",
+"minuto": "13",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 147,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "Getafe CF (A) 2:4",
+"comp": "LaLiga",
+"minuto": "36",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 148,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "Racing Santander (A) 0:2",
+"comp": "LaLiga",
+"minuto": "23",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 149,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "UD AlmerÃ­a (A) 1:2",
+"comp": "LaLiga",
+"minuto": "26",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 150,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "Valencia CF (H) 2:0",
+"comp": "LaLiga",
+"minuto": "77",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 151,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "CA Osasuna (H) 3:2",
+"comp": "LaLiga",
+"minuto": "25",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 152,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "CA Osasuna (H) 3:2",
+"comp": "LaLiga",
+"minuto": "89",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 153,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "RCD Mallorca (A) 1:4",
+"comp": "LaLiga",
+"minuto": "26",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 154,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "RCD Mallorca (A) 1:4",
+"comp": "LaLiga",
+"minuto": "56",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 155,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "RCD Mallorca (A) 1:4",
+"comp": "LaLiga",
+"minuto": "71",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 156,
+"temporada": "9/10",
+"time": "Real Madrid",
+"jogo": "Athletic Bilbao (H) 5:1",
+"comp": "LaLiga",
+"minuto": "21",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 157,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "RCD Espanyol Barcelona (H) 3:0",
+"comp": "LaLiga",
+"minuto": "28",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 158,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Deportivo de La CoruÃ±a (H) 6:1",
+"comp": "LaLiga",
+"minuto": "4",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 159,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Deportivo de La CoruÃ±a (H) 6:1",
+"comp": "LaLiga",
+"minuto": "89",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 160,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Malaga CF (A) 1:4",
+"comp": "LaLiga",
+"minuto": "45",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 161,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Malaga CF (A) 1:4",
+"comp": "LaLiga",
+"minuto": "50",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 162,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "AC Milan (H) 2:0",
+"comp": "UEFA Champions League",
+"minuto": "13",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 163,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Racing Santander (H) 6:1",
+"comp": "LaLiga",
+"minuto": "15",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 164,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Racing Santander (H) 6:1",
+"comp": "LaLiga",
+"minuto": "26",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 165,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Racing Santander (H) 6:1",
+"comp": "LaLiga",
+"minuto": "47",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 166,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Racing Santander (H) 6:1",
+"comp": "LaLiga",
+"minuto": "55",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 167,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Harcules CF (A) 1:3",
+"comp": "LaLiga",
+"minuto": "82",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 168,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Harcules CF (A) 1:3",
+"comp": "LaLiga",
+"minuto": "86",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 169,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Real Murcia CF (H) 5:1",
+"comp": "Copa del Rey",
+"minuto": "76",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 170,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Athletic Bilbao (H) 5:1",
+"comp": "LaLiga",
+"minuto": "30",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 171,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Athletic Bilbao (H) 5:1",
+"comp": "LaLiga",
+"minuto": "62",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 172,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Athletic Bilbao (H) 5:1",
+"comp": "LaLiga",
+"minuto": "90+1",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 2T"
+},
+{
+"n": 173,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Ajax Amsterdam (A) 0:4",
+"comp": "UEFA Champions League",
+"minuto": "70",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 174,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Ajax Amsterdam (A) 0:4",
+"comp": "UEFA Champions League",
+"minuto": "81",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 175,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Valencia CF (H) 2:0",
+"comp": "LaLiga",
+"minuto": "72",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 176,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Valencia CF (H) 2:0",
+"comp": "LaLiga",
+"minuto": "86",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 177,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "AJ Auxerre (H) 4:0",
+"comp": "UEFA Champions League",
+"minuto": "49",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 178,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Real Zaragoza (A) 1:3",
+"comp": "LaLiga",
+"minuto": "43",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 179,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Levante UD (H) 8:0",
+"comp": "Copa del Rey",
+"minuto": "44",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 180,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Levante UD (H) 8:0",
+"comp": "Copa del Rey",
+"minuto": "71",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 181,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Levante UD (H) 8:0",
+"comp": "Copa del Rey",
+"minuto": "73",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 182,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Getafe CF (A) 2:3",
+"comp": "LaLiga",
+"minuto": "11",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 183,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Getafe CF (A) 2:3",
+"comp": "LaLiga",
+"minuto": "57",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 184,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Villarreal CF (H) 4:2",
+"comp": "LaLiga",
+"minuto": "10",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 185,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Villarreal CF (H) 4:2",
+"comp": "LaLiga",
+"minuto": "45",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 186,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Villarreal CF (H) 4:2",
+"comp": "LaLiga",
+"minuto": "79",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 187,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Atlatico de Madrid (H) 3:1",
+"comp": "Copa del Rey",
+"minuto": "60",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 188,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Atlatico de Madrid (A) 0:1",
+"comp": "Copa del Rey",
+"minuto": "22",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 189,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Real Sociedad (H) 4:1",
+"comp": "LaLiga",
+"minuto": "20",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 190,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Real Sociedad (H) 4:1",
+"comp": "LaLiga",
+"minuto": "42",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 191,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Malaga CF (H) 7:0",
+"comp": "LaLiga",
+"minuto": "50",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 192,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Malaga CF (H) 7:0",
+"comp": "LaLiga",
+"minuto": "67",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 193,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Malaga CF (H) 7:0",
+"comp": "LaLiga",
+"minuto": "76",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 194,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Tottenham Hotspur (H) 4:0",
+"comp": "UEFA Champions League",
+"minuto": "87",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 195,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Athletic Bilbao (A) 0:3",
+"comp": "LaLiga",
+"minuto": "70",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 196,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Tottenham Hotspur (A) 0:1",
+"comp": "UEFA Champions League",
+"minuto": "50",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 197,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "FC Barcelona (H) 1:1",
+"comp": "LaLiga",
+"minuto": "82",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 198,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "FC Barcelona (A) 0:1 AET",
+"comp": "Copa del Rey",
+"minuto": "103",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "prorrogação"
+},
+{
+"n": 199,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Sevilla FC (A) 2:6",
+"comp": "LaLiga",
+"minuto": "30",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 200,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Sevilla FC (A) 2:6",
+"comp": "LaLiga",
+"minuto": "64",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 201,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Sevilla FC (A) 2:6",
+"comp": "LaLiga",
+"minuto": "70",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 202,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Sevilla FC (A) 2:6",
+"comp": "LaLiga",
+"minuto": "76",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 203,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Getafe CF (H) 4:0",
+"comp": "LaLiga",
+"minuto": "23",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 204,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Getafe CF (H) 4:0",
+"comp": "LaLiga",
+"minuto": "57",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 205,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Getafe CF (H) 4:0",
+"comp": "LaLiga",
+"minuto": "90+1",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 2T"
+},
+{
+"n": 206,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Villarreal CF (A) 1:3",
+"comp": "LaLiga",
+"minuto": "22",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 207,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "Villarreal CF (A) 1:3",
+"comp": "LaLiga",
+"minuto": "90",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 208,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "UD AlmerÃ­a (H) 8:1",
+"comp": "LaLiga",
+"minuto": "4",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 209,
+"temporada": "10/11",
+"time": "Real Madrid",
+"jogo": "UD AlmerÃ­a (H) 8:1",
+"comp": "LaLiga",
+"minuto": "76",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 210,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "FC Barcelona (A) 3:2",
+"comp": "Supercopa",
+"minuto": "20",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 211,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Real Zaragoza (A) 0:6",
+"comp": "LaLiga",
+"minuto": "23",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 212,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Real Zaragoza (A) 0:6",
+"comp": "LaLiga",
+"minuto": "70",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 213,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Real Zaragoza (A) 0:6",
+"comp": "LaLiga",
+"minuto": "86",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 214,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Getafe CF (H) 4:2",
+"comp": "LaLiga",
+"minuto": "59",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 215,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Rayo Vallecano (H) 6:2",
+"comp": "LaLiga",
+"minuto": "39",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 216,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Rayo Vallecano (H) 6:2",
+"comp": "LaLiga",
+"minuto": "51",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 217,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Rayo Vallecano (H) 6:2",
+"comp": "LaLiga",
+"minuto": "84",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 218,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Ajax Amsterdam (H) 3:0",
+"comp": "UEFA Champions League",
+"minuto": "25",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 219,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Malaga CF (A) 0:4",
+"comp": "LaLiga",
+"minuto": "24",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 220,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Malaga CF (A) 0:4",
+"comp": "LaLiga",
+"minuto": "28",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 221,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Malaga CF (A) 0:4",
+"comp": "LaLiga",
+"minuto": "38",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 222,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Olympique Lyon (A) 0:2",
+"comp": "UEFA Champions League",
+"minuto": "25",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 223,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Olympique Lyon (A) 0:2",
+"comp": "UEFA Champions League",
+"minuto": "69",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 224,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "CA Osasuna (H) 7:1",
+"comp": "LaLiga",
+"minuto": "23",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 225,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "CA Osasuna (H) 7:1",
+"comp": "LaLiga",
+"minuto": "55",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 226,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "CA Osasuna (H) 7:1",
+"comp": "LaLiga",
+"minuto": "58",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 227,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Valencia CF (A) 2:3",
+"comp": "LaLiga",
+"minuto": "79",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 228,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Atlatico de Madrid (H) 4:1",
+"comp": "LaLiga",
+"minuto": "24",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 229,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Atlatico de Madrid (H) 4:1",
+"comp": "LaLiga",
+"minuto": "82",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 230,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Sporting Gijan (A) 0:3",
+"comp": "LaLiga",
+"minuto": "65",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 231,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "SD Ponferradina (A) 0:2",
+"comp": "Copa del Rey",
+"minuto": "74",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 232,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Sevilla FC (A) 2:6",
+"comp": "LaLiga",
+"minuto": "10",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 233,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Sevilla FC (A) 2:6",
+"comp": "LaLiga",
+"minuto": "41",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 234,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Sevilla FC (A) 2:6",
+"comp": "LaLiga",
+"minuto": "86",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 235,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Granada CF (H) 5:1",
+"comp": "LaLiga",
+"minuto": "89",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 236,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "FC Barcelona (H) 1:2",
+"comp": "Copa del Rey",
+"minuto": "11",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 237,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Athletic Bilbao (H) 4:1",
+"comp": "LaLiga",
+"minuto": "46",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 238,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Athletic Bilbao (H) 4:1",
+"comp": "LaLiga",
+"minuto": "67",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 239,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "FC Barcelona (A) 2:2",
+"comp": "Copa del Rey",
+"minuto": "68",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 240,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Real Zaragoza (H) 3:1",
+"comp": "LaLiga",
+"minuto": "48",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 241,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Levante UD (H) 4:2",
+"comp": "LaLiga",
+"minuto": "45",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 242,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Levante UD (H) 4:2",
+"comp": "LaLiga",
+"minuto": "50",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 243,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Levante UD (H) 4:2",
+"comp": "LaLiga",
+"minuto": "57",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 244,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Racing Santander (H) 4:0",
+"comp": "LaLiga",
+"minuto": "6",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 245,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "CSKA Moscow (A) 1:1",
+"comp": "UEFA Champions League",
+"minuto": "28",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 246,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Rayo Vallecano (A) 0:1",
+"comp": "LaLiga",
+"minuto": "53",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 247,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "RCD Espanyol Barcelona (H) 5:0",
+"comp": "LaLiga",
+"minuto": "23",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 248,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Real Betis Balompia (A) 2:3",
+"comp": "LaLiga",
+"minuto": "52",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 249,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Real Betis Balompia (A) 2:3",
+"comp": "LaLiga",
+"minuto": "73",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 250,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "CSKA Moscow (H) 4:1",
+"comp": "UEFA Champions League",
+"minuto": "55",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 251,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "CSKA Moscow (H) 4:1",
+"comp": "UEFA Champions League",
+"minuto": "90+4",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 2T"
+},
+{
+"n": 252,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Villarreal CF (A) 1:1",
+"comp": "LaLiga",
+"minuto": "61",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 253,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Real Sociedad (H) 5:1",
+"comp": "LaLiga",
+"minuto": "32",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 254,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Real Sociedad (H) 5:1",
+"comp": "LaLiga",
+"minuto": "55",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 255,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "CA Osasuna (A) 1:5",
+"comp": "LaLiga",
+"minuto": "37",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 256,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "CA Osasuna (A) 1:5",
+"comp": "LaLiga",
+"minuto": "70",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 257,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "APOEL Nicosia (H) 5:2",
+"comp": "UEFA Champions League",
+"minuto": "26",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 258,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "APOEL Nicosia (H) 5:2",
+"comp": "UEFA Champions League",
+"minuto": "75",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 259,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Atlatico de Madrid (A) 1:4",
+"comp": "LaLiga",
+"minuto": "24",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 260,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Atlatico de Madrid (A) 1:4",
+"comp": "LaLiga",
+"minuto": "67",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 261,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Atlatico de Madrid (A) 1:4",
+"comp": "LaLiga",
+"minuto": "82",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 262,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Sporting Gijan (H) 3:1",
+"comp": "LaLiga",
+"minuto": "74",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 263,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "FC Barcelona (A) 1:2",
+"comp": "LaLiga",
+"minuto": "73",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 264,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Bayern Munich (H) 3:4 on pens",
+"comp": "UEFA Champions League",
+"minuto": "6",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 265,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Bayern Munich (H) 3:4 on pens",
+"comp": "UEFA Champions League",
+"minuto": "14",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 266,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Sevilla FC (H) 3:0",
+"comp": "LaLiga",
+"minuto": "19",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 267,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Athletic Bilbao (A) 0:3",
+"comp": "LaLiga",
+"minuto": "49",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 268,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "Granada CF (A) 1:2",
+"comp": "LaLiga",
+"minuto": "81",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 269,
+"temporada": "11/12",
+"time": "Real Madrid",
+"jogo": "RCD Mallorca (H) 4:1",
+"comp": "LaLiga",
+"minuto": "18",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 270,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "FC Barcelona (A) 3:2",
+"comp": "Supercopa",
+"minuto": "55",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 271,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "FC Barcelona (H) 2:1",
+"comp": "Supercopa",
+"minuto": "19",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 272,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Granada CF (H) 3:0",
+"comp": "LaLiga",
+"minuto": "25",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 273,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Granada CF (H) 3:0",
+"comp": "LaLiga",
+"minuto": "53",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 274,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Manchester City (H) 3:2",
+"comp": "UEFA Champions League",
+"minuto": "90",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 275,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Rayo Vallecano (A) 0:2",
+"comp": "LaLiga",
+"minuto": "69",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 276,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Deportivo de La CoruÃ±a (H) 5:1",
+"comp": "LaLiga",
+"minuto": "22",
+"fonte": "Transfermarkt (ago/2026)",
+"periodo": "1T"
+},
+{
+"n": 277,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Deportivo de La CoruÃ±a (H) 5:1",
+"comp": "LaLiga",
+"minuto": "43",
+"fonte": "Transfermarkt (ago/2026)",
+"periodo": "1T"
+},
+{
+"n": 278,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Deportivo de La CoruÃ±a (H) 5:1",
+"comp": "LaLiga",
+"minuto": "83",
+"fonte": "Transfermarkt (ago/2026)",
+"periodo": "2T"
+},
+{
+"n": 279,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Ajax Amsterdam (A) 1:4",
+"comp": "UEFA Champions League",
+"minuto": "42",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 280,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Ajax Amsterdam (A) 1:4",
+"comp": "UEFA Champions League",
+"minuto": "79",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 281,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Ajax Amsterdam (A) 1:4",
+"comp": "UEFA Champions League",
+"minuto": "81",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 282,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "FC Barcelona (A) 2:2",
+"comp": "LaLiga",
+"minuto": "22",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 283,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "FC Barcelona (A) 2:2",
+"comp": "LaLiga",
+"minuto": "66",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 284,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Celta de Vigo (H) 2:0",
+"comp": "LaLiga",
+"minuto": "67",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 285,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Borussia Dortmund (A) 2:1",
+"comp": "UEFA Champions League",
+"minuto": "38",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 286,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "RCD Mallorca (A) 0:5",
+"comp": "LaLiga",
+"minuto": "22",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 287,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "RCD Mallorca (A) 0:5",
+"comp": "LaLiga",
+"minuto": "73",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 288,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Levante UD (A) 1:2",
+"comp": "LaLiga",
+"minuto": "20",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 289,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Atlatico de Madrid (H) 2:0",
+"comp": "LaLiga",
+"minuto": "16",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 290,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Ajax Amsterdam (H) 4:1",
+"comp": "UEFA Champions League",
+"minuto": "13",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 291,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Celta de Vigo (A) 2:1",
+"comp": "Copa del Rey",
+"minuto": "87",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 292,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "RCD Espanyol Barcelona (H) 2:2",
+"comp": "LaLiga",
+"minuto": "45",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 293,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Real Sociedad (H) 4:3",
+"comp": "LaLiga",
+"minuto": "67",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 294,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Real Sociedad (H) 4:3",
+"comp": "LaLiga",
+"minuto": "70",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 295,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Celta de Vigo (H) 4:0",
+"comp": "Copa del Rey",
+"minuto": "2",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 296,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Celta de Vigo (H) 4:0",
+"comp": "Copa del Rey",
+"minuto": "24",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 297,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Celta de Vigo (H) 4:0",
+"comp": "Copa del Rey",
+"minuto": "87",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 298,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Valencia CF (A) 0:5",
+"comp": "LaLiga",
+"minuto": "35",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 299,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Valencia CF (A) 0:5",
+"comp": "LaLiga",
+"minuto": "41",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 300,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Getafe CF (H) 4:0",
+"comp": "LaLiga",
+"minuto": "62",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 301,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Getafe CF (H) 4:0",
+"comp": "LaLiga",
+"minuto": "65",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 302,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Getafe CF (H) 4:0",
+"comp": "LaLiga",
+"minuto": "72",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 303,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Sevilla FC (H) 4:1",
+"comp": "LaLiga",
+"minuto": "26",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 304,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Sevilla FC (H) 4:1",
+"comp": "LaLiga",
+"minuto": "46",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 305,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Sevilla FC (H) 4:1",
+"comp": "LaLiga",
+"minuto": "59",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 306,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Manchester United (H) 1:1",
+"comp": "UEFA Champions League",
+"minuto": "30",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 307,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "FC Barcelona (A) 1:3",
+"comp": "Copa del Rey",
+"minuto": "12",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 308,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "FC Barcelona (A) 1:3",
+"comp": "Copa del Rey",
+"minuto": "57",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 309,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Manchester United (A) 1:2",
+"comp": "UEFA Champions League",
+"minuto": "69",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 310,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Celta de Vigo (A) 1:2",
+"comp": "LaLiga",
+"minuto": "61",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 311,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Celta de Vigo (A) 1:2",
+"comp": "LaLiga",
+"minuto": "71",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 312,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "RCD Mallorca (H) 5:2",
+"comp": "LaLiga",
+"minuto": "52",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 313,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Real Zaragoza (A) 1:1",
+"comp": "LaLiga",
+"minuto": "38",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 314,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Galatasaray A.S. (H) 3:0",
+"comp": "UEFA Champions League",
+"minuto": "9",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 315,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Levante UD (H) 5:1",
+"comp": "LaLiga",
+"minuto": "84",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 316,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Galatasaray A.S. (A) 3:2",
+"comp": "UEFA Champions League",
+"minuto": "8",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 317,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Galatasaray A.S. (A) 3:2",
+"comp": "UEFA Champions League",
+"minuto": "90+2",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 2T"
+},
+{
+"n": 318,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Athletic Bilbao (A) 0:3",
+"comp": "LaLiga",
+"minuto": "2",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 319,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Athletic Bilbao (A) 0:3",
+"comp": "LaLiga",
+"minuto": "68",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 320,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Borussia Dortmund (A) 4:1",
+"comp": "UEFA Champions League",
+"minuto": "43",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 321,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Real Valladolid CF (H) 4:3",
+"comp": "LaLiga",
+"minuto": "32",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 322,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Real Valladolid CF (H) 4:3",
+"comp": "LaLiga",
+"minuto": "70",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 323,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Malaga CF (H) 6:2",
+"comp": "LaLiga",
+"minuto": "26",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 324,
+"temporada": "12/13",
+"time": "Real Madrid",
+"jogo": "Atlatico de Madrid (A) 2:1 AET",
+"comp": "Copa del Rey",
+"minuto": "14",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 325,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Athletic Bilbao (H) 3:1",
+"comp": "LaLiga",
+"minuto": "45",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 326,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Villarreal CF (A) 2:2",
+"comp": "LaLiga",
+"minuto": "64",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 327,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Galatasaray A.S. (A) 1:6",
+"comp": "UEFA Champions League",
+"minuto": "63",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 328,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Galatasaray A.S. (A) 1:6",
+"comp": "UEFA Champions League",
+"minuto": "66",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 329,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Galatasaray A.S. (A) 1:6",
+"comp": "UEFA Champions League",
+"minuto": "90",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 330,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Getafe CF (H) 4:1",
+"comp": "LaLiga",
+"minuto": "34",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 331,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Getafe CF (H) 4:1",
+"comp": "LaLiga",
+"minuto": "90",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 332,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Elche CF (A) 1:2",
+"comp": "LaLiga",
+"minuto": "51",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 333,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Elche CF (A) 1:2",
+"comp": "LaLiga",
+"minuto": "90+6",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 2T"
+},
+{
+"n": 334,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "FC Copenhagen (H) 4:0",
+"comp": "UEFA Champions League",
+"minuto": "21",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 335,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "FC Copenhagen (H) 4:0",
+"comp": "UEFA Champions League",
+"minuto": "65",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 336,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Levante UD (A) 2:3",
+"comp": "LaLiga",
+"minuto": "90+4",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 2T"
+},
+{
+"n": 337,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Malaga CF (H) 2:0",
+"comp": "LaLiga",
+"minuto": "90+1",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 2T"
+},
+{
+"n": 338,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Juventus FC (H) 2:1",
+"comp": "UEFA Champions League",
+"minuto": "4",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 339,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Juventus FC (H) 2:1",
+"comp": "UEFA Champions League",
+"minuto": "29",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 340,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Sevilla FC (H) 7:3",
+"comp": "LaLiga",
+"minuto": "31",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 341,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Sevilla FC (H) 7:3",
+"comp": "LaLiga",
+"minuto": "60",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 342,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Sevilla FC (H) 7:3",
+"comp": "LaLiga",
+"minuto": "71",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 343,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Rayo Vallecano (A) 2:3",
+"comp": "LaLiga",
+"minuto": "3",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 344,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Rayo Vallecano (A) 2:3",
+"comp": "LaLiga",
+"minuto": "48",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 345,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Juventus FC (A) 2:2",
+"comp": "UEFA Champions League",
+"minuto": "52",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 346,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Real Sociedad (H) 5:1",
+"comp": "LaLiga",
+"minuto": "12",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 347,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Real Sociedad (H) 5:1",
+"comp": "LaLiga",
+"minuto": "27",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 348,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Real Sociedad (H) 5:1",
+"comp": "LaLiga",
+"minuto": "76",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 349,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "UD AlmerÃ­a (A) 0:5",
+"comp": "LaLiga",
+"minuto": "3",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 350,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "FC Copenhagen (A) 0:2",
+"comp": "UEFA Champions League",
+"minuto": "48",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 351,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Valencia CF (A) 2:3",
+"comp": "LaLiga",
+"minuto": "40",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 352,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Celta de Vigo (H) 3:0",
+"comp": "LaLiga",
+"minuto": "82",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 353,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Celta de Vigo (H) 3:0",
+"comp": "LaLiga",
+"minuto": "90",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 354,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "CA Osasuna (A) 0:2",
+"comp": "Copa del Rey",
+"minuto": "22",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 355,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Real Betis Balompia (A) 0:5",
+"comp": "LaLiga",
+"minuto": "10",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 356,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Granada CF (H) 2:0",
+"comp": "LaLiga",
+"minuto": "57",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 357,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Atlatico de Madrid (A) 0:2",
+"comp": "Copa del Rey",
+"minuto": "6",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 358,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Atlatico de Madrid (A) 0:2",
+"comp": "Copa del Rey",
+"minuto": "15",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 359,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "FC Schalke 4 (A) 1:6",
+"comp": "UEFA Champions League",
+"minuto": "52",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 360,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "FC Schalke 4 (A) 1:6",
+"comp": "UEFA Champions League",
+"minuto": "89",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 361,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Atlatico de Madrid (A) 2:2",
+"comp": "LaLiga",
+"minuto": "82",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 362,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Levante UD (H) 3:0",
+"comp": "LaLiga",
+"minuto": "11",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 363,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Malaga CF (A) 0:1",
+"comp": "LaLiga",
+"minuto": "23",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 364,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "FC Schalke 4 (H) 3:1",
+"comp": "UEFA Champions League",
+"minuto": "22",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 365,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "FC Schalke 4 (H) 3:1",
+"comp": "UEFA Champions League",
+"minuto": "74",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 366,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "FC Barcelona (H) 3:4",
+"comp": "LaLiga",
+"minuto": "55",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 367,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Sevilla FC (A) 2:1",
+"comp": "LaLiga",
+"minuto": "14",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 368,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Rayo Vallecano (H) 5:0",
+"comp": "LaLiga",
+"minuto": "15",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 369,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Borussia Dortmund (H) 3:0",
+"comp": "UEFA Champions League",
+"minuto": "57",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 370,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "CA Osasuna (H) 4:0",
+"comp": "LaLiga",
+"minuto": "6",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 371,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "CA Osasuna (H) 4:0",
+"comp": "LaLiga",
+"minuto": "52",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 372,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Bayern Munich (A) 0:4",
+"comp": "UEFA Champions League",
+"minuto": "34",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 373,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Bayern Munich (A) 0:4",
+"comp": "UEFA Champions League",
+"minuto": "90",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 374,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Valencia CF (H) 2:2",
+"comp": "LaLiga",
+"minuto": "90",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 375,
+"temporada": "13/14",
+"time": "Real Madrid",
+"jogo": "Atlatico de Madrid (H) 4:1 AET",
+"comp": "UEFA Champions League",
+"minuto": "120",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "prorrogação"
+},
+{
+"n": 376,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Sevilla FC (H) 2:0",
+"comp": "UEFA Super Cup",
+"minuto": "30",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 377,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Sevilla FC (H) 2:0",
+"comp": "UEFA Super Cup",
+"minuto": "49",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 378,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Cardoba CF (H) 2:0",
+"comp": "LaLiga",
+"minuto": "90",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 379,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Atlatico de Madrid (H) 1:2",
+"comp": "LaLiga",
+"minuto": "25",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 380,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "FC Basel 1893 (H) 5:1",
+"comp": "UEFA Champions League",
+"minuto": "31",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 381,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Deportivo de La CoruÃ±a (A) 2:8",
+"comp": "LaLiga",
+"minuto": "29",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 382,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Deportivo de La CoruÃ±a (A) 2:8",
+"comp": "LaLiga",
+"minuto": "41",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 383,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Deportivo de La CoruÃ±a (A) 2:8",
+"comp": "LaLiga",
+"minuto": "78",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 384,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Elche CF (H) 5:1",
+"comp": "LaLiga",
+"minuto": "28",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 385,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Elche CF (H) 5:1",
+"comp": "LaLiga",
+"minuto": "32",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 386,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Elche CF (H) 5:1",
+"comp": "LaLiga",
+"minuto": "80",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 387,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Elche CF (H) 5:1",
+"comp": "LaLiga",
+"minuto": "90",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 388,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Villarreal CF (A) 0:2",
+"comp": "LaLiga",
+"minuto": "40",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 389,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Ludogorets Razgrad (A) 1:2",
+"comp": "UEFA Champions League",
+"minuto": "25",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 390,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Athletic Bilbao (H) 5:0",
+"comp": "LaLiga",
+"minuto": "3",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 391,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Athletic Bilbao (H) 5:0",
+"comp": "LaLiga",
+"minuto": "55",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 392,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Athletic Bilbao (H) 5:0",
+"comp": "LaLiga",
+"minuto": "89",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 393,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Levante UD (A) 0:5",
+"comp": "LaLiga",
+"minuto": "13",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 394,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Levante UD (A) 0:5",
+"comp": "LaLiga",
+"minuto": "61",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 395,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Liverpool FC (A) 0:3",
+"comp": "UEFA Champions League",
+"minuto": "23",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 396,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "FC Barcelona (H) 3:1",
+"comp": "LaLiga",
+"minuto": "35",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 397,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Granada CF (A) 0:4",
+"comp": "LaLiga",
+"minuto": "2",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 398,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Rayo Vallecano (H) 5:1",
+"comp": "LaLiga",
+"minuto": "83",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 399,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "SD Eibar (A) 0:4",
+"comp": "LaLiga",
+"minuto": "43",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 400,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "SD Eibar (A) 0:4",
+"comp": "LaLiga",
+"minuto": "83",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 401,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "FC Basel 1893 (A) 0:1",
+"comp": "UEFA Champions League",
+"minuto": "35",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 402,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Celta de Vigo (H) 3:0",
+"comp": "LaLiga",
+"minuto": "36",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 403,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Celta de Vigo (H) 3:0",
+"comp": "LaLiga",
+"minuto": "65",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 404,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Celta de Vigo (H) 3:0",
+"comp": "LaLiga",
+"minuto": "81",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 405,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Ludogorets Razgrad (H) 4:0",
+"comp": "UEFA Champions League",
+"minuto": "20",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 406,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "UD AlmerÃ­a (A) 1:4",
+"comp": "LaLiga",
+"minuto": "81",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 407,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "UD AlmerÃ­a (A) 1:4",
+"comp": "LaLiga",
+"minuto": "89",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 408,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Valencia CF (A) 2:1",
+"comp": "LaLiga",
+"minuto": "14",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 409,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Atlatico de Madrid (H) 2:2",
+"comp": "Copa del Rey",
+"minuto": "54",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 410,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Getafe CF (A) 0:3",
+"comp": "LaLiga",
+"minuto": "63",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 411,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Getafe CF (A) 0:3",
+"comp": "LaLiga",
+"minuto": "79",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 412,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "FC Schalke 4 (A) 0:2",
+"comp": "UEFA Champions League",
+"minuto": "26",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 413,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Elche CF (A) 0:2",
+"comp": "LaLiga",
+"minuto": "69",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 414,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Villarreal CF (H) 1:1",
+"comp": "LaLiga",
+"minuto": "52",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 415,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "FC Schalke 4 (H) 3:4",
+"comp": "UEFA Champions League",
+"minuto": "25",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 416,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "FC Schalke 4 (H) 3:4",
+"comp": "UEFA Champions League",
+"minuto": "45",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 417,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "FC Barcelona (A) 2:1",
+"comp": "LaLiga",
+"minuto": "31",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 418,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Granada CF (H) 9:1",
+"comp": "LaLiga",
+"minuto": "30",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 419,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Granada CF (H) 9:1",
+"comp": "LaLiga",
+"minuto": "36",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 420,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Granada CF (H) 9:1",
+"comp": "LaLiga",
+"minuto": "38",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 421,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Granada CF (H) 9:1",
+"comp": "LaLiga",
+"minuto": "54",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 422,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Granada CF (H) 9:1",
+"comp": "LaLiga",
+"minuto": "90",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 423,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Rayo Vallecano (A) 0:2",
+"comp": "LaLiga",
+"minuto": "68",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 424,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "SD Eibar (H) 3:0",
+"comp": "LaLiga",
+"minuto": "21",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 425,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Malaga CF (H) 3:1",
+"comp": "LaLiga",
+"minuto": "90+2",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 2T"
+},
+{
+"n": 426,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Sevilla FC (A) 2:3",
+"comp": "LaLiga",
+"minuto": "36",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 427,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Sevilla FC (A) 2:3",
+"comp": "LaLiga",
+"minuto": "37",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 428,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Sevilla FC (A) 2:3",
+"comp": "LaLiga",
+"minuto": "69",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 429,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Juventus FC (A) 2:1",
+"comp": "UEFA Champions League",
+"minuto": "27",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 430,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Juventus FC (H) 1:1",
+"comp": "UEFA Champions League",
+"minuto": "23",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 431,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "RCD Espanyol Barcelona (A) 1:4",
+"comp": "LaLiga",
+"minuto": "59",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 432,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "RCD Espanyol Barcelona (A) 1:4",
+"comp": "LaLiga",
+"minuto": "83",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 433,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "RCD Espanyol Barcelona (A) 1:4",
+"comp": "LaLiga",
+"minuto": "90+1",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 2T"
+},
+{
+"n": 434,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Getafe CF (H) 7:3",
+"comp": "LaLiga",
+"minuto": "13",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 435,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Getafe CF (H) 7:3",
+"comp": "LaLiga",
+"minuto": "32",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 436,
+"temporada": "14/15",
+"time": "Real Madrid",
+"jogo": "Getafe CF (H) 7:3",
+"comp": "LaLiga",
+"minuto": "34",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 437,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "RCD Espanyol Barcelona (A) 0:6",
+"comp": "LaLiga",
+"minuto": "7",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 438,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "RCD Espanyol Barcelona (A) 0:6",
+"comp": "LaLiga",
+"minuto": "17",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 439,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "RCD Espanyol Barcelona (A) 0:6",
+"comp": "LaLiga",
+"minuto": "20",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 440,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "RCD Espanyol Barcelona (A) 0:6",
+"comp": "LaLiga",
+"minuto": "61",
+"fonte": "Transfermarkt (ago/2026)",
+"periodo": "2T"
+},
+{
+"n": 441,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "RCD Espanyol Barcelona (A) 0:6",
+"comp": "LaLiga",
+"minuto": "81",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 442,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Shakhtar Donetsk (H) 4:0",
+"comp": "UEFA Champions League",
+"minuto": "56",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 443,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Shakhtar Donetsk (H) 4:0",
+"comp": "UEFA Champions League",
+"minuto": "64",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 444,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Shakhtar Donetsk (H) 4:0",
+"comp": "UEFA Champions League",
+"minuto": "82",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 445,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Malmo FF (A) 0:2",
+"comp": "UEFA Champions League",
+"minuto": "29",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 446,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Malmo FF (A) 0:2",
+"comp": "UEFA Champions League",
+"minuto": "90",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 447,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Levante UD (H) 3:0",
+"comp": "LaLiga",
+"minuto": "30",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 448,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Celta de Vigo (A) 1:3",
+"comp": "LaLiga",
+"minuto": "8",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 449,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "UD Las Palmas (H) 3:1",
+"comp": "LaLiga",
+"minuto": "14",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 450,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Shakhtar Donetsk (A) 3:4",
+"comp": "UEFA Champions League",
+"minuto": "18",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 451,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Shakhtar Donetsk (A) 3:4",
+"comp": "UEFA Champions League",
+"minuto": "70",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 452,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "SD Eibar (A) 0:2",
+"comp": "LaLiga",
+"minuto": "82",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 453,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Getafe CF (H) 4:1",
+"comp": "LaLiga",
+"minuto": "38",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 454,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Malmo FF (H) 8:0",
+"comp": "UEFA Champions League",
+"minuto": "39",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 455,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Malmo FF (H) 8:0",
+"comp": "UEFA Champions League",
+"minuto": "47",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 456,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Malmo FF (H) 8:0",
+"comp": "UEFA Champions League",
+"minuto": "50",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 457,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Malmo FF (H) 8:0",
+"comp": "UEFA Champions League",
+"minuto": "59",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 458,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Rayo Vallecano (H) 10:2",
+"comp": "LaLiga",
+"minuto": "30",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 459,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Rayo Vallecano (H) 10:2",
+"comp": "LaLiga",
+"minuto": "54",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 460,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Real Sociedad (H) 3:1",
+"comp": "LaLiga",
+"minuto": "42",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 461,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Real Sociedad (H) 3:1",
+"comp": "LaLiga",
+"minuto": "68",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 462,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Sporting Gijan (H) 5:1",
+"comp": "LaLiga",
+"minuto": "9",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 463,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Sporting Gijan (H) 5:1",
+"comp": "LaLiga",
+"minuto": "18",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 464,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "RCD Espanyol Barcelona (H) 6:0",
+"comp": "LaLiga",
+"minuto": "12",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 465,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "RCD Espanyol Barcelona (H) 6:0",
+"comp": "LaLiga",
+"minuto": "45",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 466,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "RCD Espanyol Barcelona (H) 6:0",
+"comp": "LaLiga",
+"minuto": "82",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 467,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Athletic Bilbao (H) 4:2",
+"comp": "LaLiga",
+"minuto": "3",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 468,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Athletic Bilbao (H) 4:2",
+"comp": "LaLiga",
+"minuto": "87",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 469,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "AS Roma (A) 0:2",
+"comp": "UEFA Champions League",
+"minuto": "57",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 470,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Malaga CF (A) 1:1",
+"comp": "LaLiga",
+"minuto": "33",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 471,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Levante UD (A) 1:3",
+"comp": "LaLiga",
+"minuto": "34",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 472,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Celta de Vigo (H) 7:1",
+"comp": "LaLiga",
+"minuto": "50",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 473,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Celta de Vigo (H) 7:1",
+"comp": "LaLiga",
+"minuto": "58",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 474,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Celta de Vigo (H) 7:1",
+"comp": "LaLiga",
+"minuto": "64",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 475,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Celta de Vigo (H) 7:1",
+"comp": "LaLiga",
+"minuto": "76",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 476,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "AS Roma (H) 2:0",
+"comp": "UEFA Champions League",
+"minuto": "64",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 477,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Sevilla FC (H) 4:0",
+"comp": "LaLiga",
+"minuto": "64",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 478,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "FC Barcelona (A) 1:2",
+"comp": "LaLiga",
+"minuto": "85",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 479,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "SD Eibar (H) 4:0",
+"comp": "LaLiga",
+"minuto": "19",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 480,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "VfL Wolfsburg (H) 3:0",
+"comp": "UEFA Champions League",
+"minuto": "16",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 481,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "VfL Wolfsburg (H) 3:0",
+"comp": "UEFA Champions League",
+"minuto": "17",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 482,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "VfL Wolfsburg (H) 3:0",
+"comp": "UEFA Champions League",
+"minuto": "77",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 483,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Getafe CF (A) 1:5",
+"comp": "LaLiga",
+"minuto": "90+2",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 2T"
+},
+{
+"n": 484,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Valencia CF (H) 3:2",
+"comp": "LaLiga",
+"minuto": "26",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 485,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Valencia CF (H) 3:2",
+"comp": "LaLiga",
+"minuto": "59",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 486,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Deportivo de La CoruÃ±a (A) 0:2",
+"comp": "LaLiga",
+"minuto": "8",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 487,
+"temporada": "15/16",
+"time": "Real Madrid",
+"jogo": "Deportivo de La CoruÃ±a (A) 0:2",
+"comp": "LaLiga",
+"minuto": "25",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 488,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "CA Osasuna (H) 5:2",
+"comp": "LaLiga",
+"minuto": "6",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 489,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Sporting CP (H) 2:1",
+"comp": "UEFA Champions League",
+"minuto": "89",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 490,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Borussia Dortmund (A) 2:2",
+"comp": "UEFA Champions League",
+"minuto": "17",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 491,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Real Betis Balompia (A) 1:6",
+"comp": "LaLiga",
+"minuto": "78",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 492,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Deportivo Alavas (A) 1:4",
+"comp": "LaLiga",
+"minuto": "17",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 493,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Deportivo Alavas (A) 1:4",
+"comp": "LaLiga",
+"minuto": "33",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 494,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Deportivo Alavas (A) 1:4",
+"comp": "LaLiga",
+"minuto": "88",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 495,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Atlatico de Madrid (A) 0:3",
+"comp": "LaLiga",
+"minuto": "23",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 496,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Atlatico de Madrid (A) 0:3",
+"comp": "LaLiga",
+"minuto": "71",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 497,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Atlatico de Madrid (A) 0:3",
+"comp": "LaLiga",
+"minuto": "77",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 498,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Sporting Gijan (H) 2:1",
+"comp": "LaLiga",
+"minuto": "5",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 499,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Sporting Gijan (H) 2:1",
+"comp": "LaLiga",
+"minuto": "18",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 500,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "CF Amarica (A) 0:2",
+"comp": "FIFA Club World Cup",
+"minuto": "90+3",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 2T"
+},
+{
+"n": 501,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Kashima Antlers (H) 4:2 AET",
+"comp": "FIFA Club World Cup",
+"minuto": "60",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 502,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Kashima Antlers (H) 4:2 AET",
+"comp": "FIFA Club World Cup",
+"minuto": "97",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "prorrogação"
+},
+{
+"n": 503,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Kashima Antlers (H) 4:2 AET",
+"comp": "FIFA Club World Cup",
+"minuto": "104",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "prorrogação"
+},
+{
+"n": 504,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Granada CF (H) 5:0",
+"comp": "LaLiga",
+"minuto": "27",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 505,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Sevilla FC (A) 2:1",
+"comp": "LaLiga",
+"minuto": "67",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 506,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Celta de Vigo (A) 2:2",
+"comp": "Copa del Rey",
+"minuto": "62",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 507,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Real Sociedad (H) 3:0",
+"comp": "LaLiga",
+"minuto": "51",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 508,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "CA Osasuna (A) 1:3",
+"comp": "LaLiga",
+"minuto": "24",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 509,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Valencia CF (A) 2:1",
+"comp": "LaLiga",
+"minuto": "44",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 510,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Villarreal CF (A) 2:3",
+"comp": "LaLiga",
+"minuto": "74",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 511,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "UD Las Palmas (H) 3:3",
+"comp": "LaLiga",
+"minuto": "86",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 512,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "UD Las Palmas (H) 3:3",
+"comp": "LaLiga",
+"minuto": "89",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 513,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Real Betis Balompia (H) 2:1",
+"comp": "LaLiga",
+"minuto": "41",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 514,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Bayern Munich (A) 1:2",
+"comp": "UEFA Champions League",
+"minuto": "47",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 515,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Bayern Munich (A) 1:2",
+"comp": "UEFA Champions League",
+"minuto": "77",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 516,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Bayern Munich (H) 4:2 AET",
+"comp": "UEFA Champions League",
+"minuto": "76",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 517,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Bayern Munich (H) 4:2 AET",
+"comp": "UEFA Champions League",
+"minuto": "105",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "prorrogação"
+},
+{
+"n": 518,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Bayern Munich (H) 4:2 AET",
+"comp": "UEFA Champions League",
+"minuto": "109",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "prorrogação"
+},
+{
+"n": 519,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Valencia CF (H) 2:1",
+"comp": "LaLiga",
+"minuto": "27",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 520,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Atlatico de Madrid (H) 3:0",
+"comp": "UEFA Champions League",
+"minuto": "10",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 521,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Atlatico de Madrid (H) 3:0",
+"comp": "UEFA Champions League",
+"minuto": "73",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 522,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Atlatico de Madrid (H) 3:0",
+"comp": "UEFA Champions League",
+"minuto": "86",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 523,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Sevilla FC (H) 4:1",
+"comp": "LaLiga",
+"minuto": "23",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 524,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Sevilla FC (H) 4:1",
+"comp": "LaLiga",
+"minuto": "78",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 525,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Celta de Vigo (A) 1:4",
+"comp": "LaLiga",
+"minuto": "10",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 526,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Celta de Vigo (A) 1:4",
+"comp": "LaLiga",
+"minuto": "48",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 527,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Malaga CF (A) 0:2",
+"comp": "LaLiga",
+"minuto": "2",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 528,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Juventus FC (A) 1:4",
+"comp": "UEFA Champions League",
+"minuto": "20",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 529,
+"temporada": "16/17",
+"time": "Real Madrid",
+"jogo": "Juventus FC (A) 1:4",
+"comp": "UEFA Champions League",
+"minuto": "64",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 530,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "FC Barcelona (A) 1:3",
+"comp": "Supercopa",
+"minuto": "80",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 531,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "APOEL Nicosia (H) 3:0",
+"comp": "UEFA Champions League",
+"minuto": "12",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 532,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "APOEL Nicosia (H) 3:0",
+"comp": "UEFA Champions League",
+"minuto": "51",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 533,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Borussia Dortmund (A) 1:3",
+"comp": "UEFA Champions League",
+"minuto": "49",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 534,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Borussia Dortmund (A) 1:3",
+"comp": "UEFA Champions League",
+"minuto": "79",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 535,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Getafe CF (A) 1:2",
+"comp": "LaLiga",
+"minuto": "85",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 536,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Tottenham Hotspur (H) 1:1",
+"comp": "UEFA Champions League",
+"minuto": "43",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 537,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Tottenham Hotspur (A) 3:1",
+"comp": "UEFA Champions League",
+"minuto": "80",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 538,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "APOEL Nicosia (A) 0:6",
+"comp": "UEFA Champions League",
+"minuto": "49",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 539,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "APOEL Nicosia (A) 0:6",
+"comp": "UEFA Champions League",
+"minuto": "54",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 540,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Malaga CF (H) 3:2",
+"comp": "LaLiga",
+"minuto": "76",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 541,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Borussia Dortmund (H) 3:2",
+"comp": "UEFA Champions League",
+"minuto": "12",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 542,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Sevilla FC (H) 5:0",
+"comp": "LaLiga",
+"minuto": "23",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 543,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Sevilla FC (H) 5:0",
+"comp": "LaLiga",
+"minuto": "31",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 544,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Al-Jazira (Abu Dhabi) (A) 1:2",
+"comp": "FIFA Club World Cup",
+"minuto": "53",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 545,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "GrÃªmio Foot-Ball Porto Alegrense (H) 1:0",
+"comp": "FIFA Club World Cup",
+"minuto": "53",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 546,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Deportivo de La CoruÃ±a (H) 7:1",
+"comp": "LaLiga",
+"minuto": "78",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 547,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Deportivo de La CoruÃ±a (H) 7:1",
+"comp": "LaLiga",
+"minuto": "84",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 548,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Valencia CF (A) 1:4",
+"comp": "LaLiga",
+"minuto": "16",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 549,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Valencia CF (A) 1:4",
+"comp": "LaLiga",
+"minuto": "38",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 550,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Real Sociedad (H) 5:2",
+"comp": "LaLiga",
+"minuto": "27",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 551,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Real Sociedad (H) 5:2",
+"comp": "LaLiga",
+"minuto": "37",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 552,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Real Sociedad (H) 5:2",
+"comp": "LaLiga",
+"minuto": "80",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 553,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Paris Saint-Germain (H) 3:1",
+"comp": "UEFA Champions League",
+"minuto": "45",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 554,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Paris Saint-Germain (H) 3:1",
+"comp": "UEFA Champions League",
+"minuto": "83",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 555,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Real Betis Balompia (A) 3:5",
+"comp": "LaLiga",
+"minuto": "65",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 556,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Deportivo Alavas (H) 4:0",
+"comp": "LaLiga",
+"minuto": "44",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 557,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Deportivo Alavas (H) 4:0",
+"comp": "LaLiga",
+"minuto": "61",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 558,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Getafe CF (H) 3:1",
+"comp": "LaLiga",
+"minuto": "45+1",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 1T"
+},
+{
+"n": 559,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Getafe CF (H) 3:1",
+"comp": "LaLiga",
+"minuto": "78",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 560,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Paris Saint-Germain (A) 1:2",
+"comp": "UEFA Champions League",
+"minuto": "51",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 561,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "SD Eibar (A) 1:2",
+"comp": "LaLiga",
+"minuto": "33",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 562,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "SD Eibar (A) 1:2",
+"comp": "LaLiga",
+"minuto": "84",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 563,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Girona FC (H) 6:3",
+"comp": "LaLiga",
+"minuto": "11",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 564,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Girona FC (H) 6:3",
+"comp": "LaLiga",
+"minuto": "47",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 565,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Girona FC (H) 6:3",
+"comp": "LaLiga",
+"minuto": "64",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 566,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Girona FC (H) 6:3",
+"comp": "LaLiga",
+"minuto": "90+1",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 2T"
+},
+{
+"n": 567,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Juventus FC (A) 0:3",
+"comp": "UEFA Champions League",
+"minuto": "3",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 568,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Juventus FC (A) 0:3",
+"comp": "UEFA Champions League",
+"minuto": "64",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 569,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Atlatico de Madrid (H) 1:1",
+"comp": "LaLiga",
+"minuto": "53",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 570,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Juventus FC (H) 1:3",
+"comp": "UEFA Champions League",
+"minuto": "90+7",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 2T"
+},
+{
+"n": 571,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Athletic Bilbao (H) 1:1",
+"comp": "LaLiga",
+"minuto": "87",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 572,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "FC Barcelona (A) 2:2",
+"comp": "LaLiga",
+"minuto": "14",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 573,
+"temporada": "17/18",
+"time": "Real Madrid",
+"jogo": "Villarreal CF (A) 2:2",
+"comp": "LaLiga",
+"minuto": "32",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 574,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "US Sassuolo (H) 2:1",
+"comp": "Serie A",
+"minuto": "50",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 575,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "US Sassuolo (H) 2:1",
+"comp": "Serie A",
+"minuto": "65",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 576,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "Frosinone Calcio (A) 0:2",
+"comp": "Serie A",
+"minuto": "81",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 577,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "Udinese Calcio (A) 0:2",
+"comp": "Serie A",
+"minuto": "37",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 578,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "Genoa CFC (H) 1:1",
+"comp": "Serie A",
+"minuto": "18",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 579,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "Empoli FC  (A) 1:2",
+"comp": "Serie A",
+"minuto": "54",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 580,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "Empoli FC  (A) 1:2",
+"comp": "Serie A",
+"minuto": "70",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 581,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "Manchester United (H) 1:2",
+"comp": "UEFA Champions League",
+"minuto": "65",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 582,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "AC Milan (A) 0:2",
+"comp": "Serie A",
+"minuto": "81",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 583,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "SPAL (H) 2:0",
+"comp": "Serie A",
+"minuto": "29",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 584,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "ACF Fiorentina (A) 0:3",
+"comp": "Serie A",
+"minuto": "79",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 585,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "Torino FC (A) 0:1",
+"comp": "Serie A",
+"minuto": "70",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 586,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "Atalanta BC (A) 2:2",
+"comp": "Serie A",
+"minuto": "78",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 587,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "UC Sampdoria (H) 2:1",
+"comp": "Serie A",
+"minuto": "2",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 588,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "UC Sampdoria (H) 2:1",
+"comp": "Serie A",
+"minuto": "65",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 589,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "AC Milan (H) 1:0",
+"comp": "Supercoppa Italiana",
+"minuto": "61",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 590,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "SS Lazio (A) 1:2",
+"comp": "Serie A",
+"minuto": "88",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 591,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "Parma Calcio 1913 (H) 3:3",
+"comp": "Serie A",
+"minuto": "36",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 592,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "Parma Calcio 1913 (H) 3:3",
+"comp": "Serie A",
+"minuto": "66",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 593,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "US Sassuolo (A) 0:3",
+"comp": "Serie A",
+"minuto": "70",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 594,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "Frosinone Calcio (H) 3:0",
+"comp": "Serie A",
+"minuto": "63",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 595,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "Atlatico de Madrid (H) 3:0",
+"comp": "UEFA Champions League",
+"minuto": "27",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 596,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "Atlatico de Madrid (H) 3:0",
+"comp": "UEFA Champions League",
+"minuto": "49",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 597,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "Atlatico de Madrid (H) 3:0",
+"comp": "UEFA Champions League",
+"minuto": "86",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 598,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "Ajax Amsterdam (A) 1:1",
+"comp": "UEFA Champions League",
+"minuto": "45",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 599,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "Ajax Amsterdam (H) 1:2",
+"comp": "UEFA Champions League",
+"minuto": "28",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 600,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "Inter Milan (A) 1:1",
+"comp": "Serie A",
+"minuto": "62",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 601,
+"temporada": "18/19",
+"time": "Juventus FC",
+"jogo": "Torino FC (H) 1:1",
+"comp": "Serie A",
+"minuto": "84",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 602,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "SSC Napoli (H) 4:3",
+"comp": "Serie A",
+"minuto": "62",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 603,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "Hellas Verona (H) 2:1",
+"comp": "Serie A",
+"minuto": "49",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 604,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "SPAL (H) 2:0",
+"comp": "Serie A",
+"minuto": "78",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 605,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "Bayer 4 Leverkusen (H) 3:0",
+"comp": "UEFA Champions League",
+"minuto": "89",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 606,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "Bologna FC 199 (H) 2:1",
+"comp": "Serie A",
+"minuto": "19",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 607,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "Genoa CFC (H) 2:1",
+"comp": "Serie A",
+"minuto": "90+6",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 2T"
+},
+{
+"n": 608,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "US Sassuolo (H) 2:2",
+"comp": "Serie A",
+"minuto": "68",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 609,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "SS Lazio (A) 3:1",
+"comp": "Serie A",
+"minuto": "25",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 610,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "Bayer 4 Leverkusen (A) 0:2",
+"comp": "UEFA Champions League",
+"minuto": "75",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 611,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "Udinese Calcio (H) 3:1",
+"comp": "Serie A",
+"minuto": "9",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 612,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "Udinese Calcio (H) 3:1",
+"comp": "Serie A",
+"minuto": "37",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 613,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "UC Sampdoria (A) 1:2",
+"comp": "Serie A",
+"minuto": "45",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 614,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "Cagliari Calcio (H) 4:0",
+"comp": "Serie A",
+"minuto": "49",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 615,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "Cagliari Calcio (H) 4:0",
+"comp": "Serie A",
+"minuto": "67",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 616,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "Cagliari Calcio (H) 4:0",
+"comp": "Serie A",
+"minuto": "82",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 617,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "AS Roma (A) 1:2",
+"comp": "Serie A",
+"minuto": "10",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 618,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "Parma Calcio 1913 (H) 2:1",
+"comp": "Serie A",
+"minuto": "43",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 619,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "Parma Calcio 1913 (H) 2:1",
+"comp": "Serie A",
+"minuto": "58",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 620,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "AS Roma (H) 3:1",
+"comp": "Italy Cup",
+"minuto": "26",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 621,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "SSC Napoli (A) 2:1",
+"comp": "Serie A",
+"minuto": "90",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 622,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "ACF Fiorentina (H) 3:0",
+"comp": "Serie A",
+"minuto": "40",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 623,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "ACF Fiorentina (H) 3:0",
+"comp": "Serie A",
+"minuto": "80",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 624,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "Hellas Verona (A) 2:1",
+"comp": "Serie A",
+"minuto": "65",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 625,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "AC Milan (A) 1:1",
+"comp": "Italy Cup",
+"minuto": "90+1",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 2T"
+},
+{
+"n": 626,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "SPAL (A) 1:2",
+"comp": "Serie A",
+"minuto": "39",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 627,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "Bologna FC 199 (A) 0:2",
+"comp": "Serie A",
+"minuto": "23",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 628,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "US Lecce (H) 4:0",
+"comp": "Serie A",
+"minuto": "62",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 629,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "Genoa CFC (A) 1:3",
+"comp": "Serie A",
+"minuto": "56",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 630,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "Torino FC (H) 4:1",
+"comp": "Serie A",
+"minuto": "61",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 631,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "AC Milan (A) 4:2",
+"comp": "Serie A",
+"minuto": "53",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 632,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "Atalanta BC (H) 2:2",
+"comp": "Serie A",
+"minuto": "55",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 633,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "Atalanta BC (H) 2:2",
+"comp": "Serie A",
+"minuto": "90",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 634,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "SS Lazio (H) 2:1",
+"comp": "Serie A",
+"minuto": "51",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 635,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "SS Lazio (H) 2:1",
+"comp": "Serie A",
+"minuto": "54",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 636,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "UC Sampdoria (H) 2:0",
+"comp": "Serie A",
+"minuto": "45+7",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 1T"
+},
+{
+"n": 637,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "Olympique Lyon (H) 2:1",
+"comp": "UEFA Champions League",
+"minuto": "43",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 638,
+"temporada": "19/20",
+"time": "Juventus FC",
+"jogo": "Olympique Lyon (H) 2:1",
+"comp": "UEFA Champions League",
+"minuto": "60",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 639,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "UC Sampdoria (H) 3:0",
+"comp": "Serie A",
+"minuto": "88",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 640,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "AS Roma (A) 2:2",
+"comp": "Serie A",
+"minuto": "44",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 641,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "AS Roma (A) 2:2",
+"comp": "Serie A",
+"minuto": "69",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 642,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "Spezia Calcio (A) 1:4",
+"comp": "Serie A",
+"minuto": "59",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 643,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "Spezia Calcio (A) 1:4",
+"comp": "Serie A",
+"minuto": "76",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 644,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "SS Lazio (A) 1:1",
+"comp": "Serie A",
+"minuto": "15",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 645,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "Cagliari Calcio (H) 2:0",
+"comp": "Serie A",
+"minuto": "38",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 646,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "Cagliari Calcio (H) 2:0",
+"comp": "Serie A",
+"minuto": "42",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 647,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "Ferencvarosi TC (H) 2:1",
+"comp": "UEFA Champions League",
+"minuto": "35",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 648,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "Dynamo Kyiv (H) 3:0",
+"comp": "UEFA Champions League",
+"minuto": "57",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 649,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "FC Barcelona (A) 0:3",
+"comp": "UEFA Champions League",
+"minuto": "13",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 650,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "FC Barcelona (A) 0:3",
+"comp": "UEFA Champions League",
+"minuto": "52",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 651,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "Genoa CFC (A) 1:3",
+"comp": "Serie A",
+"minuto": "78",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 652,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "Genoa CFC (A) 1:3",
+"comp": "Serie A",
+"minuto": "89",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 653,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "Parma Calcio 1913 (A) 0:4",
+"comp": "Serie A",
+"minuto": "26",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 654,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "Parma Calcio 1913 (A) 0:4",
+"comp": "Serie A",
+"minuto": "48",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 655,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "Udinese Calcio (H) 4:1",
+"comp": "Serie A",
+"minuto": "31",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 656,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "Udinese Calcio (H) 4:1",
+"comp": "Serie A",
+"minuto": "70",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 657,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "US Sassuolo (H) 3:1",
+"comp": "Serie A",
+"minuto": "90+2",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 2T"
+},
+{
+"n": 658,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "SSC Napoli (H) 2:0",
+"comp": "Supercoppa Italiana",
+"minuto": "64",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 659,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "Inter Milan (A) 1:2",
+"comp": "Italy Cup",
+"minuto": "26",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 660,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "Inter Milan (A) 1:2",
+"comp": "Italy Cup",
+"minuto": "35",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 661,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "AS Roma (H) 2:0",
+"comp": "Serie A",
+"minuto": "13",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 662,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "FC Crotone (H) 3:0",
+"comp": "Serie A",
+"minuto": "38",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 663,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "FC Crotone (H) 3:0",
+"comp": "Serie A",
+"minuto": "45+1",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 1T"
+},
+{
+"n": 664,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "Hellas Verona (A) 1:1",
+"comp": "Serie A",
+"minuto": "49",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 665,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "Spezia Calcio (H) 3:0",
+"comp": "Serie A",
+"minuto": "89",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 666,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "Cagliari Calcio (A) 1:3",
+"comp": "Serie A",
+"minuto": "10",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 667,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "Cagliari Calcio (A) 1:3",
+"comp": "Serie A",
+"minuto": "25",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 668,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "Cagliari Calcio (A) 1:3",
+"comp": "Serie A",
+"minuto": "32",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 669,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "Torino FC (A) 2:2",
+"comp": "Serie A",
+"minuto": "79",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 670,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "SSC Napoli (H) 2:1",
+"comp": "Serie A",
+"minuto": "13",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 671,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "Udinese Calcio (A) 1:2",
+"comp": "Serie A",
+"minuto": "83",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 672,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "Udinese Calcio (A) 1:2",
+"comp": "Serie A",
+"minuto": "89",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 673,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "US Sassuolo (A) 1:3",
+"comp": "Serie A",
+"minuto": "45",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 674,
+"temporada": "20/21",
+"time": "Juventus FC",
+"jogo": "Inter Milan (H) 3:2",
+"comp": "Serie A",
+"minuto": "24",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 675,
+"temporada": "21/22",
+"time": "Manchester United",
+"jogo": "Newcastle United (H) 4:1",
+"comp": "Premier League",
+"minuto": "45+2",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 1T"
+},
+{
+"n": 676,
+"temporada": "21/22",
+"time": "Manchester United",
+"jogo": "Newcastle United (H) 4:1",
+"comp": "Premier League",
+"minuto": "62",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 677,
+"temporada": "21/22",
+"time": "Manchester United",
+"jogo": "BSC Young Boys (A) 2:1",
+"comp": "UEFA Champions League",
+"minuto": "13",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 678,
+"temporada": "21/22",
+"time": "Manchester United",
+"jogo": "West Ham United (A) 1:2",
+"comp": "Premier League",
+"minuto": "35",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 679,
+"temporada": "21/22",
+"time": "Manchester United",
+"jogo": "Villarreal CF (H) 2:1",
+"comp": "UEFA Champions League",
+"minuto": "90+5",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 2T"
+},
+{
+"n": 680,
+"temporada": "21/22",
+"time": "Manchester United",
+"jogo": "Atalanta BC (H) 3:2",
+"comp": "UEFA Champions League",
+"minuto": "81",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 681,
+"temporada": "21/22",
+"time": "Manchester United",
+"jogo": "Tottenham Hotspur (A) 0:3",
+"comp": "Premier League",
+"minuto": "39",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 682,
+"temporada": "21/22",
+"time": "Manchester United",
+"jogo": "Atalanta BC (A) 2:2",
+"comp": "UEFA Champions League",
+"minuto": "45+1",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 1T"
+},
+{
+"n": 683,
+"temporada": "21/22",
+"time": "Manchester United",
+"jogo": "Atalanta BC (A) 2:2",
+"comp": "UEFA Champions League",
+"minuto": "90+1",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "acréscimos 2T"
+},
+{
+"n": 684,
+"temporada": "21/22",
+"time": "Manchester United",
+"jogo": "Villarreal CF (A) 0:2",
+"comp": "UEFA Champions League",
+"minuto": "78",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 685,
+"temporada": "21/22",
+"time": "Manchester United",
+"jogo": "Arsenal FC (H) 3:2",
+"comp": "Premier League",
+"minuto": "52",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 686,
+"temporada": "21/22",
+"time": "Manchester United",
+"jogo": "Arsenal FC (H) 3:2",
+"comp": "Premier League",
+"minuto": "70",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 687,
+"temporada": "21/22",
+"time": "Manchester United",
+"jogo": "Norwich City (A) 0:1",
+"comp": "Premier League",
+"minuto": "75",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 688,
+"temporada": "21/22",
+"time": "Manchester United",
+"jogo": "Burnley FC (H) 3:1",
+"comp": "Premier League",
+"minuto": "35",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 689,
+"temporada": "21/22",
+"time": "Manchester United",
+"jogo": "Brighton & Hove Albion (H) 2:0",
+"comp": "Premier League",
+"minuto": "51",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 690,
+"temporada": "21/22",
+"time": "Manchester United",
+"jogo": "Tottenham Hotspur (H) 3:2",
+"comp": "Premier League",
+"minuto": "12",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 691,
+"temporada": "21/22",
+"time": "Manchester United",
+"jogo": "Tottenham Hotspur (H) 3:2",
+"comp": "Premier League",
+"minuto": "38",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 692,
+"temporada": "21/22",
+"time": "Manchester United",
+"jogo": "Tottenham Hotspur (H) 3:2",
+"comp": "Premier League",
+"minuto": "81",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 693,
+"temporada": "21/22",
+"time": "Manchester United",
+"jogo": "Norwich City (H) 3:2",
+"comp": "Premier League",
+"minuto": "7",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 694,
+"temporada": "21/22",
+"time": "Manchester United",
+"jogo": "Norwich City (H) 3:2",
+"comp": "Premier League",
+"minuto": "32",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 695,
+"temporada": "21/22",
+"time": "Manchester United",
+"jogo": "Norwich City (H) 3:2",
+"comp": "Premier League",
+"minuto": "76",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 696,
+"temporada": "21/22",
+"time": "Manchester United",
+"jogo": "Arsenal FC (A) 3:1",
+"comp": "Premier League",
+"minuto": "34",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "1T"
+},
+{
+"n": 697,
+"temporada": "21/22",
+"time": "Manchester United",
+"jogo": "Chelsea FC (H) 1:1",
+"comp": "Premier League",
+"minuto": "62",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"n": 698,
+"temporada": "21/22",
+"time": "Manchester United",
+"jogo": "Brentford FC (H) 3:0",
+"comp": "Premier League",
+"minuto": "61",
+"fonte": "Transfermarkt (até mai/2022)",
+"periodo": "2T"
+},
+{
+"temporada": "22/23",
+"time": "Manchester United",
+"jogo": "Sheriff (A) 0:2",
+"comp": "Europa League",
+"minuto": "39",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"temporada": "22/23",
+"time": "Manchester United",
+"jogo": "Everton (A) 1:2",
+"comp": "Premier League",
+"minuto": "44",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"temporada": "22/23",
+"time": "Manchester United",
+"jogo": "Sheriff (H) 3:0",
+"comp": "Europa League",
+"minuto": "81",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-02-03",
+"time": "Al Nassr",
+"jogo": "Al-Fateh x Al-Nassr 2–2",
+"minuto": "90+3",
+"fonte": "Wikipedia",
+"periodo": "acréscimos 2T"
+},
+{
+"data": "2023-02-09",
+"time": "Al Nassr",
+"jogo": "Al-Wehda x Al-Nassr 0–4",
+"minuto": "21",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2023-02-09",
+"time": "Al Nassr",
+"jogo": "Al-Wehda x Al-Nassr 0–4",
+"minuto": "40",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2023-02-09",
+"time": "Al Nassr",
+"jogo": "Al-Wehda x Al-Nassr 0–4",
+"minuto": "53",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-02-09",
+"time": "Al Nassr",
+"jogo": "Al-Wehda x Al-Nassr 0–4",
+"minuto": "61",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-02-25",
+"time": "Al Nassr",
+"jogo": "Damac x Al-Nassr 0–3",
+"minuto": "18",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2023-02-25",
+"time": "Al Nassr",
+"jogo": "Damac x Al-Nassr 0–3",
+"minuto": "23",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2023-02-25",
+"time": "Al Nassr",
+"jogo": "Damac x Al-Nassr 0–3",
+"minuto": "44",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2023-03-18",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Abha 2–1",
+"minuto": "78",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-04-04",
+"time": "Al Nassr",
+"jogo": "Al-Adalah x Al-Nassr 0–5",
+"minuto": "40",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2023-04-04",
+"time": "Al Nassr",
+"jogo": "Al-Adalah x Al-Nassr 0–5",
+"minuto": "66",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-04-28",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Raed 4–0",
+"minuto": "4",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2023-05-16",
+"time": "Al Nassr",
+"jogo": "Al-Tai x Al-Nassr 0–2",
+"minuto": "52",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-05-23",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Shabab 3–2",
+"minuto": "59",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-08-25",
+"time": "Al Nassr",
+"jogo": "Al-Fateh x Al-Nassr 0–5",
+"minuto": "38",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2023-08-25",
+"time": "Al Nassr",
+"jogo": "Al-Fateh x Al-Nassr 0–5",
+"minuto": "55",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-08-25",
+"time": "Al Nassr",
+"jogo": "Al-Fateh x Al-Nassr 0–5",
+"minuto": "90+6",
+"fonte": "Wikipedia",
+"periodo": "acréscimos 2T"
+},
+{
+"data": "2023-08-29",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Shabab 4–0",
+"minuto": "13",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2023-08-29",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Shabab 4–0",
+"minuto": "38",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2023-09-02",
+"time": "Al Nassr",
+"jogo": "Al-Hazem x Al-Nassr 1–5",
+"minuto": "68",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-09-16",
+"time": "Al Nassr",
+"jogo": "Al-Raed x Al-Nassr 1–3",
+"minuto": "78",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-09-22",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Ahli 4–3",
+"minuto": "4",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2023-09-22",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Ahli 4–3",
+"minuto": "52",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-09-29",
+"time": "Al Nassr",
+"jogo": "Al-Tai x Al-Nassr 1–2",
+"minuto": "87",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-10-21",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Damac 2–1",
+"minuto": "56",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-11-04",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Khaleej 2–0",
+"minuto": "26",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2023-11-11",
+"time": "Al Nassr",
+"jogo": "Al-Wehda x Al-Nassr 1–3",
+"minuto": "49",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-11-24",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Okhdood 3–0",
+"minuto": "77",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-11-24",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Okhdood 3–0",
+"minuto": "80",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-12-08",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Riyadh 4–1",
+"minuto": "31",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2023-12-22",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Ettifaq 3–1",
+"minuto": "73",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-12-26",
+"time": "Al Nassr",
+"jogo": "Al-Ittihad x Al-Nassr 2–5",
+"minuto": "19",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2023-12-26",
+"time": "Al Nassr",
+"jogo": "Al-Ittihad x Al-Nassr 2–5",
+"minuto": "68",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-12-30",
+"time": "Al Nassr",
+"jogo": "Al-Taawoun x Al-Nassr 1–4",
+"minuto": "90+2",
+"fonte": "Wikipedia",
+"periodo": "acréscimos 2T"
+},
+{
+"data": "2024-02-17",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Fateh 2–1",
+"minuto": "17",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2024-02-25",
+"time": "Al Nassr",
+"jogo": "Al-Shabab x Al-Nassr 2–3",
+"minuto": "21",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2024-03-15",
+"time": "Al Nassr",
+"jogo": "Al-Ahli x Al-Nassr 0–1",
+"minuto": "68",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2024-03-30",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Tai 5–1",
+"minuto": "64",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2024-03-30",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Tai 5–1",
+"minuto": "67",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2024-03-30",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Tai 5–1",
+"minuto": "87",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2024-04-02",
+"time": "Al Nassr",
+"jogo": "Abha x Al-Nassr 0–8",
+"minuto": "11",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2024-04-02",
+"time": "Al Nassr",
+"jogo": "Abha x Al-Nassr 0–8",
+"minuto": "21",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2024-04-02",
+"time": "Al Nassr",
+"jogo": "Abha x Al-Nassr 0–8",
+"minuto": "42",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2024-05-04",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Wehda 6–0",
+"minuto": "5",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2024-05-04",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Wehda 6–0",
+"minuto": "12",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2024-05-04",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Wehda 6–0",
+"minuto": "52",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2024-05-09",
+"time": "Al Nassr",
+"jogo": "Al-Okhdood x Al-Nassr 2–3",
+"minuto": "15",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2024-05-27",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Ittihad 4–2",
+"minuto": "45+3",
+"fonte": "Wikipedia",
+"periodo": "acréscimos 1T"
+},
+{
+"data": "2024-05-27",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Ittihad 4–2",
+"minuto": "69",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-12-11",
+"time": "Al Nassr",
+"jogo": "Al-Shabab  x Al-Nassr 2–5",
+"minuto": "74",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2024-05-01",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Khaleej 3–1",
+"minuto": "17",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2024-05-01",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Khaleej 3–1",
+"minuto": "57",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-10-02",
+"time": "Al Nassr",
+"jogo": "Al-Nassr  x  Istiklol 3–1",
+"minuto": "66",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-10-24",
+"time": "Al Nassr",
+"jogo": "Al-Nassr  x  Al-Duhail 4–3",
+"minuto": "61",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-10-24",
+"time": "Al Nassr",
+"jogo": "Al-Nassr  x  Al-Duhail 4–3",
+"minuto": "81",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2024-02-14",
+"time": "Al Nassr",
+"jogo": "Al-Fayha  x  Al-Nassr 0–1",
+"minuto": "81",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2024-02-21",
+"time": "Al Nassr",
+"jogo": "Al-Nassr  x  Al-Fayha 2–0",
+"minuto": "86",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2024-03-11",
+"time": "Al Nassr",
+"jogo": "Al-Nassr  x  Al-Ain 4–3",
+"minuto": "118",
+"fonte": "Wikipedia",
+"periodo": "prorrogação"
+},
+{
+"data": "2023-07-31",
+"time": "Al Nassr",
+"jogo": "KSA}} Al-Nassr 1–4",
+"minuto": "74",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-08-03",
+"time": "Al Nassr",
+"jogo": "Zamalek  x  Al-Nassr 1–1",
+"minuto": "87",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-08-06",
+"time": "Al Nassr",
+"jogo": "Raja CA  x  Al-Nassr 1–3",
+"minuto": "19",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2023-08-09",
+"time": "Al Nassr",
+"jogo": "Al-Shorta  Al-Nassr 0–1",
+"minuto": "75",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-08-12",
+"time": "Al Nassr",
+"jogo": "Al-Hilal  Al-Nassr 1–2",
+"minuto": "74",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-08-12",
+"time": "Al Nassr",
+"jogo": "Al-Hilal  Al-Nassr 1–2",
+"minuto": "97",
+"fonte": "Wikipedia",
+"periodo": "prorrogação"
+},
+{
+"data": "2024-08-22",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Raed 1–1",
+"minuto": "34",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2024-08-27",
+"time": "Al Nassr",
+"jogo": "Al-Fayha x Al-Nassr 1–4",
+"minuto": "45+10",
+"fonte": "Wikipedia",
+"periodo": "acréscimos 1T"
+},
+{
+"data": "2024-09-20",
+"time": "Al Nassr",
+"jogo": "Al-Ettifaq x Al-Nassr 0–3",
+"minuto": "33",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2024-09-27",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Wehda 2–0",
+"minuto": "56",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2024-10-05",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Orobah 3–0",
+"minuto": "17",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2024-10-18",
+"time": "Al Nassr",
+"jogo": "Al-Shabab x Al-Nassr 1–2",
+"minuto": "90+7",
+"fonte": "Wikipedia",
+"periodo": "acréscimos 2T"
+},
+{
+"data": "2024-11-22",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Qadsiah 1–2",
+"minuto": "32",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2024-11-29",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Damac 2–0",
+"minuto": "17",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2024-11-29",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Damac 2–0",
+"minuto": "79",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2024-12-06",
+"time": "Al Nassr",
+"jogo": "Al-Ittihad x Al-Nassr 2–1",
+"minuto": "57",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2025-01-09",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Okhdood 3–1",
+"minuto": "42",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2025-01-21",
+"time": "Al Nassr",
+"jogo": "Al-Khaleej x Al-Nassr 1–3",
+"minuto": "65",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2025-01-21",
+"time": "Al Nassr",
+"jogo": "Al-Khaleej x Al-Nassr 1–3",
+"minuto": "90+8",
+"fonte": "Wikipedia",
+"periodo": "acréscimos 2T"
+},
+{
+"data": "2025-01-26",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Fateh 3–1",
+"minuto": "87",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2025-01-30",
+"time": "Al Nassr",
+"jogo": "Al-Raed x Al-Nassr 1–2",
+"minuto": "35",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2025-02-07",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Fayha 3–0",
+"minuto": "74",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2025-02-25",
+"time": "Al Nassr",
+"jogo": "Al-Wehda x Al-Nassr 0–2",
+"minuto": "48",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2025-03-07",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Shabab 2–2",
+"minuto": "45+7",
+"fonte": "Wikipedia",
+"periodo": "acréscimos 1T"
+},
+{
+"data": "2025-03-14",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Kholood 3–1",
+"minuto": "4",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2025-04-04",
+"time": "Al Nassr",
+"jogo": "Al-Hilal x Al-Nassr 1–3",
+"minuto": "47",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2025-04-04",
+"time": "Al Nassr",
+"jogo": "Al-Hilal x Al-Nassr 1–3",
+"minuto": "88",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2025-04-12",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Riyadh 2–1",
+"minuto": "56",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2025-04-12",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Riyadh 2–1",
+"minuto": "64",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2025-05-21",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Khaleej 2–0",
+"minuto": "90+7",
+"fonte": "Wikipedia",
+"periodo": "acréscimos 2T"
+},
+{
+"data": "2025-05-26",
+"time": "Al Nassr",
+"jogo": "Al-Fateh x Al-Nassr 3–2",
+"minuto": "42",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2024-08-14",
+"time": "Al Nassr",
+"jogo": "Al Taawoun x Al-Nassr 0–2",
+"minuto": "57",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2024-08-17",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Hilal 1–4",
+"minuto": "44",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2024-09-30",
+"time": "Al Nassr",
+"jogo": "Al-Nassr  x  Al-Rayyan 2–1",
+"minuto": "76",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2024-11-05",
+"time": "Al Nassr",
+"jogo": "Al-Nassr  x  Al-Ain 5–1",
+"minuto": "31",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2024-11-25",
+"time": "Al Nassr",
+"jogo": "Al-Gharafa  Al-Nassr 1–3",
+"minuto": "46",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2024-11-25",
+"time": "Al Nassr",
+"jogo": "Al-Gharafa  Al-Nassr 1–3",
+"minuto": "64",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2025-02-03",
+"time": "Al Nassr",
+"jogo": "Al-Nassr  x  Al-Wasl 4–0",
+"minuto": "44",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2025-02-03",
+"time": "Al Nassr",
+"jogo": "Al-Nassr  x  Al-Wasl 4–0",
+"minuto": "78",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2025-03-10",
+"time": "Al Nassr",
+"jogo": "Al-Nassr  x  Esteghl 3–0",
+"minuto": "27",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2025-04-26",
+"time": "Al Nassr",
+"jogo": "Yokohama F. Marinos  x  Al-Nassr 1–4",
+"minuto": "38",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2025-08-29",
+"time": "Al Nassr",
+"jogo": "Al-Taawoun x Al-Nassr 0–5",
+"minuto": "54",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2025-09-20",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Riyadh 5–1",
+"minuto": "33",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2025-09-20",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Riyadh 5–1",
+"minuto": "76",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2025-09-26",
+"time": "Al Nassr",
+"jogo": "Al-Ittihad x Al-Nassr 0–2",
+"minuto": "35",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2025-10-18",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Fateh 5–1",
+"minuto": "60",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2025-10-25",
+"time": "Al Nassr",
+"jogo": "Al-Hazem x Al-Nassr 0–2",
+"minuto": "88",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2025-11-01",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Fayha 2–1",
+"minuto": "37",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2025-11-01",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Fayha 2–1",
+"minuto": "90+14",
+"fonte": "Wikipedia",
+"periodo": "acréscimos 2T"
+},
+{
+"data": "2025-11-08",
+"time": "Al Nassr",
+"jogo": "Neom x Al-Nassr 1–3",
+"minuto": "65",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2025-11-23",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Khaleej 4–1",
+"minuto": "90+6",
+"fonte": "Wikipedia",
+"periodo": "acréscimos 2T"
+},
+{
+"data": "2025-12-27",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Okhdood 3–0",
+"minuto": "31",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2025-12-27",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Okhdood 3–0",
+"minuto": "45+3",
+"fonte": "Wikipedia",
+"periodo": "acréscimos 1T"
+},
+{
+"data": "2025-12-30",
+"time": "Al Nassr",
+"jogo": "Al-Ettifaq x Al-Nassr 2–2",
+"minuto": "67",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2026-01-08",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Qadsiah 1–2",
+"minuto": "81",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2026-01-12",
+"time": "Al Nassr",
+"jogo": "Al-Hilal x Al-Nassr 3–1",
+"minuto": "42",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2026-01-21",
+"time": "Al Nassr",
+"jogo": "Damac x Al-Nassr 1–2",
+"minuto": "50",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2026-01-30",
+"time": "Al Nassr",
+"jogo": "Al-Kholood x Al-Nassr 0–3",
+"minuto": "47",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2026-02-14",
+"time": "Al Nassr",
+"jogo": "Al-Fateh x Al-Nassr 0–2",
+"minuto": "18",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2026-02-21",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Hazem 4–0",
+"minuto": "13",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2026-02-21",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Hazem 4–0",
+"minuto": "79",
+"fonte": "Transfermarkt (ago/2026)",
+"periodo": "2T"
+},
+{
+"data": "2026-02-25",
+"time": "Al Nassr",
+"jogo": "Al-Najma x Al-Nassr 0–5",
+"minuto": "7",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2026-04-03",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Najma 5–2",
+"minuto": "56",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2026-04-03",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Najma 5–2",
+"minuto": "73",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2026-04-11",
+"time": "Al Nassr",
+"jogo": "Al-Okhdood x Al-Nassr 0–2",
+"minuto": "15",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2026-04-29",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Ahli 2–0",
+"minuto": "76",
+"fonte": "Transfermarkt (ago/2026)",
+"periodo": "2T"
+},
+{
+"data": "2026-05-07",
+"time": "Al Nassr",
+"jogo": "Al-Shabab x Al-Nassr 2–4",
+"minuto": "75",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2026-05-21",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Damac 4–1",
+"minuto": "63",
+"fonte": "Transfermarkt (ago/2026)",
+"periodo": "2T"
+},
+{
+"data": "2026-05-21",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Damac 4–1",
+"minuto": "81",
+"fonte": "Transfermarkt (ago/2026)",
+"periodo": "2T"
+},
+{
+"data": "2026-04-19",
+"time": "Al Nassr",
+"jogo": "Al Wasl  x  Al-Nassr 0–4",
+"minuto": "11",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2025-08-23",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Ahli 2–2",
+"minuto": "41",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2026-08-21",
+"time": "Al Nassr",
+"jogo": "Al-Riyadh x Al-Nassr 0–4",
+"minuto": "83",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2026-08-28",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al Taawoun 2–1",
+"minuto": "50",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2026-09-09",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Abha 2–1",
+"minuto": "22",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2026-10-09",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Diriyah 3–0",
+"minuto": "23",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2026-10-23",
+"time": "Al Nassr",
+"jogo": "Al Faisaly x Al-Nassr 1–3",
+"minuto": "49",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2026-10-29",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Kholood 5–3",
+"minuto": "66",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2026-10-29",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Kholood 5–3",
+"minuto": "72",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2026-10-29",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Kholood 5–3",
+"minuto": "81",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2026-11-20",
+"time": "Al Nassr",
+"jogo": "Al-Ahli x Al-Nassr 3–1",
+"minuto": "14",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2026-12-04",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al Qadsiah 1–0",
+"minuto": "61",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2026-12-12",
+"time": "Al Nassr",
+"jogo": "Al-Nassr x Al-Shabab 2–1",
+"minuto": "58",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2026-12-16",
+"time": "Al Nassr",
+"jogo": "Al-Fayha x Al-Nassr 2–4",
+"minuto": "66",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2026-12-16",
+"time": "Al Nassr",
+"jogo": "Al-Fayha x Al-Nassr 2–4",
+"minuto": "82",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2026-10-12",
+"time": "Al Nassr",
+"jogo": "Al-Nassr  x  Nef 3–1",
+"minuto": "42",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2026-11-24",
+"time": "Al Nassr",
+"jogo": "Al-Nassr  x  Al Sadd 2–1",
+"minuto": "13",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2004-06-12",
+"time": "Portugal",
+"jogo": "Portugal x Greece 1–2",
+"minuto": "90+3",
+"fonte": "Wikipedia",
+"periodo": "acréscimos 2T"
+},
+{
+"data": "2004-06-30",
+"time": "Portugal",
+"jogo": "Portugal x Netherlands 2–1",
+"minuto": "26",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2004-09-04",
+"time": "Portugal",
+"jogo": "Latvia x Portugal 0–2",
+"minuto": "57",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2004-09-08",
+"time": "Portugal",
+"jogo": "Portugal x Estonia 4–0",
+"minuto": "75",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2004-10-13",
+"time": "Portugal",
+"jogo": "Portugal x Russia 7–1",
+"minuto": "39",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2004-10-13",
+"time": "Portugal",
+"jogo": "Portugal x Russia 7–1",
+"minuto": "69",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2004-11-17",
+"time": "Portugal",
+"jogo": "Luxembourg x Portugal 0–5",
+"minuto": "28",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2005-06-04",
+"time": "Portugal",
+"jogo": "Portugal x Slovakia 2–0",
+"minuto": "42",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2005-06-08",
+"time": "Portugal",
+"jogo": "Estonia x Portugal 0–1",
+"minuto": "32",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2006-03-01",
+"time": "Portugal",
+"jogo": "POR x Saudi Arabia 3–0",
+"minuto": "30",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2006-03-01",
+"time": "Portugal",
+"jogo": "POR x Saudi Arabia 3–0",
+"minuto": "86",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2006-06-17",
+"time": "Portugal",
+"jogo": "POR x Iran 2–0",
+"minuto": "80",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2006-10-07",
+"time": "Portugal",
+"jogo": "POR x Azerbaijan|1991 3–0",
+"minuto": "25",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2006-10-07",
+"time": "Portugal",
+"jogo": "POR x Azerbaijan|1991 3–0",
+"minuto": "63",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2006-11-15",
+"time": "Portugal",
+"jogo": "POR x Kazakhstan 3–0",
+"minuto": "30",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2007-03-24",
+"time": "Portugal",
+"jogo": "Portugal x Belgium 4–0",
+"minuto": "55",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2007-03-24",
+"time": "Portugal",
+"jogo": "Portugal x Belgium 4–0",
+"minuto": "75",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2007-08-22",
+"time": "Portugal",
+"jogo": "Armenia x Portugal 1–1",
+"minuto": "37",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2007-09-08",
+"time": "Portugal",
+"jogo": "Portugal x Poland 2–2",
+"minuto": "73",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2007-10-17",
+"time": "Portugal",
+"jogo": "Kazakhstan x Portugal 1–2",
+"minuto": "90+1",
+"fonte": "Wikipedia",
+"periodo": "acréscimos 2T"
+},
+{
+"data": "2008-06-11",
+"time": "Portugal",
+"jogo": "Czech Republic x Portugal 1–3",
+"minuto": "63",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2009-02-11",
+"time": "Portugal",
+"jogo": "Portugal x Finland 1–0",
+"minuto": "78",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2010-06-21",
+"time": "Portugal",
+"jogo": "Portugal x North Korea|1992 7–0",
+"minuto": "87",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2010-10-08",
+"time": "Portugal",
+"jogo": "Portugal x Denmark 3–1",
+"minuto": "85",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2010-10-12",
+"time": "Portugal",
+"jogo": "Iceland x Portugal 1–3",
+"minuto": "3",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2011-02-09",
+"time": "Portugal",
+"jogo": "Argentina x Portugal 2–1",
+"minuto": "21",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2011-08-10",
+"time": "Portugal",
+"jogo": "Portugal x Luxembourg 5–0",
+"minuto": "44",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2011-09-02",
+"time": "Portugal",
+"jogo": "Cyprus x Portugal 0–4",
+"minuto": "35",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2011-09-02",
+"time": "Portugal",
+"jogo": "Cyprus x Portugal 0–4",
+"minuto": "82",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2011-10-11",
+"time": "Portugal",
+"jogo": "Denmark x Portugal 2–1",
+"minuto": "90+2",
+"fonte": "Wikipedia",
+"periodo": "acréscimos 2T"
+},
+{
+"data": "2011-11-15",
+"time": "Portugal",
+"jogo": "Portugal x Bosnia and Herzegovina 6–2",
+"minuto": "8",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2011-11-15",
+"time": "Portugal",
+"jogo": "Portugal x Bosnia and Herzegovina 6–2",
+"minuto": "53",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2012-06-17",
+"time": "Portugal",
+"jogo": "Portugal x Netherlands 2–1",
+"minuto": "28",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2012-06-17",
+"time": "Portugal",
+"jogo": "Portugal x Netherlands 2–1",
+"minuto": "74",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2012-06-21",
+"time": "Portugal",
+"jogo": "Czech Republic x Portugal 0–1",
+"minuto": "79",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2012-08-15",
+"time": "Portugal",
+"jogo": "Portugal x Panama 2–0",
+"minuto": "51",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2012-09-07",
+"time": "Portugal",
+"jogo": "Luxembourg x Portugal 1–2",
+"minuto": "27",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2013-02-06",
+"time": "Portugal",
+"jogo": "Portugal x Ecuador 2–3",
+"minuto": "23",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2013-06-10",
+"time": "Portugal",
+"jogo": "Croatia x Portugal 0–1",
+"minuto": "36",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2013-08-14",
+"time": "Portugal",
+"jogo": "Portugal x Netherlands 1–1",
+"minuto": "87",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2013-09-06",
+"time": "Portugal",
+"jogo": "Northern Ireland x Portugal 2–4",
+"minuto": "68",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2013-09-06",
+"time": "Portugal",
+"jogo": "Northern Ireland x Portugal 2–4",
+"minuto": "77",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2013-09-06",
+"time": "Portugal",
+"jogo": "Northern Ireland x Portugal 2–4",
+"minuto": "83",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2013-11-15",
+"time": "Portugal",
+"jogo": "Portugal x Sweden 1–0",
+"minuto": "82",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2013-11-19",
+"time": "Portugal",
+"jogo": "Sweden x Portugal 2–3",
+"minuto": "50",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2013-11-19",
+"time": "Portugal",
+"jogo": "Sweden x Portugal 2–3",
+"minuto": "77",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2013-11-19",
+"time": "Portugal",
+"jogo": "Sweden x Portugal 2–3",
+"minuto": "79",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2014-03-05",
+"time": "Portugal",
+"jogo": "Portugal x Cameroon 5–1",
+"minuto": "21",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2014-03-05",
+"time": "Portugal",
+"jogo": "Portugal x Cameroon 5–1",
+"minuto": "83",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2014-06-26",
+"time": "Portugal",
+"jogo": "Portugal x Ghana 2–1 ",
+"minuto": "80",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2014-10-14",
+"time": "Portugal",
+"jogo": "Denmark x Portugal 0–1 ",
+"minuto": "90+5",
+"fonte": "Wikipedia",
+"periodo": "acréscimos 2T"
+},
+{
+"data": "2014-11-14",
+"time": "Portugal",
+"jogo": "Portugal x Armenia 1–0 ",
+"minuto": "72",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2015-06-13",
+"time": "Portugal",
+"jogo": "Armenia x Portugal 2–3",
+"minuto": "29",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2015-06-13",
+"time": "Portugal",
+"jogo": "Armenia x Portugal 2–3",
+"minuto": "55",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2015-06-13",
+"time": "Portugal",
+"jogo": "Armenia x Portugal 2–3",
+"minuto": "58",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2016-03-29",
+"time": "Portugal",
+"jogo": "Portugal x Belgium 2–1",
+"minuto": "40",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2016-06-08",
+"time": "Portugal",
+"jogo": "Portugal x Estonia 7–0",
+"minuto": "36",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2016-06-08",
+"time": "Portugal",
+"jogo": "Portugal x Estonia 7–0",
+"minuto": "45",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2016-06-22",
+"time": "Portugal",
+"jogo": "Hungary x Portugal 3–3",
+"minuto": "50",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2016-06-22",
+"time": "Portugal",
+"jogo": "Hungary x Portugal 3–3",
+"minuto": "62",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2016-07-06",
+"time": "Portugal",
+"jogo": "Portugal x Wales 2–0",
+"minuto": "50",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2016-10-07",
+"time": "Portugal",
+"jogo": "Portugal x Andorra 6–0",
+"minuto": "2",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2016-10-07",
+"time": "Portugal",
+"jogo": "Portugal x Andorra 6–0",
+"minuto": "4",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2016-10-07",
+"time": "Portugal",
+"jogo": "Portugal x Andorra 6–0",
+"minuto": "47",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2016-10-07",
+"time": "Portugal",
+"jogo": "Portugal x Andorra 6–0",
+"minuto": "68",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2016-10-10",
+"time": "Portugal",
+"jogo": "Faroe Islands x Portugal 0–6",
+"minuto": "65",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2016-11-13",
+"time": "Portugal",
+"jogo": "Portugal x Latvia 4–1",
+"minuto": "28",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2016-11-13",
+"time": "Portugal",
+"jogo": "Portugal x Latvia 4–1",
+"minuto": "85",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2017-03-25",
+"time": "Portugal",
+"jogo": "Portugal x Hungary 3–0",
+"minuto": "36",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2017-03-25",
+"time": "Portugal",
+"jogo": "Portugal x Hungary 3–0",
+"minuto": "65",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2017-03-28",
+"time": "Portugal",
+"jogo": "Portugal x Sweden 2–3",
+"minuto": "18",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2017-06-09",
+"time": "Portugal",
+"jogo": "Latvia x Portugal 0–3",
+"minuto": "41",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2017-06-09",
+"time": "Portugal",
+"jogo": "Latvia x Portugal 0–3",
+"minuto": "63",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2017-06-21",
+"time": "Portugal",
+"jogo": "Russia x Portugal 0–1",
+"minuto": "8",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2017-06-24",
+"time": "Portugal",
+"jogo": "New Zealand x Portugal 0–4",
+"minuto": "33",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2017-08-31",
+"time": "Portugal",
+"jogo": "Portugal x Faroe Islands 5–1",
+"minuto": "3",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2017-08-31",
+"time": "Portugal",
+"jogo": "Portugal x Faroe Islands 5–1",
+"minuto": "28",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2017-08-31",
+"time": "Portugal",
+"jogo": "Portugal x Faroe Islands 5–1",
+"minuto": "65",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2017-10-07",
+"time": "Portugal",
+"jogo": "Andorra x Portugal 0–2",
+"minuto": "63",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2018-03-23",
+"time": "Portugal",
+"jogo": "POR x EGY  2–1",
+"minuto": "90+2",
+"fonte": "Wikipedia",
+"periodo": "acréscimos 2T"
+},
+{
+"data": "2018-03-23",
+"time": "Portugal",
+"jogo": "POR x EGY  2–1",
+"minuto": "90+4",
+"fonte": "Wikipedia",
+"periodo": "acréscimos 2T"
+},
+{
+"data": "2018-06-15",
+"time": "Portugal",
+"jogo": "POR x ESP 3–3",
+"minuto": "4",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2018-06-15",
+"time": "Portugal",
+"jogo": "POR x ESP 3–3",
+"minuto": "44",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2018-06-15",
+"time": "Portugal",
+"jogo": "POR x ESP 3–3",
+"minuto": "88",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2018-06-20",
+"time": "Portugal",
+"jogo": "POR x MAR 1–0",
+"minuto": "4",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2019-06-05",
+"time": "Portugal",
+"jogo": "POR x SWI 3–1",
+"minuto": "25",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2019-06-05",
+"time": "Portugal",
+"jogo": "POR x SWI 3–1",
+"minuto": "88",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2019-06-05",
+"time": "Portugal",
+"jogo": "POR x SWI 3–1",
+"minuto": "90",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2019-09-07",
+"time": "Portugal",
+"jogo": "SER  x POR 2–4",
+"minuto": "80",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2019-09-10",
+"time": "Portugal",
+"jogo": "LTU  x POR 1–5",
+"minuto": "7",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2019-09-10",
+"time": "Portugal",
+"jogo": "LTU  x POR 1–5",
+"minuto": "62",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2019-09-10",
+"time": "Portugal",
+"jogo": "LTU  x POR 1–5",
+"minuto": "65",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2019-09-10",
+"time": "Portugal",
+"jogo": "LTU  x POR 1–5",
+"minuto": "76",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2019-10-11",
+"time": "Portugal",
+"jogo": "POR x LUX 3–0",
+"minuto": "65",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2019-10-14",
+"time": "Portugal",
+"jogo": "UKR  x POR 2–1",
+"minuto": "72",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2019-11-14",
+"time": "Portugal",
+"jogo": "POR x LTU 6–0",
+"minuto": "7",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2019-11-14",
+"time": "Portugal",
+"jogo": "POR x LTU 6–0",
+"minuto": "22",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2019-11-14",
+"time": "Portugal",
+"jogo": "POR x LTU 6–0",
+"minuto": "65",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2019-11-17",
+"time": "Portugal",
+"jogo": "LUX  x POR 0–2",
+"minuto": "86",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2020-09-08",
+"time": "Portugal",
+"jogo": "SWE x POR 0–2",
+"minuto": "45+1",
+"fonte": "Wikipedia",
+"periodo": "acréscimos 1T"
+},
+{
+"data": "2020-09-08",
+"time": "Portugal",
+"jogo": "SWE x POR 0–2",
+"minuto": "72",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2020-11-11",
+"time": "Portugal",
+"jogo": "POR x Andorra 7–0",
+"minuto": "85",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2021-03-30",
+"time": "Portugal",
+"jogo": "LUX x POR 1–3",
+"minuto": "51",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2021-06-09",
+"time": "Portugal",
+"jogo": "POR x ISR 4–0",
+"minuto": "44",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2021-06-15",
+"time": "Portugal",
+"jogo": "HUN x POR 0–3",
+"minuto": "87",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2021-06-15",
+"time": "Portugal",
+"jogo": "HUN x POR 0–3",
+"minuto": "90+2",
+"fonte": "Wikipedia",
+"periodo": "acréscimos 2T"
+},
+{
+"data": "2021-06-19",
+"time": "Portugal",
+"jogo": "POR x GER 2–4",
+"minuto": "15",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2021-06-23",
+"time": "Portugal",
+"jogo": "POR x FRA 2–2",
+"minuto": "30",
+"fonte": "Transfermarkt (ago/2026)",
+"periodo": "1T"
+},
+{
+"data": "2021-06-23",
+"time": "Portugal",
+"jogo": "POR x FRA 2–2",
+"minuto": "60",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2021-09-01",
+"time": "Portugal",
+"jogo": "POR x IRL 2–1",
+"minuto": "89",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2021-09-01",
+"time": "Portugal",
+"jogo": "POR x IRL 2–1",
+"minuto": "90+6",
+"fonte": "Wikipedia",
+"periodo": "acréscimos 2T"
+},
+{
+"data": "2021-10-09",
+"time": "Portugal",
+"jogo": "POR x QAT 3–0",
+"minuto": "37",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2021-10-12",
+"time": "Portugal",
+"jogo": "POR x LUX 5–0",
+"minuto": "8",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2021-10-12",
+"time": "Portugal",
+"jogo": "POR x LUX 5–0",
+"minuto": "13",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2021-10-12",
+"time": "Portugal",
+"jogo": "POR x LUX 5–0",
+"minuto": "87",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2022-06-05",
+"time": "Portugal",
+"jogo": "POR x SUI 4–0",
+"minuto": "35",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2022-06-05",
+"time": "Portugal",
+"jogo": "POR x SUI 4–0",
+"minuto": "39",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2022-11-24",
+"time": "Portugal",
+"jogo": "POR x GHA 3–2",
+"minuto": "65",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-03-23",
+"time": "Portugal",
+"jogo": "POR x LIE 4–0",
+"minuto": "51",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-03-23",
+"time": "Portugal",
+"jogo": "POR x LIE 4–0",
+"minuto": "63",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-03-26",
+"time": "Portugal",
+"jogo": "LUX x POR 0–6",
+"minuto": "9",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2023-03-26",
+"time": "Portugal",
+"jogo": "LUX x POR 0–6",
+"minuto": "31",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2023-06-20",
+"time": "Portugal",
+"jogo": "ISL x POR 0–1",
+"minuto": "89",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-10-13",
+"time": "Portugal",
+"jogo": "POR x SVK 3–2",
+"minuto": "29",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2023-10-13",
+"time": "Portugal",
+"jogo": "POR x SVK 3–2",
+"minuto": "72",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2023-10-16",
+"time": "Portugal",
+"jogo": "BIH x POR 0–5",
+"minuto": "5",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2023-10-16",
+"time": "Portugal",
+"jogo": "BIH x POR 0–5",
+"minuto": "20",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2023-11-16",
+"time": "Portugal",
+"jogo": "LIE x POR 0–2",
+"minuto": "46",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2024-06-11",
+"time": "Portugal",
+"jogo": "POR x IRL 3–0",
+"minuto": "50",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2024-06-11",
+"time": "Portugal",
+"jogo": "POR x IRL 3–0",
+"minuto": "60",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2024-09-05",
+"time": "Portugal",
+"jogo": "POR x CRO 2–1",
+"minuto": "34",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2024-09-08",
+"time": "Portugal",
+"jogo": "POR x SCO 2–1",
+"minuto": "88",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2024-10-12",
+"time": "Portugal",
+"jogo": "POL x POR 1–3",
+"minuto": "37",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2024-11-15",
+"time": "Portugal",
+"jogo": "POR x POL 5–1",
+"minuto": "72",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2024-11-15",
+"time": "Portugal",
+"jogo": "POR x POL 5–1",
+"minuto": "87",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2025-03-23",
+"time": "Portugal",
+"jogo": "POR x DEN 5–2",
+"minuto": "72",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2025-06-04",
+"time": "Portugal",
+"jogo": "GER x POR 1–2",
+"minuto": "68",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2025-06-08",
+"time": "Portugal",
+"jogo": "POR x ESP 2–2",
+"minuto": "61",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2025-09-06",
+"time": "Portugal",
+"jogo": "ARM x POR 0–5",
+"minuto": "21",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2025-09-06",
+"time": "Portugal",
+"jogo": "ARM x POR 0–5",
+"minuto": "46",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2025-09-09",
+"time": "Portugal",
+"jogo": "HUN x POR 2–3",
+"minuto": "58",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2025-10-14",
+"time": "Portugal",
+"jogo": "POR x HUN 2–2",
+"minuto": "22",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2025-10-14",
+"time": "Portugal",
+"jogo": "POR x HUN 2–2",
+"minuto": "45+3",
+"fonte": "Wikipedia",
+"periodo": "acréscimos 1T"
+},
+{
+"data": "2026-06-23",
+"time": "Portugal",
+"jogo": "POR x UZB 5–0",
+"minuto": "6",
+"fonte": "Wikipedia",
+"periodo": "1T"
+},
+{
+"data": "2026-07-02",
+"time": "Portugal",
+"jogo": "POR x CRO 2–1",
+"minuto": "68",
+"fonte": "Wikipedia",
+"periodo": "2T"
+},
+{
+"data": "2026-06-23",
+"time": "Portugal",
+"jogo": "POR x UZB 5–0",
+"minuto": "39",
+"fonte": "Wikipedia",
+"periodo": "1T"
+}
+]
+}
