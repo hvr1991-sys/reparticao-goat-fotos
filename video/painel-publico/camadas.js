@@ -37,7 +37,7 @@ const CM = (() => {
     return el;
   }
   function desenhar() {
-    const [W, H] = quadro(), vivos = new Set(); $("#vMonta").dataset.fmt = fmt(); // a prévia da completa segue o formato
+    const [W, H] = quadro(), vivos = new Set(); $("#vMonta").dataset.fmt = $("#vCompleta").dataset.fmt = fmt(); // a prévia da completa segue o formato
     for (const c of L()) {
       vivos.add(c.id); const el = elemento(c);
       let w, h;

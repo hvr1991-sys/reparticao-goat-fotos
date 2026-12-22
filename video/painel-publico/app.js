@@ -192,7 +192,7 @@ $("#rSave").onclick = async () => {
 const rapida = () => document.querySelector("input[name=tipo]:checked").value === "rapida";
 // título, bruto, mosca, versões e a ordem de produção são as mesmas peças nas duas edições: mudam de lugar
 function vista(v) {
-  const monta = v === "monta"; if (monta) v = "completa"; // montagem: área própria da edição completa
+  const monta = v === "monta" && matchMedia("(max-width:820px)").matches; if (v === "monta") v = "completa"; // no computador a completa já é a mesa de montagem; no celular a montagem é área própria
   if (v === "completa" || v === "rapida") { const r = document.querySelector(`input[name=tipo][value=${v}]`); if (!r.checked) { r.checked = true; driveVer(); } }
   if (!["pedidos", "inicio", "pessoas"].includes(v)) v = rapida() ? "rapida" : monta ? "monta" : "completa";
   document.body.dataset.v = v; window.scrollTo(0, 0);
