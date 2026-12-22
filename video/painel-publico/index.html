@@ -179,17 +179,17 @@ input[type=range]{accent-color:#f5f5f7;width:100%;margin:0}
 #tlSegs .mk{position:absolute;top:-7px;width:10px;height:10px;margin-left:-5px;background:#4f8cff;clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none;z-index:2}
 #tlIns{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:var(--y);border-radius:2px;z-index:4;pointer-events:none}
 .tb select.bt{width:auto;padding:0 6px;font:600 13px var(--mono)}
-.lane.cam{position:relative;min-height:22px;cursor:default}.lane.cam b{position:absolute;height:20px;border-radius:5px;background:#4f8cff;color:#fff;font-size:11px;font-weight:600;padding:3px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:grab;touch-action:none;border-left:4px solid rgba(255,255,255,.55);border-right:4px solid rgba(255,255,255,.55)}
-.lane.cam b.img{background:#2f9e6b}.lane.cam b.video{background:#a35cff}.lane.cam b.on{outline:2px solid var(--y)}
+.lane.cam{position:relative;min-height:22px;cursor:default}.lane.cam b{position:absolute;height:20px;border-radius:3px;background:rgba(255,211,24,.22);color:var(--y);font-size:11px;font-weight:600;padding:3px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:grab;touch-action:none;border-left:4px solid rgba(255,255,255,.55);border-right:4px solid rgba(255,255,255,.55)}
+.lane.cam b.img{background:#2f9e6b}.lane.cam b.video{background:#a35cff}.lane.cam b.on{outline:1px solid var(--y)}
 #cmdLayer{position:absolute;inset:0;pointer-events:none;z-index:2}.cmd{position:absolute;pointer-events:auto;cursor:move;touch-action:none;display:block;height:auto}.cmd.on{outline:2px dashed var(--y);outline-offset:2px}
 #pCamadas .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#pCamadas select{background:var(--p2);color:var(--ink);border:0;border-radius:8px;padding:6px 8px;font:inherit}
 /* edição completa: a mesma linha do tempo, sem tarja/legenda */
-#vCompleta .stage{height:min(62vh,600px);padding:12px;border-radius:16px;margin-top:4px}
-#vCompleta :is(#pvCv,#pvBot,.soR,#tlQuadro,#tnQuadro){display:none!important}#vCompleta #pvVid{transform:none!important;object-position:50% 50%!important}
-#vCompleta .tl{border-radius:16px;margin-top:10px;border:1px solid var(--hl)}#vCompleta .tracks :is(.z,.tns){grid-template-rows:14px 60px}
-#vCompleta #pCamadas{margin-top:10px}#vCompleta #pvTop{top:0!important;height:100%!important}
-#vCompleta[data-fmt="16:9"] .prev{aspect-ratio:16/9;height:auto;width:100%;max-height:100%;align-self:center}#vCompleta[data-fmt="4:5"] .prev{aspect-ratio:4/5}#vCompleta[data-fmt="1:1"] .prev{aspect-ratio:1}
-#vCompleta[data-fmt="16:9"] .pv video{object-fit:contain}
+
+#vMonta :is(#pvCv,#pvBot,.soR,#tlQuadro,#tnQuadro){display:none!important}#vMonta #pvVid{transform:none!important;object-position:50% 50%!important}
+#vMonta .tracks :is(.z,.tns){grid-template-rows:14px 60px}
+#vMonta #pvTop{top:0!important;height:100%!important}
+#vMonta[data-fmt="16:9"] .prev{aspect-ratio:16/9;height:auto;width:100%;max-height:100%;align-self:center}#vMonta[data-fmt="4:5"] .prev{aspect-ratio:4/5}#vMonta[data-fmt="1:1"] .prev{aspect-ratio:1}
+#vMonta[data-fmt="16:9"] .pv video{object-fit:contain}
 /* ---------- pedidos ---------- */
 .pedv{max-width:860px;margin:0 auto;padding:40px 24px 80px}
 .peds{display:grid;gap:12px;margin-top:20px}
@@ -221,7 +221,7 @@ input[type=range]{accent-color:#f5f5f7;width:100%;margin:0}
 .empty{color:var(--mute);padding:14px}
 .pedv footer{display:flex;gap:20px;margin-top:40px}
 #login{max-width:400px;margin:14vh auto;padding:0 16px}
-.view{display:none}body[data-v=completa] #vCompleta,body[data-v=pedidos] #vPedidos{display:block}body[data-v=rapida] #vRapida{display:grid}
+.view{display:none}body[data-v=completa] #vCompleta,body[data-v=pedidos] #vPedidos,body[data-v=pessoas] #vPessoas{display:block}body[data-v=rapida] #vRapida,body[data-v=monta] #vMonta{display:grid}
 body[data-v=rapida] #topInfo{display:block}
 #f.reed .soNovo{display:none!important}
 /* ---------- celular ---------- */
@@ -234,7 +234,7 @@ body[data-v=rapida] #topInfo{display:block}
   #ordem h3{font-size:14px;display:block!important}#ordem dl{display:none}#ordem .go{width:auto;padding:0 26px;min-height:44px;grid-row:1/3;grid-column:2}
   #sumLinha{display:block;color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #ordem .msg{grid-column:1/-1;margin:4px 0 0}#ordem .msg:empty{display:none}#ordem .lnk{grid-column:1/-1;min-height:30px}
-  body[data-v=pedidos] #ordem{display:none}
+  body:is([data-v=pedidos],[data-v=pessoas]) #ordem{display:none}
   /* edição rápida no celular: tela de app. A prévia fica sempre no topo da área visível (também com o teclado
      aberto, que encolhe a área: --vvH/--vvTop vêm do visualViewport em app.js) e só os controles rolam por baixo */
   body[data-v=rapida]{overflow:hidden;overscroll-behavior:none}
@@ -242,7 +242,7 @@ body[data-v=rapida] #topInfo{display:block}
     --topo:calc(53px + env(safe-area-inset-top));top:calc(var(--vvTop,0px) + var(--topo));height:calc(var(--vvH,100dvh) - var(--topo))}
   body.teclado .top,body.teclado #ordem{display:none}body.teclado #vRapida{--topo:0px}
   .stage{order:0;flex:0 0 calc((100% - 92px) * .42);height:auto;padding:8px;border-bottom:1px solid var(--hl)}body.teclado .stage{flex-basis:44%}
-  .tl{order:1;flex:none;display:none;border:0;background:#000}.estudio:is([data-tab=video],[data-tab=quadro],[data-tab=ajuste],[data-tab=camadas]) .tl,#vCompleta .tl{display:block}#vCompleta .stage{flex:none;height:52vh}
+  .tl{order:1;flex:none;display:none;border:0;background:#000}.estudio:is([data-tab=video],[data-tab=quadro],[data-tab=ajuste],[data-tab=camadas]) .tl,#vMonta .tl{display:block}
   .insp{order:2;flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border:0;background:#161616;border-radius:14px 14px 0 0;padding-top:10px}
   body.teclado .insp{padding-bottom:16px}
   .insp .rol{overflow:visible;padding:0 16px 12px}.estudio>.pe{order:4;flex:none;padding:0;border:0}.estudio>.pe #ordem{position:static}
@@ -427,27 +427,39 @@ body::before,body::after{display:none}
 @media(max-width:820px){.top{height:auto;min-height:52px}.abas{height:44px}.cols,.pedv{margin:0;padding:14px;border-radius:0}.iniLay{padding:12px}.hero .in{padding:18px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* ---------- tons do Premiere Pro (dez/2026): cinzas médios de baixo contraste, texto 13 px, azul só em seleção e ação;
-   o amarelo GOAT fica no logo e nos vídeos (a interface não compete com o vídeo) ---------- */
-:root{--y:#2d8ceb;--ink:#d6d6d6;--mute:#8b8b8b;--bg:#1d1d1d;--s1:#232323;--s2:#2b2b2b;--s3:#3a3a3a;--line:#141414;--ok:#5ba86e;--err:#d9685c;--or:#cf9a48}
+/* ---------- preto e amarelo GOAT na calma de um editor profissional (dez/2026): pretos em degraus, texto 13 px,
+   amarelo só na ação principal, na seleção e na agulha ---------- */
+:root{--y:#ffd318;--ink:#d9d9d9;--mute:#868686;--bg:#0b0b0b;--s1:#121212;--s2:#1a1a1a;--s3:#262626;--line:#1f1f1f;--ok:#62b57a;--err:#df6b5f;--or:#d6a04b}
 html,body{background:var(--bg)}
 body{font-size:13px;color:var(--ink)}
 h1{font-size:22px;font-weight:500}h3{font-size:14px;font-weight:600}
 .heroC h1,.hero .nm{font-size:20px;font-weight:500}
-.grp,.card,.ped,.est,.refDrop,.menuEu,.hero,.heroC,.navc{border-color:#2f2f2f;border-radius:4px}
+.grp,.card,.ped,.est,.refDrop,.menuEu,.hero,.heroC,.navc{border-color:var(--line);border-radius:4px}
 .cell input[type=text],.cell input[type=email],.cell input[type=url],.cell input[type=password],.cell textarea,.cell select{font-size:13px}
-.top{background:#262626;border-bottom-color:var(--line);height:44px}
-.abas{height:44px}.abas button{font-size:13px;padding:0 14px}
-.go,.btW,.ped a.baixar,.refChips button,#qdAlvo.on,#tlSegs .cl b{color:#fff}
-.go{border-radius:4px;min-height:34px;font-size:13px;font-weight:500}.go:hover:not(:disabled){background:#4b9cf5}
-.btW{border-radius:4px;min-height:32px;font-size:13px}.btW svg{fill:#fff}
-.btO{border-radius:4px;min-height:32px;font-size:13px;border-color:#4a4a4a}
-.ref[aria-pressed=true]::after{color:#fff}
-.av{background:#3a3a3a;color:var(--ink)}
+.top{background:#0b0b0b;border-bottom-color:var(--line)}
+@media(min-width:821px){.top{height:44px}.abas{height:44px}}.abas button{font-size:13px;padding:0 14px}
+.go,.btW,.ped a.baixar,.refChips button,#qdAlvo.on,#tlSegs .cl b{color:#0b0b0b}
+.go{border-radius:4px;min-height:34px;font-size:13px;font-weight:600}.go:hover:not(:disabled){background:#ffde4d}
+.btW{border-radius:4px;min-height:32px;font-size:13px}.btW svg{fill:#0b0b0b}
+.btO{border-radius:4px;min-height:32px;font-size:13px;border-color:var(--s3)}
+.ref[aria-pressed=true]::after{color:#0b0b0b}
+.av{background:var(--s3);color:var(--y)}
 .seg>label,.seg>button,.bt{font-size:13px}
 .est b{font-size:13px;font-weight:500}.lbl{font-size:11px}
-.stage{background:#141414!important}
+.stage{background:#000!important}
 @media(min-width:821px){.estudio{height:calc(100dvh - 45px - env(safe-area-inset-top))}}
+/* edição completa: barra de partes presa na borda; título sem caixa */
+@media(min-width:821px){.navc{top:45px;bottom:0;left:0;transform:none;width:84px;border-radius:0;border:0;border-right:1px solid var(--line)}
+  #vCompleta .cols{margin-left:84px;max-width:none;padding:28px 40px 60px}}
+.heroC{background:none!important;border:0!important;padding:0 4px 8px}
+/* montagem: área própria, como o espaço de edição de um editor */
+.monta{grid-template-columns:320px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:1px;background:var(--line);height:calc(100dvh - 45px - env(safe-area-inset-top))}
+.mHead{grid-area:1/1/2/3;display:flex;align-items:center;gap:14px;padding:6px 12px;background:var(--bg)}
+.mHead b{font-weight:600}.mHead span{color:var(--mute)}
+.monta .insp{grid-area:2/1;background:var(--s1)!important}
+.monta .stage{grid-area:2/2;padding:16px}
+.monta .tl{grid-area:3/1/4/3}
+@media(max-width:820px){body[data-v=monta] .monta{display:flex!important}.monta{flex-direction:column;height:auto}.monta .stage{height:52vh;flex:none}.mHead span{display:none}}
 </style>
 </head>
 <body data-v="inicio">
@@ -500,8 +512,7 @@ h1{font-size:22px;font-weight:500}h3{font-size:14px;font-weight:600}
     <span class="lbl" id="cBruto">Vídeo bruto</span>
     <div class="grp" data-slot="pBruto"></div>
     <span class="lbl" id="cMonta">Montagem <i>· opcional</i></span>
-    <p class="nota" style="margin:0 4px 8px">Os vídeos do bruto entram em sequência na linha do tempo. Se quiser, já corte, reordene, mude a velocidade, ponha marcadores com notas e camadas (texto, imagem, vídeo): o Claude parte dessa montagem. Sem mexer, ele monta do zero.</p>
-    <div data-slot="palco"></div><div data-slot="tl"></div><div data-slot="pCamadas"></div>
+    <div class="grp"><div class="cell"><div class="it"><b id="montaRes">Sem montagem: o Claude monta do zero.</b><span class="nota" style="font-size:12px;color:var(--mute)">Corte, reordene, mude a velocidade, ponha marcadores e camadas; o Claude parte dela.</span></div><button type="button" class="go" style="width:auto;padding:0 18px" data-vista="monta">Abrir montagem</button></div></div>
     <span class="lbl" id="cApoio">Material de apoio</span>
     <div class="grp drop" id="apoioDrop">
       <ul class="items" id="apoioList"></ul>
@@ -535,6 +546,14 @@ h1{font-size:22px;font-weight:500}h3{font-size:14px;font-weight:600}
     <div class="card"><div class="hd"><h3>Pedidos</h3><button type="button" class="lnkY" data-vista="pedidos">Ver todos</button></div><div class="mini" id="miniPeds"></div></div>
   </aside>
 </div></div>
+
+<!-- ======================= MONTAGEM (edição completa) ======================= -->
+<div class="view monta" id="vMonta">
+  <div class="mHead"><button type="button" class="bt" data-vista="completa">‹ Voltar ao pedido</button><b>Montagem</b><span>Os vídeos entram em sequência. Sem mexer, o Claude monta do zero.</span></div>
+  <aside class="insp"><div class="rol"><span class="lbl">Vídeos</span><div class="grp" data-slot="pBruto"></div><span class="lbl">Camadas</span><div data-slot="pCamadas"></div></div></aside>
+  <div data-slot="palco" style="display:contents"></div>
+  <div data-slot="tl" style="display:contents"></div>
+</div>
 
 <!-- ======================= EDIÇÃO RÁPIDA (estúdio) ======================= -->
 <div class="view estudio" id="vRapida" data-tab="video">
@@ -659,16 +678,20 @@ h1{font-size:22px;font-weight:500}h3{font-size:14px;font-weight:600}
   <p class="msg" id="avMsg" role="status"></p>
   <div class="uso" id="uso" hidden><small id="usoTxt"></small><div class="bar"><i id="usoBar"></i></div></div>
   <div class="peds" id="peds"><div class="empty">Nenhum pedido ainda.</div></div>
+  <footer><small id="quemSou" style="margin-right:auto;color:var(--mute)"></small><button type="button" class="lnk" id="fPessoas" data-vista="pessoas" hidden>Pessoas com acesso</button><button type="button" class="lnk" id="trocar">Trocar a senha</button><button type="button" class="lnk" id="sair">Sair</button></footer>
+</section>
+
+<section class="view pedv" id="vPessoas">
+  <div class="heroC"><h1>Pessoas com acesso</h1><p class="sub">Quem entra no painel. Só o administrador vê esta área.</p></div>
   <div id="pessoas" hidden>
-    <span class="lbl" style="margin-top:40px">Pessoas com acesso</span>
+    
     <div class="grp"><ul class="items" id="usuarios"></ul></div>
     <div class="grp" style="margin-top:12px"><label class="cell"><span class="k">Nome</span><input type="text" id="uNome" placeholder="Ex.: Ana Souza"></label>
       <label class="cell"><span class="k">E-mail</span><input type="email" id="uLogin" placeholder="ana@canalgoat.com.br" autocapitalize="none" spellcheck="false"></label>
       <label class="cell"><span class="k">Senha inicial</span><input type="text" id="uSenha" placeholder="mínimo 8 caracteres" autocomplete="off"></label></div>
-    <button type="button" class="bt" id="uCriar" style="margin-top:12px">Criar acesso</button><p class="msg" id="uMsg" role="status"></p>
+    <button type="button" class="go" id="uCriar" style="margin-top:12px;width:auto;padding:0 18px">Criar acesso</button><p class="msg" id="uMsg" role="status"></p>
     <p class="nota" style="margin:8px 16px 0">Cada pessoa vê, baixa e arquiva só os pedidos que ela mesma fez. Você vê todos.</p>
   </div>
-  <footer><small id="quemSou" style="margin-right:auto;color:var(--mute)"></small><button type="button" class="lnk" id="trocar">Trocar a senha</button><button type="button" class="lnk" id="sair">Sair</button></footer>
 </section>
 
 <!-- peças que mudam de lugar entre a edição completa e a rápida (vista() em app.js) -->

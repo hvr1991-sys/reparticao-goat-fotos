@@ -192,13 +192,16 @@ $("#rSave").onclick = async () => {
 const rapida = () => document.querySelector("input[name=tipo]:checked").value === "rapida";
 // título, bruto, mosca, versões e a ordem de produção são as mesmas peças nas duas edições: mudam de lugar
 function vista(v) {
+  const monta = v === "monta"; if (monta) v = "completa"; // montagem: área própria da edição completa
   if (v === "completa" || v === "rapida") { const r = document.querySelector(`input[name=tipo][value=${v}]`); if (!r.checked) { r.checked = true; driveVer(); } }
-  if (v !== "pedidos" && v !== "inicio") v = rapida() ? "rapida" : "completa";
-  document.body.dataset.v = v;
-  document.querySelectorAll(".abas [data-vista]").forEach((b) => b.toggleAttribute("aria-current", b.dataset.vista === v));
+  if (!["pedidos", "inicio", "pessoas"].includes(v)) v = rapida() ? "rapida" : monta ? "monta" : "completa";
+  document.body.dataset.v = v; window.scrollTo(0, 0);
+  document.querySelectorAll(".abas [data-vista]").forEach((b) => b.toggleAttribute("aria-current", b.dataset.vista === (v === "monta" ? "completa" : v)));
+  if (v === "completa") $("#montaRes").textContent = TL.total() ? `Montagem pronta: ${TL.estado().fontes?.length || 1} vídeo(s), ${TL.tc(TL.total())}.` : "Sem montagem: o Claude monta do zero.";
   if (v === "inicio") { window.scrollTo(0, 0); renderInicio(); }
-  if (v !== "pedidos" && v !== "inicio") document.querySelectorAll(`#${v === "rapida" ? "vRapida" : "vCompleta"} [data-slot]`).forEach((s) => s.append($("#" + s.dataset.slot)));
+  if (!["pedidos", "inicio", "pessoas"].includes(v)) document.querySelectorAll(`#${{ rapida: "vRapida", monta: "vMonta" }[v] || "vCompleta"} [data-slot]`).forEach((s) => s.append($("#" + s.dataset.slot)));
   if (v === "pedidos") { window.scrollTo(0, 0); renderPeds(S.peds || [], true); }
+  if (v === "pessoas") renderPessoas().catch(() => {});
   if (v === "rapida" && !["9:16", "16:9"].includes(document.querySelector("input[name=fmt]:checked").value)) document.querySelector('input[name=fmt][value="9:16"]').checked = true;
   renderSum(); if (v === "rapida") ED.desenhar();
 }
@@ -387,7 +390,7 @@ async function carregar(forcar = false) {
   const d = await api("listar");
   S.midia ||= {};
   for (const p of d.pedidos) { if (p.midia) S.midia[p.id] ||= p.midia; delete p.midia; } // links assinados mudam a cada consulta
-  if (d.quem && S.quem?.id !== d.quem.id) { S.quem = d.quem; document.body.classList.toggle("adm", d.quem.admin); $("#pessoas").hidden = !d.quem.admin; $("#quemSou").textContent = "Entrou como " + d.quem.nome; $("#euNome").textContent = d.quem.nome; $("#euPapel").textContent = d.quem.admin ? "Administrador" : "Produção"; $("#euAv").textContent = d.quem.nome.split(/\s+/).map((x) => x[0]).join("").slice(0, 2).toUpperCase(); $("#mPessoas").hidden = !d.quem.admin; if (d.quem.admin) renderPessoas().catch(() => {}); }
+  if (d.quem && S.quem?.id !== d.quem.id) { S.quem = d.quem; document.body.classList.toggle("adm", d.quem.admin); $("#pessoas").hidden = !d.quem.admin; $("#quemSou").textContent = "Entrou como " + d.quem.nome; $("#euNome").textContent = d.quem.nome; $("#euPapel").textContent = d.quem.admin ? "Administrador" : "Produção"; $("#euAv").textContent = d.quem.nome.split(/\s+/).map((x) => x[0]).join("").slice(0, 2).toUpperCase(); $("#mPessoas").hidden = !d.quem.admin; $("#fPessoas").hidden = !d.quem.admin; if (d.quem.admin) renderPessoas().catch(() => {}); }
   S.refs = d.referencias; renderRefs(); S.peds = d.pedidos; renderPeds(d.pedidos, forcar); if (document.body.dataset.v === "inicio") renderInicio();
   if (d.limite) {
     const pct = Math.min(100, (d.uso / d.limite) * 100);
@@ -516,7 +519,7 @@ $("#iniVerEst").onclick = () => abrirEstilos();
 const menuEu = (abre) => { $("#menuEu").hidden = !abre; $("#eu").setAttribute("aria-expanded", abre); };
 $("#eu").onclick = () => menuEu($("#menuEu").hidden);
 document.addEventListener("click", (e) => { if (!e.target.closest("#eu,#menuEu")) menuEu(false); });
-$("#mPessoas").onclick = () => { menuEu(false); vista("pedidos"); $("#pessoas").scrollIntoView({ block: "start" }); };
+$("#mPessoas").onclick = () => { menuEu(false); vista("pessoas"); };
 $("#mSenha").onclick = () => { menuEu(false); $("#trocar").click(); };
 $("#mSair").onclick = () => { menuEu(false); $("#sair").click(); };
 

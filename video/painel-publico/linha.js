@@ -353,7 +353,7 @@ const TL = (() => {
   // atalhos (computador): espaço/K/L tocar, J volta 2 s, S dividir, Delete apagar, Q/W aparar, Ctrl+D duplicar, M marcador,
   // ↑/↓ pedaço ou marcador anterior/seguinte, ←/→ quadro a quadro (Shift: 1 s), +/− zoom, Ctrl+Z / Ctrl+Shift+Z
   document.addEventListener("keydown", (e) => {
-    if (!T_ || e.repeat && e.key === " " || !["rapida", "completa"].includes(document.body.dataset.v) || e.target.closest("input:not([type=range]),textarea,select,[contenteditable]") || e.altKey) return;
+    if (!T_ || e.repeat && e.key === " " || !["rapida", "monta"].includes(document.body.dataset.v) || e.target.closest("input:not([type=range]),textarea,select,[contenteditable]") || e.altKey) return;
     const k = e.key.toLowerCase(), cmd = e.ctrlKey || e.metaKey;
     const f = cmd ? { z: e.shiftKey ? $("#tlRedo").onclick : $("#tlUndo").onclick, y: $("#tlRedo").onclick, d: duplicar }[k]
       : { " ": tocar, k: () => v.pause(), l: () => v.paused && tocar(), j: () => ir(v.currentTime - 2), s: dividir, delete: apagar, backspace: apagar,
