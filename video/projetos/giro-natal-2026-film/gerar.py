@@ -10,6 +10,7 @@ VOZ0, BASE = 0.2, 640  # BASE = linha de base da palavra gigante
 DESCE = 130  # desce palavra e atleta juntos (igual ao .cam do css)
 norm = lambda w: re.sub(r"[^\w]", "", w.lower())
 dur = lambda f: float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
+MUDO = P.get("mudo")  # versão sem narração (sem_voz.py): trilha cheia
 VIN = round(max(3.0, VOZ0 + dur("assets/voz/n0.mp3") + .2), 2)
 INI = [VIN]  # cada notícia dura a fala dela mais um respiro
 for c in D["cenas"]: INI.append(round(INI[-1] + VOZ0 + dur(f"assets/voz/{c['voz']}.mp3") + .3, 2))
@@ -175,7 +176,7 @@ def figura(h, v):
         assert 0 <= m and m + b - a <= dur(f"assets/apresentador/{z}.webm") + .01, x
     return "".join(f'<video id="ap{k}" class="clip" src="assets/apresentador/{z}.webm" data-start="{a:.3f}" data-duration="{b - a:.3f}" data-media-start="{m:.3f}" data-track-index="{40 + k}" muted playsinline {pos}></video>' for k, (z, a, b, m) in enumerate(apre))
 hh = "".join(f'<div class="heroi" id="h-{h}" style="left:{v["x"]}px;top:{v["y"] + DESCE}px"><div class="hb">{figura(h, v)}</div></div>' for h, v in D["herois"].items() if h in herois)
-vozes = "".join(f'<audio id="v{k}" class="clip" src="assets/voz/{v}.mp3" data-start="{t:.3f}" data-duration="{dur(f"assets/voz/{v}.mp3"):.3f}" data-track-index="5" data-volume="0.8"></audio>' for k, (v, t) in enumerate(falas))
+vozes = "".join(f'<audio id="v{k}" class="clip" src="assets/voz/{v}.mp3" data-start="{t:.3f}" data-duration="{dur(f"assets/voz/{v}.mp3"):.3f}" data-track-index="5" data-volume="0.8"></audio>' for k, (v, t) in enumerate(falas) if not MUDO)
 doc = f'''<!doctype html>
 <html lang="pt-BR"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
 <script src="assets/gsap.min.js"></script><style>
@@ -196,8 +197,8 @@ doc = f'''<!doctype html>
 <img id="logoB" class="clip logo" data-layout-ignore src="assets/img/logo-branco.png" data-start="{VIN}" data-duration="{DUR - VIN}" data-track-index="3" alt="Canal GOAT" />
 <img id="logoP" class="clip logo" data-layout-ignore src="assets/img/logo-preto.png" data-start="{VIN}" data-duration="{DUR - VIN}" data-track-index="7" alt="Canal GOAT" />
 {vozes}
-<audio id="mus1" class="clip" src="assets/music/trilha.mp3" data-start="0" data-duration="{VIN}" data-media-start="0" data-track-index="10" data-volume="0.26"></audio>
-<audio id="mus2" class="clip" src="assets/music/trilha.mp3" data-start="{VIN}" data-duration="{DUR - VIN}" data-media-start="{VIN}" data-track-index="11" data-volume="0.15" data-fade-out="1.2"></audio>
+<audio id="mus1" class="clip" src="assets/music/trilha.mp3" data-start="0" data-duration="{VIN}" data-media-start="0" data-track-index="10" data-volume="{.6 if MUDO else .26}"></audio>
+<audio id="mus2" class="clip" src="assets/music/trilha.mp3" data-start="{VIN}" data-duration="{DUR - VIN}" data-media-start="{VIN}" data-track-index="11" data-volume="{.6 if MUDO else .15}" data-fade-out="1.2"></audio>
 {chr(10).join(audios)}
 </div>
 <script>
