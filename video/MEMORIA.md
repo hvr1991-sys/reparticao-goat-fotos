@@ -128,6 +128,6 @@ fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já est
 - **Filme de apresentação do GOAT Cortes** (dez/2026, `projetos/cortes-goat-film/`, 16:9, 84 s, ainda sem retorno do dono): mesmo estilo do filme do Editor, 125 BPM, com os cortes que ele mandou.
   Para mostrar "deitado vira vertical": quadro cheio escurecido fora de uma janela 9:16 amarela que anda onde o motor real calculou; depois a janela sai do quadro e vira o vídeo em pé, os dois em sincronia.
   O vertical do sistema acerta closes e jogada aberta, mas perdeu a bola na finalização do gol do CR7 e do Mané: escolher trecho conferindo a folha de contato do vertical.
-- **Giro especial sem narração** (dez/2026, `projetos/giro-natal-2026-film/`, 68 s): mesmo motor do `giro-2212-film`; `sem_voz.py` inventa os tempos (cortes na batida, leitura garantida) e a trilha
+- **Giro especial sem narração** (dez/2026, `projetos/giro-natal-2026-film/`, 69 s): mesmo motor do `giro-2212-film`; `sem_voz.py` inventa os tempos (cortes na batida, leitura garantida) e a trilha
   fica cheia. Se a narração chegar depois, seguir "Como refazer" no `CREDITOS.md` do projeto. `cima=1` numa batida põe a palavra na frente do recorte quando um braço cobriria uma letra;
   grupo de jogadores e braços erguidos: descer o recorte até a palavra ficar livre. Neymar no Santos e fotos novas de clubes ainda faltam no banco `fotos/`.

@@ -23,7 +23,7 @@ for c in D["cenas"]:
             if b.get(x): eventos.add(n.index(norm(b[x][1]), ini[k]))
     t, ult, o = .05, -9, []
     for j, w in enumerate(ws):
-        if j in ini[1:]: t = grade(max(t, ult + 1.15) + S + .08) - S - .08  # batida nova entra .12 s antes da palavra
+        if j in ini[1:]: t = grade(max(t, ult + (2.2 if c is D["cenas"][-1] else 1.15)) + S + .08) - S - .08  # batida nova entra .12 s antes da palavra
         elif j in chaves: t = max(t, ult + .8)
         if j in eventos: ult = t
         d = .09 + .035 * len(n[j]); o.append([w, round(t, 3), round(t + d, 3)]); t += d

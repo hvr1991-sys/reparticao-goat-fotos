@@ -102,12 +102,13 @@ for i, c in enumerate(D["cenas"]):
         ks = b["keys"]; tk = []; pos = a
         for m, (txt, w) in enumerate(ks):
             j = next(j for j in range(pos, len(ws)) if n[j] == norm(w)); pos = j + 1; tk.append(t0 + ws[j][1]); jk = j if m == 0 else jk
+        topo = BASE  # texto pequeno fica acima da palavra mais alta da batida
         for m, (txt, w) in enumerate(ks):
             kid = f"{bid}k{m}"
             if txt == "LOGO":
-                T += f'<img class="klogo" id="{kid}" src="assets/img/logo-amarelo.png" alt="Canal GOAT" data-layout-allow-occlusion>'; topo, larg, alt, cy = 290, 700, 420, 505
+                T += f'<img class="klogo" id="{kid}" src="assets/img/logo-amarelo.png" alt="Canal GOAT" data-layout-allow-occlusion>'; topo, larg, alt, cy = min(topo, 290), 700, 420, 505
             else:
-                h, alt, larg = palavra(kid, txt); T += h; topo = BASE - alt; cy = BASE - alt * .47
+                h, alt, larg = palavra(kid, txt); T += h; topo = min(topo, BASE - alt); cy = BASE - alt * .47
             r["keys"].append({"id": kid, "t": max(tk[m] - .06, t + .02), "out": tk[m + 1] - .1 if m + 1 < len(ks) else 0, "logo": txt == "LOGO"})
         som("impacto", r["keys"][0]["t"] + .04, .16)
         if b.get("risco"):
