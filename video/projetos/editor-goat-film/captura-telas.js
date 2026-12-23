@@ -1,0 +1,32 @@
+// Fotografa as telas do painel com pedidos de exemplo: node captura-telas.js ini|tl. Precisa, nesta pasta, de sc2.webm cr7.webm giro.webm (VP8, 540 px) e das capas k1..k4.jpg.
+const { chromium } = require('playwright'); const fs=require('fs'),path=require('path');
+const R=path.join(__dirname,'../../painel-publico'),S=__dirname,O=__dirname+'/assets/tela/',mob=process.argv[2]==='m';
+const U='https://x.local/',H='2026-12-23T1';
+const ped=(id,titulo,status,x)=>({id,titulo,status,notas:'',ajustes:[],mosca:'goat',arquivado:false,criado_em:H+'0:00:00Z',atualizado_em:H+'0:00:00Z',tarja:null,lance:null,entregas:[],...x});
+const ent=(n,f,k)=>[{nome:n+'.webm',url:U+f},{nome:n+'-capa.jpg',url:U+k}];
+const peds=[ped('a','Chamada Supercopa','pronto',{entregas:ent('chamada-supercopa','sc2.webm','k1.jpg'),notas:'Versão 2 pronta, com os letreiros gigantes na virada da trilha.',ajustes:[{texto:'Aumentar o título na virada da trilha',status:'feito',criado_em:H+'1:00:00Z',anexos:[]}]}),
+ ped('b','A grande final','producao',{entregas:[{nome:'k2.jpg',url:U+'k2.jpg'}]}),ped('c','Cristiano, 41 e 34 gols','pronto',{entregas:ent('cr7-40mais','cr7.webm','k3.jpg')}),ped('d','Giro GOAT do dia','pronto',{entregas:ent('giro-goat','giro.webm','k4.jpg')})];
+const rs=[['Ficha técnica de produto: vista explodida, pixel e grade','129','produto'],['Colagem de papel rasgado com adesivos e letras recortadas','130','colagem'],['Apresentador em poltrona com tipografia vermelha 3D','122','apresentador'],['Legendas criativas com recorte e mudança de cenário','123','recorte'],['Apresentadora clean com textos rosa e interface','124','motion'],['Colagem editorial vermelha com recortes e papel','125','editorial'],['Horizontal intenso com tipografia 3D e cortes rápidos','126','16:9'],['B-roll cinemático de bastidores em ângulos inusitados','127','b-roll']].map(([nome,c,t],i)=>({id:'r'+i,nome,link:null,notas:'Receita do estilo: paleta, tipografia, ritmo, câmera e fechamento.',tags:[t],capa:`refs/${c}.jpg`}));
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:mob?{width:390,height:844}:{width:1440,height:900},hasTouch:mob,isMobile:mob,deviceScaleFactor:2.5});p.setDefaultTimeout(8000);p.on('pageerror',e=>console.log('ERRO',e.message));
+ await p.route('**/*',async r=>{const u=new URL(r.request().url()),C={'access-control-allow-origin':'*'};
+  if(u.pathname.includes('/functions/v1/')){const d=JSON.parse(r.request().postData()||'{}');let o={ok:true,nome:'Equipe GOAT',admin:true};if(d.acao==='listar')o={quem:{id:'u',nome:'GOAT',admin:true},referencias:rs,pedidos:peds,licoes:[{id:'1',texto:'Legenda nunca encosta na tarja.',criado_em:H+'0:00:00Z'}],uso:1,limite:1024**3};return r.fulfill({status:200,contentType:'application/json',headers:C,body:JSON.stringify(o)})}
+  if(u.host!=='x.local')return r.abort();const n=decodeURIComponent(u.pathname),f=[path.join(S,n),path.join(R,n)].find(x=>fs.existsSync(x)&&(x.startsWith(S)?/\/(k\d\.jpg|\w+\.webm)$/.test(n):true));if(!f)return r.fulfill({status:404});
+  const bf=fs.readFileSync(f),g=/bytes=(\d+)-(\d*)/.exec(r.request().headers().range||'');if(g&&/webm$/.test(f)){const a=+g[1],z=g[2]?+g[2]:bf.length-1;return r.fulfill({status:206,headers:{...C,'content-type':'video/webm','accept-ranges':'bytes','content-range':`bytes ${a}-${z}/${bf.length}`},body:bf.subarray(a,z+1)})}
+  return r.fulfill({path:f,headers:/webm$/.test(f)?{...C,'accept-ranges':'bytes','content-type':'video/webm'}:C})});
+ await p.addInitScript(()=>{localStorage.setItem('goatSenha','x');localStorage.setItem('goatLogin','equipe@goat')});await p.goto(U+'index.html');await p.waitForTimeout(1500);
+
+ const G={};const s=n=>p.screenshot({path:O+n+'.jpg',type:'jpeg',quality:93});
+ const q=async(n,sel)=>{G[n]=await p.evaluate(s=>[...document.querySelectorAll(s)].map(e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(v=>+v.toFixed(1))}),sel)};
+ if(process.argv[2]==='ini'){await p.evaluate(()=>vista('inicio'));await p.waitForTimeout(1500);await q('cv','#iniGrade .cv');await q('acoes','#vInicio button');await s('inicio');}
+ if(process.argv[2]==='tl'){await p.addStyleTag({content:'#t2Cur{visibility:hidden!important}'}).catch(()=>{});
+  await p.evaluate(()=>vista('pedidos'));await p.evaluate(()=>{document.getElementById('ped-a').open=true});await p.click('[data-ajtl="a"]');await p.waitForFunction(()=>TL.total()>0);await p.waitForTimeout(1000);
+  await p.click('.tabs [data-tab=camadas]');await p.evaluate(()=>TL.ir(17.5));await p.waitForTimeout(6000);await q('video','#pv');await q('z','#t2Z');await q('barra','#t2Barra button,#t2Barra select');G.total=await p.evaluate(()=>TL.total());await s('tl0');
+  const corta=async t=>{await p.evaluate(t=>{TL.ir(t);document.activeElement.blur()},t);await p.waitForTimeout(150);await p.keyboard.press('Control+k');await p.waitForTimeout(700)};
+  await corta(17.5);await s('tl1');await corta(30.5);await corta(8);await p.evaluate(()=>TL.ir(17.5));await p.waitForTimeout(700);await q('cl2','#t2Lanes .vd');await s('tl2');
+  const v=await(await p.$('#t2Lanes .vd[data-c=v0]')).boundingBox();await p.mouse.click(v.x+v.width/2,v.y+30);await p.selectOption('#t2Vel','2').catch(async e=>{console.log('vel',e.message.slice(0,150))});await p.waitForTimeout(1500);await p.evaluate(()=>TL.ir(17.5));await p.waitForTimeout(1000);await q('cl3','#t2Lanes .vd');G.total3=await p.evaluate(()=>TL.total());await s('tl3');
+  await p.evaluate(()=>TL.ir(13.6));await p.click('#cmTexto');await p.fill('#cmTx','É HOJE');await p.evaluate(()=>{document.activeElement.blur();TL.ir(14.2)});await p.waitForTimeout(1500);await q('cam4','#t2Lanes [data-c^=c]');await q('txt','#prev .cam, #pvCams > *');await s('tl4');
+  await p.evaluate(()=>document.querySelector('.tabs [data-tab=ajuste]').click());await p.waitForTimeout(500);await p.fill('#ajNota','Título maior na virada');await p.click('#ajMarcar');await p.waitForTimeout(500);await s('tl5');await q('enviar','#go');}
+ if(process.argv[2]==='rap'){await p.evaluate(()=>vista('rapida'));await p.setInputFiles('#brutoFile',[S+'/enq.webm']);await p.waitForFunction(()=>TL.trechos().length);await p.waitForTimeout(1500);
+  for(const t of ['tarja','textos','quadro','mosca','legenda']){await p.click(`.tabs [data-tab=${t}]`);await p.waitForTimeout(700);await s('rap-'+t);}await q('video','#pv');}
+ fs.writeFileSync(O+'geo-'+process.argv[2]+'.json',JSON.stringify(G));console.log(JSON.stringify(G).slice(0,1800));
+ await b.close()})().catch(e=>{console.log('FALHOU',e.message.slice(0,500));process.exit(1)});

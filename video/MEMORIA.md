@@ -118,3 +118,10 @@ fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já est
 - **Kit 0.5.1 (dez/2026, "somar, não trocar")**: "Análise de lance" é uma tela própria do painel (`lance_painel.py` + `lance.py`; o dono aprova a prévia antes de montar).
   A linha do tempo nova (`linha2.js`) fica em aba ao lado da atual, em amarelo; nas edições só vira a principal quando o dono pedir, mas "Ajustar na linha do tempo" de qualquer pedido abre sempre nela (pedido do dono).
 - **Narração pelo Magnific na edição completa** (pedido do dono, dez/2026): só quando o briefing traz a linha `Narração: Magnific — …`; das vozes da lista, o dono só ouviu e aprovou a Davi Monteiro.
+- **Filme de apresentação do Editor GOAT** (dez/2026, `projetos/editor-goat-film/`, 16:9, 77 s, ainda sem retorno do dono): feito sobre a referência dele de
+  lançamento de app ("bastante elegante", fundo branco): palavras gigantes que trocam por desfoque curto, marca que vira janela, câmera que mergulha no botão,
+  clique que vira pílula preta com ✓, cartão arrastado para o campo, volta à tela inteira, fotos em cortes secos, três cartões que inclinam, frases curtas e
+  branco que encolhe dentro do logo. Só o laranja virou amarelo; seta e traço amarelos finos somem no branco (usar bola amarela com seta preta).
+  Tempos em batidas (`gerar.py`, 118 BPM), `cam(cena, batida, duração, x, y, zoom)` em `anima.js` e `snap.sh` para conferir por batida.
+  Telas reais do painel: `captura-telas.js` fotografa cada estado com pedidos de exemplo (sem nome de pessoas); agulha, relógio e vídeo vão por cima.
+- **Render longo do HyperFrames**: rodar o comando inteiro em segundo plano (com `&` dentro de um comando curto ele é cancelado quando o comando termina).
