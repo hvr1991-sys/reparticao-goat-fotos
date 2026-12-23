@@ -142,6 +142,43 @@
  "cenas": [
   {
    "voz": "n1",
+   "heroi": "cr7",
+   "barra": [
+    "Giro de dezembro",
+    "marcou"
+   ],
+   "batidas": [
+    {
+     "de": "E",
+     "tema": "l",
+     "z": 1.0,
+     "heroi": "cr7",
+     "keys": [
+      [
+       "FUTEBOL",
+       "futebol"
+      ]
+     ],
+     "rot": "pilula"
+    },
+    {
+     "de": "neste",
+     "tema": "y",
+     "z": 1.0,
+     "heroi": "palm",
+     "keys": [
+      [
+       "DEZEMBRO",
+       "dezembro"
+      ]
+     ],
+     "rot": "pilula",
+     "risco": 1
+    }
+   ]
+  },
+  {
+   "voz": "n2",
    "heroi": "brasileirao",
    "barra": [
     "Brasileirão",
@@ -254,7 +291,7 @@
    ]
   },
   {
-   "voz": "n2",
+   "voz": "n3",
    "heroi": "palm",
    "barra": [
     "Copa do Brasil",
@@ -318,13 +355,13 @@
       "FINAL EM|BRASÍLIA",
       "final",
       "e",
-      "baixo"
+      "alto"
      ]
     }
    ]
   },
   {
-   "voz": "n3",
+   "voz": "n4",
    "heroi": "goleiro",
    "barra": [
     "Intercontinental",
@@ -396,7 +433,7 @@
    ]
   },
   {
-   "voz": "n4",
+   "voz": "n5",
    "heroi": "schick2",
    "barra": [
     "Bundesliga",
@@ -467,7 +504,7 @@
      ]
     },
     {
-     "de": "com",
+     "de": "catorze",
      "tema": "l",
      "z": 1.08,
      "heroi": "schick",
@@ -487,7 +524,7 @@
    ]
   },
   {
-   "voz": "n5",
+   "voz": "n6",
    "heroi": "marti",
    "barra": [
     "Saudi Pro League",
@@ -495,7 +532,7 @@
    ],
    "batidas": [
     {
-     "de": "Na",
+     "de": "Indo",
      "tema": "d",
      "z": 1.0,
      "heroi": "marti",
@@ -506,13 +543,13 @@
       ],
       [
        "4×0",
-       "quatro"
+       "goleou"
       ]
      ],
      "rot": "barra",
      "cartao": [
       "placar",
-      "quatro",
+      "goleou",
       "d",
       [
        [
@@ -527,7 +564,7 @@
      ]
     },
     {
-     "de": "segue",
+     "de": "ponta",
      "tema": "y",
      "z": 1.08,
      "heroi": "marti",
@@ -541,7 +578,6 @@
        "quarenta"
       ]
      ],
-     "rot": "barra",
      "cartao": [
       "tabela",
       "três",
@@ -563,42 +599,61 @@
    ]
   },
   {
-   "voz": "n6",
-   "heroi": "neymar",
+   "voz": "n7",
+   "heroi": "presente",
    "barra": [
     "Neymar no Santos",
     "Neymar"
    ],
    "batidas": [
     {
-     "de": "Presente",
+     "de": "Teve",
      "tema": "l",
+     "z": 1.0,
+     "heroi": "presente",
+     "keys": [
+      [
+       "PRESENTE",
+       "presente"
+      ]
+     ],
+     "rot": "pilula",
+     "risco": 1,
+     "tag": [
+      "PRO|SANTISTA",
+      "torcida",
+      "e"
+     ]
+    },
+    {
+     "de": "Neymar",
+     "tema": "d",
      "z": 1.0,
      "heroi": "neymar",
      "keys": [
       [
        "NEYMAR",
        "Neymar"
+      ],
+      [
+       "RENOVA",
+       "renova"
       ]
-     ],
-     "rot": "pilula",
-     "risco": 1
+     ]
     },
     {
-     "de": "renovou",
-     "tema": "d",
+     "de": "até",
+     "tema": "l",
      "z": 1.06,
      "heroi": "neymar",
      "keys": [
-      [
-       "RENOVOU",
-       "renovou"
-      ],
       [
        "2027",
        "dois"
       ]
      ],
+     "rot": "pilula",
+     "risco": 1,
      "cartao": [
       "calendario",
       "fim",
@@ -612,7 +667,7 @@
    ]
   },
   {
-   "voz": "n7",
+   "voz": "n8",
    "heroi": "taca2",
    "barra": [
     "Supercopa Saudita",
@@ -722,7 +777,7 @@
    ]
   },
   {
-   "voz": "n8",
+   "voz": "n9",
    "heroi": "presente",
    "barra": [
     "Canal GOAT",
@@ -730,16 +785,21 @@
    ],
    "batidas": [
     {
-     "de": "Feliz",
+     "de": "E",
      "tema": "d",
      "z": 1.0,
      "heroi": "presente",
      "keys": [
       [
+       "LOGO",
+       "GOAT"
+      ],
+      [
        "FELIZ NATAL",
        "Feliz"
       ]
-     ]
+     ],
+     "rot": "barra"
     },
     {
      "de": "até",

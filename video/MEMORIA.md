@@ -131,3 +131,5 @@ fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já est
 - **Giro especial sem narração** (dez/2026, `projetos/giro-natal-2026-film/`, 69 s): mesmo motor do `giro-2212-film`; `sem_voz.py` inventa os tempos (cortes na batida, leitura garantida) e a trilha
   fica cheia. Se a narração chegar depois, seguir "Como refazer" no `CREDITOS.md` do projeto. `cima=1` numa batida põe a palavra na frente do recorte quando um braço cobriria uma letra;
   grupo de jogadores e braços erguidos: descer o recorte até a palavra ficar livre. Neymar no Santos e fotos novas de clubes ainda faltam no banco `fotos/`.
+- **Giro com a voz do dono** (ajuste do Giro de Natal, dez/2026, ainda sem retorno): ele improvisa, então o texto do `prepara.py` segue o que foi dito, não o roteiro. `cortar_voz.py` corta por trechos
+  (última tentativa, sem "errei"), encurta pausas e iguala o volume. Conferir todo placar e número falado: se vier errado, tirar só o pedaço errado da fala quando a frase continuar natural, e avisar.

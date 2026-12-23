@@ -7,12 +7,10 @@ Troféu do PSG e presente: desenhos próprios. Efeitos: `video/sfx/`.
 
 ## Como refazer
 
-Sem narração (versão entregue): `python3 prepara.py && python3 sem_voz.py && python3 gerar.py` e renderizar.
+Versão v2, com a narração do dono (gravação anexada no ajuste 2, link no pedido do painel):
+`python3 prepara.py && python3 cortar_voz.py gravacao.m4a && python3 tempos.py && python3 gerar.py`, renderizar e normalizar em −14 LUFS.
+Os trechos usados de cada fala estão em `cortar_voz.py` (n0–n1 = abertura, n2–n8 = notícias, n9 = despedida). O dono falou "4 a 1" no Al Hilal;
+o placar certo é 4 a 0 (Al Riyadh, 21/12), então "por quatro a um" saiu da fala e a tela mostra 4×0. Se ele regravar, trocar o trecho n6.
 
-**Ajuste "colocar a narração":** a gravação do dono chega inteira no anexo do ajuste.
-1. Limpar de leve e transcrever; tirar erros repetidos (vale a última tentativa) e cortar em `assets/voz/n0.mp3` … `n8.mp3`, uma por item de `roteiro.json` (n0 = abertura, n1–n7 = notícias, n8 = Feliz Natal), sem silêncio nas pontas.
-2. Se ele trocou palavras, acertar o texto em `prepara.py` (as palavras citadas nas batidas precisam existir na fala) e rodar `python3 prepara.py`.
-3. `python3 tempos.py && python3 gerar.py` (não rodar `sem_voz.py`: ele apaga a voz). A trilha abaixa sozinha e as telas seguem a voz.
-4. `check`, folha de contato, renderizar, −14 LUFS.
-
+A versão sem narração já entregue é a do commit `9d9396c`; não rodar `sem_voz.py` aqui, ele apaga a voz.
 A voz é do dono: não vai para o repositório (`assets/voz/` está no `.gitignore`).

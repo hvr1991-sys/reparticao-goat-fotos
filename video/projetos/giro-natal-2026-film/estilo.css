@@ -37,7 +37,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0
 /* etiqueta */
 .tag { position: absolute; top: 770px; font-family: "GiroLarga"; font-weight: 900; line-height: 1.02; letter-spacing: -.03em; background: #fff; color: #0b0b0b; border-radius: 30px; padding: 24px 28px 20px; box-shadow: 0 18px 44px rgba(0,0,0,.24); opacity: 0; }
 .tag.e { left: 44px; } .tag.d { right: 44px; } .tag svg { position: absolute; left: 24px; right: 24px; bottom: -34px; width: calc(100% - 48px); height: 26px; fill: none; stroke: #FFC800; stroke-width: 8; stroke-linecap: round; overflow: visible; } .y .tag svg { stroke: #0b0b0b; }
-.tag.baixo { top: 1190px; } .tag.alto { top: 230px; right: 60px; }
+.tag.baixo { top: 1190px; } .tag.alto { top: 230px; right: 60px; } .tag.e.alto { top: 215px; right: auto; }
 /* barra de digitação: o assunto */
 .busca { position: absolute; left: 190px; top: 1490px; width: 700px; height: 112px; display: flex; align-items: center; gap: 20px; background: #fff; color: #0b0b0b; border-radius: 56px; padding: 0 14px 0 34px; box-shadow: 0 22px 56px rgba(0,0,0,.3); font-size: 46px; letter-spacing: -.02em; opacity: 0; }
 .busca > svg { width: 40px; flex: none; fill: #F2B900; } .busca p { flex: 1; white-space: pre; } .busca s { text-decoration: none; opacity: 0; } .busca b { width: 84px; height: 84px; border-radius: 50%; background: #FFD318; display: grid; place-items: center; } .busca b svg { width: 44px; fill: none; stroke: #0b0b0b; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
