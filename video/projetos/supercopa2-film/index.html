@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=1080,height=1920">
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:BC;font-weight:700;src:url(assets/fonts/BarlowCondensed-Bold.woff2)}
+@font-face{font-family:BC;font-weight:600;src:url(assets/fonts/BarlowCondensed-SemiBold.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#0b0b0b;overflow:hidden}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0b0b0b;font-family:BC,sans-serif;color:#0b0b0b}
+.cheia{position:absolute;inset:0;width:100%;height:100%}
+#base{object-fit:cover}
+.rosto{opacity:0;background:#050505;overflow:hidden}
+.rosto img{position:absolute;height:2080px;top:-60px;filter:grayscale(1) contrast(1.25)}
+.rosto i{position:absolute;inset:0;mix-blend-mode:multiply}
+.rosto::after{content:"";position:absolute;inset:0;background:radial-gradient(520px 330px at 950px 200px,rgba(0,0,0,.92),rgba(0,0,0,.75) 45%,transparent)}
+#rc img{right:-60px}#rc i{background:#FFD318}
+#rt img{left:-60px}#rt i{background:#17c46c}
+#flash{background:#fff;opacity:0}
+#grao{background:url(assets/img/grain.png);opacity:.07;mix-blend-mode:overlay}
+#mosca{position:absolute;top:150px;right:56px;width:150px}
+#fim{opacity:0;background:#FFD318}
+#linhas{position:absolute;inset:-200px;opacity:.9}
+#painel{position:absolute;left:44px;top:44px;right:44px;bottom:44px;background:#FFD318;border:6px solid #0b0b0b}
+.quadro{position:absolute;top:500px;width:430px;height:430px;background:#0b0b0b;overflow:hidden}
+.quadro div{position:absolute;inset:14px;border-radius:50%;overflow:hidden}
+.quadro img{position:absolute;filter:contrast(1.05)}
+#q1{left:100px}#q1 div{background:#FFD318}#q1 img{width:440px;right:-22px;top:-62px}
+#q2{left:550px}#q2 div{background:#0f8f4f}#q2 img{width:440px;left:-22px;top:-52px}
+.clube{position:absolute;top:952px;width:430px;text-align:center;font-weight:700;font-size:62px;line-height:1;letter-spacing:.01em}
+.meio{position:absolute;left:0;width:1080px;text-align:center;line-height:1}
+#sup{top:384px;font-weight:600;font-size:56px;letter-spacing:.12em}
+#logo{position:absolute;left:465px;top:190px;width:150px}
+#final{top:1056px;font-weight:700;font-size:270px;line-height:.86;overflow:hidden;height:236px}
+#final span{display:inline-block}
+#data{top:1308px;font-weight:700;font-size:92px}
+#canal{position:absolute;left:220px;top:1440px;width:640px;height:104px;background:#0b0b0b;color:#FFD318;text-align:center;font-weight:700;font-size:58px;line-height:100px;letter-spacing:.03em}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="47.8" data-width="1080" data-height="1920">
+<div id="mov" class="cheia"><video id="base" class="cheia clip" src="assets/video/base.mp4" data-start="0" data-duration="42.24" data-track-index="0" muted playsinline></video></div>
+<audio id="som" src="assets/music/mix.wav" data-start="0" data-duration="47.8" data-track-index="9" data-volume="1"></audio>
+<div id="rc" class="cheia rosto" data-layout-allow-overflow><img src="assets/img/cr7-face.webp" alt=""><i></i></div>
+<div id="rt" class="cheia rosto" data-layout-allow-overflow><img src="assets/img/toney-face.webp" alt=""><i></i></div>
+<div id="grao" class="cheia"></div>
+<img id="mosca" src="assets/img/logo-amarelo.png" alt="">
+<div id="fim" class="cheia" data-layout-allow-overflow>
+ <svg id="linhas" viewBox="0 0 1480 2320" fill="none" stroke="#0b0b0b" stroke-width="16"></svg>
+ <div id="painel"></div>
+ <img id="logo" src="assets/img/logo-preto.png" alt="">
+ <div id="sup" class="meio">SUPERCOPA SAUDITA</div>
+ <div id="q1" class="quadro" data-layout-allow-overflow><div><img src="assets/img/cr7-face.webp" alt=""></div></div>
+ <div id="q2" class="quadro" data-layout-allow-overflow><div><img src="assets/img/toney-face.webp" alt=""></div></div>
+ <div id="c1" class="clube" style="left:100px">AL NASSR</div><div id="c2" class="clube" style="left:550px">AL AHLI</div>
+ <div id="final" class="meio" data-layout-allow-overflow><span>FINAL</span></div>
+ <div id="data" class="meio">23.12 · 13H</div>
+ <div id="canal">AO VIVO NO CANAL GOAT</div>
+</div>
+<div id="flash" class="cheia"></div>
+</div>
+<script>
+const L=document.getElementById('linhas');let h='';
+for(let i=0;i<7;i++)h+=`<path d="M-100 ${200+i*320} L740 ${-220+i*320} L1580 ${200+i*320}"/>`;L.innerHTML=h;
+const tl=gsap.timeline({paused:true}),q=Math.round,F=x=>Math.round(x*30)/30;
+// queda da trilha: clarão curto e tremor
+tl.set('#flash',{opacity:.9},F(15.36)).to('#flash',{opacity:0,duration:.2,ease:'power2.out'},F(15.36)+.034);
+[[15.36,16],[28.8,9],[32.16,9],[34.56,8],[39.36,9]].forEach(([t,a])=>{for(let i=0;i<9;i++){const k=a*Math.pow(.68,i);tl.set('#mov',{x:(i%2?1:-1)*k,y:(i%3-1)*k,scale:1+2.2*k/1000},F(t)+i/30)}tl.set('#mov',{x:0,y:0,scale:1},F(t)+.3)});
+// frente a frente
+tl.set('#rc',{opacity:1},F(42.24)).fromTo('#rc img',{scale:1.14},{scale:1,duration:.5,ease:'power3.out',immediateRender:false},F(42.24)).set('#rc',{opacity:0},F(42.72));
+tl.set('#rt',{opacity:1},F(42.72)).fromTo('#rt img',{scale:1.14},{scale:1,duration:.5,ease:'power3.out',immediateRender:false},F(42.72)).set('#rt',{opacity:0},F(43.2));
+// cartela
+const t=F(43.2);
+tl.set('#fim',{opacity:1},t).set('#mosca',{opacity:0},t);
+tl.fromTo('#linhas',{y:0},{y:-320,duration:4.6,ease:'none'},t);
+tl.fromTo('#painel',{scaleY:.94,scaleX:.9},{scaleX:1,scaleY:1,duration:.5,ease:'expo.out'},t);
+tl.fromTo('#q1',{x:-60,clipPath:'inset(0 0 0 100%)'},{x:0,clipPath:'inset(0 0 0 0%)',duration:.45,ease:'expo.out'},t);
+tl.fromTo('#q2',{x:60,clipPath:'inset(0 100% 0 0)'},{x:0,clipPath:'inset(0 0% 0 0)',duration:.45,ease:'expo.out'},t);
+tl.fromTo(['#q1 img','#q2 img'],{scale:1.25},{scale:1.02,duration:4.4,ease:'expo.out'},t);
+tl.fromTo('#final span',{yPercent:105},{yPercent:0,duration:.45,ease:'expo.out'},t+.05);
+tl.fromTo(['#logo','#sup'],{opacity:0,y:24},{opacity:1,y:0,duration:.35,stagger:.06,ease:'power3.out'},t+.2);
+tl.fromTo(['#c1','#c2'],{opacity:0,y:-20},{opacity:1,y:0,duration:.35,ease:'power3.out'},t+.3);
+tl.fromTo('#data',{opacity:0,y:24},{opacity:1,y:0,duration:.35,ease:'power3.out'},t+.42);
+tl.fromTo('#canal',{clipPath:'inset(0 50% 0 50%)'},{clipPath:'inset(0 0% 0 0%)',duration:.45,ease:'expo.out'},t+.75);
+window.__timelines=window.__timelines||{};window.__timelines.main=tl;
+</script></body></html>
