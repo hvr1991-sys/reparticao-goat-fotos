@@ -95,6 +95,16 @@ function quadroCfg(q: any) {
   l.sort((a: any, b: any) => a[0] - b[0]);
   return l.length ? l : null;
 }
+// análise de lance: o que destacar, momentos marcados no quadro (x e y de 0 a 1), formato e textos. Nada além do que o dono escreveu
+function lanceCfg(l: any) {
+  if (!l || typeof l !== "object") return null;
+  const destacar = txt(l.destacar, 2000);
+  const momentos = (Array.isArray(l.momentos) ? l.momentos : []).slice(0, 12).map((m: any) => ({
+    t: num(m?.t, 0, 36000, 0), texto: txt(m?.texto, 80),
+    pontos: (Array.isArray(m?.pontos) ? m.pontos : []).slice(0, 8).map((p: any) => ({ x: num(p?.x, 0, 1, 0.5), y: num(p?.y, 0, 1, 0.5), lado: p?.lado === "rival" ? "rival" : "nosso" })),
+  })).sort((a: any, b: any) => a.t - b.t);
+  return { destacar, momentos, formato: l.formato === "16:9" ? "16:9" : "9:16", titulo: txt(l.titulo, 60), nomes: txt(l.nomes, 300), rodada: 1, mudancas: [], resumo: [], previas: [], aprovado: null };
+}
 // apaga do bucket o que nenhum pedido ativo usa (prévias do Instagram abandonadas, envios de pedidos não enviados); 24h de folga para quem ainda está montando o pedido
 let ultimaLimpeza = 0;
 const limparOrfaos = async () => {
@@ -199,7 +209,7 @@ async function avisar(payload: { title: string; body: string; tag: string }, usu
 }
 
 async function dispararClaude(id: string, token: string, titulo: string, extra = "") {
-  return rotina(`${extra ? "AJUSTE de pedido entregue" : "Novo pedido"} do painel GOAT.\npedido=${id}\ntoken=${token}\napi=${FN_URL}\ntitulo=${titulo}${extra}`);
+  return rotina(`${extra.includes("lance=") ? "ANÁLISE DE LANCE (siga \"Análise de lance\" do COMO-PRODUZIR.md)" : extra ? "AJUSTE de pedido entregue" : "Novo pedido"} do painel GOAT.\npedido=${id}\ntoken=${token}\napi=${FN_URL}\ntitulo=${titulo}${extra}`);
 }
 async function rotina(text: string) {
   const url = Deno.env.get("CLAUDE_ROUTINE_URL") ?? "https://api.anthropic.com/v1/claude_code/routines/trig_011ECL5ETGdDRZAAsZq693it/fire", key = Deno.env.get("CLAUDE_ROUTINE_TOKEN");
@@ -269,6 +279,7 @@ Deno.serve(async (req) => {
       if (acao === "w_status") {
         const status = ["producao", "pronto", "erro"].includes(b.status) ? b.status : null;
         if (!status) return fail("Status inválido.");
+        if (status === "pronto" && p.lance && !p.lance.aprovado) return fail("Análise de lance: o dono ainda não aprovou a prévia (use w_lance).");
         const upd: Record<string, unknown> = { status, notas: txt(b.notas, 4000) || p.notas, atualizado_em: new Date().toISOString() };
         const br = txt(b.projeto?.branch, 200), pasta = txt(b.projeto?.pasta, 200);
         if (/^[\w./-]+$/.test(br) && /^video\/projetos\/[\w.-]+$/.test(pasta)) upd.projeto = { branch: br, pasta };
@@ -278,6 +289,15 @@ Deno.serve(async (req) => {
             ? { title: "Vídeo pronto", body: p.titulo, tag: "goat-" + p.id }
             : { title: "Pedido precisa de ajuda", body: `${p.titulo}: ${txt(b.notas, 120)}`, tag: "goat-" + p.id }, [p.dono]).catch(() => 0);
         }
+        return json({ ok: true });
+      }
+      if (acao === "w_lance") { // análise de lance: guarda o roteiro e as imagens da prévia e pede a aprovação do dono
+        if (!p.lance) return fail("Este pedido não é uma análise de lance.");
+        const previas = (Array.isArray(b.previas) ? b.previas : []).filter((x: unknown) => typeof x === "string" && x.startsWith(`entregas/${p.id}/`)).slice(0, 12);
+        if (!previas.length || !b.roteiro || typeof b.roteiro !== "object" || JSON.stringify(b.roteiro).length > 100000) return fail("Mande roteiro e previas (caminhos do w_upload).");
+        const resumo = (Array.isArray(b.resumo) ? b.resumo : []).slice(0, 20).map((r: any) => ({ t: num(r?.t, 0, 36000, 0), texto: txt(r?.texto, 120), detalhe: txt(r?.detalhe, 160) }));
+        await sb.from("goat_pedidos").update({ lance: { ...p.lance, roteiro: b.roteiro, resumo, previas, aprovado: null }, status: "aprovar", notas: txt(b.notas, 4000) || "Prévia pronta: confira e aprove.", atualizado_em: new Date().toISOString() }).eq("id", p.id);
+        await avisar({ title: "Prévia para aprovar", body: p.titulo, tag: "goat-" + p.id }, [p.dono]).catch(() => 0);
         return json({ ok: true });
       }
       if (acao === "w_upload") {
@@ -322,13 +342,14 @@ Deno.serve(async (req) => {
       await limparOrfaos().catch(() => {});
       const [{ data: refs }, { data: peds }] = await Promise.all([
         sb.from("goat_referencias").select("id,nome,link,notas,tags,capa").order("criado_em"),
-        (() => { const q = sb.from("goat_pedidos").select("id,titulo,status,notas,entregas,ajustes,mosca,arquivado,criado_em,atualizado_em,tarja,bruto,mosca_arquivo,dono,goat_usuarios(nome)"); return quem.admin ? q : q.eq("dono", quem.id); })().order("criado_em", { ascending: false }).limit(30),
+        (() => { const q = sb.from("goat_pedidos").select("id,titulo,status,notas,entregas,ajustes,mosca,arquivado,criado_em,atualizado_em,tarja,lance,bruto,mosca_arquivo,dono,goat_usuarios(nome)"); return quem.admin ? q : q.eq("dono", quem.id); })().order("criado_em", { ascending: false }).limit(30),
       ]);
       const pedidos = await Promise.all((peds ?? []).map(async ({ bruto, mosca_arquivo, goat_usuarios: u, ...p }: any) => ({
         ...p, por: quem.admin && p.dono !== quem.id ? u?.nome ?? "(acesso removido)" : undefined, entregas: await Promise.all(p.entregas.filter((e: any) => e.path !== p.tarja?.proxy?.path && !/^previa-/.test(e.nome)).map(async (e: any) => {
           const pv = p.entregas.find((x: any) => x.nome === "previa-" + e.nome); // cópia leve para assistir no painel (gasta bem menos transferência)
           return { nome: e.nome, url: await assinar(e.path, 24 * 3600), previa: pv ? await assinar(pv.path, 24 * 3600) : undefined };
         })),
+        lance: p.lance ? { ...p.lance, roteiro: undefined, previas: await Promise.all((p.arquivado ? [] : p.lance.previas ?? []).map((x: string) => assinar(x, 24 * 3600))) } : undefined,
         // edição rápida: links para a prévia do editor quando o dono reabre as tarjas
         midia: p.tarja && !p.arquivado ? {
           fundo: p.tarja.proxy?.path ? await assinar(p.tarja.proxy.path, 12 * 3600)
@@ -411,20 +432,50 @@ Deno.serve(async (req) => {
       if (b.tarja && !tarja) return fail("A tarja não foi enviada: tente de novo.");
       if (tarja?.modelo.startsWith("dividida") && !tarja.foto) return fail("Envie a foto da parte de baixo (tela dividida).");
       if (tarja && !itens(b.bruto).length) return fail("Envie o vídeo bruto.");
-      if (!tarja && !briefing && !roteiro) return fail("Escreva o briefing ou cole o roteiro.");
+      const lance = !tarja && b.lance ? lanceCfg(b.lance) : null;
+      if (lance) {
+        if (itens(b.bruto).length !== 1) return fail("Envie um vídeo do lance.");
+        if (lance.destacar.length < 3 && !lance.momentos.length) return fail("Diga o que destacar ou marque um momento.");
+        if (b.direito !== true) return fail("Confirme que o canal pode usar esta imagem.");
+      }
+      if (!tarja && !lance && !briefing && !roteiro) return fail("Escreva o briefing ou cole o roteiro.");
       const refs = Array.isArray(b.referencias) ? b.referencias.filter((r: unknown) => typeof r === "string" && /^[0-9a-f-]{36}$/.test(r)).slice(0, 10) : [];
       const { data: p, error } = await sb.from("goat_pedidos").insert({
         titulo, briefing, roteiro, bruto: itens(b.bruto), apoio: itens(b.apoio), referencias: refs,
         com_legenda: b.comLegenda !== false, sem_legenda: b.semLegenda === true,
         mosca: ["unifor", "goat", "amarelo", "propria", "sem"].includes(b.mosca) ? b.mosca : "goat",
         mosca_arquivo: b.mosca === "propria" ? (itens([b.moscaArquivo]) as any[])[0] ?? null : null,
-        tarja, linha: tarja ? null : linhaCfg(b.linha), dono: quem.id, formato: tarja ? tarja.formato : (["9:16", "4:5", "1:1", "16:9"].includes(b.formato) ? b.formato : "9:16"),
+        tarja, lance, linha: tarja || lance ? null : linhaCfg(b.linha), dono: quem.id, formato: tarja ? tarja.formato : lance ? lance.formato : (["9:16", "4:5", "1:1", "16:9"].includes(b.formato) ? b.formato : "9:16"),
         vinheta: b.vinheta === true && (tarja ? tarja.formato : b.formato) === "16:9",
       }).select("id,worker_token").single();
       if (error) return fail("Não deu para salvar o pedido.", 500);
-      const r = await dispararClaude(p.id, p.worker_token, titulo);
+      const r = await dispararClaude(p.id, p.worker_token, titulo, lance ? "\nlance=previa" : "");
       await sb.from("goat_pedidos").update(r.ok ? { sessao_url: r.sessao } : { status: "erro", notas: r.motivo }).eq("id", p.id);
       return json({ id: p.id, disparado: r.ok, motivo: r.ok ? null : r.motivo });
+    }
+
+    if (acao === "lanceResponder") { // dono aprovou a prévia (monta o vídeo) ou pediu mudança (prévia nova)
+      const { data: p } = await sb.from("goat_pedidos").select("id,titulo,status,worker_token,arquivado,lance,dono").eq("id", String(b.pedido ?? "")).maybeSingle();
+      if (!p?.lance || !meu(p) || p.arquivado) return fail("Análise não encontrada.", 404);
+      const ok = b.ok === true, texto = txt(b.texto, 2000);
+      if (!ok && texto.length < 3) return fail("Diga o que mudar na prévia.");
+      const lance = { ...p.lance, aprovado: ok ? new Date().toISOString() : null, rodada: ok ? p.lance.rodada : p.lance.rodada + 1, mudancas: ok ? p.lance.mudancas : [...p.lance.mudancas, texto] };
+      // troca condicional: dois cliques não disparam duas sessões
+      const { data: feito } = await sb.from("goat_pedidos").update({ lance, status: "ajuste", notas: ok ? "Prévia aprovada: montando o vídeo." : "Mudança pedida: " + texto.slice(0, 300), atualizado_em: new Date().toISOString() }).eq("id", p.id).eq("status", "aprovar").select("id");
+      if (!feito?.length) return fail("Esta prévia já foi respondida.");
+      const r = await dispararClaude(p.id, p.worker_token, p.titulo, ok ? "\nlance=montar" : "\nlance=previa");
+      if (!r.ok) await sb.from("goat_pedidos").update({ status: "aprovar", lance: p.lance, notas: r.motivo }).eq("id", p.id); // a prévia continua valendo: dá para tentar de novo
+      return json({ disparado: r.ok, motivo: r.ok ? null : r.motivo });
+    }
+
+    if (acao === "entregaComoBruto") { // vídeo pronto vira clipe de outro projeto: cópia própria, para arquivar um não apagar o outro
+      const { data: p } = await sb.from("goat_pedidos").select("entregas,dono,arquivado").eq("id", String(b.pedido ?? "")).maybeSingle();
+      const e = !p || !meu(p) || p.arquivado ? null : p.entregas.find((x: any) => x.nome === b.nome && /\.mp4$/i.test(x.nome));
+      if (!e) return fail("Vídeo não encontrado.", 404);
+      const path = `uploads/${crypto.randomUUID()}/${safeName(e.nome)}`;
+      const { error } = await sb.storage.from(BUCKET).copy(e.path, path);
+      if (error) return fail("Não deu para copiar o vídeo: " + error.message, 500);
+      return json({ path, nome: e.nome, tipo: "video/mp4", src: await assinar(path, 12 * 3600) });
     }
 
     if (acao === "pedirAjuste") {
@@ -464,7 +515,7 @@ Deno.serve(async (req) => {
     if (acao === "arquivar") {
       const { data: p } = await sb.from("goat_pedidos").select("*").eq("id", String(b.pedido ?? "")).maybeSingle();
       if (!p || !meu(p)) return fail("Pedido não encontrado.", 404);
-      if (!["pronto", "erro"].includes(p.status)) return fail("Só dá para arquivar pedidos prontos ou parados.");
+      if (!["pronto", "erro", "aprovar"].includes(p.status)) return fail("Só dá para arquivar pedidos prontos ou parados.");
       const { data: ents } = await sb.storage.from(BUCKET).list(`entregas/${p.id}`, { limit: 1000 });
       const paths = [
         ...(ents ?? []).map((o) => `entregas/${p.id}/${o.name}`),

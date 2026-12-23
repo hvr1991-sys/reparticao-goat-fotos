@@ -64,6 +64,20 @@ function addLink(key) {
   inp.setCustomValidity(""); S[key].push({ url: u, nome: u }); inp.value = ""; renderList(key);
 }
 $("#brutoAdd").onclick = () => { addLink("bruto"); driveVer(); };
+// devolve o endereço que o player toca; Instagram: uma sessão baixa (1 a 3 min) e o item passa a usar o arquivo baixado
+async function abrirLink(it, vivo) {
+  if (!/instagram\.com|instagr\.am/.test(it.url)) return (await api(/drive\.google\.com/.test(it.url) ? "driveVer" : "xVer", { url: it.url })).src;
+  const { id } = await api("igPrevia", { url: it.url });
+  for (;;) {
+    await new Promise((ok) => setTimeout(ok, 5000));
+    if (!vivo()) return null; // link removido ou formulário enviado/limpo
+    const r = await api("igPreviaVer", { id });
+    if (r.status === "baixando") continue;
+    if (r.status === "erro") throw new Error(r.erro);
+    Object.assign(it, { path: r.path, tipo: "video/mp4", url: undefined }); // o pedido usa o arquivo já baixado (nome = o link)
+    return r.src;
+  }
+}
 // edição rápida só com link do Drive: a função repassa o vídeo para a prévia e a linha do tempo
 // links do bruto (Drive, X, Instagram) também abrem na linha do tempo, cada um no fim da sequência
 async function driveVer() {
@@ -76,23 +90,9 @@ async function driveVer() {
     if (!drive && !x && !(ig && rapida())) continue; // Instagram baixa por uma sessão do Claude: só na rápida
     it.abrindo = true; msg.className = "msg";
     try {
-      if (ig) {
-        msg.textContent = "Baixando o vídeo do Instagram para a prévia (leva de 1 a 3 minutos; pode ir escrevendo a tarja)…";
-        const { id } = await api("igPrevia", { url: it.url });
-        for (;;) {
-          await new Promise((ok) => setTimeout(ok, 5000));
-          if (!S.bruto.includes(it)) return; // link removido ou formulário enviado/limpo
-          const r = await api("igPreviaVer", { id });
-          if (r.status === "baixando") continue;
-          if (r.status === "erro") throw new Error(r.erro);
-          Object.assign(it, { path: r.path, tipo: "video/mp4", url: undefined }); // o pedido usa o arquivo já baixado (nome = o link)
-          renderList("bruto"); TL.adicionar(r.src, { nome: it.nome, ref }); break;
-        }
-      } else {
-        msg.textContent = drive ? "Abrindo o vídeo do Drive…" : "Abrindo o vídeo do X…";
-        const r = await api(drive ? "driveVer" : "xVer", { url: it.url });
-        if (S.bruto.includes(it)) TL.adicionar(r.src, { nome: it.nome, ref });
-      }
+      msg.textContent = ig ? "Baixando o vídeo do Instagram para a prévia (leva de 1 a 3 minutos; pode ir escrevendo a tarja)…" : drive ? "Abrindo o vídeo do Drive…" : "Abrindo o vídeo do X…";
+      const src = await abrirLink(it, () => S.bruto.includes(it));
+      if (!S.bruto.includes(it)) { if (ig) return; } else { if (ig) renderList("bruto"); TL.adicionar(src, { nome: it.nome, ref }); }
       ED.desenhar(); msg.textContent = "";
     } catch (e) { msg.className = "msg err"; msg.textContent = e.message + " Para ver a prévia, escolha o arquivo do aparelho (o pedido segue com o link)."; }
     finally { delete it.abrindo; }
@@ -194,13 +194,15 @@ const rapida = () => document.querySelector("input[name=tipo]:checked").value ==
 function vista(v) {
   const monta = v === "monta" && matchMedia("(max-width:820px)").matches; if (v === "monta") v = "completa"; // no computador a completa já é a mesa de montagem; no celular a montagem é área própria
   if (v === "completa" || v === "rapida") { const r = document.querySelector(`input[name=tipo][value=${v}]`); if (!r.checked) { r.checked = true; driveVer(); } }
-  if (!["pedidos", "inicio", "pessoas"].includes(v)) v = rapida() ? "rapida" : monta ? "monta" : "completa";
+  if (!["pedidos", "inicio", "pessoas", "lance"].includes(v)) v = rapida() ? "rapida" : monta ? "monta" : "completa";
   document.body.dataset.v = v; window.scrollTo(0, 0);
+  if (v !== "lance") document.querySelectorAll("#vLance video").forEach((x) => x.pause());
   document.querySelectorAll(".abas [data-vista]").forEach((b) => b.toggleAttribute("aria-current", b.dataset.vista === (v === "monta" ? "completa" : v)));
   if (v === "completa") $("#montaRes").textContent = TL.total() ? `Montagem pronta: ${TL.estado().fontes?.length || 1} vídeo(s), ${TL.tc(TL.total())}.` : "Sem montagem: o Claude monta do zero.";
   if (v === "inicio") { window.scrollTo(0, 0); renderInicio(); }
-  if (!["pedidos", "inicio", "pessoas"].includes(v)) document.querySelectorAll(`#${{ rapida: "vRapida", monta: "vMonta" }[v] || "vCompleta"} [data-slot]`).forEach((s) => s.append($("#" + s.dataset.slot)));
+  if (!["pedidos", "inicio", "pessoas", "lance"].includes(v)) document.querySelectorAll(`#${{ rapida: "vRapida", monta: "vMonta" }[v] || "vCompleta"} [data-slot]`).forEach((s) => s.append($("#" + s.dataset.slot)));
   if (v === "pedidos") { window.scrollTo(0, 0); renderPeds(S.peds || [], true); }
+  if (v === "lance") LANCE.render();
   if (v === "pessoas") renderPessoas().catch(() => {});
   if (v === "rapida" && !["9:16", "16:9"].includes(document.querySelector("input[name=fmt]:checked").value)) document.querySelector('input[name=fmt][value="9:16"]').checked = true;
   renderSum(); if (v === "rapida") ED.desenhar();
@@ -225,7 +227,7 @@ $("#f").addEventListener("input", renderSum);
 $("#f").addEventListener("change", renderSum);
 $("#f").addEventListener("submit", (e) => e.preventDefault());
 
-const STAT = { enviado: "Enviado", producao: "Em produção", pronto: "Pronto", erro: "Precisa de ajuda", ajuste: "Ajustando", arquivado: "Arquivado" };
+const STAT = { enviado: "Enviado", producao: "Em produção", pronto: "Pronto", erro: "Precisa de ajuda", ajuste: "Ajustando", aprovar: "Aprovar prévia", arquivado: "Arquivado" };
 const ehImg = (n) => /\.(jpe?g|png|webp)$/i.test(n);
 // Links assinados mudam a cada consulta: guarda o primeiro (vale 24 h) para o player não recarregar.
 const urls = {};
@@ -247,7 +249,7 @@ function renderPeds(list, forcar = false) {
     const ent = capa + (p.entregas || []).filter((e) => okUrl(e.url) && !ehImg(e.nome)).reverse().map((e, i) => i > 0 ? `<a href="${esc(e.url)}" download data-baixar="${esc(e.nome)}">Versão anterior: ${esc(e.nome)}</a>` : /\.(mp4|mov|webm)$/i.test(e.nome) ? `<video controls playsinline preload="none"${capas.length ? ` poster="${esc(capas[0].url)}"` : ""} src="${esc(e.previa || e.url)}"></video><a class="baixar" href="${esc(e.url)}" download data-baixar="${esc(e.nome)}">Baixar vídeo<small>${esc(e.nome)}</small></a>` : `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.nome)}</a>`).join("");
     const d = new Date(p.criado_em);
     // lista enxuta (nome, data e hora); o resto abre ao tocar no pedido
-    return `<details class="ped" id="ped-${esc(p.id)}" data-id="${esc(p.id)}"${S.aberto.has(p.id) ? " open" : ""}><summary><span class="pt"><b>${esc(p.titulo)}</b><small>${esc(d.toLocaleDateString("pt-BR"))} · ${esc(d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }))}${p.por ? " · " + esc(p.por) : ""}</small></span><span class="chip ${st}">${STAT[st]}</span></summary><div class="pbody">${p.notas ? `<p class="notes">${esc(p.notas)}</p>` : ""}${ent}${(p.ajustes || []).length ? `<ol class="hist">${p.ajustes.map((a) => `<li>Ajuste pedido: ${esc(a.texto)}${(a.anexos || []).length ? ` (${a.anexos.length} anexo${a.anexos.length > 1 ? "s" : ""})` : ""}</li>`).join("")}</ol>` : ""}${["pronto", "erro"].includes(st) ? `<div class="ajform"><label for="aj-${esc(p.id)}">Pedir ajuste</label><textarea id="aj-${esc(p.id)}" data-aj="${esc(p.id)}" placeholder="Ex.: aos 12 s o letreiro encosta no logo; descer o letreiro e não cobrir a mosca.">${esc(S.rascunhos[p.id] || "")}</textarea><div class="row"><input type="url" data-ajlink="${esc(p.id)}" placeholder="Link (Drive, Instagram, imagem…)" aria-label="Link para o ajuste"><button type="button" class="bt" data-ajlinkbtn="${esc(p.id)}">Adicionar link</button></div><label class="drop">Anexar foto ou vídeo (até 50 MB cada)<input type="file" multiple accept="image/*,video/*,audio/*,application/pdf" data-ajfile="${esc(p.id)}"></label><ul class="items" id="ajl-${esc(p.id)}">${anexosHtml(p.id)}</ul><button type="button" class="bt" data-ajbtn="${esc(p.id)}">Enviar ajuste</button><p class="msg" role="status" id="ajm-${esc(p.id)}"></p></div><div class="acts">${p.tarja ? `<button type="button" class="bt" data-reed="${esc(p.id)}">Editar tarjas e textos</button>` : (p.entregas || []).some((e) => okUrl(e.url) && /\.(mp4|mov|webm)$/i.test(e.nome)) ? `<button type="button" class="bt" data-ajtl="${esc(p.id)}">Ajustar na linha do tempo</button>` : ""}<button type="button" class="lnk" data-arq="${esc(p.id)}">Arquivar (apagar os arquivos)</button></div>` : ""}</div></details>`;
+    return `<details class="ped" id="ped-${esc(p.id)}" data-id="${esc(p.id)}"${S.aberto.has(p.id) ? " open" : ""}><summary><span class="pt"><b>${esc(p.titulo)}</b><small>${esc(d.toLocaleDateString("pt-BR"))} · ${esc(d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }))}${p.por ? " · " + esc(p.por) : ""}</small></span><span class="chip ${st}">${STAT[st]}</span></summary><div class="pbody">${p.lance ? `<button type="button" class="bt" data-lance="${esc(p.id)}">${st === "aprovar" ? "Ver a prévia e aprovar" : "Abrir na Análise de lance"}</button>` : ""}${p.notas ? `<p class="notes">${esc(p.notas)}</p>` : ""}${ent}${(p.ajustes || []).length ? `<ol class="hist">${p.ajustes.map((a) => `<li>Ajuste pedido: ${esc(a.texto)}${(a.anexos || []).length ? ` (${a.anexos.length} anexo${a.anexos.length > 1 ? "s" : ""})` : ""}</li>`).join("")}</ol>` : ""}${["pronto", "erro"].includes(st) ? `<div class="ajform"><label for="aj-${esc(p.id)}">Pedir ajuste</label><textarea id="aj-${esc(p.id)}" data-aj="${esc(p.id)}" placeholder="Ex.: aos 12 s o letreiro encosta no logo; descer o letreiro e não cobrir a mosca.">${esc(S.rascunhos[p.id] || "")}</textarea><div class="row"><input type="url" data-ajlink="${esc(p.id)}" placeholder="Link (Drive, Instagram, imagem…)" aria-label="Link para o ajuste"><button type="button" class="bt" data-ajlinkbtn="${esc(p.id)}">Adicionar link</button></div><label class="drop">Anexar foto ou vídeo (até 50 MB cada)<input type="file" multiple accept="image/*,video/*,audio/*,application/pdf" data-ajfile="${esc(p.id)}"></label><ul class="items" id="ajl-${esc(p.id)}">${anexosHtml(p.id)}</ul><button type="button" class="bt" data-ajbtn="${esc(p.id)}">Enviar ajuste</button><p class="msg" role="status" id="ajm-${esc(p.id)}"></p></div><div class="acts">${p.tarja ? `<button type="button" class="bt" data-reed="${esc(p.id)}">Editar tarjas e textos</button>` : (p.entregas || []).some((e) => okUrl(e.url) && /\.(mp4|mov|webm)$/i.test(e.nome)) ? `<button type="button" class="bt" data-ajtl="${esc(p.id)}">Ajustar na linha do tempo</button>` : ""}<button type="button" class="lnk" data-arq="${esc(p.id)}">Arquivar (apagar os arquivos)</button></div>` : st === "aprovar" ? `<div class="acts"><button type="button" class="lnk" data-arq="${esc(p.id)}">Desistir e arquivar</button></div>` : ""}</div></details>`;
   }).join("");
 }
 
@@ -258,7 +260,7 @@ function renderMini(list) {
   $("#emProd").hidden = !ativos; $("#emProd").textContent = `${ativos} em produção`;
   $("#miniPeds").innerHTML = list.slice(0, 3).map((p) => {
     const st = p.arquivado ? "arquivado" : STAT[p.status] ? p.status : "enviado", capa = (p.entregas || []).filter((e) => okUrl(e.url) && ehImg(e.nome)).pop();
-    return `<button type="button" data-ir="${esc(p.id)}">${capa ? `<img src="${esc(capa.url)}" alt="">` : '<span class="th"></span>'}<span><b>${esc(p.titulo)}</b><small>${p.tarja ? "Rápida" : "Completa"} · ${quando(p.criado_em)}</small></span><span class="chip ${st}">${STAT[st]}</span></button>`;
+    return `<button type="button" data-ir="${esc(p.id)}">${capa ? `<img src="${esc(capa.url)}" alt="">` : '<span class="th"></span>'}<span><b>${esc(p.titulo)}</b><small>${p.tarja ? "Rápida" : p.lance ? "Lance" : "Completa"} · ${quando(p.criado_em)}</small></span><span class="chip ${st}">${STAT[st]}</span></button>`;
   }).join("") || '<p class="empty" style="padding:8px 0">Nenhum pedido ainda.</p>';
 }
 for (const el of ["#miniPeds", "#iniGrade"]) $(el).addEventListener("click", (e) => { const b = e.target.closest("[data-ir]"); if (!b) return; S.aberto.add(b.dataset.ir); assinatura = ""; vista("pedidos"); document.getElementById("ped-" + b.dataset.ir)?.scrollIntoView({ block: "start" }); });
@@ -392,6 +394,7 @@ async function carregar(forcar = false) {
   for (const p of d.pedidos) { if (p.midia) S.midia[p.id] ||= p.midia; delete p.midia; } // links assinados mudam a cada consulta
   if (d.quem && S.quem?.id !== d.quem.id) { S.quem = d.quem; document.body.classList.toggle("adm", d.quem.admin); $("#pessoas").hidden = !d.quem.admin; $("#quemSou").textContent = "Entrou como " + d.quem.nome; $("#euNome").textContent = d.quem.nome; $("#euPapel").textContent = d.quem.admin ? "Administrador" : "Produção"; $("#euAv").textContent = d.quem.nome.split(/\s+/).map((x) => x[0]).join("").slice(0, 2).toUpperCase(); $("#mPessoas").hidden = !d.quem.admin; $("#fPessoas").hidden = !d.quem.admin; if (d.quem.admin) renderPessoas().catch(() => {}); }
   S.refs = d.referencias; renderRefs(); S.peds = d.pedidos; renderPeds(d.pedidos, forcar); if (document.body.dataset.v === "inicio") renderInicio();
+  if (document.body.dataset.v === "lance") LANCE.render();
   if (d.limite) {
     const pct = Math.min(100, (d.uso / d.limite) * 100);
     $("#uso").hidden = false; $("#uso").classList.toggle("alto", pct > 80);
@@ -493,7 +496,7 @@ function renderInicio() {
     const capa = ents.filter((e) => ehImg(e.nome)).pop(), vid = ents.filter((e) => /\.(mp4|mov|webm)$/i.test(e.nome)).pop();
     const ini = esc((p.titulo || "?").split(/\s+/).filter((w) => /^\p{Lu}/u.test(w)).map((w) => w[0]).join("").slice(0, 3) || "•");
     const cv = capa ? `<img src="${esc(capa.url)}" alt="" loading="lazy">` : vid ? `<video src="${esc(vid.previa || vid.url)}#t=1" preload="metadata" muted playsinline></video>` : ini;
-    return `<button type="button" class="rec${ativo(p) ? " prod" : ""}" data-ir="${esc(p.id)}"><span class="cv">${cv}<em>${p.tarja ? "Rápida" : "Completa"}</em></span><b>${esc(p.titulo)}</b><small><span class="chip ${st}">${STAT[st]}</span>· ${quando(p.criado_em)}</small></button>`;
+    return `<button type="button" class="rec${ativo(p) ? " prod" : ""}" data-ir="${esc(p.id)}"><span class="cv">${cv}<em>${p.tarja ? "Rápida" : p.lance ? "Lance" : "Completa"}</em></span><b>${esc(p.titulo)}</b><small><span class="chip ${st}">${STAT[st]}</span>· ${quando(p.criado_em)}</small></button>`;
   }).join("") || `<p class="empty">${f === "todos" ? "Nenhum pedido ainda." : "Nada aqui."}</p>`;
   $("#iniEst").innerHTML = (S.refs || []).filter((r) => r.notas).slice(0, 4).map((r) => `<button type="button" class="est" data-ref="${esc(r.id)}">${r.tags?.[0] ? `<span class="chip">${esc(r.tags[0])}</span>` : ""}<b>${esc(r.nome)}</b><small>${esc(r.notas)}</small></button>`).join("");
 }
