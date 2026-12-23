@@ -9,6 +9,7 @@ video/projetos/*/analise/
 video/projetos/**/*.mp4
 video/projetos/**/*.mov
 .hyperframes/
+.claude/skills/motion-kit/render/node_modules/
 video/projetos/*/node_modules/
 video/projetos/*/work-*/
 video/projetos/*/.*-hf-transaction-*/

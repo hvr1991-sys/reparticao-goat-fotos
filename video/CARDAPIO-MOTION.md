@@ -40,6 +40,30 @@ aparecem no mesmo cardápio dos outros. Dá para marcar mais de um no mesmo pedi
 | Metáfora simples | Traço minimalista (151) | skill `anim-minimalistic-graphics` |
 | Humor, nostalgia | Low-poly retrô (152) | skill `anim-low-poly` |
 | Explicativo desenhado | Bonequinho (153) | skill `anim-stick-figure` com a voz do Edita Aí Vozes |
+| Rosca, área, mapa de calor, antes e depois | Gráficos avançados | `video/motion/d3/montar.py` (spec no topo do arquivo) |
+| Explicar desenhando | Quadro branco | `video/motion/quadro/montar.py`; aceita arquivo `.excalidraw` |
+| Conta, finanças, conceito | Explicativo | `video/motion/manim/exemplo.py` (Manim; instalar com `setup-ferramentas.sh --manim`) |
+| Planos de impacto | Planos de impacto | `python3 video/motion/planos/montar.py spec.json <peça>` |
+| Papel recortado e pop-up | Papel recortado e pop-up | skill motion-kit (23-papercraft.md, examples/paper) |
+| Madeira, feltro e massinha | Madeira, feltro e massinha | skill motion-kit (27-craft.md, examples/craft) |
+| Raio-X do produto | Raio-X do produto | skill motion-kit (24-anatomy.md, examples/anatomy) |
+| Miniatura 3D | Miniatura 3D | skill motion-kit (25-diorama.md, examples/diorama) |
+| Aquarela e nanquim | Aquarela e nanquim | skill motion-kit (26-paint.md, examples/paint) |
+| Pixel art e som 8 bits | Pixel art e som 8 bits | skill motion-kit (15-pixel-retro.md, 16-chiptune.md) |
+| Personagens que conversam | Personagens que conversam | skill motion-kit (29-dialogue.md) com a voz do estúdio |
+| Documentário narrado | Documentário narrado | skill documentario |
+| Dossiê em retícula | Dossiê em retícula | skill estilos-cinema (halftone-dossier) |
+| Cartaz suíço em movimento | Cartaz suíço em movimento | skill estilos-cinema (swiss-motion) |
+| Anime anos 80 | Anime anos 80 | skill estilos-cinema (cel-anime-80s) |
+| Holograma técnico | Holograma técnico | skill estilos-cinema (hologram-hud) |
+| Explicativo de papel | Explicativo de papel | skill estilos-cinema (vox-explainer) |
+| Legenda de programa de humor | Legenda de programa de humor | skill estilos-cinema (variety-captions) |
+| Outros 50+ estilos de cinema | Outros 50+ estilos de cinema | skill estilos-cinema |
+| Análise tática do lance | Análise tática do lance | skill analise-tatica (video/tools/lance.py) |
+| Pacote de telejornal | Pacote de telejornal | skill estilos-cinema (news-package) |
+| Notícia com legenda grande | Notícia com legenda grande | skill estilos-cinema (caption-news) |
+| Contagem regressiva | Contagem regressiva | skill estilos-cinema (countdown) |
+| Lance polêmico | Lance polêmico | skill estilos-cinema (visual-investigation) |
 
 Os comandos `new_piece.py` ficam em `.claude/skills/motionsmith/scripts/` (rode com `python3 -I`).
 

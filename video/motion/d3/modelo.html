@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=__W__, height=__H__">
+<script src="assets/gsap.min.js"></script><script src="assets/d3.min.js"></script>
+<style>
+@font-face{font-family:B;font-weight:700;src:url(assets/BarlowCondensed-Bold.ttf)}
+@font-face{font-family:B;font-weight:600;src:url(assets/BarlowCondensed-SemiBold.ttf)}
+*{margin:0;box-sizing:border-box}html,body{width:__W__px;height:__H__px;overflow:hidden;background:__FUNDO__}
+#root{position:relative;width:100%;height:100%;overflow:hidden;background:__FUNDO__;color:__TEXTO__;font-family:B,sans-serif}
+#root svg{position:absolute;inset:0;width:100%;height:100%}text{font-family:B,sans-serif;fill:__TEXTO__}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DUR__" data-width="__W__" data-height="__H__"><svg id="g" viewBox="0 0 __W__ __H__"></svg></div>
+<script>
+{
+const S=__SPEC__,W=__W__,H=__H__,COR=S.cor||"#FF5B2E",TX="__TEXTO__",suf=S.sufixo||"";
+const f=v=>(Number.isInteger(v)?v:+v.toFixed(1)).toLocaleString("pt-BR")+suf;
+const svg=d3.select("#g"),tl=gsap.timeline({paused:true});
+const m=Math.min(W,H)*.12,top=H>W?H*.17:H*.1,ab=H>W?H*.7:H*.88,cinza=i=>d3.interpolateRgb("#4a4852","#2c2b33")(i);
+let y=top;const pal=(S.titulo||"").split(" "),linhas=[];const fs=Math.min(W,H)*.085,max=Math.floor((W-2*m)/(fs*.43));
+pal.forEach(p=>{const u=linhas[linhas.length-1];if(u&&(u+" "+p).length<=max)linhas[linhas.length-1]=u+" "+p;else linhas.push(p)});
+linhas.forEach((l,i)=>{const t=svg.append("text").attr("id","t"+i).attr("x",m).attr("y",y+fs*.8).attr("font-size",fs).attr("font-weight",700).attr("opacity",0).text(l);
+ tl.fromTo("#t"+i,{opacity:0,y:40},{opacity:1,y:0,duration:.6,ease:"expo.out"},.1+i*.1);y+=fs*1.05});
+if(S.fonte)svg.append("text").attr("x",m).attr("y",ab+H*.035).attr("font-size",Math.min(W,H)*.03).attr("font-weight",600).attr("opacity",.6).text(S.fonte);
+const y0=y+H*.03,y1=ab-H*.01,D=S.dados,hi=d=>S.destaque?d.rotulo===S.destaque:d.valor===d3.max(D,x=>x.valor);
+const px={};function anima(id,ini,fim,dur,em,fn,ease){px[id]={v:ini};tl.fromTo(px[id],{v:ini},{v:fim,duration:dur,ease:ease||"expo.out",onUpdate:()=>fn(px[id].v)},em);fn(ini)}
+if(S.tipo==="rosca"){
+ const R=Math.min(W-2*m,(y1-y0)*.62)/2,cx=W/2,cy=y0+R,arc=d3.arc().innerRadius(R*.62).outerRadius(R).cornerRadius(R*.03).padAngle(.02);
+ const pie=d3.pie().sort(null).value(d=>d.valor)(D),tot=d3.sum(D,d=>d.valor),h=D.find(hi)||D[0];let k=0;
+ const g=svg.append("g").attr("transform",`translate(${cx},${cy})`);
+ const cor=d=>d===h?COR:cinza(D.length<2?0:(k++)/(D.length-1));
+ const ps=pie.map(a=>({a,p:g.append("path").attr("fill",cor(a.data))}));
+ anima("r",0,2*Math.PI,1.5,.5,v=>ps.forEach(({a,p})=>p.attr("d",v>a.startAngle+.001?arc({startAngle:a.startAngle,endAngle:Math.min(v,a.endAngle)}):null)),"power3.inOut");
+ const n=g.append("text").attr("text-anchor","middle").attr("dy",".34em").attr("font-size",R*.52).attr("font-weight",700);
+ anima("n",0,h.valor,1.4,.6,v=>n.text(f(Math.round(v))));
+ const lh=Math.min((y1-cy-R)/(D.length+.6),H*.05);
+ D.forEach((d,i)=>{const q=svg.append("g").attr("id","l"+i).attr("opacity",0),yy=cy+R+lh*(i+1.1);
+  q.append("rect").attr("x",m).attr("y",yy-lh*.42).attr("width",lh*.42).attr("height",lh*.42).attr("rx",6).attr("fill",ps[i].p.attr("fill"));
+  q.append("text").attr("x",m+lh*.7).attr("y",yy).attr("font-size",lh*.62).attr("font-weight",600).text(d.rotulo);
+  q.append("text").attr("x",W-m).attr("y",yy).attr("text-anchor","end").attr("font-size",lh*.62).attr("font-weight",700).text(f(d.valor));
+  tl.fromTo("#l"+i,{opacity:0,x:-40},{opacity:1,x:0,duration:.5,ease:"expo.out"},1.1+i*.12)});
+}else if(S.tipo==="area"){
+ const x=d3.scalePoint(D.map(d=>d.rotulo),[m,W-m]),yy=d3.scaleLinear([0,d3.max(D,d=>d.valor)*1.18],[y1-H*.05,y0]);
+ yy.ticks(4).forEach(t=>svg.append("line").attr("x1",m).attr("x2",W-m).attr("y1",yy(t)).attr("y2",yy(t)).attr("stroke",TX).attr("opacity",.12).attr("stroke-width",2));
+ const cp=svg.append("clipPath").attr("id","cp").append("rect").attr("x",0).attr("y",0).attr("height",H);
+ const df=svg.append("linearGradient").attr("id","gr").attr("x2",0).attr("y2",1);df.append("stop").attr("stop-color",COR).attr("stop-opacity",.5);df.append("stop").attr("offset",1).attr("stop-color",COR).attr("stop-opacity",0);
+ const g=svg.append("g").attr("clip-path","url(#cp)"),cv=d3.curveMonotoneX;
+ g.append("path").attr("d",d3.area().x(d=>x(d.rotulo)).y0(yy(0)).y1(d=>yy(d.valor)).curve(cv)(D)).attr("fill","url(#gr)");
+ g.append("path").attr("d",d3.line().x(d=>x(d.rotulo)).y(d=>yy(d.valor)).curve(cv)(D)).attr("fill","none").attr("stroke",COR).attr("stroke-width",10).attr("stroke-linecap","round");
+ const u=D[D.length-1],pt=svg.append("circle").attr("r",18).attr("fill",COR),nt=svg.append("text").attr("text-anchor","end").attr("font-size",Math.min(W,H)*.12).attr("font-weight",700);
+ const pos=d3.scaleLinear(D.map(d=>x(d.rotulo)),D.map(d=>d.valor));
+ const ln=svg.selectAll("path").nodes().slice(-1)[0],L=ln.getTotalLength();
+ const naCurva=X=>{let a=0,b=L;for(let i=0;i<24;i++){const c=(a+b)/2;ln.getPointAtLength(c).x<X?a=c:b=c}return ln.getPointAtLength(a)};
+ anima("a",m,W-m,2,.5,v=>{cp.attr("width",v+6);const p=naCurva(v);pt.attr("cx",p.x).attr("cy",p.y);nt.attr("x",Math.max(m+Math.min(W,H)*.3,p.x)).attr("y",p.y-46).text(f(Math.round(yy.invert(p.y))))},"power2.inOut");
+ const pas=Math.ceil(D.length/7);D.forEach((d,i)=>{if(i%pas===0||i===D.length-1)svg.append("text").attr("x",x(d.rotulo)).attr("y",y1).attr("text-anchor","middle").attr("font-size",Math.min(W,H)*.034).attr("font-weight",600).attr("opacity",.7).text(d.rotulo)});
+}else if(S.tipo==="calor"){
+ const ls=[...new Set(D.map(d=>d.linha))],cs=[...new Set(D.map(d=>d.coluna))],lx=m+Math.min(W,H)*.1,x=d3.scaleBand(cs,[lx,W-m]).padding(.1),alt=Math.min((y1-y0-60)/ls.length,x.step()*1.15),yy=d3.scaleBand(ls,[y0+60,y0+60+alt*ls.length]).padding(.1);
+ const mx=d3.max(D,d=>d.valor),c=d3.scaleLinear([0,mx],["#1d1c22",COR]).interpolate(d3.interpolateRgb);
+ cs.forEach(k=>svg.append("text").attr("x",x(k)+x.bandwidth()/2).attr("y",y0+36).attr("text-anchor","middle").attr("font-size",32).attr("font-weight",600).attr("opacity",.7).text(k));
+ ls.forEach(k=>svg.append("text").attr("x",m).attr("y",yy(k)+yy.bandwidth()/2+12).attr("font-size",36).attr("font-weight",600).text(k));
+ D.forEach((d,i)=>{const X=x(d.coluna),Y=yy(d.linha),w=x.bandwidth(),h=yy.bandwidth(),at=.5+(ls.indexOf(d.linha)+cs.indexOf(d.coluna))*.09;
+  svg.append("rect").attr("id","c"+i).attr("x",X).attr("y",Y).attr("width",w).attr("height",h).attr("rx",14).attr("fill",c(d.valor)).attr("opacity",0);
+  tl.fromTo("#c"+i,{opacity:0,scale:.5,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:.5,ease:"back.out(1.6)"},at);
+  if(d.valor===mx){svg.append("text").attr("id","mx").attr("x",X+w/2).attr("y",Y+h/2+h*.13).attr("text-anchor","middle").attr("font-size",Math.min(h*.42,w*.42)).attr("font-weight",700).attr("opacity",0).text(f(d.valor));tl.fromTo("#mx",{opacity:0},{opacity:1,duration:.3},at+.6)}});
+}else{
+ const n=D.length,lh=(y1-y0)/n,duo=D[0].antes!==undefined,mx=d3.max(D,d=>duo?Math.max(d.antes,d.depois):d.valor),x=d3.scaleLinear([0,mx],[0,W-2*m-Math.min(W,H)*.17]);
+ D.forEach((d,i)=>{const Y=y0+i*lh,ft=Math.min(lh*.2,56);svg.append("text").attr("x",m).attr("y",Y+ft).attr("font-size",ft).attr("font-weight",600).text(d.rotulo);
+  (duo?[["antes","#4a4852"],["depois",COR]]:[["valor",hi(d)?COR:"#4a4852"]]).forEach(([k,c],j,a)=>{const h=Math.min(lh*.56/a.length,90)-8,yy=Y+ft*1.35+j*(h+8);
+   const r=svg.append("rect").attr("x",m).attr("y",yy).attr("height",h).attr("rx",12).attr("fill",c),t=svg.append("text").attr("y",yy+h*.74).attr("font-size",h*.8).attr("font-weight",700);
+   anima("b"+i+k,0,d[k],1,.5+i*.15+j*.25,v=>{r.attr("width",Math.max(0,x(v)));t.attr("x",m+x(v)+18).text(f(Math.round(v)))})})});
+}
+tl.to({}, {duration:.01}, __DUR__-.01);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+}
+</script></body></html>

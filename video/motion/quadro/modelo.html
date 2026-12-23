@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=__W__, height=__H__">
+<script src="assets/gsap.min.js"></script><script src="assets/rough.js"></script>
+<style>
+@font-face{font-family:X;src:url(assets/Excalifont.woff2)}
+*{margin:0;box-sizing:border-box}html,body{width:__W__px;height:__H__px;overflow:hidden;background:__FUNDO__}
+#root{position:relative;width:100%;height:100%;overflow:hidden;background:__FUNDO__}
+#root svg{position:absolute;inset:0;width:100%;height:100%}text{font-family:X,cursive}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DUR__" data-width="__W__" data-height="__H__"><svg id="g" viewBox="0 0 __W__ __H__"></svg></div>
+<script>
+{
+const S=__SPEC__,W=__W__,H=__H__,COR=S.cor||"#FF5B2E",TI=S.tinta||"#1e1e1e",NS="http://www.w3.org/2000/svg";
+const g=document.getElementById("g"),rc=rough.svg(g),tl=gsap.timeline({paused:true});let n=0;
+function escreve(txt,x,y,tam,cor,em,anc,larg){const t=document.createElementNS(NS,"text");const ls=[];
+ String(txt).split("\n").forEach(p=>p.split(" ").forEach((w,i)=>{const u=ls.length-1;if(i&&larg&&((ls[u]+" "+w).length*tam*.52)<=larg)ls[u]+=" "+w;else if(i&&!larg)ls[u]+=" "+w;else ls.push(w)}));
+ t.setAttribute("font-size",tam);t.setAttribute("fill",cor);t.setAttribute("text-anchor",anc);const y0=anc==="middle"?y-(ls.length-1)*tam*.6+tam*.34:y+tam*.85;let k=0;const sp=[];
+ ls.forEach((l,i)=>[...l].forEach((c,j)=>{const s=document.createElementNS(NS,"tspan");s.id="ch"+(n)+"_"+(k++);if(j===0){s.setAttribute("x",x);s.setAttribute("y",y0+i*tam*1.2)}s.setAttribute("fill-opacity",0);s.textContent=c===" "?"\u00a0":c;t.appendChild(s);sp.push(s)}));
+ n++;g.appendChild(t);sp.forEach((s,i)=>tl.fromTo(s,{attr:{"fill-opacity":0}},{attr:{"fill-opacity":1},duration:.05,ease:"none"},em+Math.min(i*.03,i*1.1/sp.length)))}
+function desenha(no,em,dur){g.appendChild(no);const ps=[...no.querySelectorAll("path")];ps.forEach((p,i)=>{const L=p.getTotalLength()+1;p.setAttribute("stroke-dasharray",L);p.setAttribute("stroke-dashoffset",L);
+ tl.fromTo(p,{attr:{"stroke-dashoffset":L}},{attr:{"stroke-dashoffset":0},duration:dur,ease:"power1.inOut"},em+i*dur*.35)})}
+if(S.titulo)escreve(S.titulo,120,H>W?290:90,Math.min(W,H)*.08,TI,.1,"start",W-240);
+S.elementos.forEach((e,i)=>{const em=e.em??.6+i*.5,c=e.traco||(e.destaque?COR:TI),o={stroke:c,strokeWidth:6,roughness:1.8,bowing:1.5,seed:i+7,fill:e.preenche||(e.destaque?COR+"55":undefined),fillStyle:"hachure",hachureGap:18,fillWeight:4};
+ const {x,y,l=0,a=0}=e;let no;
+ if(e.tipo==="caixa")no=rc.rectangle(x,y,l,a,o);else if(e.tipo==="circulo")no=rc.ellipse(x+l/2,y+a/2,l,a,o);else if(e.tipo==="losango")no=rc.polygon([[x+l/2,y],[x+l,y+a/2],[x+l/2,y+a],[x,y+a/2]],o);
+ else if(e.tipo==="linha"||e.tipo==="seta"){no=rc.line(x,y,x+l,y+a,o);if(e.tipo==="seta"){const an=Math.atan2(a,l),q=36;[-.5,.5].forEach(d=>no.appendChild(rc.line(x+l,y+a,x+l-q*Math.cos(an+d),y+a-q*Math.sin(an+d),o).firstChild))}}
+ if(no)desenha(no,em,.45);
+ if(e.tipo==="texto")escreve(e.texto,x,y,e.tam||56,e.traco||(e.destaque?COR:TI),em,"start",e.l||W-x-120);
+ else if(e.texto)escreve(e.texto,x+l/2,y+a/2,e.tam||52,TI,em+.3,"middle",l*.86)});
+tl.to({}, {duration:.01}, __DUR__-.01);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+}
+</script></body></html>
