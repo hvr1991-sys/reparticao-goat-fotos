@@ -52,6 +52,7 @@ no painel em Pedidos → "O que o Claude já aprendeu"): valem tanto quanto esta
 | Documental com arquivo | `alcides-film/` | apresentador recortado só nos ganchos, fotos P&B, tarjas amarelas inclinadas, datas em serifa itálica |
 | Arquivo VHS anos 90 | `ceara94-film/` | tela VHS (PLAY, data, contador), letreiro com aberração cromática, polaroids e figurinhas |
 | Festa dourada | `pele1000-film/` | fundo preto com confete, letreiro amarelo/dourado, subtítulo em serifa itálica |
+| Chamada épica de jogo (aguarda aval do dono) | `supercopa2026-film/` | trailer sem narração: lances reais em câmera lenta com cor de cinema, frases curtas, cortes na batida da trilha, rostos frente a frente e cartela com data e hora |
 | Pôster com número gigante | `cr7-988-film/` | atleta recortado na frente de número gigante (Six Caps), zoom batendo em cada troca de foto, flash, tremor |
 
 Comece copiando a pasta do projeto-modelo mais próximo (`cp -r`), apague as cenas e troque o conteúdo:
