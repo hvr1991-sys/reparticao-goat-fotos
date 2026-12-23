@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url("assets/fonts/BarlowCondensed-Bold.woff2") format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url("assets/fonts/BarlowCondensed-SemiBold.woff2") format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:"Barlow Condensed";font-weight:700;text-transform:uppercase;color:#fff}
+#cam,.ab,.s,#atras,#tela{position:absolute;inset:0}
+#cam{transform-origin:50% 45%}
+.mov{position:absolute;inset:0;transform-origin:50% 100%}
+#bm{transform-origin:50% 42%}
+.mov video{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+.s{opacity:0;overflow:hidden}
+.am{background:#ffd318}.pt{background:#0b0b0b}
+.p{position:absolute}
+.g,.k,.w{position:absolute;display:block;overflow:visible}
+svg text{font-family:"Barlow Condensed";font-weight:700}
+.rec{position:absolute;bottom:0;transform-origin:50% 100%}
+#vin{position:absolute;inset:0;background:radial-gradient(ellipse 85% 75% at 50% 46%,rgba(0,0,0,0) 60%,rgba(0,0,0,.5) 100%)}
+#grao{position:absolute;left:-180px;top:-320px;width:1440px;height:2560px;opacity:.1;mix-blend-mode:overlay}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#mosca{position:absolute;top:150px;right:56px;width:150px}
+.t3{perspective:1500px}
+.anel{position:absolute;left:540px;top:880px;width:0;height:0;transform-style:preserve-3d}
+.anel span{position:absolute;left:-90px;top:-150px;width:180px;height:300px;line-height:300px;font-size:270px;text-align:center}
+#fimtx{position:absolute;left:0;top:1000px;width:1080px;text-align:center}
+#fimtx>div{white-space:nowrap}
+.tarja{display:inline-block;background:#ffd318;color:#0b0b0b}
+.mk{display:inline-block;overflow:hidden;vertical-align:top}.mk>span{display:inline-block}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="33.6" data-width="1080" data-height="1920">
+ <div id="cam">
+  <div id="bm" class="mov"><video id="base" class="clip" src="assets/video/base.mp4" data-start="0" data-duration="33.6" data-track-index="0" muted playsinline></video></div>
+  <div id="atras" data-layout-ignore></div>
+  <div id="fm" class="mov"><video id="frente" class="clip" src="assets/video/frente.webm" data-start="0" data-duration="26.8" data-track-index="1" muted playsinline></video></div>
+ </div>
+ <div id="vin"></div>
+ <div id="tela" data-layout-ignore></div>
+ <img id="grao" src="assets/img/grain.png" alt="" /><div id="flash"></div>
+ <img id="mosca" data-layout-ignore src="assets/img/mosca-goat.png" alt="Canal GOAT" />
+ <audio id="som" src="assets/music/mix.wav" data-start="0" data-duration="33.6" data-track-index="5" data-volume="1"></audio>
+</div>
+<script>
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true}),q=t=>Math.round(t*30)/30,B=n=>q(n*.526),FIM=33.6,Y='#ffd318',P='#0b0b0b',W='#fff';
+/* ---------- letras esticadas para caber exatamente numa caixa ---------- */
+const LG={I:.5,1:.72,M:1.32,' ':.4,J:.85,E:.9,F:.88,L:.88,'•':.6},lg=c=>LG[c]||1;
+const st=(cor,oco)=>oco?`fill="none" stroke="${cor}" stroke-width="${oco}"`:`fill="${cor}"`;
+const letra=(c,x,y,w,h,cor,oco)=>`<svg class="k" style="left:${x}px;top:${y}px" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><text x="0" y="${h}" font-size="${h/.7}" textLength="${w}" lengthAdjust="spacingAndGlyphs" ${st(cor,oco)}>${c}</text></svg>`;
+// palavra letra a letra: G(id, texto, x, y, largura, altura, cor, contorno)
+const G=(id,s,x,y,w,h,cor=Y,oco=0)=>{const c=[...s],u=w/c.reduce((a,b)=>a+lg(b),0);let p=0,o='';c.forEach(k=>{const l=lg(k)*u;if(k!==' ')o+=letra(k,p,0,l,h,cor,oco);p+=l});return `<div class="g" id="${id}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${o}</div>`};
+// linha inteira (uma peça só)
+const R=(id,s,x,y,w,h,cor=Y,oco=0)=>`<svg class="w ${id.includes(' ')?id:''}" id="${id.split(' ')[0]}" style="left:${x}px;top:${y}px" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><text x="0" y="${h}" font-size="${h/.7}" textLength="${w}" lengthAdjust="spacingAndGlyphs" ${st(cor,oco)}>${s}</text></svg>`;
+// janela: painel de tela cheia com o vídeo aparecendo dentro das letras
+const J=(id,cor,itens)=>`<svg class="w" id="${id}" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920"><defs><mask id="${id}m" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920"><rect width="1080" height="1920" fill="#fff"/><g id="${id}g">${itens}</g></mask></defs><rect id="${id}r" width="1080" height="1920" fill="${cor}" mask="url(#${id}m)"/></svg>`;
+const T=(id,s,x,y,w,h,f='#000')=>`<g id="${id}"><text x="${x}" y="${y+h}" font-size="${h/.7}" textLength="${w}" lengthAdjust="spacingAndGlyphs" fill="${f}">${s}</text></g>`;
+const cena=(id,d,html,cls='')=>document.getElementById(d).insertAdjacentHTML('beforeend',`<div class="s ${cls}" id="${id}">${html}</div>`);
+const K=s=>[...document.querySelectorAll(s+' .k')];
+const on=(s,a,b)=>{tl.set(s,{opacity:1},a);tl.set(s,{opacity:0},b)};
+const ft=(s,a,b,t)=>tl.fromTo(s,a,{immediateRender:false,...b},t);
+/* ---------- câmera e profundidade: fundo desfocado + jogador na frente ---------- */
+// plano(batida, fim, {y: quanto o jogador desce, bl: desfoque, br: brilho, e: zoom do jogador, dx})
+const plano=(a,b,{y=0,bl=0,br=1,e=1,dx=0,z=.07,f=1}={})=>{a=B(a);const d=B(b)-a-.001,i=Math.min(.36,d*.7);
+ tl.set('#base',{filter:`blur(${bl}px) brightness(${br})`},a);
+ if(bl){ft('#bm',{scale:1.12,x:0,y:y*.45},{scale:1.2,duration:d,ease:'none'},a)}
+ else{ft('#bm',{scale:1.4,x:dx,y:0},{scale:1.03,x:0,duration:i,ease:'power4.out'},a);tl.to('#bm',{scale:1.03+z,duration:d-i,ease:'none'},a+i)}
+ tl.set('#fm',{opacity:f},a);
+ if(bl){ft('#fm',{scale:e*1.0,x:dx,y:y+420},{x:0,y,scale:e*1.02,duration:i,ease:'power4.out'},a);tl.to('#fm',{scale:e*(1.02+z),duration:d-i,ease:'none'},a+i);tl.set('#fm',{transformOrigin:'50% 100%'},a)}
+ else{tl.set('#fm',{transformOrigin:'50% 42%'},a);ft('#fm',{scale:1.4,x:dx,y:0},{scale:1.03,x:0,duration:i,ease:'power4.out'},a);tl.to('#fm',{scale:1.03+z,duration:d-i,ease:'none'},a+i)}
+};
+const RET={bl:24,br:.42};
+plano(0,2,{...RET,y:370});plano(2,4,{dx:120});plano(4,5,{dx:-160});plano(5,6,{...RET,y:470,dx:-200});plano(6,8,{br:.6,z:.05});
+plano(8,9,{dx:180});plano(9,11,{...RET,y:470});plano(11,12,{...RET,y:480,dx:260});plano(12,15,{f:0});
+plano(15,17,{f:0,z:.12});plano(17,19,{f:0});plano(19,20,{...RET,y:430});plano(20,21,{...RET,y:470,dx:220});plano(21,25,{...RET,y:480,e:1.12,z:.05});
+plano(25,26,{f:0,dx:120});plano(26,27,{f:0,dx:-120});plano(27,29,{...RET,y:380,z:.04});[29,30,31,32].forEach(n=>plano(n,n+1,{f:0,dx:n%2?150:-150}));
+plano(33,36,{f:0});plano(36,37,{f:0});plano(37,38,{f:0});plano(38,39,{f:0});plano(39,42,{br:.62,z:.05});
+plano(42,43.5,{...RET,y:700,dx:-240,e:1.08});plano(43.5,44,{f:0});plano(44,46,{...RET,y:560});plano(46,47,{...RET,y:480,e:1.15});plano(47,48.5,{f:0});
+plano(48.5,49.5,{dx:140});plano(49.5,50,{dx:-140});plano(50,50.5,{dx:140});plano(50.5,51,{dx:-140});
+const bate=(t,f=.5,k=16)=>{tl.set('#flash',{opacity:f},t);tl.to('#flash',{opacity:0,duration:.26,ease:'power2.out'},t+.034);
+ [[k,-k*.7],[-k*.8,k*.6],[k*.5,k*.4],[-k*.3,-k*.2],[0,0]].forEach(([x,y],i)=>tl.set('#cam,#tela',{x,y,scale:i<4?1.04:1},t+i*2/30))};
+[[0,.5,16],[2,.3,14],[3,.5,24],[6,.35,12],[8,.3,14],[9,.4,16],[12,.5,20],[15,.3,10],[17,.9,28],[19,.4,14],[23.5,.45,20],[25,.35,14],[29,.8,28],[31,.3,14],[33.5,.6,24],[36,.3,14],[37,.3,16],[39,.5,18],[42,.4,14],[43.5,.3,14],[44,.4,14],[47,.6,26],[48.5,.4,18],[51,1,0]].forEach(([n,f,k])=>bate(B(n),f,k));
+const mosca=[];const claro=(a,b)=>{tl.set('#mosca',{filter:'invert(1)'},a);tl.set('#mosca',{filter:'invert(0)'},b)};
+
+/* 1 ELE gigante atrás do Cristiano; FEZ deitado no gramado; O GOL com o vídeo dentro das letras */
+cena('s1','atras',G('ele','ELE',50,330,980,600));on('#s1',0,B(2));
+ft(K('#ele'),{y:1100,scaleY:.4,transformOrigin:'50% 100%'},{y:0,scaleY:1,duration:.42,ease:'power4.out',stagger:.06},0);
+tl.to(K('#ele'),{y:-26,duration:.16,yoyo:true,repeat:1,ease:'sine.out',stagger:.05},B(1));tl.to('#ele',{scaleY:.02,transformOrigin:'50% 0%',duration:.16,ease:'power3.in'},B(2)-.17);
+cena('s2','atras',`<div class="ab" style="perspective:900px"><div class="ab" id="fezp" style="transform-origin:50% 75%">${G('fez','FEZ',130,1390,820,430,Y)}</div></div>`);on('#s2',B(2),B(3));
+ft('#fezp',{rotationX:88,y:300},{rotationX:26,y:0,duration:.4,ease:'power4.out'},B(2));tl.to('#fezp',{rotationX:22,duration:.2,ease:'none'},B(2)+.4);
+cena('s3','tela',J('jg',Y,T('jg1','O',50,340,330,360)+T('jg2','GOL',50,790,980,960)));on('#s3',B(3),B(5));
+ft('#jg1',{x:-600},{x:0,duration:.3,ease:'power4.out'},B(3));ft('#jg2',{scaleY:0,svgOrigin:'540 1750'},{scaleY:1,duration:.55,ease:'elastic.out(1,.5)'},B(3));
+ft('#jgg',{scale:1,svgOrigin:'782 1300'},{scale:1.06,duration:B(4)-B(3)+.15,ease:'none'},B(3));tl.to('#jgg',{scale:26,duration:B(5)-B(4)-.17,ease:'expo.in'},B(4)+.15);claro(B(3),B(5)-.1);
+/* 2 MAS / A TAÇA / FOI DO AL AHLI */
+cena('s4','atras',G('mas','MAS',50,330,980,560,W));on('#s4',B(5),B(6));
+ft(K('#mas'),{scaleY:0,transformOrigin:'50% 0%'},{scaleY:1,duration:.3,ease:'power4.out',stagger:.05},B(5));
+cena('s5','atras',G('ta','TA',30,430,350,620)+G('ca','ÇA',700,430,350,620));on('#s5',B(6),B(8));
+ft('#ta',{x:700,opacity:0},{x:0,opacity:1,duration:.45,ease:'expo.out'},B(6));ft('#ca',{x:-700,opacity:0},{x:0,opacity:1,duration:.45,ease:'expo.out'},B(6));tl.to('#ta',{x:-14,duration:.6,ease:'none'},B(6)+.45);tl.to('#ca',{x:14,duration:.6,ease:'none'},B(6)+.45);
+cena('s6','tela',`<div class="p am" id="faixa1" style="left:0;top:1240px;width:1080px;height:560px"></div>`+G('foi','FOI DO',60,1300,500,130,P)+G('ahli1','AL AHLI',60,1470,960,270,P));on('#s6',B(7),B(8));
+ft('#faixa1',{scaleX:0,transformOrigin:'0% 50%'},{scaleX:1,duration:.22,ease:'power4.out'},B(7)-.02);ft(K('#foi').concat(K('#ahli1')),{x:-900,opacity:0},{x:0,opacity:1,duration:.3,ease:'power4.out',stagger:.012},B(7)+.03);
+/* 3 DE UM LADO no gramado; TONEY em paredes de linhas correndo atrás dele */
+cena('s7','atras',R('du1','DE UM',40,340,1000,640,W)+R('du2','LADO',40,1080,1000,700,Y));on('#s7',B(8),B(9));
+ft('#du1',{x:-1100},{x:0,duration:.34,ease:'power4.out'},B(8));ft('#du2',{x:1100},{x:0,duration:.34,ease:'power4.out'},B(8)+.05);
+const parede=(id,s,n,h,gap,y0,w,cor)=>Array.from({length:n},(_,i)=>[0,1,2].map(k=>R(`${id}${i}_${k} ${id}${i}`,s,-600+k*(w+60)+(i%2)*-260,y0+i*(h+gap),w,h,cor,i%2?6:0)).join('')).join('');
+const corre=(id,n,a,b,v=420)=>{for(let i=0;i<n;i++)ft('.'+id+i,{x:i%2?0:v*.4},{x:i%2?v:-v*.6,duration:b-a,ease:'none'},a)};
+cena('s8','atras',`<div class="ab" id="s8c">${`<div class="ab am"></div>`+parede('tn','TONEY',5,290,56,350,820,P)}</div>`);on('#s8',B(9)-.0,B(11));
+ft('#s8c',{clipPath:'circle(0px at 540px 1000px)'},{clipPath:'circle(1300px at 540px 1000px)',duration:.34,ease:'power3.inOut'},B(9));corre('tn',5,B(9),B(11));claro(B(9)+.22,B(11));
+cena('s9','atras',`<div class="ab pt"></div>`+parede('tp','TONEY',5,290,56,350,820,Y));on('#s9',B(11),B(12));corre('tp',5,B(11),B(12),-300);
+/* 4 O ARTILHEIRO: 20 gols na liga (placar) */
+const rolo=(id,x,y,w,h,ate,voltas,cor)=>{const n=voltas*10+ate;let o='';for(let i=0;i<=n;i++)o+=letra(i%10,0,i*(h+80),w,h,cor);return [`<div class="p" style="left:${x}px;top:${y}px;width:${w}px;height:${h+4}px;overflow:hidden"><div class="p" id="${id}" style="left:0;top:0">${o}</div></div>`,n*(h+80)]};
+const v1=rolo('r1',70,530,440,640,2,1,P),v2=rolo('r2',570,530,440,640,0,2,P);
+cena('s10','tela',`<div class="ab am" id="s10b"></div>`+G('art','O ARTILHEIRO',60,350,780,120,P)+`<div class="ab" id="vinte">${v1[0]+v2[0]}</div>`+
+ G('g20a','GOLS',60,1240,960,250,P)+`<div class="p pt" id="g20t" style="left:0;top:1550px;width:1080px;height:230px"></div>`+G('g20b','NA LIGA SAUDITA',60,1605,960,120,Y)+`<img class="rec" id="ft20" src="assets/img/toney.webp" alt="Ivan Toney com o troféu de artilheiro" style="width:1500px;left:-215px">`);
+on('#s10',B(12),B(15));claro(B(12),B(15));ft('#s10b',{scaleY:0,transformOrigin:'50% 100%'},{scaleY:1,duration:.16,ease:'power3.out'},B(12));
+ft('#ft20',{y:900,rotation:5},{y:120,rotation:0,duration:.4,ease:'back.out(1.2)'},B(12));ft(K('#art'),{y:-260},{y:0,duration:.35,ease:'power4.out',stagger:.015},B(12)+.05);
+ft('#r1',{y:0},{y:-v1[1],duration:.62,ease:'power3.out'},B(12)+.05);ft('#r2',{y:0},{y:-v2[1],duration:.74,ease:'back.out(.6)'},B(12)+.05);
+tl.to('#ft20',{y:1500,duration:.24,ease:'power3.in'},B(13.5)-.22);
+ft(K('#g20a'),{scaleY:0,transformOrigin:'50% 0%'},{scaleY:1,duration:.35,ease:'back.out(2)',stagger:.04},B(13.5));tl.set('#g20a,#g20t,#g20b',{opacity:0},0);tl.set('#g20a,#g20t,#g20b',{opacity:1},B(13.5)-.02);
+ft('#g20t',{x:-1080},{x:0,duration:.25,ease:'power4.out'},B(13.5)+.08);ft(K('#g20b'),{y:170,opacity:0},{y:0,opacity:1,duration:.28,ease:'power3.out',stagger:.012},B(13.5)+.18);
+ft('#vinte',{scale:1.1,transformOrigin:'50% 44%'},{scale:1,duration:.4,ease:'back.out(2)'},B(13.5));tl.to('#s10',{x:-1080,duration:.16,ease:'power3.in'},B(15)-.17);
+/* 5 fresta nos olhos: DO OUTRO / ELE */
+cena('s11','tela',`<div class="p pt" id="fc" style="left:0;top:-1200px;width:1080px;height:1680px"></div><div class="p pt" id="fb" style="left:0;top:840px;width:1080px;height:1900px"></div>`+G('dout','DO OUTRO',60,340,760,100,W)+G('ele2','ELE',50,920,980,860));on('#s11',B(15),B(17));
+ft('#fc',{y:170},{y:0,duration:.4,ease:'power3.out'},B(15));ft('#fb',{y:-190},{y:0,duration:.4,ease:'power3.out'},B(15));ft(K('#dout'),{y:60,opacity:0},{y:0,opacity:1,duration:.3,ease:'power3.out',stagger:.02},B(15)+.06);
+tl.set('#ele2',{opacity:0},0);tl.set('#ele2',{opacity:1},B(16));ft(K('#ele2'),{scaleY:0,transformOrigin:'50% 0%'},{scaleY:1,duration:.3,ease:'expo.out',stagger:.05},B(16));
+tl.to('#fc,#dout',{y:-900,duration:.2,ease:'power3.in'},B(17)-.21);tl.to('#fb,#ele2',{y:1200,duration:.2,ease:'power3.in'},B(17)-.21);
+/* 6 CRISTIANO RONALDO: letras girando atrás do recorte; depois CR7 atrás dos lances */
+cena('s12','tela',`<div class="ab pt"></div><div class="ab t3">${G('cri','CRISTIANO',50,340,790,190,W)+G('ron','RONALDO',50,590,980,520)}</div><img class="rec" id="cr" src="assets/img/cr7.webp" alt="Cristiano Ronaldo de braços abertos" style="width:1330px;left:-125px">`);on('#s12',B(17),B(19));
+ft(K('#ron'),{rotationY:100,transformOrigin:'0% 50%'},{rotationY:0,duration:.42,ease:'back.out(1.4)',stagger:.045},B(17));ft(K('#cri'),{rotationX:-100,transformOrigin:'50% 0%'},{rotationX:0,duration:.4,ease:'back.out(1.6)',stagger:.025},B(17)+.04);
+ft('#cr',{scale:1.7,y:500},{scale:1,y:0,duration:.34,ease:'power4.out'},B(17));tl.to('#cr',{scale:1.06,duration:.7,ease:'none'},B(17)+.34);tl.to('#ron',{y:-22,duration:.7,ease:'none'},B(17)+.34);
+cena('s13','atras',G('cr7','CR7',50,330,980,680));on('#s13',B(19),B(21));ft(K('#cr7'),{x:i=>[-900,0,900][i],y:i=>i==1?-1100:0},{x:0,y:0,duration:.34,ease:'power4.out'},B(19));
+ft('#cr7',{scale:1.08,transformOrigin:'50% 0%'},{scale:1,duration:.4,ease:'power4.out'},B(20));tl.to(K('#cr7'),{opacity:.15,duration:.034,yoyo:true,repeat:3,stagger:.034},B(20.5));
+/* 7 991 rolando atrás dele; GOLS NA CARREIRA com o vídeo dentro */
+const n1=rolo('n1',40,330,330,640,9,1,Y),n2=rolo('n2',400,330,330,640,9,2,Y),n3=rolo('n3',760,330,250,640,1,3,Y);
+cena('s14','atras',`<div class="ab" id="nove">${n1[0]+n2[0]+n3[0]}</div>`);on('#s14',B(21),B(25));
+[n1,n2,n3].forEach((n,i)=>ft('#n'+(i+1),{y:0},{y:-n[1],duration:B(23.5)-B(21)-(2-i)*.14,ease:'power2.inOut'},B(21)));
+ft('#nove',{scale:1.05,transformOrigin:'50% 35%'},{scale:1,duration:.6,ease:'elastic.out(1,.4)'},B(23.5));tl.to('#nove',{y:1700,duration:.2,ease:'power3.in'},B(25)-.2);
+cena('s15','tela',J('jc',P,T('jc1','GOLS',50,340,790,420)+T('jc2','NA',50,830,980,400)+T('jc3','CARREIRA',50,1300,980,460)));on('#s15',B(25),B(27));
+ft('#jc1',{x:-1100},{x:0,duration:.34,ease:'power4.out'},B(25));ft('#jc2',{x:1100},{x:0,duration:.34,ease:'power4.out'},B(25)+.07);ft('#jc3',{x:-1100},{x:0,duration:.34,ease:'power4.out'},B(25)+.14);
+tl.set('#jcr',{attr:{fill:Y}},B(26));claro(B(26),B(27));tl.to('#jc1,#jc3',{x:1100,duration:.2,ease:'power3.in'},B(27)-.2);tl.to('#jc2',{x:-1100,duration:.2,ease:'power3.in'},B(27)-.2);
+/* 8 AGORA; REVANCHE de pé ocupando a tela inteira */
+cena('s16','atras',G('ago','AGORA',50,340,980,520,W));on('#s16',B(27),B(29));
+ft(K('#ago'),{opacity:0,filter:'blur(30px)',scale:1.5},{opacity:1,filter:'blur(0px)',scale:1,duration:.55,ease:'power2.out',stagger:.05},B(27));tl.to('#ago',{scale:1.07,duration:.4,ease:'none'},B(28.2));
+cena('s17','tela',J('jr',Y,`<g transform="translate(822 1850) rotate(-90)">${T('jr1','REVANCHE',0,-715,1780,715)}</g>`)+`<div class="ab" id="revp"><div class="ab am" id="revf"></div>${`<div class="p" style="left:0;top:0;width:0;height:0;transform:translate(822px,1850px) rotate(-90deg)">${G('rev','REVANCHE',0,-715,1780,715,P)}</div>`}</div>`);on('#s17',B(29)-.2,B(33));
+ft(K('#rev'),{scaleY:0,transformOrigin:i=>i%2?'50% 100%':'50% 0%'},{scaleY:1,duration:.2,ease:'power4.in',stagger:.0},B(29)-.2);tl.set('#s17',{opacity:1},B(29)-.2);tl.set('#jr',{opacity:0},0);tl.set('#jr',{opacity:1},B(30));ft('#revf',{scaleX:0,transformOrigin:'0% 50%'},{scaleX:1,duration:.14,ease:'power3.out'},B(29)-.2);tl.set('#revp',{opacity:0},B(30));
+[[30,Y],[31,P],[31.5,Y],[32,P],[32.5,Y]].forEach(([n,c])=>{tl.set('#jrr',{attr:{fill:c}},B(n));if(c===Y)claro(B(n),B(n===30?31:n+.5))});claro(B(29)-.1,B(30)-.02);
+ft('#jrg',{scale:1,svgOrigin:'540 960'},{scale:1.05,duration:B(32.5)-B(30),ease:'none'},B(30));ft('#revp',{scale:.92},{scale:1,duration:.4,ease:'power4.out'},B(29));
+/* 9 frente a frente: rostos recortados, tela dividida em duas cores */
+const ff=c=>R('fr1'+c,'FRENTE',50,930,980,400,c=='a'?P:Y)+R('fr2'+c,'A FRENTE',50,1400,980,400,c=='a'?P:Y);
+cena('s18','tela',`<div class="ab" id="ma" style="clip-path:inset(0 540px 0 0)"><div class="ab am"></div><img class="p" id="ra" src="assets/img/toney-face.webp" alt="Ivan Toney" style="height:900px;left:-20px;top:0"><div class="p am" style="left:0;top:880px;width:1080px;height:1040px"></div>${ff('a')}</div>
+<div class="ab" id="mb" style="clip-path:inset(0 0 0 540px)"><div class="ab pt"></div><img class="p" id="rb" src="assets/img/cr7-face.webp" alt="Cristiano Ronaldo" style="height:900px;right:-20px;top:0"><div class="p pt" style="left:0;top:880px;width:1080px;height:1040px"></div>${ff('b')}</div>`);on('#s18',B(33),B(36));
+ft('#ma',{y:-1920},{y:0,duration:.26,ease:'power4.out'},B(33));ft('#mb',{y:1920},{y:0,duration:.26,ease:'power4.out'},B(33));
+ft('#ra',{x:-420},{x:0,duration:B(33.5)-B(33),ease:'power4.in'},B(33));ft('#rb',{x:420},{x:0,duration:B(33.5)-B(33),ease:'power4.in'},B(33));tl.to('#ra',{x:26,duration:1.2,ease:'none'},B(33.5));tl.to('#rb',{x:-26,duration:1.2,ease:'none'},B(33.5));
+ft('#fr1a,#fr1b',{x:-1100},{x:0,duration:.3,ease:'power4.out'},B(33.5));ft('#fr2a,#fr2b',{x:1100},{x:0,duration:.3,ease:'power4.out'},B(34.5));
+tl.to('#ma',{y:1920,duration:.2,ease:'power3.in'},B(36)-.2);tl.to('#mb',{y:-1920,duration:.2,ease:'power3.in'},B(36)-.2);
+/* 10 DOIS + sanfona GIGANTES de tela cheia */
+cena('s19','tela',R('doi','DOIS',50,340,980,1440,Y));on('#s19',B(36),B(37));ft('#doi',{scaleX:0,transformOrigin:'0% 50%'},{scaleX:1,duration:.3,ease:'power4.out'},B(36));
+cena('s20','tela',`<div class="p am" style="left:0;top:0;width:1080px;height:330px"></div>`+[0,1,2,3,4].map(i=>`<div class="p" id="sf${i}" style="left:0;top:0;width:1080px;height:1000px;transform-origin:0 0;${i%2?'':'background:'+Y}">${R('sg'+i,'GIGANTES',50,90,980,820,i%2?Y:P)}</div>`).join(''));on('#s20',B(37),B(39));
+{const E=[[3,1,1,1,1],[1,4,1,1,1],[1,1,4.5,1,1],[1,1,1,4,1],[1,1.6,1.6,1.6,1]];E.forEach((e,j)=>{let y=310;const u=1610/e.reduce((a,b)=>a+b),t=B(37)+j*(B(39)-B(37))/5;e.forEach((v,i)=>{const o={y,scaleY:v*u/1000};if(j==0)tl.set('#sf'+i,o,t);else tl.to('#sf'+i,{...o,duration:.17,ease:'back.out(1.3)'},t);y+=v*u})})}
+claro(B(37),B(39));
+/* 11 anel 3D em volta da taça */
+{const s=[...'SUPERCOPA SAUDITA • '],n=s.length,anel=(id,c,v)=>`<div class="ab t3"><div class="anel" id="${id}">${s.map((k,i)=>`<span style="color:${c};transform:rotateY(${(i*360/n).toFixed(2)}deg) translateZ(470px);${v?'backface-visibility:hidden':''}">${k}</span>`).join('')}</div></div>`;
+cena('s21','atras',anel('an1','#a88a10',0));cena('s22','tela',anel('an2',Y,1)+G('uma','UMA TAÇA',60,1480,960,300,W));}
+on('#s21',B(39),B(42));on('#s22',B(39),B(42));
+ft('#an1,#an2',{rotationX:-60,rotationY:120,scale:2.4,opacity:0},{rotationX:-10,rotationY:0,scale:1,opacity:1,duration:.6,ease:'power4.out'},B(39));tl.to('#an1,#an2',{rotationY:-110,duration:B(42)-B(39)-.6,ease:'none'},B(39)+.6);
+ft(K('#uma'),{y:500},{y:0,duration:.4,ease:'back.out(1.5)',stagger:.03},B(39.4));tl.to('#an1,#an2',{scale:2.6,opacity:0,duration:.18,ease:'power3.in'},B(42)-.18);
+/* 12 AL AHLI, X, AL NASSR */
+cena('s23','atras',G('aah','AL AHLI',50,340,980,560,W));on('#s23',B(42),B(43.5));ft(K('#aah'),{y:900},{y:0,duration:.36,ease:'expo.out',stagger:{each:.035,from:'edges'}},B(42));
+cena('s24','tela',`<div class="ab am"></div>`+R('xis','X',90,420,900,1200,P));on('#s24',B(43.5),B(44));ft('#xis',{scale:4,rotation:90,transformOrigin:'50% 50%'},{scale:1,rotation:0,duration:.2,ease:'power4.out'},B(43.5));claro(B(43.5),B(44));
+cena('s25','atras',G('nas','AL NASSR',50,340,980,560,Y));on('#s25',B(44),B(46));ft(K('#nas'),{scaleX:0,transformOrigin:'50% 50%'},{scaleX:1,duration:.36,ease:'back.out(1.8)',stagger:{each:.035,from:'center'}},B(44));
+/* 13 A GRANDE FINAL SUPERCOPA SAUDITA */
+cena('s26','atras',G('agr','A GRANDE',50,340,980,540,W));on('#s26',B(46),B(47));ft('#agr',{scaleX:3,x:900,skewX:-30,transformOrigin:'0% 50%'},{scaleX:1,x:0,skewX:0,duration:.32,ease:'power4.out'},B(46));
+cena('s27','tela',[...'FINAL'].map((c,i)=>{const w=216;return `<div class="p col" style="left:${i*w}px;top:0;width:${w+1}px;height:1920px;background:${i%2?P:Y}">${letra(c,c=='I'?62:24,350,c=='I'?92:172,1430,i%2?Y:P)}</div>`}).join(''));on('#s27',B(47)-.2,B(48.5));
+ft('.col',{y:i=>i%2?1920:-1920},{y:0,duration:.2,ease:'power4.in'},B(47)-.2);ft('.col .k',{scaleY:0,transformOrigin:'50% 100%'},{scaleY:1,duration:.5,ease:'back.out(1.1)',stagger:.03},B(47));claro(B(47)-.05,B(48.5)-.1);
+tl.to('.col',{y:i=>i%2?-1920:1920,duration:.18,ease:'power3.in'},B(48.5)-.18);
+const dg=[...Array(8)].map((_,i)=>[0,1].map(k=>R(`dg${i}_${k} dg${i}`,i%2?'SAUDITA':'SUPERCOPA',-500+k*1240,-160+i*300,1180,230,Y,5)).join('')).join('');
+cena('s28','atras',`<div class="ab" style="clip-path:inset(330px 0 0 0);opacity:.75"><div class="ab" style="transform:rotate(-8deg) scale(1.1)">${dg}</div></div>`);on('#s28',B(48.5),B(51));for(let i=0;i<8;i++)ft('.dg'+i,{x:i%2?-260:160},{x:i%2?160:-260,duration:B(51)-B(48.5),ease:'none'},B(48.5));
+cena('s29','tela',`<div class="ab" style="transform:rotate(-6deg)"><div class="p am" id="sb1" style="left:-80px;top:1070px;width:1240px;height:320px"></div>${G('sup','SUPERCOPA',60,1115,930,230,P)}<div class="p pt" id="sb2" style="left:-80px;top:1390px;width:1240px;height:320px"></div>${G('sau','SAUDITA',60,1435,880,230,Y)}</div>`);on('#s29',B(48.5),B(51));
+ft('#sb1',{x:-1300},{x:0,duration:.25,ease:'power4.out'},B(48.5));ft(K('#sup'),{x:-1200},{x:0,duration:.34,ease:'power4.out',stagger:{each:.018,from:'end'}},B(48.5)+.04);
+tl.set('#sb2,#sau',{opacity:0},0);tl.set('#sb2,#sau',{opacity:1},B(49.5));ft('#sb2',{x:1300},{x:0,duration:.25,ease:'power4.out'},B(49.5));ft(K('#sau'),{x:1200},{x:0,duration:.34,ease:'power4.out',stagger:.018},B(49.5)+.04);
+/* ---------- encerramento ---------- */
+cena('fim','tela',`<div class="ab" style="background:#000"></div><div class="ab" id="fx">${R('fxx','X',240,110,600,760,Y)}</div><img class="p" id="fa" src="assets/img/toney-face.webp" alt="Ivan Toney" style="height:960px;left:-110px;top:0"><img class="p" id="fbb" src="assets/img/cr7-face.webp" alt="Cristiano Ronaldo" style="height:960px;right:-110px;top:0">
+<div class="ab" style="background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 14%,rgba(0,0,0,0) 36%,#000 49%)"></div>
+<div id="fimtx"><div id="z2" style="font-size:142px;line-height:1.1"><span class="mk"><span>Al Ahli</span></span> <span class="mk" style="color:#ffd318;font-size:104px;line-height:1.65"><span>x</span></span> <span class="mk"><span>Al Nassr</span></span></div>
+<div id="z1" class="tarja" style="font-size:70px;line-height:1.25;letter-spacing:.06em;padding:0 40px;margin-top:8px">Final da Supercopa Saudita</div>
+<div id="z3" style="margin-top:34px;font-size:176px;line-height:1.1"><span class="mk"><span id="z3a" style="color:#ffd318">23/12</span></span> <span class="mk"><span id="z3b">13h</span></span></div>
+<div id="z5" style="font-size:40px;letter-spacing:.14em;font-weight:600;color:#cfcfcf">Horário de Brasília</div>
+<div style="margin-top:30px;font-size:96px;line-height:1.15"><span class="mk"><span id="z4">Ao vivo no <b style="color:#ffd318">Canal GOAT</b></span></span></div></div>`);
+const Z=B(51);tl.set('#fim',{opacity:1},Z);
+ft('#fxx',{scale:5,rotation:-90,transformOrigin:'50% 50%'},{scale:1,rotation:0,duration:.4,ease:'power4.out'},Z);tl.to('#fxx',{scale:1.12,duration:FIM-Z-.4,ease:'none'},Z+.4);
+ft('#fa',{x:-800},{x:0,duration:.45,ease:'power4.out'},Z);ft('#fbb',{x:800},{x:0,duration:.45,ease:'power4.out'},Z);tl.to('#fa',{x:22,duration:FIM-Z-.45,ease:'none'},Z+.45);tl.to('#fbb',{x:-22,duration:FIM-Z-.45,ease:'none'},Z+.45);
+ft('#z2 .mk>span',{yPercent:110},{yPercent:0,duration:.45,ease:'power4.out',stagger:.08},Z+.1);ft('#z1',{clipPath:'inset(0 50% 0 50%)'},{clipPath:'inset(0 0% 0 0%)',duration:.4,ease:'power4.inOut'},Z+.35);
+ft('#z3a',{yPercent:-110},{yPercent:0,duration:.4,ease:'power4.out'},B(52.5));ft('#z3b',{yPercent:110},{yPercent:0,duration:.4,ease:'power4.out'},B(54));tl.set('#z3a,#z3b,#z4',{yPercent:110},0);
+ft('#z5',{opacity:0},{opacity:1,duration:.3},B(54)+.25);tl.set('#z5',{opacity:0},0);ft('#z4',{yPercent:110},{yPercent:0,duration:.45,ease:'power4.out'},B(55.5));
+for(let i=0;i<FIM*12;i++)tl.set('#grao',{x:(i*73)%170-85,y:(i*131)%300-150},i/12);
+window.__timelines.main=tl;
+</script>
+</body>
+</html>
