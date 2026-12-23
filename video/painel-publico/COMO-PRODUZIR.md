@@ -45,6 +45,18 @@ vinheta passa por cima do fim do vídeo; não precisa de fade nem de tela preta 
 
 **Trilha pedida** (edição completa): o painel acrescenta ao fim do briefing uma linha `Trilha: <estilo> — <detalhe>`. Escolha a música por esse estilo (só com licença segura); "Sem trilha" = só voz e efeitos; sem a linha, o editor escolhe.
 
+**Narração pelo Magnific** (edição completa): o painel acrescenta ao fim do briefing `Narração: Magnific — <nome> (voz <id>)`; sem essa
+linha, não gere voz nenhuma. É o dono quem escolheu e autorizou gastar os créditos dele nesse pedido. Antes de editar, confira se as
+ferramentas do Magnific estão na sessão (`audio_tts`); se não estiverem, não troque por outra voz: marque `erro` com "O Magnific não está
+ligado à rotina de produção: em claude.ai/code/routines, abra "Produção GOAT: pedido do painel", adicione o conector Magnific e me peça de novo."
+Com elas: texto = `roteiro` do pedido, sem mudar o sentido (sem roteiro, escreva um curto só com o que está no briefing, sem inventar fato);
+`audio_tts_direction` e depois `audio_tts` com `voiceId` do pedido, `eleven_v4`, estabilidade 0.35, começando por
+`[casual Brazilian Portuguese accent, talking to a friend, upbeat]` (tire o "upbeat" se o tema pedir seriedade), **uma gravação só**, com
+`[pause 1s]` entre blocos; números e siglas por extenso. Transcreva e confira nomes e placar; no máximo **uma** regravação, só se algo saiu
+errado (~200 créditos por minuto). Baixe para `assets/`, siga a skill `motion-narrado` (nada aparece antes de ser dito) e deixe a trilha baixa
+sob a voz. Se houver vídeo bruto com fala, a narração não fala por cima dela. Nas notas da entrega: voz usada e "marcar o post como
+conteúdo com voz gerada por IA".
+
 **Edição rápida** (pedido com `tarja` preenchido): não é HyperFrames nem criação; o dono montou tudo no editor do
 painel e o vídeo só aplica o que ele viu na prévia. `tarja.camada.url` (tarja + textos) e `tarja.fixo.url` (mosca) são PNGs
 do tamanho do formato (`tarja.formato`: `9:16` = 1080×1920, `16:9` = 1920×1080; o `rapido.py` lê sozinho e, em 16:9,

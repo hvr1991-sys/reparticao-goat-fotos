@@ -225,6 +225,7 @@ function renderSum() {
 }
 $("#f").addEventListener("input", renderSum);
 $("#f").addEventListener("change", renderSum);
+$("#narra").addEventListener("change", () => { $("#narraN").hidden = !$("#narra").value; });
 $("#f").addEventListener("submit", (e) => e.preventDefault());
 
 const STAT = { enviado: "Enviado", producao: "Em produção", pronto: "Pronto", erro: "Precisa de ajuda", ajuste: "Ajustando", aprovar: "Aprovar prévia", arquivado: "Arquivado" };
@@ -420,7 +421,7 @@ $("#go").onclick = async () => {
   try {
     const r = await api("criarPedido", { titulo, roteiro,
       // estilo de trilha vai junto do briefing: a sessão do Claude já lê o briefing inteiro
-      briefing: [briefing, !rapida() && ($("#trilha").value || $("#trilhaObs").value.trim()) ? `Trilha: ${$("#trilha").value || "o editor escolhe"}${$("#trilhaObs").value.trim() ? " — " + $("#trilhaObs").value.trim() : ""}` : ""].filter(Boolean).join("\n\n"), bruto: S.bruto, apoio: S.apoio, referencias: [...S.sel], formato: fmt(), mosca: moscaSel(), moscaArquivo: S.mosca, vinheta: fmt() === "16:9" && $("#vinheta").checked, comLegenda: $("#comLeg").checked, semLegenda: $("#semLeg").checked, tarja: rapida() ? await ED.exportar() : null, linha: rapida() ? null : await montagem() });
+      briefing: [briefing, !rapida() && ($("#trilha").value || $("#trilhaObs").value.trim()) ? `Trilha: ${$("#trilha").value || "o editor escolhe"}${$("#trilhaObs").value.trim() ? " — " + $("#trilhaObs").value.trim() : ""}` : "", !rapida() && $("#narra").value ? `Narração: Magnific — ${$("#narra").value}` : ""].filter(Boolean).join("\n\n"), bruto: S.bruto, apoio: S.apoio, referencias: [...S.sel], formato: fmt(), mosca: moscaSel(), moscaArquivo: S.mosca, vinheta: fmt() === "16:9" && $("#vinheta").checked, comLegenda: $("#comLeg").checked, semLegenda: $("#semLeg").checked, tarja: rapida() ? await ED.exportar() : null, linha: rapida() ? null : await montagem() });
     msg.className = r.disparado ? "msg ok" : "msg err";
     msg.textContent = r.disparado ? "Pedido enviado. O Claude já começou: acompanhe em Pedidos." : `Pedido salvo, mas ${r.motivo}`;
     if (r.disparado) { const tipo = rapida() ? "rapida" : "completa"; $("#f").reset(); document.querySelector(`input[name=tipo][value=${tipo}]`).checked = true; S.bruto = []; S.apoio = []; S.sel.clear(); S.mosca = null; $("#moscaDrop").hidden = true; $("#moscaMsg").textContent = "PNG com fundo transparente"; mostrarTipo(); ED.limpar(); renderList("bruto"); renderList("apoio"); }

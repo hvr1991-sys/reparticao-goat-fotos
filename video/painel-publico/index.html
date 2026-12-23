@@ -612,6 +612,34 @@ body[data-v=lance] #vLance{display:grid}body[data-v=lance] #ordem{display:none}
 @media(max-width:820px){#vLance{grid-template-columns:minmax(0,1fr);height:auto;padding-bottom:30px}#vLance .lado1{border:0;overflow:visible}#vLance[data-passo="1"] .lado1,#vLance:has(#laVer2 :is(img,video)) .lado1{order:2}#vLance .palco{display:block}
   #vLance .cena{padding:0;container-type:inline-size}#vLance .q{width:min(100%,54vh*var(--ar));border-radius:0}#vLance .dica{font-size:12px;left:8px;top:8px;padding:5px 8px}#vLance .b2,#vLance .barra .seg button{min-height:42px}#vLance .campo{font-size:16px}#vLance .barra{padding:12px 14px 16px}
   #vLance .prv{padding:12px 16px;gap:12px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity}#vLance .prv.ds{display:none}#vLance .prv figure{flex:none;scroll-snap-align:center}#vLance .prv img{max-height:62vh;max-width:86vw}#vLance .fim{grid-template-columns:1fr;justify-items:center;gap:18px;padding:16px}#vLance .fim video{max-height:56vh}}
+/* ---------- linha do tempo nova (kit 0.5.1): aba ao lado da atual, só no computador ---------- */
+.tlAbas,.t2{display:none}
+@media(min-width:821px){
+.tlAbas:not([hidden]){display:flex;gap:16px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--s1)}.tlAbas button{background:none;border:0;color:var(--mute);font-size:12px;line-height:26px;padding:0;cursor:pointer}.tlAbas button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px var(--y)}
+.tl.nova>.tb,.tl.nova>.tracks{display:none!important}.tl.nova>.t2{display:flex;background:#1d1d1d;font-size:11px;line-height:1.2;color:#c8c8c8}
+.t2 button{background:none;border:0;padding:0;color:#b4b4b4;font-size:11px;cursor:pointer;display:grid;place-items:center}.t2 button:hover{color:#fff}.t2 :is(button,select):focus-visible{outline:2px solid var(--y);outline-offset:-2px}
+.t2.vazio>.t2C .t2M,.t2.vazio .t2F{opacity:.35}
+.t2F{flex:none;width:30px;padding:4px 0;border-right:1px solid #0b0b0b;display:flex;flex-direction:column;align-items:center;gap:2px}.t2F button{width:24px;height:24px;border-radius:2px}.t2F button[aria-pressed=true]{background:var(--y);color:#0b0b0b}
+.t2C{flex:1;min-width:0;display:flex;flex-direction:column}
+.t2B{display:flex;align-items:center;min-height:28px;padding:0 6px 0 4px;border-bottom:1px solid #0b0b0b;gap:2px}.t2B button{width:26px;height:24px;border-radius:2px}.t2B .flex{flex:1}#t2Info{margin-left:6px;color:#a0a0a0;font-variant-numeric:tabular-nums}#t2Msg{margin-left:14px;color:var(--y);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.t2B button[data-a="6"]{margin-left:8px}
+#t2Vel{background:#262626;color:#c8c8c8;border:0;border-radius:2px;height:20px;font-size:11px;margin-right:6px}#t2Vel:disabled{opacity:.4}
+.t2M{display:flex;max-height:300px;overflow-y:auto;scrollbar-width:thin;color-scheme:dark}
+.t2H{flex:0 0 160px;border-right:1px solid #0b0b0b}.t2T{height:44px;box-sizing:border-box;padding:4px 0 0 8px;border-bottom:1px solid #0b0b0b}.t2T b{display:block;font-size:15px;font-weight:500;line-height:17px;color:var(--y);font-variant-numeric:tabular-nums}.t2T div{display:flex;margin-left:-5px}.t2T button{width:24px;height:20px}.t2T button[aria-pressed=true]{color:var(--y)}
+#t2Nomes>div{box-sizing:border-box;border-bottom:1px solid #0b0b0b;display:flex;align-items:stretch;background:#262626}#t2Nomes button,#t2Nomes i{width:20px;color:#6a6a6a}#t2Nomes button[aria-pressed=true]{color:var(--y)}#t2Nomes b{width:26px;display:grid;place-items:center;font-weight:400;color:#a8a8a8}#t2Nomes span{flex:1;min-width:0;align-self:center;padding-left:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t2R{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;background:#181818}#t2Z{position:relative;min-height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+.t2[data-f=lam] #t2Z{cursor:crosshair}.t2[data-f=txt] #t2Z{cursor:text}.t2[data-f=esc] #t2Z{cursor:grab}
+.t2Reg{position:relative;height:44px;box-sizing:border-box;overflow:hidden;background:linear-gradient(90deg,#6a6a6a 1px,transparent 1px) 0 100%/10% 5px repeat-x #1d1d1d;border-bottom:1px solid #0b0b0b;cursor:ew-resize}.t2Reg span{position:absolute;bottom:0;height:14px;border-left:1px solid #6a6a6a}.t2Reg span{height:auto;bottom:0;padding:0 0 16px 4px;font-size:10px;line-height:12px;color:#a8a8a8;font-variant-numeric:tabular-nums}.t2Reg svg{position:absolute;bottom:0;margin-left:-4px}.t2Reg .io{position:absolute;top:16px;bottom:0;background:rgba(255,211,24,.22)}
+.t2L{position:relative;box-sizing:border-box;border-bottom:1px solid #0b0b0b;background:#202020}.t2L.tr{background:repeating-linear-gradient(135deg,#202020 0 6px,#1a1a1a 6px 12px)}.t2L.tr .t2c{opacity:.55}
+.t2c{position:absolute;top:0;bottom:0;box-sizing:border-box;overflow:hidden;border:1px solid #0b0b0b;border-width:0 1px;background:#4c3f10}.t2c>span{position:absolute;left:4px;right:3px;top:1px;line-height:14px;font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.t2c.tj{background:#6d3a68}.t2c.lg{background:#8a4715}.t2c.cm{background:#554a8f}.t2c.cm>span,.t2c.tj>span,.t2c.lg>span{top:50%;transform:translateY(-50%)}.t2c.ad{background:#33300f}.t2c.on{outline:1px solid #fff;outline-offset:-1px;filter:brightness(1.25)}.t2c.arr{opacity:.8;z-index:3}
+.t2c em{position:absolute;left:0;right:0;top:16px;bottom:1px;display:flex;overflow:hidden;pointer-events:none}.t2c em u{flex:none;width:var(--wq);background-size:auto 100%;background-repeat:no-repeat}
+.t2c s{position:absolute;left:0;right:0;top:15px;bottom:1px;background:var(--y);-webkit-mask-image:var(--o);mask-image:var(--o);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;pointer-events:none}
+.t2c [data-h]{position:absolute;top:0;bottom:0;width:7px;cursor:ew-resize}.t2c [data-h=l]{left:0}.t2c [data-h=r]{right:0}
+#t2Cur{position:absolute;top:28px;bottom:0;width:1px;background:var(--y);pointer-events:none;z-index:4}#t2Cur svg{position:absolute;left:-5px;top:0}
+#t2Guia{position:absolute;top:44px;bottom:0;border-left:1px solid #fff;pointer-events:none;z-index:4}#t2Cx{position:absolute;border:1px solid #fff;background:rgba(255,255,255,.12);pointer-events:none;z-index:4}#t2Guia[hidden],#t2Cx[hidden]{display:none}
+.t2P{display:flex;align-items:center;height:20px;border-top:1px solid #0b0b0b}.t2P>div:first-child{flex:0 0 160px;display:flex;gap:6px;padding-left:8px;box-sizing:border-box}.t2P button{width:18px;height:19px;font-size:13px}
+#t2Barra{flex:1;min-width:0;position:relative;height:11px;margin:0 8px;background:#141414;touch-action:none}#t2Barra>div{position:absolute;top:1px;bottom:1px;background:#4c4c4c;border-radius:5px;cursor:grab}#t2Barra i{position:absolute;top:0;width:9px;height:9px;box-sizing:border-box;border:1px solid #b4b4b4;border-radius:5px;background:#1d1d1d;cursor:ew-resize}#t2Barra [data-b=l]{left:0}#t2Barra [data-b=r]{right:0}
+}
 </style>
 </head>
 <body data-v="inicio">
@@ -658,6 +686,9 @@ body[data-v=lance] #vLance{display:grid}body[data-v=lance] #ordem{display:none}
       <div data-slot="pTitulo"></div>
       <label class="cell col"><span class="k">Briefing</span><textarea id="briefing" placeholder="O que o vídeo precisa comunicar, tom, duração, o que não pode faltar, o que evitar."></textarea></label>
       <label class="cell col"><span class="k">Roteiro <i>· opcional</i></span><textarea id="roteiro" placeholder="Cole aqui o texto que o apresentador fala."></textarea></label>
+      <label class="cell"><span class="k">Narração</span><select id="narra" style="text-align:right;text-align-last:right">
+        <option value="">Sem voz gerada</option><optgroup label="Magnific (usa seus créditos)"><option value="Davi Monteiro (voz 1455)">Davi Monteiro · voz do Giro</option><option value="Tiago Macedo (voz 1409)">Tiago Macedo · locutor, grave</option><option value="Vinícius Cordeiro (voz 1281)">Vinícius Cordeiro · jovem, conversa</option><option value="Duarte Queiroz (voz 1060)">Duarte Queiroz · notícia</option><option value="Lívia Moreira (voz 611)">Lívia Moreira · jovem, leve</option><option value="Joana Cordeiro (voz 1069)">Joana Cordeiro · documentário</option></optgroup></select></label>
+      <p class="cell nota" id="narraN" hidden style="margin:0">A voz lê o roteiro acima; sem roteiro, o Claude escreve pelo briefing. Gasta perto de 200 créditos do Magnific por minuto.</p>
       <label class="cell"><span class="k">Trilha</span><select id="trilha" style="text-align:right;text-align-last:right">
         <option value="">O editor escolhe</option><option>Épica / cinematográfica</option><option>Tensa / suspense</option><option>Emocionante / inspiradora</option>
         <option>Animada / energética</option><option>Hip-hop / trap</option><option>Eletrônica</option><option>Leve / descontraída</option><option>Triste / emotiva</option><option>Sem trilha</option></select></label>
@@ -781,6 +812,8 @@ body[data-v=lance] #vLance{display:grid}body[data-v=lance] #ordem{display:none}
   </aside>
   <div class="pe" data-slot="ordem"></div>
   <div data-slot="tl" style="display:contents"><section class="tl vazio" id="tl" aria-label="Linha do tempo">
+    <div class="tlAbas" id="tlAbas" hidden role="group" aria-label="Escolher a linha do tempo"><button type="button" data-tl="1" aria-pressed="true">Linha do tempo</button><button type="button" data-tl="2" aria-pressed="false">Linha do tempo nova</button></div>
+    <div class="t2" id="t2"></div>
     <div class="tb">
       <button type="button" class="bt" id="tlPlay" aria-label="Tocar só o que fica"><svg viewBox="0 0 16 16"><path id="icPlay" d="M5 3l8 5-8 5z" fill="currentColor"/></svg></button>
       <span class="tc" id="tlTc"><b>00:00,00</b> / 00:00,00</span>
@@ -919,6 +952,6 @@ body[data-v=lance] #vLance{display:grid}body[data-v=lance] #ordem{display:none}
 <script src="app.js"></script>
 <script src="linha.js"></script><script src="camadas.js"></script>
 <script src="quadro.js"></script><script src="editor.js"></script>
-<script src="lance.js"></script>
+<script src="lance.js"></script><script src="linha2.js"></script>
 </body>
 </html>

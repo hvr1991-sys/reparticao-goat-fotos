@@ -4,7 +4,7 @@
 // Sai {fontes:[{nome,ref,dur}], seq:[{f,a,b,vel}], marcas}; video/tools/rapido.py e montar.py aplicam no original.
 // O resto do painel (tarja, enquadramento, notas) conta no tempo do vídeo montado: v.currentTime aqui devolve esse tempo.
 const TL = (() => {
-  const v = $("#pvVid"), lane = $("#tlLane"), rolo = $("#tlRolo"), cam = $("#tlCam"), MIN = 0.2;
+  const tl = $("#tl"), v = $("#pvVid"), lane = $("#tlLane"), rolo = $("#tlRolo"), cam = $("#tlCam"), MIN = 0.2;
   const G = {}; // ganchos: tarja(), cortou(), abriu(), quadro(), trilhaQuadro(), camadas(T), selCam(i)
   const nat = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, "currentTime");
   const natT = () => nat.get.call(v), natIr = (t) => nat.set.call(v, t);
@@ -120,7 +120,7 @@ const TL = (() => {
     v.pause(); geracao++; fontes = []; clips = []; marcas = []; camadas = []; hist = []; fut = []; sel = selC = cur = -1;
     alvoT = 0; T_ = 0; srcAtual = ""; trocando = false; guardado = null; pend = 0; fila = Promise.resolve();
     zoom = 1; $("#tlZ").style.setProperty("--z", 1); $("#tlZoom").value = 1; rolo.scrollLeft = 0;
-    $("#tlSegs").removeAttribute("style"); v.removeAttribute("src"); v.load();
+    tl.removeAttribute("style"); v.removeAttribute("src"); v.load();
     render(); G.cortou?.(); G.abriu?.();
   }
   // tira o vídeo (removido da lista de bruto): some da sequência
@@ -132,11 +132,12 @@ const TL = (() => {
   }
 
   // miniaturas: uma tira por vídeo, feita no navegador; cada pedaço mostra a sua parte da tira
+  const quadros = (F) => Math.max(4, Math.min(/[?&](drive|midia)=/.test(F.src) ? 8 : 40, Math.round(F.dur / 2)));
   function tiras(f) {
     const g = geracao;
     filaT = filaT.then(async () => {
       const F = fontes[f]; if (!F || g !== geracao) return;
-      const remoto = /[?&](drive|midia)=/.test(F.src), n = Math.max(4, Math.min(remoto ? 8 : 40, Math.round(F.dur / 2))), cw = 72, ch = 128;
+      const remoto = /[?&](drive|midia)=/.test(F.src), n = quadros(F), cw = 72, ch = 128;
       const cv = document.createElement("canvas"); cv.width = n * cw; cv.height = ch;
       const ctx = cv.getContext("2d"), x = document.createElement("video");
       x.muted = true; x.playsInline = true; x.preload = remoto ? "metadata" : "auto";
@@ -151,7 +152,7 @@ const TL = (() => {
           const s = Math.max(cw / x.videoWidth, ch / x.videoHeight), w = x.videoWidth * s, h = x.videoHeight * s;
           ctx.save(); ctx.beginPath(); ctx.rect(i * cw, 0, cw, ch); ctx.clip(); ctx.drawImage(x, i * cw + (cw - w) / 2, (ch - h) / 2, w, h); ctx.restore();
         }
-        if (g === geracao) $("#tlSegs").style.setProperty("--f" + f, `url(${cv.toDataURL("image/jpeg", 0.6)})`);
+        if (g === geracao) tl.style.setProperty("--f" + f, `url(${cv.toDataURL("image/jpeg", 0.6)})`);
       } catch { /* vídeo de outro site sem permissão de leitura: sem miniaturas, o corte funciona igual */ }
       x.removeAttribute("src"); x.load();
       await onda(f, g);
@@ -166,7 +167,7 @@ const TL = (() => {
       const d = au.getChannelData(0), n = 600, H = 40, cv = document.createElement("canvas"), ctx = cv.getContext("2d"), pas = Math.max(1, Math.floor(d.length / n));
       cv.width = n * 2; cv.height = H; ctx.fillStyle = "rgba(255,255,255,.7)";
       for (let i = 0; i < n; i++) { let m = 0; for (let j = i * pas; j < (i + 1) * pas && j < d.length; j += 8) m = Math.max(m, Math.abs(d[j])); const h = Math.max(1, m * H); ctx.fillRect(i * 2, (H - h) / 2, 1, h); }
-      if (g === geracao) $("#tlSegs").style.setProperty("--w" + f, `url(${cv.toDataURL()})`);
+      if (g === geracao) tl.style.setProperty("--w" + f, `url(${cv.toDataURL()})`);
     } catch { /* sem áudio ou formato que o navegador não decodifica: fica sem onda */ }
   }
 
@@ -179,7 +180,7 @@ const TL = (() => {
     lane.setAttribute("aria-valuenow", T.toFixed(1)); lane.setAttribute("aria-valuetext", `${tc(T)} de ${tc(T_)}`);
     const c = clips[alvo()]; if (c && document.activeElement !== $("#tlVel")) $("#tlVel").value = String(c.vel);
     $("#icPlay").setAttribute("d", v.paused && !querTocar ? "M5 3l8 5-8 5z" : "M4 3h3v10H4zM9 3h3v10H9z");
-    G.quadro?.(); G.camadas?.(T);
+    G.quadro?.(); G.camadas?.(T); G.agulha2?.();
   }
   function trilhas() { // tarja e legenda no tempo do vídeo montado
     const t = G.tarja?.();
@@ -187,7 +188,7 @@ const TL = (() => {
     if (t && T_) { const b = t.b == null ? T_ : Math.min(t.b, T_); Object.assign($("#tlTarja").style, { left: pct(t.a), width: pct(Math.max(0, b - t.a)) }); $("#tlTarja").textContent = t.rotulo; }
     $("#tlLeg").hidden = !T_;
     if (T_) { Object.assign($("#tlLeg").style, { left: "0%", width: "100%" }); $("#tlLeg").textContent = $("#comLeg").checked ? "Automática, palavra a palavra · feita depois dos cortes" : "Sem legenda"; }
-    G.trilhaQuadro?.();
+    G.trilhaQuadro?.(); G.linha2?.();
   }
   const nomeCam = (c) => (c.tipo === "texto" ? (c.texto || "Texto").replace(/\n/g, " ") : c.nome || (c.tipo === "video" ? "Vídeo" : "Imagem"));
   function render() {
@@ -366,7 +367,7 @@ const TL = (() => {
   // atalhos (computador): espaço/K/L tocar, J volta 2 s, S dividir, Delete apagar, Q/W aparar, Ctrl+D duplicar, M marcador,
   // ↑/↓ pedaço ou marcador anterior/seguinte, ←/→ quadro a quadro (Shift: 1 s), +/− zoom, Ctrl+Z / Ctrl+Shift+Z
   document.addEventListener("keydown", (e) => {
-    if (!T_ || e.repeat && e.key === " " || !$("#tl").offsetParent || e.target.closest("input:not([type=range]),textarea,select,[contenteditable]") || e.altKey) return;
+    if (!T_ || tl.classList.contains("nova") || e.repeat && e.key === " " || !$("#tl").offsetParent || e.target.closest("input:not([type=range]),textarea,select,[contenteditable]") || e.altKey) return;
     const k = e.key.toLowerCase(), cmd = e.ctrlKey || e.metaKey;
     const f = cmd ? { z: e.shiftKey ? $("#tlRedo").onclick : $("#tlUndo").onclick, y: $("#tlRedo").onclick, d: duplicar }[k]
       : { " ": tocar, k: () => v.pause(), l: () => v.paused && tocar(), j: () => ir(v.currentTime - 2), s: dividir, delete: apagar, backspace: apagar,
@@ -395,7 +396,10 @@ const TL = (() => {
     trechos: () => clips.map((c, i) => ({ src: fontes[c.f].src, a: c.a, b: c.b, vel: c.vel, T0: ini[i] })),
     descricao: () => clips.map((c, i) => `${fontes.length > 1 ? fontes[c.f].nome + " " : ""}${tc(c.a)}–${tc(c.b)}${c.vel !== 1 ? ` a ${c.vel}×` : ""}`).join(", "),
     camadas: () => camadas, selC: () => selC, guardar, mexeuCam: () => mudou(), selecionarCam: (i) => { selC = i; sel = -1; render(); G.selCam?.(i); },
-    render: () => T_ && trilhas(),
+    render: () => T_ && trilhas(), redesenha: render,
+    // linha do tempo nova (linha2.js): lê e grava aqui, no mesmo formato; camada que já existe é a mesma (o envio dela pode estar em curso)
+    dados: () => ({ clips, camadas, marcas, fontes: fontes.map((F) => ({ nome: F.nome, dur: F.dur, quadros: quadros(F) })) }),
+    por: (d, T) => { clips = d.clips; marcas = d.marcas; camadas = d.camadas.map((n) => { const c = camadas.find((x) => x.id === n.id); return c ? Object.assign(c, { T0: n.T0, T1: n.T1 }) : { ...n }; }); sel = -1; selC = Math.min(selC, camadas.length - 1); mudou(T); },
   };
 })();
 
