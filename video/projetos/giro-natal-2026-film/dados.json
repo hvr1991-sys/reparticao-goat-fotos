@@ -1,0 +1,759 @@
+{
+ "herois": {
+  "brasileirao": {
+   "cx": 518,
+   "top": 72,
+   "s": 1.12,
+   "x": 540,
+   "y": 610
+  },
+  "fla": {
+   "cx": 149,
+   "top": 53,
+   "s": 2.0,
+   "x": 470,
+   "y": 620
+  },
+  "bota": {
+   "cx": 252,
+   "top": 248,
+   "s": 1.6,
+   "x": 540,
+   "y": 1000
+  },
+  "inter": {
+   "cx": 326,
+   "top": 71,
+   "s": 1.0,
+   "x": 540,
+   "y": 600
+  },
+  "palm": {
+   "cx": 557,
+   "top": 114,
+   "s": 1.25,
+   "x": 440,
+   "y": 895
+  },
+  "gomez": {
+   "cx": 538,
+   "top": 75,
+   "s": 1.6,
+   "x": 430,
+   "y": 600
+  },
+  "goleiro": {
+   "cx": 379,
+   "top": 292,
+   "s": 2.15,
+   "x": 440,
+   "y": 640
+  },
+  "trofeu": {
+   "cx": 450,
+   "top": 40,
+   "s": 1.0,
+   "x": 540,
+   "y": 725
+  },
+  "schick2": {
+   "cx": 790,
+   "top": 11,
+   "s": 1.2,
+   "x": 470,
+   "y": 600
+  },
+  "schick": {
+   "cx": 883,
+   "top": 127,
+   "s": 1.14,
+   "x": 500,
+   "y": 665
+  },
+  "marti": {
+   "cx": 585,
+   "top": 17,
+   "s": 1.25,
+   "x": 540,
+   "y": 590
+  },
+  "neymar": {
+   "cx": 420,
+   "top": 36,
+   "s": 1.32,
+   "x": 540,
+   "y": 590
+  },
+  "taca": {
+   "cx": 337,
+   "top": 72,
+   "s": 1.42,
+   "x": 250,
+   "y": 600
+  },
+  "taca2": {
+   "cx": 481,
+   "top": 52,
+   "s": 1.38,
+   "x": 320,
+   "y": 600
+  },
+  "cr7": {
+   "cx": 752,
+   "top": 191,
+   "s": 1.17,
+   "x": 530,
+   "y": 600
+  },
+  "presente": {
+   "cx": 500,
+   "top": 60,
+   "s": 1.1,
+   "x": 540,
+   "y": 725
+  }
+ },
+ "vinheta": [
+  [
+   "brasileirao",
+   "d"
+  ],
+  [
+   "fla",
+   "l"
+  ],
+  [
+   "neymar",
+   "d"
+  ],
+  [
+   "marti",
+   "y"
+  ],
+  [
+   "schick",
+   "l"
+  ],
+  [
+   "cr7",
+   "d"
+  ]
+ ],
+ "cenas": [
+  {
+   "voz": "n1",
+   "heroi": "brasileirao",
+   "barra": [
+    "Brasileirão",
+    "Brasileirão"
+   ],
+   "batidas": [
+    {
+     "de": "Dia",
+     "tema": "d",
+     "z": 1.0,
+     "heroi": "brasileirao",
+     "keys": [
+      [
+       "BRASILEIRÃO",
+       "Brasileirão"
+      ]
+     ],
+     "rot": "pilula",
+     "cartao": [
+      "calendario",
+      "dois",
+      "e",
+      [
+       "2",
+       "DEZ"
+      ]
+     ]
+    },
+    {
+     "de": "Flamengo",
+     "tema": "l",
+     "z": 1.0,
+     "heroi": "fla",
+     "keys": [
+      [
+       "FLAMENGO",
+       "Flamengo"
+      ],
+      [
+       "CAMPEÃO",
+       "campeão"
+      ]
+     ],
+     "risco": 0
+    },
+    {
+     "de": "com",
+     "tema": "y",
+     "z": 1.08,
+     "heroi": "fla",
+     "keys": [
+      [
+       "82 PONTOS",
+       "oitenta"
+      ]
+     ],
+     "risco": 1,
+     "cartao": [
+      "tabela",
+      "dois",
+      "d",
+      [
+       [
+        "1",
+        "Flamengo",
+        82
+       ],
+       [
+        "2",
+        "Palmeiras",
+        75
+       ]
+      ]
+     ]
+    },
+    {
+     "de": "Botafogo",
+     "tema": "d",
+     "z": 1.0,
+     "heroi": "bota",
+     "keys": [
+      [
+       "BOTAFOGO",
+       "Botafogo"
+      ]
+     ],
+     "tag": [
+      "CAIU",
+      "Botafogo",
+      "e"
+     ]
+    },
+    {
+     "de": "Inter",
+     "tema": "l",
+     "z": 1.0,
+     "heroi": "inter",
+     "keys": [
+      [
+       "INTER",
+       "Inter"
+      ]
+     ],
+     "tag": [
+      "SÉRIE B",
+      "Série",
+      "d"
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "n2",
+   "heroi": "palm",
+   "barra": [
+    "Copa do Brasil",
+    "Palmeiras"
+   ],
+   "batidas": [
+    {
+     "de": "Dia",
+     "tema": "l",
+     "z": 1.0,
+     "heroi": "palm",
+     "keys": [
+      [
+       "PALMEIRAS",
+       "Palmeiras"
+      ],
+      [
+       "PENTA",
+       "penta"
+      ]
+     ],
+     "rot": "pilula",
+     "alto": 1,
+     "cartao": [
+      "calendario",
+      "seis",
+      "e",
+      [
+       "6",
+       "DEZ"
+      ]
+     ]
+    },
+    {
+     "de": "Dois",
+     "tema": "d",
+     "z": 1.0,
+     "heroi": "gomez",
+     "keys": [
+      [
+       "2×1",
+       "Dois"
+      ]
+     ],
+     "cartao": [
+      "placar",
+      "Dois",
+      "d",
+      [
+       [
+        "Palmeiras",
+        2
+       ],
+       [
+        "Grêmio",
+        1
+       ]
+      ]
+     ],
+     "tag": [
+      "FINAL EM|BRASÍLIA",
+      "final",
+      "e",
+      "baixo"
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "n3",
+   "heroi": "goleiro",
+   "barra": [
+    "Intercontinental",
+    "Intercontinental"
+   ],
+   "batidas": [
+    {
+     "de": "No",
+     "tema": "l",
+     "z": 1.0,
+     "heroi": "goleiro",
+     "keys": [
+      [
+       "VERDÃO",
+       "Verdão"
+      ],
+      [
+       "PÊNALTIS",
+       "pênaltis"
+      ]
+     ],
+     "rot": "barra",
+     "cima": 1,
+     "cartao": [
+      "placar",
+      "Sundowns",
+      "d",
+      [
+       [
+        "Sundowns",
+        5
+       ],
+       [
+        "Palmeiras",
+        4
+       ]
+      ]
+     ]
+    },
+    {
+     "de": "E",
+     "tema": "y",
+     "z": 1.0,
+     "heroi": "trofeu",
+     "keys": [
+      [
+       "PSG",
+       "PSG"
+      ]
+     ],
+     "rot": "pilula",
+     "risco": 1,
+     "cartao": [
+      "placar",
+      "PSG",
+      "d",
+      [
+       [
+        "PSG",
+        2
+       ],
+       [
+        "Sundowns",
+        0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "n4",
+   "heroi": "schick2",
+   "barra": [
+    "Bundesliga",
+    "Alemanha"
+   ],
+   "batidas": [
+    {
+     "de": "Na",
+     "tema": "l",
+     "z": 1.0,
+     "heroi": "schick2",
+     "keys": [
+      [
+       "LEVERKUSEN",
+       "Leverkusen"
+      ],
+      [
+       "LÍDER",
+       "liderança"
+      ]
+     ],
+     "rot": "pilula"
+    },
+    {
+     "de": "com",
+     "tema": "d",
+     "z": 1.08,
+     "heroi": "schick2",
+     "keys": [
+      [
+       "31 PONTOS",
+       "trinta"
+      ]
+     ],
+     "risco": 1,
+     "cartao": [
+      "tabela",
+      "um",
+      "d",
+      [
+       [
+        "1",
+        "Leverkusen",
+        31
+       ],
+       [
+        "2",
+        "Freiburg",
+        30
+       ]
+      ]
+     ]
+    },
+    {
+     "de": "artilheiro",
+     "tema": "y",
+     "z": 1.0,
+     "heroi": "schick",
+     "keys": [
+      [
+       "ARTILHEIRO",
+       "artilheiro"
+      ],
+      [
+       "SCHICK",
+       "Schick"
+      ]
+     ]
+    },
+    {
+     "de": "com",
+     "tema": "l",
+     "z": 1.08,
+     "heroi": "schick",
+     "keys": [
+      [
+       "14 GOLS",
+       "catorze"
+      ]
+     ],
+     "risco": 1,
+     "cartao": [
+      "bola",
+      "gols",
+      "d"
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "n5",
+   "heroi": "marti",
+   "barra": [
+    "Saudi Pro League",
+    "Arábia"
+   ],
+   "batidas": [
+    {
+     "de": "Na",
+     "tema": "d",
+     "z": 1.0,
+     "heroi": "marti",
+     "keys": [
+      [
+       "AL HILAL",
+       "Al"
+      ],
+      [
+       "4×0",
+       "quatro"
+      ]
+     ],
+     "rot": "barra",
+     "cartao": [
+      "placar",
+      "quatro",
+      "d",
+      [
+       [
+        "Al Hilal",
+        4
+       ],
+       [
+        "Al Riyadh",
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "de": "segue",
+     "tema": "y",
+     "z": 1.08,
+     "heroi": "marti",
+     "keys": [
+      [
+       "LÍDER",
+       "ponta"
+      ],
+      [
+       "43 PONTOS",
+       "quarenta"
+      ]
+     ],
+     "rot": "barra",
+     "cartao": [
+      "tabela",
+      "três",
+      "d",
+      [
+       [
+        "1",
+        "Al Hilal",
+        43
+       ],
+       [
+        "2",
+        "Al Nassr",
+        40
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "n6",
+   "heroi": "neymar",
+   "barra": [
+    "Neymar no Santos",
+    "Neymar"
+   ],
+   "batidas": [
+    {
+     "de": "Presente",
+     "tema": "l",
+     "z": 1.0,
+     "heroi": "neymar",
+     "keys": [
+      [
+       "NEYMAR",
+       "Neymar"
+      ]
+     ],
+     "rot": "pilula",
+     "risco": 1
+    },
+    {
+     "de": "renovou",
+     "tema": "d",
+     "z": 1.06,
+     "heroi": "neymar",
+     "keys": [
+      [
+       "RENOVOU",
+       "renovou"
+      ],
+      [
+       "2027",
+       "dois"
+      ]
+     ],
+     "cartao": [
+      "calendario",
+      "fim",
+      "d",
+      [
+       "31",
+       "DEZ"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "n7",
+   "heroi": "taca2",
+   "barra": [
+    "Supercopa Saudita",
+    "Nassr"
+   ],
+   "batidas": [
+    {
+     "de": "E",
+     "tema": "d",
+     "z": 1.0,
+     "heroi": "taca2",
+     "keys": [
+      [
+       "LOGO",
+       "Canal"
+      ]
+     ],
+     "rot": "barra"
+    },
+    {
+     "de": "deu",
+     "tema": "l",
+     "z": 1.0,
+     "heroi": "taca",
+     "keys": [
+      [
+       "AL NASSR",
+       "Al"
+      ]
+     ],
+     "risco": 1
+    },
+    {
+     "de": "Três",
+     "tema": "d",
+     "z": 1.06,
+     "heroi": "taca2",
+     "keys": [
+      [
+       "3×1",
+       "Três"
+      ]
+     ],
+     "cartao": [
+      "placar",
+      "Três",
+      "d",
+      [
+       [
+        "Al Nassr",
+        3
+       ],
+       [
+        "Al Ahli",
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "de": "título",
+     "tema": "l",
+     "z": 1.0,
+     "heroi": "taca",
+     "keys": [
+      [
+       "CAMPEÃO",
+       "título"
+      ],
+      [
+       "SUPERCOPA",
+       "Supercopa"
+      ]
+     ]
+    },
+    {
+     "de": "Com",
+     "tema": "d",
+     "z": 1.0,
+     "heroi": "cr7",
+     "keys": [
+      [
+       "CR7",
+       "Cristiano"
+      ]
+     ],
+     "rot": "barra"
+    },
+    {
+     "de": "novecentos",
+     "tema": "l",
+     "z": 1.06,
+     "heroi": "cr7",
+     "keys": [
+      [
+       "992",
+       "novecentos"
+      ]
+     ],
+     "risco": 1,
+     "tag": [
+      "GOLS NA|CARREIRA",
+      "carreira",
+      "e"
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "n8",
+   "heroi": "presente",
+   "barra": [
+    "Canal GOAT",
+    "próximo"
+   ],
+   "batidas": [
+    {
+     "de": "Feliz",
+     "tema": "d",
+     "z": 1.0,
+     "heroi": "presente",
+     "keys": [
+      [
+       "FELIZ NATAL",
+       "Feliz"
+      ]
+     ]
+    },
+    {
+     "de": "até",
+     "tema": "d",
+     "z": 1.04,
+     "heroi": "presente",
+     "keys": [
+      [
+       "LOGO",
+       "próximo"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
