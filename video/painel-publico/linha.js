@@ -389,9 +389,10 @@ const TL = (() => {
   const cortesSimples = () => (fontes.length === 1 && clips.every((c, i) => c.vel === 1 && (!i || c.a >= clips[i - 1].b - 1e-3)) ? clips.map((c) => [+c.a.toFixed(3), +c.b.toFixed(3)]) : null);
   // tempo de fonte 0 (modelo antigo: enquadramento salvo em segundos do original) → tempo montado
   const deFonte = (t) => { for (let i = 0; i < clips.length; i++) { const c = clips[i]; if (c.f === 0 && t >= c.a && t <= c.b) return ini[i] + (t - c.a) / c.vel; } return limita(t, 0, T_); };
+  const paraFonte = (T) => { const i = achar(T), c = clips[i]; return c ? c.a + Math.min((T - ini[i]) * c.vel, c.b - c.a) : T; };
   render();
   return {
-    G, carregar, abrir, adicionar, remover, limpar, estado, cortesSimples, deFonte, total: () => T_, agora: () => (T_ ? v.currentTime : 0), tc, pct, ir,
+    G, carregar, abrir, adicionar, remover, limpar, estado, cortesSimples, deFonte, paraFonte, total: () => T_, agora: () => (T_ ? v.currentTime : 0), tc, pct, ir,
     dur: () => T_, src: () => srcAtual, tem: (ref) => fontes.some((F) => F.ref === ref),
     trechos: () => clips.map((c, i) => ({ src: fontes[c.f].src, a: c.a, b: c.b, vel: c.vel, T0: ini[i] })),
     descricao: () => clips.map((c, i) => `${fontes.length > 1 ? fontes[c.f].nome + " " : ""}${tc(c.a)}–${tc(c.b)}${c.vel !== 1 ? ` a ${c.vel}×` : ""}`).join(", "),

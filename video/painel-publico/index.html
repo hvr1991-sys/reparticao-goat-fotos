@@ -125,9 +125,10 @@ body[data-v=rapida] .soCompleta{display:none}
 .insp .grp{background:var(--p2)}.insp .grp .cell,.insp ul.items li{border-color:rgba(255,255,255,.06)}
 .insp .cell>.k{width:auto;min-width:56px}
 .pan{display:none}.estudio[data-tab=ajuste] [data-pan=ajuste]{display:block}
-.estudio[data-modo=ajuste] :is(.rail button:not(#abaAjuste),#pvCv,#pvBot,.l2,.tns .tn:nth-child(n+3)){display:none!important}
-.estudio[data-modo=ajuste] .tracks :is(.z,.tns){grid-template-rows:14px auto!important}.estudio[data-modo=ajuste] #sumLinha{display:none!important}
-@media(max-width:820px){.estudio[data-modo=ajuste]>.rail{display:none}}
+.estudio[data-modo=ajuste] :is(.rail button:not(#abaAjuste,[data-tab=camadas]),#pvCv,#pvBot,.soR,#tlQuadro,#tnQuadro){display:none!important}
+.estudio[data-modo=ajuste] .tracks :is(.z,.tns){grid-template-rows:14px 60px auto!important}.estudio[data-modo=ajuste] #sumLinha{display:none!important}
+@media(max-width:820px){.estudio[data-modo=ajuste] .tracks .z{grid-template-rows:14px 52px auto!important}}
+#vRapida[data-fmt="4:5"] .prev{aspect-ratio:4/5}#vRapida[data-fmt="1:1"] .prev{aspect-ratio:1}
 #ajNotas li{display:flex;align-items:center;gap:10px}#ajNotas li .tc{flex:none}#ajNotas li span{flex:1;min-width:0}.ajNovo{display:grid;gap:8px}
 .estudio[data-tab=video] [data-pan=video],.estudio[data-tab=tarja] [data-pan=tarja],.estudio[data-tab=textos] [data-pan=textos],.estudio[data-tab=mosca] [data-pan=mosca],.estudio[data-tab=legenda] [data-pan=legenda],.estudio[data-tab=quadro] [data-pan=quadro],.estudio[data-tab=camadas] [data-pan=camadas]{display:block}
 .tns,.tracks .z{grid-auto-rows:24px}.lane.qd{background:var(--p2)}.lane.qd b{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;transform:rotate(45deg);background:var(--y);border-radius:2px;cursor:pointer}
@@ -615,7 +616,7 @@ body[data-v=lance] #vLance{display:grid}body[data-v=lance] #ordem{display:none}
 /* ---------- linha do tempo nova (kit 0.5.1): aba ao lado da atual, só no computador ---------- */
 .tlAbas,.t2{display:none}
 @media(min-width:821px){
-.tlAbas:not([hidden]){display:flex;gap:16px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--s1)}.tlAbas button{background:none;border:0;color:var(--mute);font-size:12px;line-height:26px;padding:0;cursor:pointer}.tlAbas button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px var(--y)}
+.tlAbas{display:flex;gap:16px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--s1)}.tlAbas button{background:none;border:0;color:var(--mute);font-size:12px;line-height:26px;padding:0;cursor:pointer}.tlAbas button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px var(--y)}
 .tl.nova>.tb,.tl.nova>.tracks{display:none!important}.tl.nova>.t2{display:flex;background:#1d1d1d;font-size:11px;line-height:1.2;color:#c8c8c8}
 .t2 button{background:none;border:0;padding:0;color:#b4b4b4;font-size:11px;cursor:pointer;display:grid;place-items:center}.t2 button:hover{color:#fff}.t2 :is(button,select):focus-visible{outline:2px solid var(--y);outline-offset:-2px}
 .t2.vazio>.t2C .t2M,.t2.vazio .t2F{opacity:.35}
@@ -753,7 +754,7 @@ body[data-v=lance] #vLance{display:grid}body[data-v=lance] #ordem{display:none}
     <div class="rol">
       <p class="msg ok" id="reBanner" hidden></p>
       <div class="pan" data-pan="ajuste">
-        <p class="nota">Este é o vídeo entregue. Corte o que sobrar na linha do tempo (Dividir, Apagar, alças amarelas) e deixe notas nos pontos exatos: pare a agulha, escreva e toque em Anotar. O Claude aplica no projeto e entrega a versão nova.</p>
+        <p class="nota">Este é o vídeo entregue, com a linha do tempo completa: corte, mude a ordem e a velocidade, ponha texto, imagem ou vídeo por cima (aba Camadas) e deixe notas nos pontos exatos: pare a agulha, escreva e toque em Anotar. O Claude refaz no projeto e entrega a versão nova.</p>
         <span class="lbl">Nota neste ponto</span>
         <div class="ajNovo"><textarea class="campo" id="ajNota" rows="2" maxlength="300" placeholder="Ex.: trocar &quot;Ceara&quot; por &quot;Ceará&quot; na legenda; segurar mais esta foto"></textarea>
         <button type="button" class="bt" id="ajMarcar" style="justify-self:start;background:var(--p2)">Anotar em <span id="ajTc">00:00,00</span></button></div>
@@ -812,7 +813,7 @@ body[data-v=lance] #vLance{display:grid}body[data-v=lance] #ordem{display:none}
   </aside>
   <div class="pe" data-slot="ordem"></div>
   <div data-slot="tl" style="display:contents"><section class="tl vazio" id="tl" aria-label="Linha do tempo">
-    <div class="tlAbas" id="tlAbas" hidden role="group" aria-label="Escolher a linha do tempo"><button type="button" data-tl="1" aria-pressed="true">Linha do tempo</button><button type="button" data-tl="2" aria-pressed="false">Linha do tempo nova</button></div>
+    <div class="tlAbas" id="tlAbas" role="group" aria-label="Escolher a linha do tempo"><button type="button" data-tl="1" aria-pressed="true">Linha do tempo</button><button type="button" data-tl="2" aria-pressed="false">Linha do tempo nova</button></div>
     <div class="t2" id="t2"></div>
     <div class="tb">
       <button type="button" class="bt" id="tlPlay" aria-label="Tocar só o que fica"><svg viewBox="0 0 16 16"><path id="icPlay" d="M5 3l8 5-8 5z" fill="currentColor"/></svg></button>

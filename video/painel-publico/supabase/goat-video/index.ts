@@ -267,7 +267,7 @@ Deno.serve(async (req) => {
         const tarja = p.tarja ? { ...p.tarja, camadas: p.tarja.camadas ? await camadasUrl(p.tarja.camadas) : null, ...Object.fromEntries(await Promise.all(["camada", "fixo", "foto"].filter((k) => p.tarja[k]?.path).map(async (k) => [k, { ...p.tarja[k], url: await assinar(p.tarja[k].path, 6 * 3600) }]))) } : null;
         const linha = p.linha ? { ...p.linha, camadas: await camadasUrl(p.linha.camadas) } : null;
         const { data: licoes } = await sb.from("goat_licoes").select("texto,titulo,criado_em").order("criado_em");
-        return json({ pedido: { ...pub, tarja, linha, bruto: await comUrl(p.bruto), apoio: await comUrl(p.apoio), mosca_arquivo, ajustes: await Promise.all(p.ajustes.map(async (x: any) => ({ ...x, anexos: await comUrl(x.anexos ?? []) }))) }, referencias: refs ?? [], licoes: licoes ?? [] });
+        return json({ pedido: { ...pub, tarja, linha, bruto: await comUrl(p.bruto), entregas: await comUrl(p.entregas), apoio: await comUrl(p.apoio), mosca_arquivo, ajustes: await Promise.all(p.ajustes.map(async (x: any) => ({ ...x, anexos: await comUrl(x.anexos ?? []), ...(x.linha ? { linha: { ...x.linha, camadas: await camadasUrl(x.linha.camadas) } } : {}) }))) }, referencias: refs ?? [], licoes: licoes ?? [] });
       }
       if (acao === "w_licao") { // aprendizado tirado de um ajuste do dono: vale para todos os próximos pedidos
         const texto = txt(b.texto, 600);
@@ -345,7 +345,7 @@ Deno.serve(async (req) => {
         (() => { const q = sb.from("goat_pedidos").select("id,titulo,status,notas,entregas,ajustes,mosca,arquivado,criado_em,atualizado_em,tarja,lance,bruto,mosca_arquivo,dono,goat_usuarios(nome)"); return quem.admin ? q : q.eq("dono", quem.id); })().order("criado_em", { ascending: false }).limit(30),
       ]);
       const pedidos = await Promise.all((peds ?? []).map(async ({ bruto, mosca_arquivo, goat_usuarios: u, ...p }: any) => ({
-        ...p, por: quem.admin && p.dono !== quem.id ? u?.nome ?? "(acesso removido)" : undefined, entregas: await Promise.all(p.entregas.filter((e: any) => e.path !== p.tarja?.proxy?.path && !/^previa-/.test(e.nome)).map(async (e: any) => {
+        ...p, ajustes: p.ajustes.map(({ linha: _l, ...a }: any) => a), por: quem.admin && p.dono !== quem.id ? u?.nome ?? "(acesso removido)" : undefined, entregas: await Promise.all(p.entregas.filter((e: any) => e.path !== p.tarja?.proxy?.path && !/^previa-/.test(e.nome)).map(async (e: any) => {
           const pv = p.entregas.find((x: any) => x.nome === "previa-" + e.nome); // cópia leve para assistir no painel (gasta bem menos transferência)
           return { nome: e.nome, url: await assinar(e.path, 24 * 3600), previa: pv ? await assinar(pv.path, 24 * 3600) : undefined };
         })),
@@ -487,7 +487,8 @@ Deno.serve(async (req) => {
       if (!p || !meu(p)) return fail("Pedido não encontrado.", 404);
       if (p.arquivado) return fail("Este pedido foi arquivado (os arquivos foram apagados): faça um pedido novo.");
       if (!["pronto", "erro"].includes(p.status)) return fail("Espere o pedido atual terminar para pedir outro ajuste.");
-      const ajustes = [...p.ajustes, { texto, anexos: itens(b.anexos), em: new Date().toISOString() }];
+      const linha = novaTarja ? null : linhaCfg(b.linha); // montagem feita em cima do vídeo entregue
+      const ajustes = [...p.ajustes, { texto, anexos: itens(b.anexos), ...(linha ? { linha } : {}), em: new Date().toISOString() }];
       // só um ajuste por vez: a troca de status é condicional (dois cliques não disparam duas sessões)
       if (novaTarja && !p.tarja) return fail("Este pedido não é de edição rápida.");
       if (novaTarja && p.tarja.proxy) novaTarja.proxy = p.tarja.proxy; // a cópia leve continua valendo
@@ -519,7 +520,7 @@ Deno.serve(async (req) => {
       const { data: ents } = await sb.storage.from(BUCKET).list(`entregas/${p.id}`, { limit: 1000 });
       const paths = [
         ...(ents ?? []).map((o) => `entregas/${p.id}/${o.name}`),
-        ...[...p.bruto, ...p.apoio, ...p.ajustes.flatMap((a: any) => a.anexos ?? []), p.mosca_arquivo, ...arquivosTarja(p.tarja), ...arquivosTarja(p.linha ? { camadas: p.linha.camadas } : null)].filter((i: any) => i?.path).map((i: any) => i.path),
+        ...[...p.bruto, ...p.apoio, ...p.ajustes.flatMap((a: any) => [...(a.anexos ?? []), ...arquivosTarja(a.linha)]), p.mosca_arquivo, ...arquivosTarja(p.tarja), ...arquivosTarja(p.linha ? { camadas: p.linha.camadas } : null)].filter((i: any) => i?.path).map((i: any) => i.path),
       ];
       if (paths.length) {
         const { error } = await sb.storage.from(BUCKET).remove(paths);

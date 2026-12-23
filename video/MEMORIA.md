@@ -116,5 +116,5 @@ fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já est
 - **Recorte de foto sem halo**: BiRefNet (onnx fp32, uma foto por processo por causa da memória, ~25 s cada); depois apertar a borda ~1 px,
   puxar a cor da borda de dentro do atleta e tirar pedaços soltos. Fotos oficiais no banco `fotos/`.
 - **Kit 0.5.1 (dez/2026, "somar, não trocar")**: "Análise de lance" é uma tela própria do painel (`lance_painel.py` + `lance.py`; o dono aprova a prévia antes de montar).
-  A linha do tempo nova (`linha2.js`) fica em aba ao lado da atual, em amarelo, e só vira a principal quando o dono pedir; em prova, abre por `?linha=nova`.
+  A linha do tempo nova (`linha2.js`) fica em aba ao lado da atual, em amarelo; nas edições só vira a principal quando o dono pedir, mas "Ajustar na linha do tempo" de qualquer pedido abre sempre nela (pedido do dono).
 - **Narração pelo Magnific na edição completa** (pedido do dono, dez/2026): só quando o briefing traz a linha `Narração: Magnific — …`; das vozes da lista, o dono só ouviu e aprovou a Davi Monteiro.

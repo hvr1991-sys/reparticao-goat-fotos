@@ -23,12 +23,16 @@ pasta (`git checkout origin/<branch> -- <pasta>`), corrigir, conferir com snapsh
 sufixo de versão (`<slug>-com-legenda-v2.mp4`, v3…). Marcar `producao` no início e `pronto` no fim, com notas
 dizendo o que mudou e `projeto` apontando para o branch desta sessão (onde fica a versão nova). Registrar a lição com `w_licao` (ver **Aprendizados**).
 
-**Ajuste pela linha do tempo** (texto começa com "Ajuste feito na linha do tempo do painel." e termina com `LINHA_TEMPO={dur, cortes, notas}`):
-o cliente abriu o vídeo entregue no painel. Todos os tempos são **do vídeo entregue** (o mais novo, com legenda). `cortes` =
-trechos que ficam (`null` = sem corte): refazer no projeto tirando o mesmo conteúdo (mapear os tempos do entregue para a
-composição; legenda, efeitos sonoros e trilha acompanham, nenhum som cortado no meio). `notas` = `[t, texto]`: o ajuste vale
-naquele instante. Só sem projeto disponível, cortar o MP4 entregue (`video/tools/rapido.py` `filtro_cortes`, que já faz
-fade de 20 ms no áudio) e renormalizar em −14 LUFS.
+**Ajuste pela linha do tempo** (texto começa com "Ajuste feito na linha do tempo do painel."): o cliente abriu o vídeo entregue
+(o mais novo, com legenda) na linha do tempo completa. O texto diz tudo em palavras; `ajustes[N].linha`, quando vem, tem os números:
+`fontes` = o arquivo entregue (link em `entregas[].url`), `seq` = pedaços `{f, a, b, vel}` **em segundos do vídeo entregue**, já na ordem final
+(o que não está em `seq` sai; repetido = duplicado; `vel` = velocidade), `camadas` = textos/imagens/vídeos por cima e `marcas`, os dois
+**em segundos do vídeo já montado**. As linhas "Aos …" do texto contam no vídeo entregue. Refaça no projeto: tire, reordene e acelere o mesmo
+conteúdo (legenda, efeitos sonoros e trilha acompanham, nenhum som cortado no meio) e recrie cada camada no estilo do vídeo, no mesmo tempo e
+lugar (`texto`, `x`, `y` = centro 0–1, `w` = largura 0–1; arquivos em `arq.url`/`fonte.url`). Só sem projeto disponível:
+`python3 video/tools/montar.py linha.json entregue.mp4 -o montado.mkv`, camadas por cima com ffmpeg (texto e imagem já vêm em PNG do quadro
+inteiro) e −14 LUFS. Ajustes antigos terminam com `LINHA_TEMPO={dur, cortes, seq, notas}` em vez de `linha`: `cortes` = trechos que ficam,
+`notas` = `[t, texto]`, tudo no tempo do vídeo entregue. Na edição rápida o mesmo botão reabre o projeto dela e chega como reedição (`tarja` nova).
 
 **Padrão de toda edição completa em 9:16** (pedido do dono, vale sempre, mesmo sem estar no briefing; o briefing
 do pedido manda quando contradisser): "Corte as pausas de fala, porém, aplique efeito de ampliar e diminuir o quadro nos

@@ -223,11 +223,11 @@ else (() => {
   });
 
   // ---------- aba ao lado da atual ----------
-  // shortcut: em prova, só abre pelo endereço ?linha=nova; quando o dono aprovar, tirar "emProva" e o hidden do #tlAbas
-  const largo = matchMedia("(min-width:821px)"), emProva = !/[?&]linha=nova/.test(location.search); $("#tlAbas").hidden = emProva;
-  function aba(nova) { try { localStorage.setItem("goatTL2", nova ? "1" : ""); } catch { /* sem armazenamento: vale só agora */ } tl.classList.toggle("nova", nova && largo.matches && !emProva); for (const b of $("#tlAbas").children) b.setAttribute("aria-pressed", (b.dataset.tl === "2") === tl.classList.contains("nova")); if (nova) desenha(); else TL.redesenha(); }
-  $("#tlAbas").addEventListener("click", (e) => { const b = e.target.closest("[data-tl]"); if (b) aba(b.dataset.tl === "2"); });
-  Object.assign(TL.G, { linha2: desenha, agulha2: cursor });
-  largo.addEventListener("change", () => aba(localStorage.getItem("goatTL2") === "1")); new ResizeObserver(desenha).observe($("#t2Rolo"));
-  aba(localStorage.getItem("goatTL2") === "1");
+  const largo = matchMedia("(min-width:821px)"), guardada = () => { try { return localStorage.getItem("goatTL2") === "1"; } catch { return false; } };
+  let ajuste = false; // "Ajustar na linha do tempo" de um pedido abre sempre na nova, sem mudar a aba que a pessoa usa nas edições
+  function aba(nova) { tl.classList.toggle("nova", nova && largo.matches); for (const b of $("#tlAbas").children) b.setAttribute("aria-pressed", (b.dataset.tl === "2") === tl.classList.contains("nova")); if (nova) desenha(); else TL.redesenha(); }
+  $("#tlAbas").addEventListener("click", (e) => { const b = e.target.closest("[data-tl]"); if (!b) return; const nova = b.dataset.tl === "2"; if (!ajuste) try { localStorage.setItem("goatTL2", nova ? "1" : ""); } catch { /* sem armazenamento: vale só agora */ } aba(nova); });
+  Object.assign(TL.G, { linha2: desenha, agulha2: cursor, ajuste: (on) => { ajuste = on; aba(on || guardada()); } });
+  largo.addEventListener("change", () => aba(ajuste || guardada())); new ResizeObserver(desenha).observe($("#t2Rolo"));
+  aba(guardada());
 })();
