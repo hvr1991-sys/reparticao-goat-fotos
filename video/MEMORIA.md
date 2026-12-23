@@ -125,3 +125,6 @@ fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já est
   Tempos em batidas (`gerar.py`, 118 BPM), `cam(cena, batida, duração, x, y, zoom)` em `anima.js` e `snap.sh` para conferir por batida.
   Telas reais do painel: `captura-telas.js` fotografa cada estado com pedidos de exemplo (sem nome de pessoas); agulha, relógio e vídeo vão por cima.
 - **Render longo do HyperFrames**: rodar o comando inteiro em segundo plano (com `&` dentro de um comando curto ele é cancelado quando o comando termina).
+- **Filme de apresentação do GOAT Cortes** (dez/2026, `projetos/cortes-goat-film/`, 16:9, 84 s, ainda sem retorno do dono): mesmo estilo do filme do Editor, 125 BPM, com os cortes que ele mandou.
+  Para mostrar "deitado vira vertical": quadro cheio escurecido fora de uma janela 9:16 amarela que anda onde o motor real calculou; depois a janela sai do quadro e vira o vídeo em pé, os dois em sincronia.
+  O vertical do sistema acerta closes e jogada aberta, mas perdeu a bola na finalização do gol do CR7 e do Mané: escolher trecho conferindo a folha de contato do vertical.
