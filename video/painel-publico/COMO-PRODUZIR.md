@@ -148,8 +148,8 @@ canto superior direito em top 54, right 110, largura 150. Em 16:9 a legenda fica
    vídeo do Instagram vem pela função, ação `w_buscar`, porque o ambiente não alcança os servidores de mídia dele). Código 2 = o site não liberou: `w_status` `erro` com a mensagem que ele
    imprime (o Instagram às vezes nega sem login; o script já tenta 3 vezes).
    Cada referência tem `notas` com o projeto modelo em `video/projetos/<nome>-film/`.
-   As 120 referências de anúncios (capa `refs/NNN.jpg`) têm em `notas` a receita do estilo (formato, paleta, tipografia,
-   elementos, ritmo, fechamento) e em `link` o vídeo original (Drive ou Instagram): baixe com `video/tools/baixar.py <link>`
+   As referências com capa `refs/NNN.jpg` têm em `notas` a receita do estilo (formato, paleta, tipografia,
+   elementos, ritmo, fechamento) e em `link` o vídeo original (Drive, Instagram ou `…/goat-ref/<uuid>.mp4`, arquivo enviado pelo dono e guardado no bucket privado): baixe com `video/tools/baixar.py <link>`
    (com `--pedido/--token/--api` para o Instagram vir pela função).
    **Referência é obrigatória de estudar, não de ler** (o dono reclamou que com referência tudo saía igual):
    a) `python3 video/tools/decupar_ref.py ref.mp4 ref-decup/` e abrir TODAS as `planos-NN.jpg` (cada linha = início, meio e
