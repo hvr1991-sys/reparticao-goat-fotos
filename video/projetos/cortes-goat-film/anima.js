@@ -98,7 +98,7 @@ ft("#k2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 62); ft("#kt", { scale:
 curEntra(62.8, { x: 1500, y: 1120 }); cur(62.9, 1.7, { x: 782, y: 580 }); ft("#kb", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power2.out" }, 64.4); clique(65, "#kb"); curSai(65.2);
 abre("#s6b", 65.2); ft("#s6b", { clipPath: ins(690, 520, 170, 97, 15) }, { clipPath: ins(0, 0, 1920, 1080, 0), duration: 1.1, ease: "power3.inOut" }, 65.2); ft("#cel video", { scale: 1.12 }, { scale: 1, duration: 1.6, ease: "power3.out" }, 65.2);
 fecha("#s6", 66.5); [0, 1, 2].forEach((i) => { chega("#q" + i, 67.6 + i * 1.4); some("#q" + i, 72.8); });
-ft("#cel", { x: 0, y: 0, scale: 1, borderRadius: 0, transformOrigin: "0 0" }, { x: 365, y: 110, scale: 0.62, borderRadius: 44, duration: 1.2, ease: "power3.inOut" }, 73.2); chega("#gv", 74);
+ft("#cel", { x: 0, y: 0, scale: 1, borderRadius: 0 }, { x: 365, y: 110, scale: 0.62, borderRadius: 44, duration: 1.2, ease: "power3.inOut" }, 73.2); chega("#gv", 74);
 curEntra(74.8, { x: 1700, y: 1120 }); cur(74.9, 1.8, { x: 1240, y: 905 }); clique(77.4, "#gv"); ft("#gv2", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 77.5); ft("#gv2", { scale: 0.96 }, { scale: 1, duration: 0.7, ease: "back.out(2.5)" }, 77.5); curSai(78);
 
 // 7 · a janela anda onde o motor calculou; depois ela sai do quadro e vira o vídeo em pé

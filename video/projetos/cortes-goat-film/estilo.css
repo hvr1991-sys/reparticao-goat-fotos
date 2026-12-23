@@ -41,7 +41,7 @@ h3 { letter-spacing: -.025em; }
 #gol { position: absolute; left: 0; width: 1920px; top: 440px; display: flex; align-items: center; justify-content: center; gap: 40px; opacity: 0; } #gol u { background: var(--y); border-radius: 26px; padding: 6px 34px 10px; font: 640 118px/1.1 "HostG"; letter-spacing: -.04em; } #gol h1 { font-size: 118px; }
 /* cartão real */
 .rec { position: absolute; left: 0; top: 0; overflow: hidden; } .rec img { position: absolute; } .cart { position: absolute; width: 980px; height: 549px; border-radius: 34px; overflow: hidden; background: #0e0e0e; box-shadow: 0 50px 110px rgba(0,0,0,.28); } #kb { position: absolute; left: 218px; top: 221px; width: 170px; height: 97px; border-radius: 15px; border: 5px solid var(--y); opacity: 0; }
-#cel { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: #111; } #cel video { width: 1920px; height: 1080px; }
+#cel { transform-origin: 0 0; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: #111; } #cel video { width: 1920px; height: 1080px; }
 .q { left: 80px; } #q0 { top: 770px; } #q1 { top: 864px; } #q2 { top: 958px; }
 /* deitado e em pé */
 #hz { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: #111; transform-origin: 0 0; } #hz video { width: 1920px; height: 1080px; } #som1, #som2 { position: absolute; top: 0; height: 1080px; background: #000; opacity: 0; } #som1 { left: 0; } #som2 { right: 0; } #jan { position: absolute; top: 0; left: 0; width: 607px; height: 1080px; border: 8px solid var(--y); opacity: 0; }
