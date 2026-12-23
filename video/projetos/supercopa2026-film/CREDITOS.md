@@ -24,3 +24,5 @@ http://creativecommons.org/licenses/by/4.0/
 `planos.py` e `som.py` são da versão 1. Voz: `voz_gerar.py` (gravação inteira) e `voz_frases.py` (frases refeitas com a mesma voz).
 
 **Versão 3 (ajuste 2)**: textos gigantes atrás dos jogadores recortados e telas cheias. O "17" (camisa do Toney) saiu: agora é "20 gols na liga saudita" (temporada 2026/27; Reuters 15/12/2026 e tabelas de 18/12 e 23/12/2026). Refazer: `cortes_v3.py`, `planos_v3.py <vídeos> <tmp>`, `recorte_v3.py <rvm_resnet50_fp32.onnx> <tmp>` (RobustVideoMatting; taça com BiRefNet), `limpa_v3.py <tmp>`, `frente_v3.py <tmp>` (gera `assets/video/frente.webm`), `som_v3.py` e `som_v3.py narr`, depois `hyperframes render`.
+
+**Versão 4 (ajuste 3)**: animações refeitas em estilo elegante: Playfair Display (OFL, Google Fonts) na proporção original, fios finos, movimentos que assentam sem tremor, clarão nem mola; efeitos sonoros mais discretos. Mesmos lances e narração da v3. Refazer: `node ferramentas/medir_v4.cjs` (medidas das letras em `assets/medidas.js`), `som_v4.py` e `som_v4.py narr`, `hyperframes render`; capa em `capa-v4.html`.
