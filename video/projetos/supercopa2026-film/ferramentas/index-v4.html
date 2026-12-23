@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script><script src="assets/medidas.js"></script>
+<style>
+@font-face{font-family:"Playfair Display";font-weight:700;src:url("assets/fonts/Playfair-Bold.woff2") format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:900;src:url("assets/fonts/Playfair-Black.woff2") format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:600;font-style:italic;src:url("assets/fonts/Playfair-Italic.woff2") format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url("assets/fonts/BarlowCondensed-SemiBold.woff2") format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:"Playfair Display";font-weight:700;font-variant-numeric:lining-nums;color:#fff}
+#cam,.ab,.s,#atras,#tela{position:absolute;inset:0}
+.mov{position:absolute;inset:0;transform-origin:50% 100%}#bm{transform-origin:50% 42%}
+.mov video{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+.s{opacity:0;overflow:hidden}.p{position:absolute}.am{background:#ffd318}.pt{background:#0b0b0b}
+.g{position:absolute}.m{overflow:hidden}
+.k{position:absolute;display:block;white-space:pre;padding:0 .16em;-webkit-background-clip:text;background-clip:text;color:transparent;background-size:400% 100%;background-position:100% 0}
+.S{font-weight:700}.K{font-weight:900}.I{font-weight:600;font-style:italic}.B{font-family:"Barlow Condensed";font-weight:600}
+.l{position:absolute;background:#ffd318}
+.rec{position:absolute;bottom:0;transform-origin:50% 100%}
+#vin{position:absolute;inset:0;background:radial-gradient(ellipse 85% 75% at 50% 46%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+#grao{position:absolute;left:-180px;top:-320px;width:1440px;height:2560px;opacity:.08;mix-blend-mode:overlay}
+#mosca{position:absolute;top:150px;right:56px;width:150px}
+.t3{perspective:1600px}.anel{position:absolute;left:540px;top:900px;width:0;height:0;transform-style:preserve-3d}
+.anel span{position:absolute;left:-40px;top:-50px;width:80px;height:100px;line-height:100px;font:600 74px/100px "Barlow Condensed";text-align:center;backface-visibility:visible}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="33.6" data-width="1080" data-height="1920">
+ <div id="cam">
+  <div id="bm" class="mov"><video id="base" class="clip" src="assets/video/base.mp4" data-start="0" data-duration="33.6" data-track-index="0" muted playsinline></video></div>
+  <div id="atras" data-layout-ignore></div>
+  <div id="fm" class="mov"><video id="frente" class="clip" src="assets/video/frente.webm" data-start="0" data-duration="26.8" data-track-index="1" muted playsinline></video></div>
+ </div>
+ <div id="vin"></div>
+ <div id="tela" data-layout-ignore></div>
+ <img id="grao" src="assets/img/grain.png" alt="" />
+ <img id="mosca" data-layout-ignore src="assets/img/mosca-goat.png" alt="Canal GOAT" />
+ <audio id="som" src="assets/music/mix.wav" data-start="0" data-duration="33.6" data-track-index="5" data-volume="1"></audio>
+</div>
+<script>
+/* v4 (ajuste 3): direção elegante. Serifa clássica na proporção certa + fios finos; tudo desliza e assenta (expo/power),
+   sem tremor, clarão, mola nem letra esticada. Tempos na batida da trilha (0,526 s). */
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true}),q=t=>Math.round(t*30)/30,B=n=>q(n*.526),FIM=33.6,Y='#ffd318',P='#0b0b0b',W='#f7f4ea',$=s=>[...document.querySelectorAll(s)];
+/* ---------- tipografia: G(id, texto, {f: S|K|I|B, y: topo da maiúscula, w: largura ou z: corpo, x: centro, tr: espaço entre letras, c: cor, m: máscara}) ---------- */
+const med=(f,s)=>{const a=MED[f+'|'+s];if(!a)throw Error('medir '+f+'|'+s);return a};
+const corpo=(f,s,{w,z,tr=0})=>z||w/(med(f,s).at(-1)/1000+tr*(s.length-1));
+const G=(id,s,o)=>{const {f='S',y,x=540,tr=0,c=W,m=0}=o,a=med(f,s),z=corpo(f,s,o),L=(a.at(-1)/1000+tr*(s.length-1))*z,top=y-(f=='B'?.45:.4575)*z;
+ const luz=c==Y?'#fff3b8':c==P?'#4a3f10':'#ffe98a';
+ return `<div class="g ${f}" id="${id}" style="left:${x-L/2}px;top:${top}px;width:${L}px;height:${1.5*z}px;font-size:${z}px;line-height:${1.5*z}px${m?`;clip-path:inset(${.2*z}px -${.3*z}px ${.04*z}px)`:''}">`+
+ [...s].map((k,i)=>k==' '?'':`<span class="k" style="left:${(a[i]/1000+tr*i-.16)*z}px;background-image:linear-gradient(105deg,${c} 0 42%,${luz} 50%,${c} 58% 100%)">${k}</span>`).join('')+'</div>'};
+const fio=(id,x,y,w,h=3,c=Y)=>`<div class="l" id="${id}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${c}"></div>`;
+// painel de tela cheia com o vídeo dentro das letras
+const T=(id,f,s,o)=>{const a=med(f,s),z=corpo(f,s,o),tr=o.tr||0,L=(a.at(-1)/1000+tr*(s.length-1))*z,x=(o.x||540)-L/2;return `<g id="${id}">${[...s].map((k,i)=>`<text class="t" x="${x+(a[i]/1000+tr*i)*z}" y="${o.y+.708*z}" font-family="Playfair Display" font-weight="${f=='K'?900:f=='S'?700:600}" ${f=='I'?'font-style="italic"':''} font-size="${z}" fill="#000">${k}</text>`).join('')}</g>`};
+const J=(id,cor,itens)=>`<svg class="p" id="${id}" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920"><defs><mask id="${id}m" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920"><rect width="1080" height="1920" fill="#fff"/><g id="${id}g">${itens}</g></mask></defs><rect width="1080" height="1920" fill="${cor}" mask="url(#${id}m)"/></svg>`;
+const cena=(id,d,html)=>document.getElementById(d).insertAdjacentHTML('beforeend',`<div class="s" id="${id}">${html}</div>`);
+const K=s=>$(s+' .k');
+const on=(s,a,b)=>{tl.set(s,{opacity:1},a);tl.set(s,{opacity:0},b)};
+const ft=(s,a,b,t,p)=>{tl.set(s,a,p===undefined?t:p);return tl.fromTo(s,a,{immediateRender:false,...b},t)};
+/* ---------- vocabulário de movimento ---------- */
+const E='expo.out';
+const sobe=(id,t,p,st=.035,d=.7)=>ft(K('#'+id),{yPercent:85},{yPercent:0,duration:d,ease:E,stagger:st},t,p);                       // sai de trás da linha
+const desce=(id,t,p,st=.035,d=.7)=>ft(K('#'+id),{yPercent:-85},{yPercent:0,duration:d,ease:E,stagger:st},t,p);
+const foco=(id,t,p,st=.05,d=.6)=>ft(K('#'+id),{opacity:0,filter:'blur(22px)',y:36},{opacity:1,filter:'blur(0px)',y:0,duration:d,ease:'power3.out',stagger:st},t,p); // entra em foco
+const junta=(id,t,p,k=.5,d=.9)=>{const l=K('#'+id),c=(l.length-1)/2;ft(l,{x:i=>(i-c)*150*k,opacity:0},{x:0,opacity:1,duration:d,ease:E},t,p)};      // o espaço entre letras se fecha
+const vira=(id,t,p,st=.05,d=.8)=>ft(K('#'+id),{rotationY:-75,opacity:0,transformPerspective:1400,transformOrigin:'0% 50%'},{rotationY:0,opacity:1,duration:d,ease:E,stagger:st},t,p);
+const varre=(id,t,p,d=.6)=>ft('#'+id,{clipPath:'inset(-20% 105% -20% -5%)'},{clipPath:'inset(-20% -5% -20% -5%)',duration:d,ease:'power3.inOut'},t,p); // cortina da esquerda p/ direita
+const brilho=(id,t,d=.8)=>ft(K('#'+id),{backgroundPosition:'100% 0'},{backgroundPosition:'0% 0',duration:d,ease:'sine.inOut',stagger:.05},t);           // luz passando pela letra
+const deriva=(s,a,b,k={scale:1.045})=>tl.fromTo(s,{scale:1},{...k,immediateRender:false,duration:b-a,ease:'none'},a);
+const risca=(id,t,p,o='50% 50%',ax='scaleX',d=.6)=>ft('#'+id,{[ax]:0,transformOrigin:o},{[ax]:1,duration:d,ease:'expo.inOut'},t,p);
+// painel que se abre a partir de um fio e se recolhe nele
+const abreV=(s,t,d=.36)=>ft(s,{clipPath:'inset(0 50% 0 50%)'},{clipPath:'inset(0 0% 0 0%)',duration:d,ease:'expo.inOut'},t);
+const abreH=(s,t,d=.36)=>ft(s,{clipPath:'inset(50% 0 50% 0)'},{clipPath:'inset(0% 0 0% 0)',duration:d,ease:'expo.inOut'},t);
+const fechaH=(s,t,d=.32)=>tl.to(s,{clipPath:'inset(50% 0 50% 0)',duration:d,ease:'expo.inOut'},t-d);
+const fechaV=(s,t,d=.32)=>tl.to(s,{clipPath:'inset(0 50% 0 50%)',duration:d,ease:'expo.inOut'},t-d);
+/* ---------- câmera: só aproximações contínuas que assentam no corte ---------- */
+const plano=(a,b,{y=0,bl=0,br=1,e=1,dx=0,z=.05,f=1}={})=>{a=B(a);const d=B(b)-a-.001;
+ tl.set('#base',{filter:`blur(${bl}px) brightness(${br})`},a);
+ if(bl){tl.set('#fm',{opacity:f,transformOrigin:'50% 100%'},a);ft('#bm',{scale:1.14,x:-dx*.3,y:y*.45},{scale:1.2,x:0,duration:d,ease:'none'},a);
+  ft('#fm',{scale:e,x:dx,y:y+70},{x:0,y,scale:e*(1+z),duration:d,ease:'power3.out'},a)}
+ else{tl.set('#fm',{opacity:f,transformOrigin:'50% 42%'},a);['#bm','#fm'].forEach(s=>ft(s,{scale:1.13,x:dx,y:0},{scale:1.05,x:0,duration:d,ease:'power3.out'},a))}
+};
+const RET={bl:26,br:.38};
+plano(0,2,{...RET,y:400});plano(2,4,{dx:30});plano(4,5,{dx:-30});plano(5,6,{...RET,y:640,dx:-50});plano(6,8,{br:.5});
+plano(8,9,{dx:36,br:.85});plano(9,11,{...RET,y:470});plano(11,12,{...RET,y:480,dx:50});plano(12,15,{f:0});plano(15,17,{f:0});plano(17,19,{f:0,br:.7});
+plano(19,20,{...RET,y:480});plano(20,21,{...RET,y:470,dx:50});plano(21,25,{...RET,y:470,e:1.1});plano(25,26,{f:0,br:1.35});plano(26,27,{f:0,br:1.25});plano(27,29,{...RET,y:400});
+[29,30,31,32].forEach(n=>plano(n,n+1,{f:0,dx:n%2?24:-24}));plano(33,36,{f:0});plano(36,37,{f:0,br:.42});plano(37,38,{f:0,br:.36});plano(38,39,{f:0,br:.36});plano(39,42,{br:.5});
+plano(42,43.5,{...RET,y:620,dx:-60,e:1.05});plano(43.5,44,{f:0,br:.6});plano(44,46,{...RET,y:560,dx:60});plano(46,47,{...RET,y:480,e:1.1});plano(47,48.5,{f:0});
+plano(48.5,49.5,{dx:30});plano(49.5,50,{dx:-30});plano(50,50.5,{dx:30});plano(50.5,51,{dx:-30});
+const claro=(a,b)=>{tl.set('#mosca',{filter:'invert(1)'},a);tl.set('#mosca',{filter:'invert(0)'},b)};
+
+/* 1 ELE em foco atrás do Cristiano · fez · o GOL (vídeo dentro da palavra) */
+cena('s1','atras',G('ele','ELE',{y:360,w:900,c:Y}));on('#s1',0,B(2));
+ft(K('#ele'),{opacity:0,filter:'blur(26px)',y:50},{opacity:1,filter:'blur(0px)',y:0,duration:.5,ease:'power3.out',stagger:.05},-0.0);deriva('#ele',0,B(2));brilho('ele',.45,.6);
+cena('s2','atras',G('fez','fez',{f:'I',y:1310,z:400,c:Y}));on('#s2',B(2),B(3)+.3);varre('fez',B(2),undefined,.5);
+cena('s3','tela',J('jg',Y,T('jg1','I','o',{y:560,z:330})+T('jg2','K','GOL',{y:850,w:960}))+fio('fg',90,1370,900,3,P)+fio('h3',0,955,1080,10));on('#s3',B(3),B(5));
+abreH('#s3',B(3),.4);ft('#jgg',{scale:1.12,svgOrigin:'540 960'},{scale:1,duration:B(5)-B(3),ease:'power2.out'},B(3));risca('fg',B(3)+.25,B(3));tl.set('#h3',{opacity:0},B(3)+.2);tl.set('#h3',{opacity:1},B(5)-.13);fechaH('#s3',B(5),.36);claro(B(3)+.3,B(5)-.28);
+/* 2 mas · a TA|ÇA com um fio passando por trás do troféu · foi do AL AHLI */
+cena('s4','atras',G('mas','mas',{f:'I',y:350,w:800}));on('#s4',B(5),B(6));varre('mas',B(5),undefined,.45);
+cena('s5','atras',G('a1','a',{f:'I',y:455,z:200,x:160,c:Y})+G('ta','TA',{y:690,z:222,x:172,m:1})+G('ca','ÇA',{y:690,z:222,x:900,m:1})+fio('ft',40,952,1000,3));on('#s5',B(6),B(8));
+risca('ft',B(6));foco('a1',B(6)+.05,B(6));sobe('ta',B(6)+.1,B(6));sobe('ca',B(6)+.2,B(6));
+cena('s6','tela',`<div class="ab" id="s6d" style="background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.85) 78%)"></div>`+G('foi','foi do',{f:'I',y:1310,z:150})+G('ahli1','AL AHLI',{y:1465,w:900,c:Y,m:1}));on('#s6',B(7),B(8));
+ft('#s6d',{opacity:0},{opacity:1,duration:.3,ease:'none'},B(7));varre('foi',B(7),undefined,.35);sobe('ahli1',B(7)+.06,B(7),.02,.42);
+/* 3 DE UM lado, atrás do Toney · TONEY em tela cheia amarela e depois preta */
+cena('s7','atras',G('du1','DE UM',{y:400,w:960})+G('du2','lado',{f:'I',y:1250,w:900,c:Y}));on('#s7',B(8),B(9));
+ft('#du1',{x:-90},{x:20,duration:B(1),ease:E},B(8));foco('du1',B(8),undefined,.02,.35);ft('#du2',{x:90},{x:-20,duration:B(1),ease:E},B(8));foco('du2',B(8)+.06,B(8),.02,.35);
+const fant=(id,s,ys,z,c,op)=>ys.map((y,i)=>`<div class="p" id="${id}${i}" style="left:0;top:0;width:1080px;height:1920px;opacity:${op}">${G(id+'g'+i,s,{f:'K',y,z,c})}</div>`).join('');
+const corre=(id,n,a,b,v=110)=>{for(let i=0;i<n;i++)tl.fromTo('#'+id+i,{x:i%2?v:-v},{x:i%2?-v:v,immediateRender:false,duration:b-a,ease:'none'},a)};
+cena('s8','atras',`<div class="ab am"></div>`+fant('ty','TONEY',[1010,1420],520,P,.09)+G('tn','TONEY',{y:420,w:1000,c:P,m:1})+fio('tnf',40,745,1000,3,P));on('#s8',B(9),B(11));
+abreV('#s8',B(9),.36);corre('ty',2,B(9),B(11));desce('tn',B(9)+.16,B(9),.05,.75);risca('tnf',B(9)+.2,B(9));claro(B(9)+.24,B(11));
+cena('s9','atras',`<div class="ab pt"></div>`+fant('tz','TONEY',[1010,1420],520,Y,.1)+G('tp','TONEY',{y:420,w:1000,c:Y}));on('#s9',B(11),B(12));corre('tz',2,B(11),B(12),-60);brilho('tp',B(11),.35);deriva('#tp',B(11),B(12));
+/* 4 o artilheiro: 20 gols na liga saudita */
+const rolo=(id,f,x,y,z,ate,voltas,c)=>{const n=voltas*10+ate,h=z*1.05;let o='';for(let i=0;i<=n;i++){const d=String(i%10),l=med(f,d).at(-1)/1000*z;o+=`<span class="k" style="left:${x-l/2-.16*z}px;top:${i*h}px;line-height:${1.5*z}px;background-image:linear-gradient(${c},${c})">${d}</span>`}
+ return [`<div class="g ${f}" style="left:0;top:${y-.4575*z}px;width:1080px;height:${1.5*z}px;font-size:${z}px;clip-path:inset(${.42*z}px 0 ${.31*z}px)"><div class="p" id="${id}" style="left:0;top:0">${o}</div></div>`,n*h]};
+const v1=rolo('r1','K',330,450,600,2,1,Y),v2=rolo('r2','K',750,450,600,0,2,Y);
+cena('s10','tela',`<div class="ab pt"></div>`+G('art','o artilheiro',{f:'I',y:310,z:120,x:440})+`<div class="ab" id="vinte">${v1[0]+v2[0]}</div>`+fio('f20a',110,928,860)+G('g20','GOLS NA LIGA SAUDITA',{f:'B',y:962,w:860,tr:.06,m:1})+
+ `<img class="rec" id="ft20" src="assets/img/toney.webp" alt="Ivan Toney com o troféu de artilheiro" style="width:1150px;left:-35px">`);
+on('#s10',B(12),B(15));abreH('#s10',B(12),.34);varre('art',B(12)+.12,B(12),.5);
+ft('#ft20',{y:150,opacity:0},{y:0,opacity:1,duration:.8,ease:E},B(12)+.1,B(12));tl.to('#ft20',{scale:1.035,duration:.75,ease:'none'},B(12)+.85);
+ft('#r1',{y:0},{y:-v1[1],duration:1,ease:'expo.out'},B(12)+.08);ft('#r2',{y:0},{y:-v2[1],duration:1.2,ease:'expo.out'},B(12)+.08);
+risca('f20a',B(13.2),B(12));sobe('g20',B(13.5),B(12),.012,.5);fechaV('#s10',B(15),.3);
+/* 5 fresta nos olhos: do outro · ELE */
+cena('s11','tela',`<div class="p pt" id="fc" style="left:0;top:-1200px;width:1080px;height:1700px">${fio('fc1',0,1697,1080)}</div><div class="p pt" id="fb" style="left:0;top:860px;width:1080px;height:1900px">${fio('fb1',0,0,1080)}</div>`+G('dout','do outro',{f:'I',y:335,z:150,x:350})+G('ele2','ELE',{y:990,w:860,c:Y}));on('#s11',B(15),B(17));
+ft('#fc',{y:-500},{y:0,duration:.55,ease:E},B(15));ft('#fb',{y:1060},{y:0,duration:.55,ease:E},B(15));foco('dout',B(15)+.12,B(15),.03,.4);foco('ele2',B(16),B(15),.06,.5);
+tl.to('#fc,#dout',{y:-900,duration:.32,ease:'expo.in'},B(17)-.33);tl.to('#fb,#ele2',{y:1200,duration:.32,ease:'expo.in'},B(17)-.33);
+/* 6 Cristiano RONALDO: letras viram atrás do recorte, estádio ao fundo · CR7 */
+cena('s12','tela',`<div class="ab" style="background:linear-gradient(180deg,rgba(8,8,10,.35),rgba(8,8,10,.15) 45%,rgba(8,8,10,.9))"></div>`+G('cri','Cristiano',{f:'I',y:375,w:760})+G('ron','RONALDO',{f:'K',y:660,w:1010,c:Y})+`<img class="rec" id="cr" src="assets/img/cr7.webp" alt="Cristiano Ronaldo de braços abertos" style="width:1330px;left:-125px">`);on('#s12',B(17),B(19));
+vira('ron',B(17),undefined,.04,.7);varre('cri',B(17)+.15,B(17),.6);ft('#cr',{y:220,scale:1.03},{y:0,scale:1.06,duration:B(19)-B(17),ease:E},B(17));brilho('ron',B(18),.45);
+cena('s13','atras',G('cr7','CR7',{f:'S',y:370,w:920,c:Y}));on('#s13',B(19),B(21));junta('cr7',B(19),undefined,1.2,.8);deriva('#cr7',B(19),B(21));brilho('cr7',B(20),.45);
+/* 7 991 atrás da comemoração · GOLS na CARREIRA (vídeo dentro) */
+const n1=rolo('n1','S',200,350,600,9,0,Y),n2=rolo('n2','S',560,350,600,9,1,Y),n3=rolo('n3','S',880,350,600,1,2,Y);
+cena('s14','atras',`<div class="ab" id="nove" style="transform-origin:50% 30%">${n1[0]+n2[0]+n3[0]}</div>`);on('#s14',B(21),B(25));
+[n1,n2,n3].forEach((n,i)=>ft('#n'+(i+1),{y:0},{y:-n[1],duration:.95+i*.16,ease:'power4.inOut'},B(21)-.12,B(21)-.12));deriva('#nove',B(21),B(25),{scale:1.05});
+cena('s15','tela',J('jc',P,T('jc1','K','GOLS',{y:480,w:940})+T('jc2','I','na',{y:880,z:300})+T('jc3','K','CARREIRA',{y:1230,w:1000}))+fio('fj',40,1470,1000));on('#s15',B(25),B(27));
+abreV('#s15',B(25),.34);ft('#jc1',{x:-70},{x:0,duration:B(2),ease:E},B(25));ft('#jc3',{x:70},{x:0,duration:B(2),ease:E},B(25));risca('fj',B(25)+.2,B(25));fechaV('#s15',B(27),.32);
+/* 8 AGORA: o espaço entre as letras se fecha · RE/VAN/CHE em página inteira */
+cena('s16','atras',G('ago','AGORA',{y:400,w:960}));on('#s16',B(27),B(29));junta('ago',B(27),undefined,.8,1);deriva('#ago',B(27),B(29));
+{const O=[['RE',{y:340,w:800}],['VAN',{y:865,w:960}],['CHE',{y:1330,w:930}]];
+cena('s17','tela',J('jr',Y,O.map(([s,o],i)=>T('jr'+i,'K',s,o)).join(''))+`<div class="ab am" id="revp">${O.map(([s,o],i)=>G('rv'+i,s,{f:'K',c:P,m:1,...o})).join('')}</div>`);}
+on('#s17',B(29)-.2,B(33));tl.set('#revp',{opacity:1},0);abreH('#s17',B(29)-.2,.3);[0,1,2].forEach(i=>(i%2?desce:sobe)('rv'+i,B(29)-.06+i*.06,B(29)-.2,.03,.5));
+tl.to('#revp',{opacity:0,duration:.2,ease:'none'},B(30)-.1);claro(B(29)+.0,B(33)-.2);
+tl.fromTo('#jrg',{scale:1,svgOrigin:'540 960'},{scale:1.05,immediateRender:false,duration:B(33)-B(30),ease:'none'},B(30));fechaV('#s17',B(33),.36);
+/* 9 frente a frente: um fio divide a tela e os rostos se aproximam */
+cena('s18','tela',`<div class="ab" style="background:#060606"></div><img class="p rosto" id="ra" src="assets/img/toney-face.webp" alt="Ivan Toney" style="height:900px;left:-60px;top:230px"><img class="p rosto" id="rb" src="assets/img/cr7-face.webp" alt="Cristiano Ronaldo" style="height:900px;right:-60px;top:230px"><div class="ab" style="background:linear-gradient(180deg,#060606 230px,rgba(6,6,6,0) 420px,rgba(6,6,6,0) 880px,#060606 1130px)"></div>`+
+ fio('fv',538,300,3,860)+G('fr1','FRENTE',{y:1215,w:900,m:1})+G('fra','a',{f:'I',y:1425,z:150})+G('fr2','FRENTE',{y:1590,w:900,c:Y,m:1}));on('#s18',B(33),B(36));
+risca('fv',B(33),undefined,'50% 50%','scaleY',.5);ft('#ra',{x:-260,opacity:0},{x:0,opacity:1,duration:1,ease:E},B(33)+.05,B(33));ft('#rb',{x:260,opacity:0},{x:0,opacity:1,duration:1,ease:E},B(33)+.05,B(33));
+tl.to('#ra',{x:16,duration:.5,ease:'none'},B(33)+1.06);tl.to('#rb',{x:-16,duration:.5,ease:'none'},B(33)+1.06);
+sobe('fr1',B(33.4),B(33));foco('fra',B(34),B(33),0,.4);desce('fr2',B(34.4),B(33));
+/* 10 dois · GIGANTES: a palavra firme no meio, ecos finos passando em volta */
+cena('s19','tela',G('doi','dois',{f:'I',y:730,w:860}));on('#s19',B(36),B(37));varre('doi',B(36),undefined,.42);
+const eco=[-1,0,1,2,3,4,5,6].filter(i=>i!=3).map((i,j)=>`<div class="p eco" id="ec${j}" style="left:-600px;top:${330+i*205}px;width:2400px;text-align:center;font:700 200px/205px 'Playfair Display';white-space:nowrap;color:transparent;-webkit-text-stroke:2px rgba(255,211,24,${.5-.09*Math.abs(i-3)})">GIGANTES GIGANTES</div>`).join('');
+cena('s20','tela',`<div class="ab" style="clip-path:inset(330px 0 0)">${eco}</div>`+G('gig','GIGANTES',{f:'K',y:975,w:1000,c:Y}));on('#s20',B(37),B(39));
+for(let j=0;j<7;j++)ft('#ec'+j,{x:j%2?-260:260},{x:j%2?60:-60,duration:B(39)-B(37),ease:'power3.out'},B(37));foco('gig',B(37),undefined,.025,.4);brilho('gig',B(38),.4);
+/* 11 uma TAÇA: inscrição em órbita do troféu */
+{const s=[...'SUPERCOPA SAUDITA  •  SUPERCOPA SAUDITA  •  '],n=s.length,anel=(id,fr)=>`<div class="ab t3"><div class="anel" id="${id}">${s.map((k,i)=>`<span class="${id}s" data-a="${i*360/n}" style="color:${fr?Y:'#9b7f12'};transform:rotateY(${(i*360/n).toFixed(2)}deg) translateZ(430px)">${k==' '?'':k}</span>`).join('')}</div></div>`;
+cena('s21','atras',anel('an1',0));cena('s22','tela',anel('an2',1)+`<div class="ab" style="background:linear-gradient(180deg,rgba(0,0,0,0) 58%,rgba(0,0,0,.8) 78%)"></div>`+G('uma','uma',{f:'I',y:1290,z:170})+G('tac','TAÇA',{y:1500,w:760,c:Y,m:1}));
+on('#s21',B(39),B(42));on('#s22',B(39),B(42));const D=B(42)-B(39);
+ft('#an1,#an2',{rotationX:-19,rotationZ:-4,rotationY:50},{rotationX:-19,rotationZ:-4,rotationY:-70,duration:D,ease:'power1.out'},B(39));ft('#an1',{opacity:0},{opacity:1,duration:.5,ease:'none'},B(39));ft('#an2',{opacity:0},{opacity:1,duration:.5,ease:'none'},B(39));
+// a metade da frente fica na camada de cima; a de trás, atrás do troféu
+for(let i=0;i<=Math.round(D*30);i++){const u=i/30/D,r=50-120*(1-Math.pow(1-Math.min(1,u),2));[['an1',0],['an2',1]].forEach(([id,fr])=>{const v=[],h=[];$('.'+id+'s').forEach(e=>{const f=Math.cos((+e.dataset.a+r)*Math.PI/180)>0;(f==!!fr?v:h).push(e)});tl.set(v,{visibility:'visible'},B(39)+i/30);tl.set(h,{visibility:'hidden'},B(39)+i/30)})}}
+varre('uma',B(39.4),B(39),.45);sobe('tac',B(39.8),B(39),.05,.7);brilho('tac',B(40.8),.6);
+/* 12 AL AHLI · x · AL NASSR: a mesma composição espelhada */
+cena('s23','atras',G('aah','AL AHLI',{y:400,w:980})+fio('fah',50,680,980));on('#s23',B(42),B(43.5));ft('#aah',{x:-110},{x:0,duration:B(1.5),ease:E},B(42));foco('aah',B(42),undefined,.02,.4);risca('fah',B(42)+.05,B(42),'0% 50%');
+cena('s24','tela',G('xis','x',{f:'I',y:560,z:900,c:Y}));on('#s24',B(43.5),B(44));ft('#xis',{scale:1.1,opacity:0},{scale:1,opacity:1,duration:.24,ease:'power3.out'},B(43.5));
+cena('s25','atras',G('nas','AL NASSR',{y:400,w:980,c:Y})+fio('fna',50,640,980,3,W));on('#s25',B(44),B(46));ft('#nas',{x:110},{x:0,duration:B(2),ease:E},B(44));foco('nas',B(44),undefined,.02,.4);risca('fna',B(44)+.05,B(44),'100% 50%');brilho('nas',B(45),.45);
+/* 13 a grande FINAL · SUPERCOPA SAUDITA */
+cena('s26','atras',G('agr','a grande',{f:'I',y:380,w:960}));on('#s26',B(46),B(47));varre('agr',B(46),undefined,.42);
+cena('s27','tela',J('jf',Y,T('jf1','K','FINAL',{y:800,w:1000}))+fio('ff1',40,700,1000,3,P)+fio('ff2',40,1170,1000,3,P)+fant('fn','FINAL',[330,1330],400,P,.1));corre('fn',2,B(47)-.14,B(48.5),80);on('#s27',B(47)-.14,B(48.5));
+abreV('#s27',B(47)-.14,.3);ft('#jf1',{scale:1.14,svgOrigin:'540 935'},{scale:1,duration:.75,ease:E},B(47)-.14);risca('ff1',B(47)+.05,B(47)-.14,'0% 50%');risca('ff2',B(47)+.05,B(47)-.14,'100% 50%');fechaV('#s27',B(48.5),.28);claro(B(47)+.03,B(48.5)-.14);
+cena('s29','tela',`<div class="ab" style="background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.82) 72%)"></div>`+G('sup','SUPERCOPA',{y:1270,w:980,m:1})+fio('fs',50,1467,980)+G('sau','SAUDITA',{y:1500,w:980,tr:.055,c:Y,m:1}));on('#s29',B(48.5),B(51));
+sobe('sup',B(48.5),undefined,.025,.6);risca('fs',B(48.9),B(48.5));desce('sau',B(49.5),B(48.5),.03,.6);brilho('sau',B(50.1),.35);
+/* ---------- encerramento ---------- */
+cena('fim','tela',`<div class="ab" style="background:#050505"></div><img class="p" id="fa" src="assets/img/toney-face.webp" alt="Ivan Toney" style="height:880px;left:-60px;top:200px"><img class="p" id="fbb" src="assets/img/cr7-face.webp" alt="Cristiano Ronaldo" style="height:880px;right:-60px;top:200px">
+<div class="ab" style="background:linear-gradient(180deg,#050505 200px,rgba(5,5,5,0) 400px,rgba(5,5,5,0) 760px,#050505 1040px)"></div>`+fio('zv',538,300,3,640)+
+G('z1a','AL AHLI',{y:1080,z:100,x:257})+G('zx','x',{f:'I',y:1078,z:100,c:Y,x:511})+G('z1b','AL NASSR',{y:1080,z:100,x:794})+fio('zf',60,1200,960)+
+G('z2','FINAL DA SUPERCOPA SAUDITA',{f:'B',y:1236,w:900,tr:.07,c:Y})+G('z3a','23/12',{y:1365,z:200,x:353,c:Y,m:1})+G('z3b','13h',{y:1365,z:200,x:811,m:1})+G('z5','HORÁRIO DE BRASÍLIA',{f:'B',y:1562,z:42,tr:.2,c:'#cfcfcf'})+
+G('z4a','ao vivo no',{f:'I',y:1672,z:88,x:278})+G('z4b','CANAL GOAT',{f:'B',y:1668,z:112,tr:.02,x:760,c:Y}));
+const Z=B(51);on('#fim',Z,FIM+1);
+risca('zv',Z,undefined,'50% 50%','scaleY',.6);ft('#fa',{x:-200,opacity:0},{x:0,opacity:1,duration:1,ease:E},Z);ft('#fbb',{x:200,opacity:0},{x:0,opacity:1,duration:1,ease:E},Z);
+tl.to('#fa',{x:20,duration:FIM-Z-1,ease:'none'},Z+1);tl.to('#fbb',{x:-20,duration:FIM-Z-1,ease:'none'},Z+1);
+foco('z1a',Z+.1,Z,.02,.5);foco('zx',Z+.3,Z,0,.5);foco('z1b',Z+.25,Z,.02,.5);risca('zf',Z+.2,Z,'50% 50%','scaleX',.7);varre('z2',Z+.4,Z,.7);
+sobe('z3a',B(52.4),Z,.04,.7);sobe('z3b',B(54),Z,.05,.7);foco('z5',B(54)+.25,Z,.012,.4);varre('z4a',B(55.4),Z,.5);foco('z4b',B(55.8),Z,.03,.5);brilho('z4b',B(58),1);brilho('z3a',B(59.5),1);
+for(let i=0;i<FIM*12;i++)tl.set('#grao',{x:(i*73)%170-85,y:(i*131)%300-150},i/12);
+gsap.set('#base',{filter:'blur(26px) brightness(.38)'});
+window.__timelines.main=tl;
+</script>
+</body>
+</html>
