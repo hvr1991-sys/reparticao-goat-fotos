@@ -1,0 +1,8 @@
+assets/video/
+
+assets/brutos
+*.mp4
+*.wav
+!assets/sfx-limpo/*.wav
+.hyperframes/
+capas/
