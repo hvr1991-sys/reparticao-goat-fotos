@@ -38,11 +38,18 @@ S.forEach((s, i) => {
   if (i) {
     const P = D.P[i];
     tl.set(r, { visibility: "visible" }, a);
+    // o GSAP não interpola polígonos deste tamanho: um recorte pronto por quadro
+    const nums = P.map((p) => p.match(/-?[\d.]+(?=px)/g).map(Number));
+    const mix = (u, v, k) => { let o = []; for (let j = 0; j < u.length; j += 2) o.push((u[j] + (v[j] - u[j]) * k).toFixed(1) + "px " + (u[j + 1] + (v[j + 1] - u[j + 1]) * k).toFixed(1) + "px"); return "polygon(" + o.join(",") + ")"; };
+    const f0 = Math.ceil(a * 30);
     [[c, 0], [r, 3]].forEach(([e, k]) => {
-      tl.fromTo(e, { clipPath: P[k] }, { clipPath: P[k + 1], duration: 0.26, ease: "power1.inOut", immediateRender: false }, a);
-      tl.fromTo(e, { clipPath: P[k + 1] }, { clipPath: P[k + 2], duration: 0.36, ease: "power2.in", immediateRender: false }, a + 0.3);
+      tl.set(e, { clipPath: P[k] }, a);
+      for (let j = f0; j <= f0 + 20; j++) {
+        const d = j / 30 - a, u = Math.min(1, d / 0.24), w = Math.max(0, Math.min(1, (d - 0.27) / 0.33));
+        tl.set(e, { clipPath: w > 0 ? mix(nums[k + 1], nums[k + 2], w * w * (1.6 - 0.6 * w)) : mix(nums[k], nums[k + 1], u) }, j / 30 - 0.002);
+      }
     });
-    tl.set(r, { visibility: "hidden" }, a + 0.68);
+    tl.set(r, { visibility: "hidden" }, a + 0.7);
   }
   if (i + 1 < S.length) tl.set(c, { visibility: "hidden" }, f);
   tl.set("#mb", { opacity: D.L[i] === "b" ? 1 : 0 }, i ? s + 0.12 : 0); tl.set("#mp", { opacity: D.L[i] === "p" ? 1 : 0 }, i ? s + 0.12 : 0);

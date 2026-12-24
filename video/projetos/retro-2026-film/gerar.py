@@ -96,59 +96,59 @@ cena(0, "p", rab([(40, 770, 62, "e"), (905, 700, 70, "e"), (90, 1180, 90, "z"), 
 # 1 travessão
 i = 1; hit = n(1, 8.62); j2 = n(1, 9.2)
 cena(1, "p", rab([(80, 330, 60, "e"), (930, 330, 60, "e"), (900, 1560, 84, "z"), (110, 1540, 60, "e")], "claro"), arcos(540, 990, 400, hit),
-     janela([("trav", S[1] - .1, j2, 3.05 - .55 - (hit - S[1] + .1)), ("travf", j2, END[1], 0)], 130, 620, 820, 768, S[1] + .1, -2),
+     janela([("trav", S[1] - .1, j2, 3.05 - .55 - (hit - S[1] + .1)), ("travf", j2, END[1], 0)], 130, 620, 820, 768, S[1] + .13, -2),
      tira("NO TRAVESSÃO", 300, 1450, n(1, 8.42), -2, 58), letras("QUASE!", 330, n(1, 9.75), "claro", 200, passo=.05))
 # 2 bandeirinha
 i = 2
 cena(2, "p", rab([(90, 1560, 64, "e"), (560, 1500, 54, "e"), (70, 300, 56, "e")], "amarelo"),
-     janela([("anul", S[2] - .1, END[2], .15)], 70, 560, 700, 856, S[2] + .08, -3), adesivo("bandeira", 545, 765, 570, n(2, 11.95), 2), faixa("t2", 1690),
+     janela([("anul", S[2] - .1, END[2], .15)], 70, 560, 700, 856, S[2] + .13, -3), adesivo("bandeira", 545, 765, 570, n(2, 11.95), 2), faixa("t2", 1690),
      letras("CALMA AÍ", 310, n(2, 12.4), "amarelo", 180, passo=.05), tira("BANDEIRINHA", 90, 1470, n(2, 12.95), -3, 60))
 # 3 pênalti
 tb = f(3, 17.2)
 cena(3, "b", rab([(22, 700, 60, "e"), (1006, 640, 56, "e"), (930, 1580, 60, "e")], "preto"),
      tira("FINAL", 90, 330, n(3, 14.4), -3, 74, "am"), tira("SUPERCOPA SAUDITA", 90, 436, n(3, 14.9), -1.5, 62, "am"),
-     janela([("pen", S[3] - .1, END[3], (14.63 - 9.8 - (F[3] - S[3] + .1)))], 110, 620, 860, 876, S[3] + .1, 1.5),
+     janela([("pen", S[3] - .1, END[3], (14.63 - 9.8 - (F[3] - S[3] + .1)))], 110, 620, 860, 876, S[3] + .13, 1.5),
      adesivo("cr7salto", 660, 655, 400, tb + .25, 3, "lado"), letras("CRAVOU!", 1545, tb, "preto", 170, larg=880, passo=.045))
 # 4 Mané
 tb = f(4, 16.2)
 cena(4, "p", rab([(22, 560, 60, "e"), (1006, 560, 56, "e"), (60, 1500, 84, "z")], "claro"),
-     janela([("mane", S[4] - .1, END[4], 14.42 - 9.3 - (F[4] - S[4] + .1))], 90, 590, 880, 896, S[4] + .1, -1.5),
+     janela([("mane", S[4] - .1, END[4], 14.42 - 9.3 - (F[4] - S[4] + .1))], 90, 590, 880, 896, S[4] + .13, -1.5),
      tira("O GOLPE FINAL", 90, 1525, n(4, 20.2), -2, 60), letras("MANÉ!", 310, n(4, 22.7), "claro", 230, passo=.07), adesivo("mane", 600, 880, 500, tb, 2, "lado"), faixa("t4", 1690))
 # 5 tchê tcherererê
 b = V[5]
 cena(5, "p", rab([(80, 330, 60, "e"), (960, 1330, 54, "e"), (90, 1400, 84, "z")], "amarelo"),
-     polaroid([("tche", S[5] - .1, END[5], .2)], 130, 560, 760, 855, S[5] + .08, -3, fitas=((0, .33, -40, 2), (1, -.06, 880, -38))),
+     polaroid([("tche", S[5] - .1, END[5], .2)], 130, 560, 760, 855, S[5] + .13, -3, fitas=((0, .33, -40, 2), (1, -.06, 880, -38))),
      balao(20, 700, 210, "#141414", n(5, 24.9), 1), balao(870, 600, 190, "#f1ecdc", n(5, 25.3), -1), balao(855, 1160, 200, "#c4a070", n(5, 25.7), -1),
      letras("TCHÊ TCHÊ", 320, n(5, 25.95), "amarelo", 170, passo=.05), tira("TAÇA NA MÃO", 230, 1500, n(5, 24.05), 2, 62))
 # 6 Galeno
 j2 = n(6, 30.62)
 cena(6, "p", rab([(22, 600, 60, "e"), (930, 1500, 60, "e"), (900, 560, 80, "z")], "claro"),
-     letras("GALENO", 320, n(6, 28.8), "claro", 200, passo=.06), janela([("gal", S[6] - .1, END[6], 7.0 - 3.7 - (n(6, 30.14) - S[6] + .1))], 80, 590, 900, 800, S[6] + .1, 1.5),
+     letras("GALENO", 320, n(6, 28.8), "claro", 200, passo=.06), janela([("gal", S[6] - .1, END[6], 7.0 - 3.7 - (n(6, 30.14) - S[6] + .1))], 80, 590, 900, 800, S[6] + .13, 1.5),
      polaroid([("gal2", j2 - .1, END[6], 0)], 330, 940, 620, 660, j2, 4, 4, ((0, .32, -38, -4),)), tira("GOL BRASILEIRO", 70, 1450, n(6, 27.5), -3, 54), tira("NA ARÁBIA", 70, 1536, n(6, 28.3), -1.5, 54))
 # 7 Juventude
 cena(7, "b", rab([(22, 560, 60, "e"), (1006, 570, 56, "e"), (930, 1540, 60, "e")], "preto"),
-     janela([("juv1", S[7] - .1, F[7] - .02, 0), ("juv2", F[7] - .02, END[7], 1.62 - 1.45)], 100, 590, 880, 900, S[7] + .1, -1.5),
+     janela([("juv1", S[7] - .1, F[7] - .02, 0), ("juv2", F[7] - .02, END[7], 1.62 - 1.45)], 100, 590, 880, 900, S[7] + .13, -1.5),
      tira("SÉRIE B", 90, 1520, n(7, 32.1), -2, 60, "am"), tira("JUVENTUDE", 440, 1530, n(7, 32.9), 1, 60, "am"), letras("NA TRAVE!", 320, f(7, 3.6), "preto", 180, passo=.05))
 # 8 Hamburgo x Elversberg
 g1, g2 = n(8, 37.1), n(8, 38.1)
 cena(8, "p", rab([(80, 200, 60, "e"), (600, 200, 50, "e"), (70, 1000, 70, "z"), (960, 1010, 54, "e")], "amarelo"),
-     janela([("ham1", S[8] - .1, g2, 7.75 - 5.7 - (n(8, 36.9) - S[8] + .1)), ("ham2", g2, END[8], .9)], 80, 310, 860, 560, S[8] + .1, -2),
+     janela([("ham1", S[8] - .1, g2, 7.75 - 5.7 - (n(8, 36.9) - S[8] + .1)), ("ham2", g2, END[8], .9)], 80, 310, 860, 560, S[8] + .13, -2),
      janela([("elv1", g1 - .1, g2 + .5, .3), ("elv2", g2 + .5, END[8], .5)], 140, 1070, 860, 560, g1, 2), tira("HAMBURGO", 110, 905, n(8, 38.1), -2, 62), tira("ELVERSBERG", 540, 965, n(8, 38.6), -2, 62))
 # 9 Freiburg
 cena(9, "b", rab([(22, 560, 60, "e"), (1006, 580, 56, "e"), (900, 1540, 84, "z")], "preto"),
-     janela([("frei", S[9] - .1, END[9], 0)], 90, 590, 880, 940, S[9] + .1, 1.5), tira("FREIBURG", 110, 1560, n(9, 41.3), -2, 70, "am"), letras("FESTA!", 310, n(9, 43.85), "preto", 215, passo=.05))
+     janela([("frei", S[9] - .1, END[9], 0)], 90, 590, 880, 940, S[9] + .13, 1.5), tira("FREIBURG", 110, 1560, n(9, 41.3), -2, 70, "am"), letras("FESTA!", 310, n(9, 43.85), "preto", 215, passo=.05))
 # 10 mini goleiro
 j2 = n(10, 47.75)
 cena(10, "p", rab([(70, 580, 60, "e"), (1006, 640, 56, "e"), (930, 1420, 80, "z")], "claro"),
-     polaroid([("mini1", S[10] - .1, j2, .2), ("mini2", j2, END[10], 10.45 - 9 - (n(10, 49.2) - j2))], 90, 570, 830, 830, S[10] + .08, 2, fitas=((1, -.05, 20, -40), (1, .87, 10, 38))),
+     polaroid([("mini1", S[10] - .1, j2, .2), ("mini2", j2, END[10], 10.45 - 9 - (n(10, 49.2) - j2))], 90, 570, 830, 830, S[10] + .13, 2, fitas=((1, -.05, 20, -40), (1, .87, 10, 38))),
      tira("MINI GOLEIRO", 130, 1450, n(10, 45.35), -2, 60), tira("DO FRANKFURT", 330, 1540, n(10, 45.95), -1, 60), letras("GUARDOU!", 320, n(10, 49.1), "claro", 180, passo=.04))
 # 11 filho
 cena(11, "p", rab([(80, 330, 60, "e"), (930, 700, 54, "e"), (80, 1340, 84, "z")], "claro"),
-     polaroid([("filho", S[11] - .1, END[11], 32.15 - 28 - (F[11] - S[11] + .1))], 80, 440, 860, 593, S[11] + .08, -2, fitas=((0, .36, -38, -2),)),
+     polaroid([("filho", S[11] - .1, END[11], 32.15 - 28 - (F[11] - S[11] + .1))], 80, 440, 860, 593, S[11] + .13, -2, fitas=((0, .36, -38, -2),)),
      tira("SOBRE O FILHO", 330, 1090, n(11, 51.55), -3, 62), balao(840, 345, 180, "#FFD318", n(11, 51.8), -1), letras("SEM", 1265, f(11, 33.95), "claro", 175, x=300, larg=440, passo=.05), letras("PRESSÃO", 1445, f(11, 34.12), "claro", 175, larg=900, passo=.05))
 # 12 país irmão
 cena(12, "p", rab([(70, 330, 60, "e"), (950, 1260, 54, "e"), (70, 1360, 60, "e")], "amarelo"),
-     polaroid([("irmao", S[12] - .1, END[12], 20.1 - 17 - (F[12] - S[12] + .1))], 130, 290, 760, 924, S[12] + .08, 1.5, fitas=((1, -.07, 30, -40),), extra='<img class="fita fixa" src="assets/img/fita2.webp" style="left:560px;top:78px;--r:24deg" alt="">'),
+     polaroid([("irmao", S[12] - .1, END[12], 20.1 - 17 - (F[12] - S[12] + .1))], 130, 290, 760, 924, S[12] + .13, 1.5, fitas=((1, -.07, 30, -40),), extra='<img class="fita fixa" src="assets/img/fita2.webp" style="left:560px;top:78px;--r:24deg" alt="">'),
      tira("RECADO PRO BRASIL", 180, 1250, n(12, 55.2), 0.5, 62), letras("PAÍS", 1392, f(12, 22.0), "amarelo", 170, x=330, larg=520, passo=.04), letras("IRMÃO", 1552, f(12, 22.14), "amarelo", 170, x=600, larg=700, passo=.04))
 # 13 fechamento
 i = 13
@@ -165,7 +165,7 @@ def poli(tp, sd, rim=0):
     jt = [r.uniform(-1, 1) for _ in range(2 * N + 2)]; T, B = [], []
     for k in range(N + 1):
         x = k * 1080 / N; m = c + inc * (k / N - .5) * 2 + 26 * math.sin(k / 6 + fase) + 9 * math.sin(k / 1.9 + fase)
-        if tp in "ab": e = 24 + rim * 13; X = x if tp == "b" else -20; T.append((X, m - e - 7 * jt[k])); B.append((X, m + e + 7 * jt[k + N]))
+        if tp in "ab": e = 24 + rim * 13; X = x if tp == "b" else x * .02 - 30; T.append((X, m - e - 7 * jt[k])); B.append((X, m + e + 7 * jt[k + N]))
         else: o = 170 * math.sin(k / 3.1 + fase); T.append((x, -230 + o - rim * 30 - 9 * jt[k])); B.append((x, 2150 + o + rim * 30 + 9 * jt[k + N]))
     return "polygon(" + ",".join(f"{a:.1f}px {b:.1f}px" for a, b in T + B[::-1]) + ")"
 CEN = ""
