@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script><style>
+@font-face { font-family: "Slab"; src: url("assets/fonts/alfa-slab-one-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Play"; font-weight: 900; src: url("assets/fonts/playfair-display-latin-900-normal.woff2") format("woff2"); }
+@font-face { font-family: "PlayI"; font-weight: 900; font-style: italic; src: url("assets/fonts/playfair-display-latin-900-italic.woff2") format("woff2"); }
+@font-face { font-family: "Mono"; font-weight: 700; src: url("assets/fonts/space-mono-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barl"; font-weight: 700; src: url("assets/fonts/BarlowCondensed-Bold.woff2") format("woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f1ecdc; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #f1ecdc; }
+.cena, .rim { position: absolute; inset: 0; overflow: hidden; visibility: hidden; background-size: 1080px 1920px; } .rim { background: #fbf9f1; }
+.gr { position: absolute; left: 0; top: 0; }
+.lt { position: absolute; opacity: 0; filter: drop-shadow(2px 6px 5px rgba(0,0,0,.34)); }
+.lt i { display: block; width: 100%; height: 100%; text-align: center; font-style: normal; background-size: 420px; border-radius: 3px 6px 2px 7px; }
+.slab { font-family: "Slab"; } .play { font-family: "Play"; font-weight: 900; } .playi { font-family: "PlayI"; font-style: italic !important; font-weight: 900; } .barl { font-family: "Barl"; font-weight: 700; }
+.tira { position: absolute; transform: rotate(var(--r)); } .tira p { font-family: "Mono"; font-weight: 700; line-height: 1; letter-spacing: .02em; white-space: nowrap; color: #faf8f0; background: #141414; padding: .24em .42em .3em; clip-path: inset(0 100% 0 0); }
+.tira.am p { background: #FFD318; color: #141414; } .tira.am2 p { background: #faf8f0; color: #141414; }
+.jan, .ade { position: absolute; opacity: 0; } .viv { position: relative; width: 100%; height: 100%; display: block; }
+.somb { position: absolute; inset: 0; filter: drop-shadow(4px 12px 12px rgba(0,0,0,.36)); } .pap { position: absolute; background: #faf8f0 url(assets/img/p-branco.jpg); }
+.vid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; background: #141414; } .vid video { position: absolute; left: 0; top: 0; object-fit: cover; }
+.pol { position: absolute; inset: 0; background: #faf8f0 url(assets/img/p-branco.jpg); box-shadow: 4px 14px 26px rgba(0,0,0,.36); }
+.fita { position: absolute; opacity: 0; transform: rotate(var(--r)); } .fita.fixa { opacity: 1; }
+.faixa { position: absolute; left: -80px; width: 1320px; } .bal, .rab { position: absolute; overflow: visible; } .bal { opacity: 0; transform-origin: 30% 90%; filter: drop-shadow(2px 5px 4px rgba(0,0,0,.25)); }
+.arc { position: absolute; inset: 0; width: 1080px; height: 1920px; fill: none; stroke-width: 13; stroke-linecap: round; } .arc path { opacity: 0; }
+.mosca { position: absolute; top: 150px; right: 56px; width: 150px; z-index: 90; opacity: 0; } #mp { filter: brightness(0); }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="%DUR%" data-width="1080" data-height="1920">
+%CENAS%
+<img class="mosca" id="mb" src="assets/img/mosca-goat.png" alt="GOAT"><img class="mosca" id="mp" src="assets/img/mosca-goat.png" alt="GOAT">
+</div>
+<script>
+const D = %DADOS%, tl = gsap.timeline({ paused: true }), S = D.S, q = (e, s) => [...document.querySelectorAll("#" + e + (s ? " " + s : ""))];
+window.__timelines = window.__timelines || {};
+S.forEach((s, i) => {
+  const c = "#c" + i, r = "#r" + i, a = Math.max(0, s - 0.42), f = i + 1 < S.length ? S[i + 1] + 0.3 : D.DUR;
+  tl.set(c, { visibility: "visible" }, a);
+  if (i) {
+    const P = D.P[i];
+    tl.set(r, { visibility: "visible" }, a);
+    // o GSAP não interpola polígonos deste tamanho: um recorte pronto por quadro
+    const nums = P.map((p) => p.match(/-?[\d.]+(?=px)/g).map(Number));
+    const mix = (u, v, k) => { let o = []; for (let j = 0; j < u.length; j += 2) o.push((u[j] + (v[j] - u[j]) * k).toFixed(1) + "px " + (u[j + 1] + (v[j + 1] - u[j + 1]) * k).toFixed(1) + "px"); return "polygon(" + o.join(",") + ")"; };
+    const f0 = Math.ceil(a * 30);
+    [[c, 0], [r, 3]].forEach(([e, k]) => {
+      tl.set(e, { clipPath: P[k] }, a);
+      for (let j = f0; j <= f0 + 20; j++) {
+        const d = j / 30 - a, u = Math.min(1, d / 0.24), w = Math.max(0, Math.min(1, (d - 0.27) / 0.33));
+        tl.set(e, { clipPath: w > 0 ? mix(nums[k + 1], nums[k + 2], w * w * (1.6 - 0.6 * w)) : mix(nums[k], nums[k + 1], u) }, j / 30 - 0.002);
+      }
+    });
+    tl.set(r, { visibility: "hidden" }, a + 0.7);
+  }
+  if (i + 1 < S.length) tl.set(c, { visibility: "hidden" }, f);
+  tl.set("#mb", { opacity: D.L[i] === "b" ? 1 : 0 }, i ? s + 0.12 : 0); tl.set("#mp", { opacity: D.L[i] === "p" ? 1 : 0 }, i ? s + 0.12 : 0);
+  // stop motion: as peças tremem em passos, 4 poses por segundo
+  document.querySelectorAll(c + " .viv, " + c + " .rab").forEach((e, k) => {
+    const v = e.classList.contains("rab") ? 9 : 0.55, d = f - a;
+    for (let j = 0; j < Math.ceil(d * 4); j++) tl.set(e, { rotation: v * [0, 1, -0.6, 0.5, -1][(j + k) % 5] }, a + j * 0.25);
+  });
+});
+D.A.forEach((x) => {
+  const e = "#" + x.e, t = x.t;
+  if (x.k === "letras") q(x.e, ".lt").forEach((l, j) => {
+    const r = +l.dataset.r, u = t + j * x.p;
+    tl.set(l, { opacity: 1 }, u);
+    tl.fromTo(l, { y: +l.dataset.y, rotation: r * 4, scale: 1.25 }, { y: 0, rotation: r, scale: 1, duration: 0.2, ease: "power2.in" }, u);
+    tl.to(l, { rotation: r * 0.4, y: -7, duration: 0.08, ease: "power1.out" }, u + 0.2); tl.to(l, { rotation: r, y: 0, duration: 0.1, ease: "power1.in" }, u + 0.28);
+  });
+  if (x.k === "tira") tl.fromTo(e + " p", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: x.n * 0.035, ease: `steps(${x.n})` }, t);
+  if (x.k === "cola") { tl.set(e, { opacity: 1 }, t); tl.fromTo(e, { scale: 1.22, rotation: x.r + 7, y: -60 }, { scale: 1, rotation: x.r, y: 0, duration: 0.26, ease: "power3.in" }, t); }
+  if (x.k === "fita") { tl.set(e, { opacity: 1 }, t); tl.fromTo(e, { scale: 1.5 }, { scale: 1, duration: 0.12, ease: "power2.in" }, t); }
+  if (x.k === "adesivo") {
+    const d = { baixo: { y: 1100, x: 0 }, cima: { y: -1500, x: 0 }, lado: { y: 200, x: 900 } }[x.de];
+    tl.set(e, { opacity: 1 }, t); tl.fromTo(e, { ...d, rotation: x.r + 12 }, { x: 0, y: 0, rotation: x.r - 2, duration: 0.34, ease: "power3.out" }, t); tl.to(e, { rotation: x.r, duration: 0.16, ease: "sine.inOut" }, t + 0.34);
+  }
+  if (x.k === "balao") { tl.set(e, { opacity: 1 }, t); tl.fromTo(e, { scale: 0.2, rotation: -14 }, { scale: 1, rotation: 0, duration: 0.24, ease: "back.out(1.7)" }, t); }
+  if (x.k === "arcos") q(x.e, "path").forEach((p) => { const k = +p.dataset.k; for (let j = 0; j < 3; j++) { tl.set(p, { opacity: 1 }, t + j * 0.6 + k * 0.06); if (j < 2) tl.set(p, { opacity: 0 }, t + j * 0.6 + 0.42 + k * 0.03); } });
+});
+tl.set({}, {}, D.DUR);
+window.__timelines["main"] = tl;
+</script></body></html>
