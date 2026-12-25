@@ -54,9 +54,11 @@ class Tabela implements PromiseLike<{ data: any; error: any; count?: number }> {
 }
 
 // ---------- arquivos ----------
-export const BASE = () => `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com/${process.env.R2_BUCKET ?? "goat-video"}`;
+// aceita o código puro ou o endereço S3 inteiro colado na Vercel
+const conta = () => { const v = (process.env.R2_ACCOUNT_ID ?? "").trim(); return v.match(/[0-9a-f]{32}/i)?.[0] ?? v; };
+export const BASE = () => `https://${conta()}.r2.cloudflarestorage.com/${process.env.R2_BUCKET ?? "goat-video"}`;
 let _r2: AwsClient | null = null;
-export const r2 = () => (_r2 ??= new AwsClient({ accessKeyId: process.env.R2_ACCESS_KEY_ID!, secretAccessKey: process.env.R2_SECRET_ACCESS_KEY!, service: "s3", region: "auto" }));
+export const r2 = () => (_r2 ??= new AwsClient({ accessKeyId: process.env.R2_ACCESS_KEY_ID!.trim(), secretAccessKey: process.env.R2_SECRET_ACCESS_KEY!.trim(), service: "s3", region: "auto" }));
 const chave = (p: string) => p.split("/").map(encodeURIComponent).join("/");
 async function link(metodo: string, path: string, segundos: number, agora = Date.now(), extra: Record<string, string> = {}) {
   const u = new URL(`${BASE()}/${chave(path)}`);

@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { timingSafeEqual } from "node:crypto";
 import { Pool } from "@neondatabase/serverless";
-import { BASE, q, r2 } from "./_sb.js";
+import { BASE, q, r2, sb } from "./_sb.js";
 const TABELAS = ["goat_usuarios", "goat_referencias", "goat_pedidos", "goat_licoes", "goat_previas", "goat_push_subs", "rg_secrets"];
 export async function POST(req: Request) {
   const b = await req.json().catch(() => ({})), a = Buffer.from(String(b.chave ?? "")), c = Buffer.from(process.env.IMPORTA_CHAVE ?? "");
@@ -21,6 +21,9 @@ export async function POST(req: Request) {
       if (!TABELAS.includes(b.tabela) || !Array.isArray(b.linhas)) throw new Error("tabela ou linhas inválidas");
       await q(`insert into ${b.tabela} select * from jsonb_populate_recordset(null::${b.tabela}, $1::jsonb) on conflict do nothing`, [JSON.stringify(b.linhas)]);
     }
+    if (b.acao === "conferir") return Response.json({ pedidos: (await q("select md5(string_agg(md5(to_jsonb(p)::text), '' order by id)) h from goat_pedidos p", []))[0].h, licoes: (await q("select md5(string_agg(md5(to_jsonb(p)::text), '' order by id)) h from goat_licoes p", []))[0].h, usuarios: (await q("select md5(string_agg(login || senha_hash, '' order by id)) h from goat_usuarios p where login <> 'teste-migracao@example.com'", []))[0].h, rls: (await q("select count(*)::int n from pg_class where relrowsecurity and relnamespace = 'public'::regnamespace", []))[0].n });
+    if (b.acao === "enviar") return Response.json(await sb.storage.from("goat-video").createSignedUploadUrl(String(b.path)));
+    if (b.acao === "tirarTeste") { await q("delete from goat_previas where dono in (select id from goat_usuarios where login = 'teste-migracao@example.com')", []); await q("delete from goat_usuarios where login = 'teste-migracao@example.com'", []); }
     return Response.json(Object.fromEntries(await Promise.all(TABELAS.map(async (t) => [t, (await q(`select count(*)::int n from ${t}`, []))[0].n]))));
-  } catch (e) { return Response.json({ erro: (e as Error).message }, { status: 500 }); }
+  } catch (e) { return Response.json({ erro: (e as Error).message, causa: String((e as any).cause?.code ?? (e as any).cause?.message ?? ""), conta: (process.env.R2_ACCOUNT_ID ?? "").replace(/[0-9a-f]{32}/gi, "<id>").replace(/[A-Za-z0-9_-]{20,}/g, "<longo>") }, { status: 500 }); }
 }
