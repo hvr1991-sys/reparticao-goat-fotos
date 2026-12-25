@@ -1,5 +1,5 @@
 // Conversa com o servidor do Designer GOAT (pedidos, artes e acesso). Usado pela tela de pedidos e pelo editor.
-const DG = 'https://llmigqclpddpzcvpeufi.supabase.co/functions/v1/designer-goat';
+const DG = location.hostname === 'designer-goat.vercel.app' ? '/api/designer' : 'https://designer-goat.vercel.app/api/designer';
 const Sessao = { get v() { try { return localStorage.getItem('dg-sessao') || sessionStorage.getItem('dg-sessao') || ''; } catch { return ''; } }, poe(t, lembrar = true) { localStorage.removeItem('dg-sessao'); sessionStorage.removeItem('dg-sessao'); if (t) (lembrar ? localStorage : sessionStorage).setItem('dg-sessao', t); } };
 async function api(acao, d = {}) {
   let r; try { r = await fetch(DG, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ acao, sessao: Sessao.v, ...d }) }); } catch { throw new Error('Sem conexão. Confira a internet e tente de novo.'); }

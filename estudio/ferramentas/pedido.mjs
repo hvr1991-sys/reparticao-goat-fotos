@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Pedidos do site Designer GOAT, do lado do Claude. Guia: docs/COMO-PRODUZIR.md. Nada daqui vai para o git.
 import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { Estudio, RAIZ, identidade, produzir } from '../agente.mjs';
-const API = process.env.DG_API || 'https://llmigqclpddpzcvpeufi.supabase.co/functions/v1/designer-goat', B = path.join(RAIZ, 'pedidos'), [cmd, ...r] = process.argv.slice(2), op = {}, a = []; for (let i = 0; i < r.length; i++) r[i].startsWith('--') ? op[r[i].slice(2)] = r[i + 1] && !r[i + 1].startsWith('--') ? r[++i] : true : a.push(r[i]);
+const API = process.env.DG_API || 'https://designer-goat.vercel.app/api/designer', B = path.join(RAIZ, 'pedidos'), [cmd, ...r] = process.argv.slice(2), op = {}, a = []; for (let i = 0; i < r.length; i++) r[i].startsWith('--') ? op[r[i].slice(2)] = r[i + 1] && !r[i + 1].startsWith('--') ? r[++i] : true : a.push(r[i]);
 // curl segue o proxy do ambiente; o corpo vai pela entrada para o token não aparecer na lista de processos
 const curl = (args, entrada) => execFileSync('curl', ['-sS', '--fail-with-body', '--retry', '3', '--max-time', '180', ...args], { input: entrada, maxBuffer: 3e8 });
 const pasta = () => { if (op.pasta) return path.resolve(op.pasta); const d = fs.existsSync(B) ? fs.readdirSync(B).filter(x => fs.existsSync(path.join(B, x, '.acesso'))) : []; if (d.length !== 1) throw new Error('Diga --pasta pedidos/<pedido>'); return path.join(B, d[0]); };
