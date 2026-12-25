@@ -2,7 +2,7 @@
 
 ## Vídeos (agente de edição)
 
-Pedidos chegam pelo painel público "Produção GOAT" (Vercel + Supabase): ver `video/painel-publico/COMO-PRODUZIR.md`.
+Pedidos chegam pelo painel público "Produção GOAT" (Vercel + Neon + Cloudflare R2; mudança em `video/painel-publico/banco/MUDANCA.md`): ver `video/painel-publico/COMO-PRODUZIR.md`.
 
 **Antes de editar, leia `video/MEMORIA.md`** (gosto do dono, estilos aprovados, receitas e checklist; acrescente o que aprender). Ferramentas e plugins: ver `video/README.md`. Projeto de referência de estilo aprovado: `video/projetos/alcides-film/` (HyperFrames, 9:16).
 

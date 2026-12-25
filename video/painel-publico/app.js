@@ -1,6 +1,5 @@
-// Painel público "EDITOR GOAT": toda ação passa pela função goat-video, que confere login e senha de cada pessoa no servidor.
-const API = "https://llmigqclpddpzcvpeufi.supabase.co/functions/v1/goat-video";
-const KEY = "sb_publishable_sNG09hFDvW_IMm-IHakr2Q_bS3eQe9d"; // chave pública (não dá acesso sem a senha)
+// Painel público "EDITOR GOAT": toda ação passa por /api/goat-video, que confere login e senha de cada pessoa no servidor.
+const API = "/api/goat-video";
 const MAX = 50 * 1024 * 1024;
 
 const $ = (s) => document.querySelector(s);
@@ -9,7 +8,7 @@ const okUrl = (u) => /^https:\/\//i.test(u || "");
 const S = { aberto: new Set(), rascunhos: {}, ajAnexos: {}, mosca: null, senha: localStorage.getItem("goatSenha") || sessionStorage.getItem("goatSenha") || "", login: localStorage.getItem("goatLogin") || sessionStorage.getItem("goatLogin") || "", bruto: [], apoio: [], refs: [], sel: new Set(), rCapa: null };
 
 async function api(acao, dados = {}) {
-  const r = await fetch(API, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ acao, login: S.login, senha: S.senha, ...dados }) });
+  const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ acao, login: S.login, senha: S.senha, ...dados }) });
   const b = await r.json().catch(() => ({ erro: "Resposta inválida do servidor." }));
   if (r.status === 401) { sair(); throw new Error(b.erro || "Senha incorreta."); }
   if (!r.ok) throw new Error(b.erro || "Falha na conexão.");

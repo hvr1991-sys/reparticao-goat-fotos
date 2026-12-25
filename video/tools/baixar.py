@@ -1,7 +1,7 @@
 """Baixa o vídeo bruto de um link do pedido: Google Drive (gdown), Instagram, X/Twitter e outros sites (yt-dlp) ou link direto.
 Uso: python3 baixar.py <url> [saida.mp4] [--pedido ID --token TOKEN --api URL]
 Instagram: o ambiente não alcança os servidores de mídia dele (o nome muda a cada vídeo), então, com --pedido/--token/--api
-(os do pedido do painel), o yt-dlp só lê o post e a função goat-video (ação w_buscar) busca o arquivo e guarda no Supabase.
+(os do pedido do painel), o yt-dlp só lê o post e a função goat-video (ação w_buscar) busca o arquivo e guarda no armazenamento do painel.
 Sai com código 2 e uma mensagem em português simples quando o site não libera o vídeo (para o w_status "erro")."""
 import json, os, re, subprocess, sys, time, urllib.request
 

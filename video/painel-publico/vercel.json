@@ -1,0 +1,1 @@
+{ "functions": { "api/*.ts": { "maxDuration": 300, "includeFiles": "banco/esquema.sql" } }, "rewrites": [{ "source": "/goat-ref/:f", "destination": "/api/goat-ref?f=:f" }] }
