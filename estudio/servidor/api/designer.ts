@@ -3,6 +3,7 @@
 import { sb, q, links, subir, chegou, uso, apagar, daPasta, faxina } from "./_base.js";
 const LIMITE = 700 * 2 ** 20, POR_DIA = 40;
 const ROTINA = "https://api.anthropic.com/v1/claude_code/routines/trig_01VxYyxyj1kqi1UUBgVTSrfu/fire";
+const PONTE = "https://producao-goat.vercel.app/api/designer";
 const ORIGENS = ["https://designer-goat.vercel.app", "http://localhost:4173", "http://127.0.0.1:4199"];
 const FORMATOS = ["feed", "story", "quadrado", "paisagem", "capa-youtube", "x-post"];
 const cors = (r: Request) => { const o = r.headers.get("origin") ?? ""; return { "Access-Control-Allow-Origin": ORIGENS.includes(o) ? o : ORIGENS[0], "Access-Control-Allow-Headers": "content-type", "Access-Control-Allow-Methods": "POST, OPTIONS", "Vary": "Origin" }; };
@@ -39,14 +40,18 @@ const itens = (l: unknown, dono: string) => (Array.isArray(l) ? l : []).slice(0,
   return null;
 }).filter(Boolean);
 
+/** Com DG_ROTINA_TOKEN chama a rotina do Designer direto; sem ela, pede ao producao-goat, que já tem a chave (servidor/ponte/designer.ts). */
 async function chamarClaude(p: any) {
-  const chave = process.env.DG_ROTINA_TOKEN;
-  if (!chave) return { ok: false, motivo: "O Claude ainda não foi conectado ao site. O pedido está guardado: conecte e toque em Tentar de novo." };
-  const r = await fetch(ROTINA, { method: "POST", headers: { Authorization: `Bearer ${chave}`, "anthropic-version": "2023-06-01", "anthropic-beta": "experimental-cc-routine-2026-04-01", "Content-Type": "application/json" }, body: JSON.stringify({ text: `${p.rodada > 1 ? "MUDANÇA em arte já entregue" : "PEDIDO NOVO"} do site Designer GOAT.\npedido=${p.id}\ntoken=${p.worker_token}` }) }).catch(() => null);
-  if (!r) return { ok: false, motivo: "Não consegui falar com o Claude agora. Toque em Tentar de novo." };
-  const b = await r.json().catch(() => ({}));
-  if (!r.ok) return { ok: false, motivo: r.status === 401 || r.status === 403 ? "A chave que liga o site ao Claude não vale mais. Troque a chave e tente de novo." : r.status === 429 ? "O limite do Claude foi atingido. O pedido está guardado: tente de novo mais tarde." : `O Claude recusou o chamado (${r.status}). Tente de novo.` };
-  return { ok: true, sessao: b.claude_code_session_url ?? null };
+  const chave = process.env.DG_ROTINA_TOKEN, ponte = process.env.DG_PONTE, mudanca = p.rodada > 1;
+  if (!chave && !ponte) return { ok: false, motivo: "O Claude ainda não foi conectado ao site. O pedido está guardado: conecte e toque em Tentar de novo." };
+  const x = await (chave
+    ? fetch(ROTINA, { method: "POST", headers: { Authorization: `Bearer ${chave}`, "anthropic-version": "2023-06-01", "anthropic-beta": "experimental-cc-routine-2026-04-01", "Content-Type": "application/json" }, body: JSON.stringify({ text: `${mudanca ? "MUDANÇA em arte já entregue" : "PEDIDO NOVO"} do site Designer GOAT.\npedido=${p.id}\ntoken=${p.worker_token}` }) })
+    : fetch(PONTE, { method: "POST", headers: { Authorization: `Bearer ${ponte}`, "Content-Type": "application/json" }, body: JSON.stringify({ pedido: p.id, token: p.worker_token, mudanca }) })).catch(() => null);
+  if (!x) return { ok: false, motivo: "Não consegui falar com o Claude agora. Toque em Tentar de novo." };
+  const b: any = await x.json().catch(() => ({})), status = chave ? x.status : x.ok ? b.status : 404;
+  if (x.ok && (chave || b.ok)) return { ok: true, sessao: (chave ? b.claude_code_session_url : b.sessao) ?? null };
+  console.error("chamada ao Claude", chave ? "direta" : "ponte", x.status, status);
+  return { ok: false, motivo: status === 404 ? "O Claude ainda não foi conectado ao site. O pedido está guardado: conecte e toque em Tentar de novo." : status === 401 || status === 403 ? "A chave que liga o site ao Claude não vale mais. Troque a chave e tente de novo." : status === 429 ? "O limite do Claude foi atingido. O pedido está guardado: tente de novo mais tarde." : `O Claude recusou o chamado (${status}). Tente de novo.` };
 }
 async function disparar(p: any) {
   const r = await chamarClaude(p) as any;
@@ -118,7 +123,7 @@ async function atende(req: Request, b: any) {
     case "listar": {
       const ps = await q("select p.id, p.titulo, p.status, p.passo, p.identidade, p.artes, p.criado_em, p.atualizado_em, p.dono, u.nome as autor from dg_pedidos p left join dg_usuarios u on u.id = p.dono where not p.arquivado and ($1 or p.dono = $2) order by p.atualizado_em desc limit 60", [eu.admin, eu.id]), ult = (p: any) => p.artes.at(-1) && p.artes.find((a: any) => a.rodada === p.artes.at(-1).rodada), u = await links(ps.map(ult).filter(Boolean).map((a: any) => a.path));
       const ids = ok(await sb.from("dg_identidades").select("id,nome,cores,arquivos").order("criado_em")) as any[];
-      return { quem: eu, ligado: !!process.env.DG_ROTINA_TOKEN, uso: await uso(), limite: LIMITE, pedidos: ps.map(({ autor, dono, artes, ...p }: any) => { const a = ult({ artes }); return { ...p, n: artes.length, por: dono === eu.id ? null : autor ?? null, capa: a ? { url: u[a.path], w: a.w, h: a.h } : null }; }), identidades: await Promise.all(ids.map(async (i) => ({ ...i, arquivos: await comUrl(i.arquivos) }))) };
+      return { quem: eu, ligado: !!(process.env.DG_ROTINA_TOKEN || process.env.DG_PONTE), uso: await uso(), limite: LIMITE, pedidos: ps.map(({ autor, dono, artes, ...p }: any) => { const a = ult({ artes }); return { ...p, n: artes.length, por: dono === eu.id ? null : autor ?? null, capa: a ? { url: u[a.path], w: a.w, h: a.h } : null }; }), identidades: await Promise.all(ids.map(async (i) => ({ ...i, arquivos: await comUrl(i.arquivos) }))) };
     }
     case "ver": { const { worker_token: _w, dono: _d, ...p } = await meuPedido(b.pedido), us = await links(p.artes.map((a: any) => a.projeto).filter(Boolean)); return { pedido: { ...p, artes: (await comUrl(p.artes)).map((a: any) => ({ ...a, projetoUrl: us[a.projeto] ?? null })), anexos: await comUrl(p.anexos), mensagens: await Promise.all(p.mensagens.map(async (m: any) => ({ ...m, anexos: await comUrl(m.anexos ?? []) }))) } }; }
     case "enviar": { await cabe(); const tam = Number(b.tam); if (!(tam > 0 && tam <= 40 * 2 ** 20)) falha("Cada arquivo pode ter até 40 MB."); if (!/\.(png|jpe?g|webp|avif|svg|psd|ttf|otf|woff2?|pdf|estudio)$/i.test(String(b.nome))) falha("Tipo de arquivo não aceito."); return subir(`envios/${eu.id}/${crypto.randomUUID()}/${nomeSeguro(b.nome)}`, tam); }

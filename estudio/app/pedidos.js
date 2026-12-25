@@ -5,7 +5,7 @@ const el = (t, p = {}, ...f) => { const e = document.createElement(t); for (cons
 const avisa = (t, erro) => { const a = $('#aviso'); a.textContent = t; a.className = 'v' + (erro ? ' erro' : ''); clearTimeout(avisa.t); avisa.t = setTimeout(() => a.className = '', erro ? 6000 : 2800); };
 const tenta = async (f, bt) => { if (bt) bt.disabled = true; try { return await f(); } catch (e) { if (e.status === 401 && D) { sai(); } avisa(e.message, true); } finally { if (bt) bt.disabled = false; } };
 const FORM = { feed: 'Feed 1080×1350', story: 'Story 1080×1920', quadrado: 'Quadrado 1080×1080', paisagem: 'Paisagem 1920×1080', 'capa-youtube': 'Capa do YouTube', 'x-post': 'Post do X' }, ST = { fila: 'Na fila', producao: 'Criando', ajuste: 'Mudando', pronto: 'Pronta', erro: 'Precisa de atenção' }, ativo = p => ['fila', 'producao', 'ajuste'].includes(p.status);
-let D = null, EST = [], rasc = { texto: '', identidade: 'goat', formatos: ['feed'], estilo: '', anexos: [] }, tm, P = null, escolha = 0, versao = null, mud = { texto: '', anexos: [] };
+let D = null, EST = [], MOD = [], rasc = { texto: '', identidade: 'goat', formatos: ['feed'], estilo: '', anexos: [] }, tm, P = null, escolha = 0, versao = null, mud = { texto: '', anexos: [] };
 const marca = (onclick) => el(onclick ? 'button' : 'span', { class: 'wm', onclick, 'aria-label': 'Designer GOAT, início' }, 'DESIGNER', el('img', { src: 'id/goat-logo-amarelo.png', alt: 'GOAT' }));
 const quando = d => { const m = Math.round((Date.now() - new Date(d)) / 6e4); return m < 1 ? 'agora' : m < 60 ? `há ${m} min` : m < 1440 ? `há ${Math.round(m / 60)} h` : new Date(d).toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' }); };
 const abreD = (...f) => { dlg.replaceChildren(...f.flat()); if (!dlg.open) dlg.showModal(); }, fecha = () => dlg.close();
@@ -31,7 +31,7 @@ function caixa({ est, dica, botao, envia: vai, rows }) {
 }
 
 // ---------- início: escrever o pedido ----------
-const topo = () => el('header', { class: 'topo' }, marca(() => ir('')), el('span', { class: 'mola' }), el('button', { onclick: menu }, D.quem.nome.split(' ')[0]));
+const topo = extra => el('header', { class: 'topo' }, marca(() => ir('')), el('span', { class: 'mola' }), extra, el('button', { onclick: menu }, D.quem.nome.split(' ')[0]));
 function inicio() {
   P = null; const chip = (on, f, ...c) => el('button', { type: 'button', 'aria-pressed': String(on), onclick: () => { f(); pintaOp(); } }, ...c), op = el('div', { class: 'op' });
   const pintaOp = () => op.replaceChildren(
@@ -40,10 +40,21 @@ function inicio() {
     el('div', {}, campo('Estilo', el('select', { onchange: e => rasc.estilo = e.target.value }, el('option', { value: '' }, 'O Claude escolhe pelo pedido'), EST.map(s => el('option', { value: s.id, selected: rasc.estilo === s.id }, `${s.nome} · ${s.quando}`))))));
   pintaOp();
   raiz.replaceChildren(topo(), el('main', { class: 'pag' }, el('section', { class: 'compor' }, el('h1', {}, 'O que você quer criar?'), caixa({ est: rasc, dica: 'Ex.: arte de dia de jogo, Novorizontino x Goiás, sábado às 16h, com a torcida ao fundo e clima de decisão', botao: 'Criar arte', envia: async () => { const r = await api('criar', { pedido: rasc.texto, identidade: rasc.identidade, formatos: rasc.formatos, estilo: rasc.estilo, anexos: limpos(rasc.anexos) }); rasc.texto = ''; rasc.anexos = []; if (!r.disparado) avisa(r.motivo, true); ir('arte/' + r.id); } }), op),
+    el('section', { class: 'mods' }, el('div', { class: 'lin' }, el('h2', {}, 'Use modelos prontos para montar'), el('button', { onclick: () => ir('modelos') }, `Ver os ${MOD.flatMap(g => g.itens).length} modelos`)), el('div', { class: 'fila' }, NA_CAPA.map(id => MOD.flatMap(g => g.itens).find(i => i.id === id)).filter(Boolean).map(cartaoMod))),
     el('div', { class: 'lin' }, el('h2', {}, 'Suas artes'), el('a', { href: 'editor.html', style: 'color:var(--s)' }, 'Abrir o editor manual')), el('div', { id: 'grade' })));
   pintaGrade();
 }
 function pintaGrade() { const g = $('#grade'); if (!g) return; g.className = D.pedidos.length ? 'grade' : ''; g.replaceChildren(...(D.pedidos.length ? D.pedidos.map(p => el('button', { class: 'arte', onclick: () => ir('arte/' + p.id) }, el('div', { class: 'q' }, p.capa?.url ? el('img', { src: p.capa.url, alt: '', loading: 'lazy' }) : ativo(p) ? el('div', { class: 'roda' }) : el('p', {}, p.passo)), el('b', {}, p.titulo), el('small', {}, el('span', { class: 'st ' + p.status }, ST[p.status]), ` · ${quando(p.atualizado_em)}`, p.por ? ` · ${p.por}` : ''))) : [el('p', { class: 'vazio' }, 'Nenhuma arte ainda. Escreva o primeiro pedido aí em cima.')])); }
+
+// ---------- modelos prontos (gerador Artes GOAT, em modelos/) ----------
+const NA_CAPA = ['anuncio', 'placar', 'onze', 'gol', 'craque', 'tabela', 'agenda', 'citacao', 'contratacao', 'thgeral'];
+const cartaoMod = i => el('button', { class: 'mod', onclick: () => ir('modelos/' + i.id) }, el('img', { src: `modelos/mini/${i.id}.webp`, width: i.w, height: i.h, alt: '', loading: 'lazy' }), el('b', {}, i.nome));
+function telaModelos() { P = null; raiz.replaceChildren(topo(), el('main', { class: 'pag' }, el('h1', {}, 'Use modelos prontos para montar'), el('p', { style: 'color:var(--s);margin-top:10px;max-width:60ch' }, 'Escolha um modelo, preencha os textos, coloque as fotos e baixe na hora. Aqui é você quem monta: não passa pelo Claude.'), MOD.map(g => el('section', { class: 'mods' }, el('h2', {}, g.grupo), el('div', { class: 'fila toda' }, g.itens.map(cartaoMod)))))); }
+function abreModelo(id) {
+  P = null; const m = MOD.flatMap(g => g.itens).find(i => i.id === id); if (!m) return telaModelos();
+  const f = el('iframe', { class: 'gerador', title: 'Montar: ' + m.nome, src: 'modelos/index.html', onload: () => { const s = f.contentDocument?.querySelector('#modelo'); if (!s) return avisa('Não deu para abrir o modelo. Recarregue a página.', true); s.value = id; s.dispatchEvent(new Event('input', { bubbles: true })); } });
+  raiz.replaceChildren(topo(el('button', { onclick: () => ir('modelos') }, 'Modelos')), f);
+}
 
 // ---------- uma arte ----------
 const versoes = p => [...new Set(p.artes.map(a => a.rodada))].sort((a, b) => a - b);
@@ -84,7 +95,7 @@ function menu() { abreD(el('div', { class: 'f' }, el('h2', {}, D.quem.nome), el(
 // ---------- navegação ----------
 const ir = h => { if (location.hash.slice(1) === h) rota(); else location.hash = h; };
 async function lista() { D = await api('listar'); }
-const rota = () => tenta(async () => { if (!D) return; const m = location.hash.match(/^#arte\/([\w-]{36})$/); scrollTo(0, 0); if (m) await verArte(m[1]); else inicio(); });
-async function comeca() { await lista(); EST = await (await fetch('estilos.json')).json(); await rota(); clearInterval(tm); tm = setInterval(async () => { if (document.hidden || !D) return; try { if (P) { if (ativo(P)) await verArte(P.id, true); } else if (D.pedidos.some(ativo)) { await lista(); pintaGrade(); } } catch {} }, 7000); }
+const rota = () => tenta(async () => { if (!D) return; const m = location.hash.match(/^#arte\/([\w-]{36})$/); scrollTo(0, 0); const md = location.hash.match(/^#modelos(?:\/(\w+))?$/); if (m) await verArte(m[1]); else if (md) md[1] ? abreModelo(md[1]) : telaModelos(); else inicio(); });
+async function comeca() { await lista(); [EST, MOD] = await Promise.all(['estilos.json', 'modelos/lista.json'].map(async u => (await fetch(u)).json())); await rota(); clearInterval(tm); tm = setInterval(async () => { if (document.hidden || !D) return; try { if (P) { if (ativo(P)) await verArte(P.id, true); } else if (D.pedidos.some(ativo)) { await lista(); pintaGrade(); } } catch {} }, 7000); }
 addEventListener('hashchange', async () => { if (location.hash.length < 2 && D) await lista().catch(() => 0); rota(); });
 (async () => { const c = location.hash.match(/^#ativar=(\w+)$/); if (c) return telaEntrar('ativar', c[1]); if (!Sessao.v) return telaEntrar(); try { await comeca(); } catch (e) { if (e.status === 401) return sai(); raiz.replaceChildren(el('main', { class: 'ent' }, el('div', { class: 'f' }, marca(), el('p', {}, e.message), el('button', { class: 'go', onclick: () => location.reload() }, 'Tentar de novo')))); } })();

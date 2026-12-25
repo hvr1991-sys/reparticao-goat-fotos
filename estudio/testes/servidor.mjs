@@ -1,0 +1,28 @@
+// Testa o servidor publicado: acesso, isolamento entre pessoas e recusas. Precisa de uma sessão de quem administra: DG_SESSAO=… node testes/servidor.mjs
+import { execFileSync } from 'node:child_process';
+const U = process.env.DG_API || 'https://designer-goat.vercel.app/api/designer', adm = process.env.DG_SESSAO; let n = 0, bom = 0;
+const api = (acao, d = {}) => { const o = execFileSync('curl', ['-sS', '-w', '\n%{http_code}', '--max-time', '30', U, '-H', 'content-type: application/json', '--data-binary', '@-'], { input: JSON.stringify({ acao, ...d }) }).toString(), i = o.lastIndexOf('\n'); return { s: +o.slice(i + 1), ...JSON.parse(o.slice(0, i)) }; };
+const t = (nome, ok, x = '') => { n++; if (ok) bom++; console.log(ok ? '  ok  ' : 'FALHA ', nome, ok ? '' : JSON.stringify(x).slice(0, 300)); };
+const mail = `teste-${Date.now()}@example.com`, senha = 'senha-de-teste-' + Math.random().toString(36).slice(2); let r;
+t('sem sessão é recusado', (r = api('listar')).s === 401, r);
+t('cadastro fica esperando', (r = api('cadastrar', { nome: 'Pessoa B', email: mail, senha })).ok && !r.sessao, r);
+t('não entra antes de liberar', (r = api('entrar', { email: mail, senha })).s === 403, r);
+const b = api('pessoas', { sessao: adm }).pessoas?.find(x => x.email === mail);
+t('lista de pessoas não traz senha', b && !('senha' in b), b);
+api('liberar', { sessao: adm, id: b.id }); r = api('entrar', { email: mail, senha }); const B = r.sessao; t('entra depois de liberar', !!B, r);
+t('senha errada é recusada', (r = api('entrar', { email: mail, senha: 'x' })).s === 401, r);
+const L = api('listar', { sessao: adm }), p = L.pedidos[0]; r = api('listar', { sessao: B }); t('não vê pedidos dos outros', r.pedidos.length === 0, r);
+for (const [a, d] of [['ver', {}], ['mudar', { texto: 'mudar tudo' }], ['apagar', {}], ['repetir', {}], ['manualEnvio', { nome: 'a.png' }]]) t(`não consegue ${a} pedido alheio`, (r = api(a, { sessao: B, pedido: p.id, ...d })).s === 404, r);
+t('não administra', (r = api('pessoas', { sessao: B })).s === 403, r);
+r = api('ver', { sessao: adm, pedido: p.id }); t('o token do Claude não aparece no site', r.pedido && !JSON.stringify(r).includes('worker_token'), r);
+t('token errado é recusado', (r = api('w_pedido', { pedido: p.id, token: '0'.repeat(48) })).s === 403, r);
+t('tipo de arquivo perigoso é recusado', (r = api('enviar', { sessao: B, nome: 'x.html', tam: 10 })).s === 400, r);
+t('arquivo grande é recusado', (r = api('enviar', { sessao: B, nome: 'x.png', tam: 5e7 })).s === 400, r);
+t('código de ativação falso é recusado', (r = api('ativar', { nome: 'X', email: 'x' + mail, senha, codigo: 'abc' })).s === 403, r);
+const e = api('enviar', { sessao: B, nome: 'cor.png', tam: 100 }), put = execFileSync('curl', ['-s', '-o', '/dev/null', '-w', '%{http_code}', '-X', 'PUT', '--data-binary', 'x'.repeat(5000), e.envio]).toString(); t('envio maior que o declarado é barrado', put[0] === '4', put);
+r = api('identidadeNova', { sessao: B, nome: 'Marca teste', cores: { principal: '#ff0000', fundo: '#ffffff', texto: '#000000' }, notas: 'teste', arquivos: [{ path: `envios/${L.quem.id}/x/roubo.png`, nome: 'x' }] }); const id = r.id; t('cria identidade', !!id, r);
+t('identidade não aceita arquivo de outra pessoa', api('listar', { sessao: B }).identidades.find(i => i.id === id)?.arquivos.length === 0);
+t('apaga a identidade', api('identidadeApagar', { sessao: B, id }).ok); t('link do arquivo sem assinatura não abre', execFileSync('curl', ['-s', '-o', '/dev/null', '-w', '%{http_code}', (r = api('ver', { sessao: adm, pedido: p.id })).pedido.anexos[0]?.url?.split('?')[0] || 'x']).toString()[0] === '4');
+api('remover', { sessao: adm, id: b.id }); t('quem é removido perde o acesso na hora', (r = api('listar', { sessao: B })).s === 401, r);
+(await import('node:fs')).writeFileSync(new URL('resultado-servidor.json', import.meta.url), JSON.stringify({ ok: bom, total: n, endereco: U }));
+console.log(`${bom}/${n}`); process.exit(bom === n ? 0 : 1);

@@ -7,3 +7,4 @@
 - `ag-psd`: MIT. Fontes em `assets/fontes/`: OFL, textos na pasta.
 - miniPaint (commit fc921f0): MIT, baixado por `ferramentas/minipaint.sh`; não faz parte deste repositório.
 - Photopea: serviço de terceiro aberto em janela, sem código copiado.
+- Gerador Artes GOAT (`app/modelos/`): do próprio canal, cópia da versão de 25/12/2026. Barlow e Titan One (`@fontsource/titan-one`): OFL.

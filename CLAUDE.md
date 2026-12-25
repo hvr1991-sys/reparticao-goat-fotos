@@ -5,6 +5,9 @@ Este arquivo vale para pedidos de **arte, imagem, layout ou identidade** e para 
 ## Regra principal
 A qualidade e as artes do estúdio seguem **somente** as regras que o usuário enviou, reunidas em `estudio/docs/REGRAS_DO_USUARIO.md`. Regras antigas do repositório, do `kit/` ou da skill `artes-goat` não se aplicam aqui. Do kit usam-se só cores, fontes e logos.
 
+## Pedido vindo do site
+Se a sessão recebeu `pedido` e `token` do Designer GOAT, siga `estudio/docs/COMO-PRODUZIR.md`.
+
 ## Fluxo de toda arte
 1. **Identidade:** GOAT, Livre ou outra. Sem definição, pergunte.
 2. `estudio-diretor-de-arte`: briefing, 3 a 5 referências, duas direções, escolha.

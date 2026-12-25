@@ -1,7 +1,7 @@
 # Matriz funcional
 
 Gerada por `node ferramentas/matriz.mjs` com os resultados de `testes/`.
-Motor: 37 de 37. Editor: 27 de 27 (local). Linha de comando: 11 de 11.
+Motor: 37 de 37. Editor: 27 de 27 (publicado). Linha de comando: 11 de 11.
 
 | Função | Motor | Método | Teste realizado | Resultado | Limitações | Alternativa |
 |---|---|---|---|---|---|---|
@@ -34,6 +34,7 @@ Motor: 37 de 37. Editor: 27 de 27 (local). Linha de comando: 11 de 11.
 | Agente por linha de comando | próprio | cli.mjs | 11 teste(s) | implementada e testada | – | – |
 | Catálogo de 35 referências | próprio | cli referencias | 1 teste(s) | implementada e testada | análise feita em miniaturas | – |
 | PSD aberto no miniPaint | miniPaint | testes/minipaint.mjs | 10 arquivos | 9 de 10 iguais | texto abre como imagem lá; camada recortada dentro de grupo é desenhada de outro jeito | Photoshop, Photopea |
-| Photopea na janela do editor | Photopea | enviar e trazer PSD | não executado | pendente | endereço bloqueado neste ambiente | baixar o PSD |
+| Photopea na janela do editor | Photopea | enviar e trazer PSD | enviar arte, alterar no Photopea e trazer de volta | implementada e testada | 5 de 5 textos voltaram editáveis; o fundo volta como camada; serviço externo com anúncios | baixar o PSD |
 | PSD aberto no Adobe Photoshop | – | – | não há Photoshop aqui | pendente | validado por releitura própria e miniPaint | – |
 | Controle do Photoshop pelo agente | claude-photoshop-skill | – | – | indisponível | exige Photoshop instalado e ponte local | motor próprio |
+| Acesso, isolamento e envio de arquivos do site | Vercel, Neon, Blob | testes/servidor.mjs | 24 verificações | implementada e testada | – | – |

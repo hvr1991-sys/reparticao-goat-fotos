@@ -1,6 +1,25 @@
 # Como usar o estúdio
 
-## No navegador
+## Pedir por escrito (tela principal)
+https://designer-goat.vercel.app
+1. Entre com o seu acesso. Quem pede acesso espera a liberação de quem administra (menu com o seu nome > **Pessoas com acesso**).
+2. Escreva **o que você quer criar**, junte fotos, escolha identidade (GOAT, Livre ou a sua), formatos e, se quiser, um estilo.
+3. **Criar arte** chama o Claude, que produz numa sessão própria e entrega no site. Dá para fechar a página.
+4. Peça mudanças escrevendo. Cada mudança vira uma versão, e o que serve para as próximas artes vira lição.
+5. **Baixar PNG**, **PSD em camadas** ou **Editar à mão**. O ajuste manual volta como versão nova com **Salvar na arte**, e o Claude parte dela.
+
+**Use modelos prontos para montar:** os 33 modelos do gerador Artes GOAT, montados por você, sem o Claude. Fica em `app/modelos/`; miniaturas e `lista.json` saem do próprio gerador.
+
+### Por trás
+- `servidor/api/`: função da Vercel, banco Neon e depósito privado Vercel Blob, só deste site e no plano grátis. Limites do código: 700 MB, 40 MB por arquivo, 40 pedidos por pessoa ao dia.
+- Chamar o Claude: com `DG_ROTINA_TOKEN` na Vercel, o site aciona direto a rotina "Designer GOAT: pedido do site". Sem ela, usa a ponte pelo producao-goat (`servidor/ponte/`, posta por `ferramentas/ponte.mjs`).
+- Lado do Claude: `docs/COMO-PRODUZIR.md` e `ferramentas/pedido.mjs`.
+- Publicar: `npm run build && VERCEL_TEAM=… node ferramentas/publicar.mjs`. Testar: `DG_SESSAO=… node testes/servidor.mjs`.
+- O repositório é público: pedidos, fotos enviadas e chaves nunca entram nele.
+
+## Editor manual
+Para ajustar à mão. Abre pela arte ou em `/editor.html`.
+
 1. Escolha a identidade: **Canal GOAT**, **Livre** ou **+ Adicionar ID visual** (nome, cores, fontes, logos, palavras proibidas).
 2. Escolha formato e ponto de partida, ou abra PSD, imagem ou projeto `.estudio`.
 3. Coloque a foto. Em **Biblioteca > Direção visual**, aplique um tratamento. Ele entra como camadas ajustáveis.
@@ -8,7 +27,7 @@
 5. **Inspecionar** aponta margem, contraste, foto ampliada e regra de marca.
 6. **Exportar**: PNG, JPG, WebP, PSD em camadas ou projeto.
 
-Tudo fica no seu navegador: nada é enviado a servidor. Outro aparelho não vê o projeto; leve o arquivo `.estudio`. Limpar os dados do site apaga o que não foi baixado. Não há IA dentro do site: pedidos abertos são feitos ao Claude, nesta pasta.
+Aberto sozinho, tudo fica no seu navegador: leve o arquivo `.estudio` para outro aparelho, e limpar os dados do site apaga o que não foi baixado. Aberto por uma arte do site, **Salvar na arte** envia a versão.
 
 Atalhos: V mover, H mão, T texto, U retângulo, B pincel, L laço, W varinha, I conta-gotas. Ctrl+Z desfaz, Ctrl+Shift+Z refaz, Ctrl+J duplica, Ctrl+G agrupa, Ctrl+0 enquadra, setas movem (Shift: 10 px), Alt desliga o encaixe.
 
