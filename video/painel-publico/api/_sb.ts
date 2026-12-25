@@ -2,11 +2,20 @@
 // Nomes de tabela e coluna vêm sempre do código; tudo que vem de fora vai como parâmetro.
 import { neon } from "@neondatabase/serverless";
 import { AwsClient } from "aws4fetch";
+import { AsyncLocalStorage } from "node:async_hooks";
+
+// Dois editores no mesmo código, cada um com banco e bucket só dele: GOAT (padrão) e EDITA AÍ (api/edita.ts).
+export const GOAT = { id: "goat", banco: "", bucket: "goat-video", api: "https://producao-goat.vercel.app/api/goat-video", site: "https://producao-goat.vercel.app/", painel: "painel GOAT", aviso: "Produção GOAT", mosca: "goat" };
+export const EDITA: typeof GOAT = { id: "edita", banco: "edita", bucket: "edita-ai", api: "https://producao-goat.vercel.app/api/edita", site: "https://edita-ai-editor.vercel.app/", painel: "painel EDITA AÍ (siga \"EDITA AÍ\" do COMO-PRODUZIR.md: sem marca GOAT e nada no repositório)", aviso: "EDITA AÍ", mosca: "sem" };
+const ctx = new AsyncLocalStorage<typeof GOAT>();
+export const ed = () => ctx.getStore() ?? GOAT;
+export const no = <T>(e: typeof GOAT, f: () => T) => ctx.run(e, f);
 
 type Consulta = (sql: string, params: unknown[]) => Promise<any[]>;
-let consulta: Consulta | null = null;
-export const usarBanco = (f: Consulta) => (consulta = f); // teste local
-export const q: Consulta = (sql, params) => (consulta ??= ((c) => (s: string, p: unknown[]) => c.query(s, p as any[]) as Promise<any[]>)(neon(process.env.DATABASE_URL!)))(sql, params);
+const consultas: Record<string, Consulta> = {};
+export const usarBanco = (f: Consulta, id = "goat") => (consultas[id] = f); // teste local
+export const bancoUrl = () => { const u = new URL(process.env.DATABASE_URL!); if (ed().banco) u.pathname = "/" + ed().banco; return u.toString(); };
+export const q: Consulta = (sql, params) => (consultas[ed().id] ??= ((c) => (s: string, p: unknown[]) => c.query(s, p as any[]) as Promise<any[]>)(neon(bancoUrl())))(sql, params);
 
 const LISTAS = ["referencias", "tags"]; // colunas text[]/uuid[]; as outras listas são jsonb
 const valor = (c: string, v: any) => (v !== null && typeof v === "object" && !(LISTAS.includes(c) && Array.isArray(v)) ? JSON.stringify(v) : v);
@@ -56,7 +65,7 @@ class Tabela implements PromiseLike<{ data: any; error: any; count?: number }> {
 // ---------- arquivos ----------
 // aceita o código puro ou o endereço S3 inteiro colado na Vercel
 const conta = () => { const v = (process.env.R2_ACCOUNT_ID ?? "").trim(); return v.match(/[0-9a-f]{32}/i)?.[0] ?? v; };
-export const BASE = () => `https://${conta()}.r2.cloudflarestorage.com/${process.env.R2_BUCKET ?? "goat-video"}`;
+export const BASE = () => `https://${conta()}.r2.cloudflarestorage.com/${ed().bucket}`;
 let _r2: AwsClient | null = null;
 export const r2 = () => (_r2 ??= new AwsClient({ accessKeyId: process.env.R2_ACCESS_KEY_ID!.trim(), secretAccessKey: process.env.R2_SECRET_ACCESS_KEY!.trim(), service: "s3", region: "auto" }));
 const chave = (p: string) => p.split("/").map(encodeURIComponent).join("/");
@@ -94,7 +103,7 @@ const arquivos = {
     for (let i = 0; i < ps.length; i += 20) for (const r of await Promise.all(ps.slice(i, i + 20).map((x) => r2().fetch(`${BASE()}/${chave(x)}`, { method: "DELETE" })))) if (!r.ok && r.status !== 404) throw new Error(`o R2 respondeu ${r.status}`);
   }),
   copy: (de: string, para: string) => feito(async () => {
-    const r = await r2().fetch(`${BASE()}/${chave(para)}`, { method: "PUT", headers: { "x-amz-copy-source": `/${process.env.R2_BUCKET ?? "goat-video"}/${chave(de)}` } });
+    const r = await r2().fetch(`${BASE()}/${chave(para)}`, { method: "PUT", headers: { "x-amz-copy-source": `/${ed().bucket}/${chave(de)}` } });
     if (!r.ok) throw new Error(`o R2 respondeu ${r.status}`);
   }),
 };

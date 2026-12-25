@@ -17,3 +17,10 @@ Giro de Natal v2 e Retrô v1 a v3 ficaram no bucket antigo: o dono já salvou os
    Conferir as contagens (resposta em `net._http_response`) com o banco antigo.
 5. `bash publicar.sh` (sem a porta), apagar `IMPORTA_CHAVE`, conferir login, envio de arquivo, pedido e aviso; limpar `net._http_response`.
 6. Nada mais a copiar. `supabase/` daqui é só histórico.
+
+## EDITA AÍ (25/12/2026)
+
+Segundo editor na mesma conta: `api/edita.ts` roda o mesmo código com o banco `edita` (mesmo Neon) e o bucket `edita-ai` (mesmo R2).
+O site é gerado de `index.html` e dos `.js` do GOAT por `edita/montar.py` (troca textos, cores e marca; falha se sobrar marca do canal) mais
+`edita/edita.css` e `edita/edita.js`. Publicar: `bash publicar-edita.sh` (site) e `bash publicar.sh` (API dos dois). Mudou o editor GOAT? Rode os dois.
+O banco foi criado pela porta temporária: `{editor:"edita", acao:"preparar"}` e `{editor:"edita", acao:"deGoat", nome:"…"}`.

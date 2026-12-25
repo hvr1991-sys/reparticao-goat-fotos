@@ -77,7 +77,7 @@ class Tela:
         s.faixa = s.fmt == "9:16" and s.modo == "faixa"
         s.cx, s.cy, s.cw, s.ch = (0, 440, 1080, int(R.get("altura_faixa", 1060))) if s.faixa else (0, 0, s.W, s.H)
         s.zb = max(s.cw / o.w, s.ch / o.h) * float(R.get("zoom", 1))
-        s.cor, s.fundo = hexbgr(R.get("cor", "#FFD318")), hexbgr(R.get("fundo", "#08080A"))
+        s.cor, s.rival, s.fundo = hexbgr(R.get("cor", "#FFD318")), hexbgr(R.get("rival", "#F5F5F2")), hexbgr(R.get("fundo", "#08080A"))
         s.cache = {}; s.base = np.full((s.H, s.W, 3), s.fundo, np.uint8)
         y, x = np.mgrid[0:s.ch // 4, 0:s.cw // 4].astype(np.float32)
         d = np.hypot((x / (s.cw / 4) - .5) * 1.15, (y / (s.ch / 4) - .5) * 1.15)
@@ -188,7 +188,7 @@ def desenha(T, img, d, t, tl, cam, limpo):
     k, ox, oy = cam[0], cam[1] - T.cx, cam[2] - T.cy; m = lambda p: (p[0] * k + ox, p[1] * k + oy)
     p = (tl - d.get("entra", 0)) / d.get("tempo", .45); tp = d["tipo"]
     if p <= 0 or t < d.get("de_t", -1) or t > d.get("ate_t", 1e9): return
-    cor = hexbgr(d["cor"]) if d.get("cor") else (hexbgr("#F5F5F2") if d.get("lado") == "rival" else T.cor)
+    cor = hexbgr(d["cor"]) if d.get("cor") else (T.rival if d.get("lado") == "rival" else T.cor)
     w = d.get("grossura", 7) * T.u * (1 if T.fmt == "16:9" else .95)
     if tp == "circulo":
         x, y = m(ponto(d, t)); r = d.get("raio", 46) * k; ry = r * d.get("achatado", .36); g = mascara_chao(limpo, x, y, r, ry); ch = None
@@ -232,7 +232,7 @@ def cartao(T, d):
     lw = max(f1.getlength(a), f2.getlength(b)); mx = 800 if T.fmt == "9:16" else 760
     if lw > mx: erro(f"texto longo demais para ler rápido: \"{d['texto']}\" (encurte)")
     W, H = int(lw + 58 * e), int((112 if b else 78) * e); im = Image.new("RGBA", (W, H), (8, 8, 10, 226)); g = ImageDraw.Draw(im)
-    cor = hexbgr(d["cor"]) if d.get("cor") else (hexbgr("#F5F5F2") if d.get("lado") == "rival" else T.cor)
+    cor = hexbgr(d["cor"]) if d.get("cor") else (T.rival if d.get("lado") == "rival" else T.cor)
     g.rectangle([0, 0, int(8 * e), H], fill=cor[::-1] + (255,)); g.text((int(30 * e), 6 * e), a, font=f1, fill=(245, 245, 242, 255))
     if b: g.text((int(30 * e), 64 * e), b, font=f2, fill=T.cor[::-1] + (255,))
     T.cache[ch] = np.array(im); return T.cache[ch]

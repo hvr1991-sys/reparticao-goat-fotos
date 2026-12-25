@@ -1,10 +1,9 @@
 // API do painel (Vercel; banco no Neon, arquivos no Cloudflare R2): única porta do painel público de produção (senha conferida aqui, no servidor).
 // Ações do painel levam {senha}; ações "w_*" são da sessão do Claude e levam {pedido, token} (worker_token do pedido).
 import webpush from "web-push";
-import { listarR2, sb } from "./_sb.js";
+import { ed, listarR2, sb } from "./_sb.js";
 
-const BUCKET = "goat-video";
-const FN_URL = "https://producao-goat.vercel.app/api/goat-video";
+const BUCKET = ""; // o bucket é o do editor da vez (ed() em _sb.ts)
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info, range",
@@ -105,10 +104,10 @@ function lanceCfg(l: any) {
   return { destacar, momentos, formato: l.formato === "16:9" ? "16:9" : "9:16", titulo: txt(l.titulo, 60), nomes: txt(l.nomes, 300), rodada: 1, mudancas: [], resumo: [], previas: [], aprovado: null };
 }
 // apaga do bucket o que nenhum pedido ativo usa (prévias do Instagram abandonadas, envios de pedidos não enviados); 24h de folga para quem ainda está montando o pedido
-let ultimaLimpeza = 0;
+const ultimaLimpeza: Record<string, number> = {}; // por editor
 const limparOrfaos = async () => {
-  if (Date.now() - ultimaLimpeza < 3600e3) return;
-  ultimaLimpeza = Date.now();
+  if (Date.now() - (ultimaLimpeza[ed().id] ?? 0) < 3600e3) return;
+  ultimaLimpeza[ed().id] = Date.now();
   const { data } = await sb.rpc("goat_orfaos", { horas: 24 });
   if (data?.length) await sb.storage.from(BUCKET).remove(data as string[]);
 };
@@ -127,7 +126,7 @@ const driveId = (u: unknown) => (typeof u === "string" ? (u.match(/\/file\/d\/([
 async function driveSrc(url: unknown) {
   const id = driveId(url); if (!id) return null;
   const exp = Math.floor(Date.now() / 1000) + 12 * 3600;
-  return `${FN_URL}?drive=${id}&exp=${exp}&sig=${await hmac(`${id}.${exp}`)}`;
+  return `${ed().api}?drive=${id}&exp=${exp}&sig=${await hmac(`${id}.${exp}`)}`;
 }
 async function driveVideo(req: Request) {
   const q = new URL(req.url).searchParams, id = q.get("drive") ?? "", exp = Number(q.get("exp"));
@@ -151,7 +150,7 @@ async function xSrc(url: unknown) {
   const v = (await r.json().catch(() => ({})))?.tweet?.media?.videos?.[0]?.url;
   if (typeof v !== "string" || !/^https:\/\/video\.twimg\.com\//.test(v)) return null;
   const exp = Math.floor(Date.now() / 1000) + 6 * 3600;
-  return `${FN_URL}?midia=${encodeURIComponent(v)}&exp=${exp}&sig=${await hmac(`m.${v}.${exp}`)}`;
+  return `${ed().api}?midia=${encodeURIComponent(v)}&exp=${exp}&sig=${await hmac(`m.${v}.${exp}`)}`;
 }
 async function midiaVideo(req: Request) {
   const q = new URL(req.url).searchParams, v = q.get("midia") ?? "", exp = Number(q.get("exp"));
@@ -197,7 +196,7 @@ async function avisar(payload: { title: string; body: string; tag: string }, usu
   let ok = 0;
   for (const s of subs ?? []) {
     try {
-      await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify({ ...payload, url: "https://producao-goat.vercel.app/" }), { TTL: 60 * 60 * 12, urgency: "high" });
+      await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify({ ...payload, url: ed().site }), { TTL: 60 * 60 * 12, urgency: "high" });
       ok++;
     } catch (e) {
       const code = (e as { statusCode?: number }).statusCode;
@@ -208,7 +207,7 @@ async function avisar(payload: { title: string; body: string; tag: string }, usu
 }
 
 async function dispararClaude(id: string, token: string, titulo: string, extra = "") {
-  return rotina(`${extra.includes("lance=") ? "ANÁLISE DE LANCE (siga \"Análise de lance\" do COMO-PRODUZIR.md)" : extra ? "AJUSTE de pedido entregue" : "Novo pedido"} do painel GOAT.\npedido=${id}\ntoken=${token}\napi=${FN_URL}\ntitulo=${titulo}${extra}`);
+  return rotina(`${extra.includes("lance=") ? "ANÁLISE DE LANCE (siga \"Análise de lance\" do COMO-PRODUZIR.md)" : extra ? "AJUSTE de pedido entregue" : "Novo pedido"} do ${ed().painel}.\npedido=${id}\ntoken=${token}\napi=${ed().api}\ntitulo=${titulo}${extra}`);
 }
 async function rotina(text: string) {
   const url = process.env.CLAUDE_ROUTINE_URL ?? "https://api.anthropic.com/v1/claude_code/routines/trig_011ECL5ETGdDRZAAsZq693it/fire", key = process.env.CLAUDE_ROUTINE_TOKEN;
@@ -223,7 +222,7 @@ async function rotina(text: string) {
   return { ok: true, sessao: b.claude_code_session_url as string };
 }
 
-async function atender(req: Request): Promise<Response> {
+export async function atender(req: Request): Promise<Response> {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
   if (req.method === "GET" && new URL(req.url).searchParams.has("midia")) return midiaVideo(req).catch(() => fail("Não deu para abrir o vídeo do X.", 502));
   if (req.method === "GET" && new URL(req.url).searchParams.has("drive")) return driveVideo(req).catch(() => fail("Não deu para abrir o vídeo do Drive.", 502));
@@ -262,6 +261,7 @@ async function atender(req: Request): Promise<Response> {
         const { data: refs } = await sb.from("goat_referencias").select("id,nome,link,notas,tags").in("id", p.referencias.length ? p.referencias : ["00000000-0000-0000-0000-000000000000"]);
         const comUrl = async (l: any[]) => Promise.all(l.map(async (i) => (i.path ? { ...i, url: await assinar(i.path, 6 * 3600) } : i)));
         const { worker_token: _t, ...pub } = p;
+        if (pub.projeto?.arquivo) pub.projeto = { ...pub.projeto, url: await assinar(pub.projeto.arquivo, 6 * 3600) };
         const mosca_arquivo = p.mosca_arquivo?.path ? { ...p.mosca_arquivo, url: await assinar(p.mosca_arquivo.path, 6 * 3600) } : null;
         const tarja = p.tarja ? { ...p.tarja, camadas: p.tarja.camadas ? await camadasUrl(p.tarja.camadas) : null, ...Object.fromEntries(await Promise.all(["camada", "fixo", "foto"].filter((k) => p.tarja[k]?.path).map(async (k) => [k, { ...p.tarja[k], url: await assinar(p.tarja[k].path, 6 * 3600) }]))) } : null;
         const linha = p.linha ? { ...p.linha, camadas: await camadasUrl(p.linha.camadas) } : null;
@@ -282,6 +282,8 @@ async function atender(req: Request): Promise<Response> {
         const upd: Record<string, unknown> = { status, notas: txt(b.notas, 4000) || p.notas, atualizado_em: new Date().toISOString() };
         const br = txt(b.projeto?.branch, 200), pasta = txt(b.projeto?.pasta, 200);
         if (/^[\w./-]+$/.test(br) && /^video\/projetos\/[\w.-]+$/.test(pasta)) upd.projeto = { branch: br, pasta };
+        const pacote = txt(b.projeto?.arquivo, 300); // EDITA AÍ: projeto guardado no bucket privado, não no repositório (que é público)
+        if (pacote.startsWith(`entregas/${p.id}/`)) upd.projeto = { arquivo: pacote };
         await sb.from("goat_pedidos").update(upd).eq("id", p.id);
         if (status !== p.status && status !== "producao") {
           await avisar(status === "pronto"
@@ -388,7 +390,7 @@ async function atender(req: Request): Promise<Response> {
       if ((count ?? 0) >= 30) return fail("Limite de prévias do Instagram do dia atingido: escolha o arquivo do aparelho.");
       const { data: pv, error } = await sb.from("goat_previas").insert({ url, dono: quem.id }).select("id,worker_token").single();
       if (error) return fail("Não deu para pedir a prévia.", 500);
-      const r = await rotina(`PRÉVIA do Instagram para o painel GOAT (só baixar o vídeo, sem editar nada).\nprevia=${pv.id}\ntoken=${pv.worker_token}\napi=${FN_URL}\nurl=${url}`);
+      const r = await rotina(`PRÉVIA do Instagram para o ${ed().painel} (só baixar o vídeo, sem editar nada).\nprevia=${pv.id}\ntoken=${pv.worker_token}\napi=${ed().api}\nurl=${url}`);
       if (!r.ok) { await sb.from("goat_previas").update({ status: "erro", erro: r.motivo }).eq("id", pv.id); return fail(r.motivo!, 502); }
       return json({ id: pv.id });
     }
@@ -443,7 +445,7 @@ async function atender(req: Request): Promise<Response> {
       const { data: p, error } = await sb.from("goat_pedidos").insert({
         titulo, briefing, roteiro, bruto: itens(b.bruto), apoio: itens(b.apoio), referencias: refs,
         com_legenda: b.comLegenda !== false, sem_legenda: b.semLegenda === true,
-        mosca: ["unifor", "goat", "amarelo", "propria", "sem"].includes(b.mosca) ? b.mosca : "goat",
+        mosca: ["unifor", "goat", "amarelo", "propria", "sem"].includes(b.mosca) ? b.mosca : ed().mosca,
         mosca_arquivo: b.mosca === "propria" ? (itens([b.moscaArquivo]) as any[])[0] ?? null : null,
         tarja, lance, linha: tarja || lance ? null : linhaCfg(b.linha), dono: quem.id, formato: tarja ? tarja.formato : lance ? lance.formato : (["9:16", "4:5", "1:1", "16:9"].includes(b.formato) ? b.formato : "9:16"),
         vinheta: b.vinheta === true && (tarja ? tarja.formato : b.formato) === "16:9",
@@ -509,7 +511,7 @@ async function atender(req: Request): Promise<Response> {
       const sub = b.sub ?? {};
       if (!https(sub.endpoint) || typeof sub.keys?.p256dh !== "string" || typeof sub.keys?.auth !== "string") return fail("Inscrição inválida.");
       await sb.from("goat_push_subs").upsert({ endpoint: https(sub.endpoint), p256dh: sub.keys.p256dh.slice(0, 200), auth: sub.keys.auth.slice(0, 100), usuario: quem.id });
-      const n = await avisar({ title: "Produção GOAT", body: "Avisos ativados neste aparelho.", tag: "goat-teste" }, [quem.id]);
+      const n = await avisar({ title: ed().aviso, body: "Avisos ativados neste aparelho.", tag: "goat-teste" }, [quem.id]);
       return json({ ok: true, enviados: n });
     }
 
@@ -527,7 +529,7 @@ async function atender(req: Request): Promise<Response> {
         if (error) return fail("Não deu para apagar os arquivos: " + error.message, 500);
       }
       await sb.from("goat_pedidos").update({ arquivado: true, entregas: [], atualizado_em: new Date().toISOString() }).eq("id", p.id);
-      ultimaLimpeza = 0; await limparOrfaos().catch(() => {}); // prévias e sobras vão junto
+      ultimaLimpeza[ed().id] = 0; await limparOrfaos().catch(() => {}); // prévias e sobras vão junto
       return json({ ok: true, apagados: paths.length });
     }
 

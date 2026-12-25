@@ -21,7 +21,7 @@ LOGO = os.path.join(AQUI, "../../kit/artes-goat/img/logo-amarelo.png")
 seg = lambda t: f"{t:.1f} s".replace(".", ",")
 
 
-def base(L, w, h, dur):
+def base(L, w, h, dur, edita=False):
     """Roteiro inicial só com o que o dono marcou: a sessão completa, sem inventar nome nem número."""
     M, k, tr = L["momentos"], h / 1080, []
     fim = round(min(dur, max([m["t"] for m in M], default=dur) + 4) - .05, 2)
@@ -39,7 +39,7 @@ def base(L, w, h, dur):
             if ate > m["t"] + .1: tr.append({"tipo": "toca", "de": m["t"], "ate": ate, "vel": .7})
     else:
         tr = [{"tipo": "toca", "de": 0, "ate": fim}]
-    R = {"video": "lance.mp4", "saida": "analise.mp4", "formato": L["formato"], "titulo": L["titulo"], "logo": "goat.png", "trechos": tr}
+    R = {"video": "lance.mp4", "saida": "analise.mp4", "formato": L["formato"], "titulo": L["titulo"], **({"cor": "#FFFFFF", "rival": "#FF6A5E"} if edita else {"logo": "goat.png"}), "trechos": tr}
     cam = [[m["t"], round(sum(p["x"] for p in m["pontos"]) / len(m["pontos"]) * w), round(h / 2)] for m in M if m["pontos"]]
     if cam: R["camera"] = cam
     return R
@@ -87,7 +87,7 @@ def baixar():
     else: shutil.copy(bruto, P.f("lance.mp4"))
     shutil.copy(LOGO, P.f("goat.png"))
     L = r["lance"]; w, h = lance.tamanho(P.f("lance.mp4"))
-    R = L.get("roteiro") or base(L, w, h, dur)
+    R = L.get("roteiro") or base(L, w, h, dur, "/api/edita" in api)  # EDITA AÍ: sem logo do canal, branco e vermelho
     json.dump(R, open(P.f("roteiro.json"), "w"), ensure_ascii=False, indent=1)
     for i, m in enumerate(L["momentos"], 1): lance.regua(P.f("lance.mp4"), min(m["t"], dur - .1), P.f(f"momento-{i}.png"))
     print(json.dumps({"destacar": L["destacar"], "titulo": L["titulo"], "nomes_e_placar": L["nomes"], "formato": L["formato"], "momentos": L["momentos"], "mudancas_pedidas": L["mudancas"], "tamanho": [w, h], "duracao": round(dur, 2), "ajustes": [a["texto"] for a in r["ajustes"]]}, ensure_ascii=False, indent=1))

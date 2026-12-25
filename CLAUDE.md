@@ -4,6 +4,9 @@
 
 Pedidos chegam pelo painel público "Produção GOAT" (Vercel + Neon + Cloudflare R2; mudança em `video/painel-publico/banco/MUDANCA.md`): ver `video/painel-publico/COMO-PRODUZIR.md`.
 
+O EDITA AÍ é o editor pessoal do dono, no mesmo código (`video/painel-publico/edita/` + `api/edita.ts`): pedidos de lá (api `/api/edita`) seguem a
+seção "EDITA AÍ" do `COMO-PRODUZIR.md`, sem a identidade GOAT abaixo e sem gravar nada no repositório, que é público.
+
 **Antes de editar, leia `video/MEMORIA.md`** (gosto do dono, estilos aprovados, receitas e checklist; acrescente o que aprender). Ferramentas e plugins: ver `video/README.md`. Projeto de referência de estilo aprovado: `video/projetos/alcides-film/` (HyperFrames, 9:16).
 
 **Quando o pedido tem referência, ela manda no estilo** (legenda, gancho, transições, câmera, recorte, ritmo): decupar com
