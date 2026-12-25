@@ -3,7 +3,7 @@
 Motivo: em 24/12/2026 o plano grátis do Supabase estourou os 5 GB de transferência; o bloqueio só cai em 20/01/2027.
 **Feita em 25/12/2026** (passos 1 a 5): 8 usuários, 189 referências, 133 pedidos e 84 lições conferidos por assinatura; login, envio pelo
 navegador e rotina testados no ar. Já copiados: vídeos das 2 referências, Giro de Natal v1 (com prévia e capa) e capa da Retrô.
-**Falta (só depois de 20/01/2027):** Giro de Natal v2 e Retrô v1 a v3 (com prévias), do bucket antigo `goat-video` para o mesmo caminho no R2.
+Giro de Natal v2 e Retrô v1 a v3 ficaram no bucket antigo: o dono já salvou os arquivos e dispensou a cópia.
 
 1. Dono, na Vercel (projeto `producao-goat`): Storage → Neon (cria `DATABASE_URL`) e, em Environment Variables (Production),
    `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` (token do R2 "Admin Read & Write") e `CLAUDE_ROUTINE_TOKEN`
@@ -16,5 +16,4 @@ navegador e rotina testados no ar. Já copiados: vídeos das 2 referências, Gir
    Em `goat_referencias`, trocar no `link` `https://llmigqclpddpzcvpeufi.supabase.co/functions/v1/goat-ref/` por `https://producao-goat.vercel.app/goat-ref/`.
    Conferir as contagens (resposta em `net._http_response`) com o banco antigo.
 5. `bash publicar.sh` (sem a porta), apagar `IMPORTA_CHAVE`, conferir login, envio de arquivo, pedido e aviso; limpar `net._http_response`.
-6. Arquivos: 2 pedidos ativos (Giro de Natal e Retrô) e 2 vídeos de referência só saem do Supabase depois de 20/01, ou reenviar cópias.
-   Até lá o painel mostra o pedido sem o vídeo. Depois disso, apagar `supabase/` daqui.
+6. Nada mais a copiar. `supabase/` daqui é só histórico.
