@@ -1,0 +1,390 @@
+{
+ "versao": 1,
+ "nome": "Campanha · Feira do Livro (evento fictício)",
+ "w": 1080,
+ "h": 1350,
+ "fundo": "#F6E9CF",
+ "identidade": "livre",
+ "fontes": [
+  {
+   "familia": "Gloock",
+   "peso": 400,
+   "ps": "Gloock-Regular",
+   "src": "../../assets/fontes/Gloock-Regular.ttf"
+  },
+  {
+   "familia": "Big Shoulders",
+   "peso": 700,
+   "ps": "BigShoulders-Bold",
+   "src": "../../assets/fontes/BigShoulders-Bold.ttf"
+  },
+  {
+   "familia": "Bricolage Grotesque",
+   "peso": 700,
+   "ps": "BricolageGrotesque-Bold",
+   "src": "../../assets/fontes/BricolageGrotesque-Bold.ttf"
+  },
+  {
+   "familia": "Bricolage Grotesque",
+   "peso": 400,
+   "ps": "BricolageGrotesque-Regular",
+   "src": "../../assets/fontes/BricolageGrotesque-Regular.ttf"
+  },
+  {
+   "familia": "Instrument Serif",
+   "peso": 400,
+   "ps": "InstrumentSerif-Regular",
+   "src": "../../assets/fontes/InstrumentSerif-Regular.ttf"
+  },
+  {
+   "familia": "Young Serif",
+   "peso": 400,
+   "ps": "YoungSerif-Regular",
+   "src": "../../assets/fontes/YoungSerif-Regular.ttf"
+  }
+ ],
+ "assets": {},
+ "camadas": [
+  {
+   "nome": "Título",
+   "tipo": "texto",
+   "texto": "Puxe um",
+   "x": 60,
+   "y": 78,
+   "tam": 250,
+   "fonte": "Gloock",
+   "peso": 400,
+   "cor": "#1D1B4B",
+   "w": 960,
+   "ajustar": "largura",
+   "tamMax": 250,
+   "tracking": -14,
+   "id": "covje80"
+  },
+  {
+   "nome": "Prateleira",
+   "tipo": "forma",
+   "forma": "ret",
+   "x": 0,
+   "y": 1218,
+   "w": 1080,
+   "h": 26,
+   "preench": "#1D1B4B",
+   "id": "cl1l8jc"
+  },
+  {
+   "nome": "Feira",
+   "tipo": "grupo",
+   "camadas": [
+    {
+     "nome": "Lombada Feira",
+     "tipo": "forma",
+     "forma": "ret",
+     "x": 60,
+     "y": 358,
+     "w": 172,
+     "h": 860,
+     "preench": "#E4432D",
+     "raio": [
+      6,
+      6,
+      0,
+      0
+     ],
+     "id": "cjn6qjp"
+    },
+    {
+     "nome": "Dobra Feira",
+     "tipo": "forma",
+     "forma": "ret",
+     "x": 223,
+     "y": 358,
+     "w": 9,
+     "h": 860,
+     "preench": "#000000",
+     "opac": 0.14,
+     "id": "cqyhejm"
+    },
+    {
+     "nome": "Texto Feira",
+     "tipo": "texto",
+     "texto": "FEIRA DO LIVRO",
+     "tam": 158,
+     "rot": -90,
+     "alinhar": "esquerda",
+     "fonte": "Big Shoulders",
+     "peso": 700,
+     "cor": "#FFF4DF",
+     "x": -287.03851318359375,
+     "y": 724.5,
+     "id": "c1jtwiw"
+    }
+   ],
+   "id": "cu0ti8t"
+  },
+  {
+   "nome": "Data",
+   "tipo": "grupo",
+   "camadas": [
+    {
+     "nome": "Lombada Data",
+     "tipo": "forma",
+     "forma": "ret",
+     "x": 240,
+     "y": 518,
+     "w": 108,
+     "h": 700,
+     "preench": "#1D1B4B",
+     "raio": [
+      6,
+      6,
+      0,
+      0
+     ],
+     "id": "chrzr3f"
+    },
+    {
+     "nome": "Dobra Data",
+     "tipo": "forma",
+     "forma": "ret",
+     "x": 339,
+     "y": 518,
+     "w": 9,
+     "h": 700,
+     "preench": "#000000",
+     "opac": 0.14,
+     "id": "cl2290h"
+    },
+    {
+     "nome": "Texto Data",
+     "tipo": "texto",
+     "texto": "12 a 21 de março",
+     "tam": 92,
+     "rot": -90,
+     "alinhar": "esquerda",
+     "fonte": "Instrument Serif",
+     "peso": 400,
+     "cor": "#FFC845",
+     "x": 47.20997619628906,
+     "y": 834.5,
+     "id": "c3byajo"
+    }
+   ],
+   "id": "c3o3zvg"
+  },
+  {
+   "nome": "Horário",
+   "tipo": "grupo",
+   "camadas": [
+    {
+     "nome": "Lombada Horário",
+     "tipo": "forma",
+     "forma": "ret",
+     "x": 356,
+     "y": 598,
+     "w": 84,
+     "h": 620,
+     "preench": "#FFC845",
+     "raio": [
+      6,
+      6,
+      0,
+      0
+     ],
+     "id": "c30nhy9"
+    },
+    {
+     "nome": "Dobra Horário",
+     "tipo": "forma",
+     "forma": "ret",
+     "x": 431,
+     "y": 598,
+     "w": 9,
+     "h": 620,
+     "preench": "#000000",
+     "opac": 0.14,
+     "id": "cxl6i2q"
+    },
+    {
+     "nome": "Texto Horário",
+     "tipo": "texto",
+     "texto": "das 10h às 21h",
+     "tam": 56,
+     "rot": -90,
+     "alinhar": "esquerda",
+     "fonte": "Bricolage Grotesque",
+     "peso": 700,
+     "cor": "#1D1B4B",
+     "x": 207.3200225830078,
+     "y": 889.5,
+     "id": "ckg3h6d"
+    }
+   ],
+   "id": "c5ns39t"
+  },
+  {
+   "nome": "Local",
+   "tipo": "grupo",
+   "camadas": [
+    {
+     "nome": "Lombada Local",
+     "tipo": "forma",
+     "forma": "ret",
+     "x": 448,
+     "y": 438,
+     "w": 150,
+     "h": 780,
+     "preench": "#2F7D6B",
+     "raio": [
+      6,
+      6,
+      0,
+      0
+     ],
+     "id": "cblf400"
+    },
+    {
+     "nome": "Dobra Local",
+     "tipo": "forma",
+     "forma": "ret",
+     "x": 589,
+     "y": 438,
+     "w": 9,
+     "h": 780,
+     "preench": "#000000",
+     "opac": 0.14,
+     "id": "cmg81dv"
+    },
+    {
+     "nome": "Texto Local",
+     "tipo": "texto",
+     "texto": "Praça da Matriz",
+     "tam": 92,
+     "rot": -90,
+     "alinhar": "esquerda",
+     "fonte": "Young Serif",
+     "peso": 400,
+     "cor": "#FFF4DF",
+     "x": 151.365966796875,
+     "y": 793.5,
+     "id": "c2tquyy"
+    }
+   ],
+   "id": "cuidpi1"
+  },
+  {
+   "nome": "Entrada",
+   "tipo": "grupo",
+   "camadas": [
+    {
+     "nome": "Lombada Entrada",
+     "tipo": "forma",
+     "forma": "ret",
+     "x": 606,
+     "y": 658,
+     "w": 96,
+     "h": 560,
+     "preench": "#F4A7B9",
+     "raio": [
+      6,
+      6,
+      0,
+      0
+     ],
+     "id": "c2mmj25"
+    },
+    {
+     "nome": "Dobra Entrada",
+     "tipo": "forma",
+     "forma": "ret",
+     "x": 693,
+     "y": 658,
+     "w": 9,
+     "h": 560,
+     "preench": "#000000",
+     "opac": 0.14,
+     "id": "cspk2r7"
+    },
+    {
+     "nome": "Texto Entrada",
+     "tipo": "texto",
+     "texto": "ENTRADA LIVRE",
+     "tam": 78,
+     "rot": -90,
+     "alinhar": "esquerda",
+     "fonte": "Big Shoulders",
+     "peso": 700,
+     "cor": "#1D1B4B",
+     "x": 439.3828125,
+     "y": 906.5,
+     "id": "cmybbdu"
+    }
+   ],
+   "id": "cvxwwje"
+  },
+  {
+   "nome": "Troca",
+   "tipo": "grupo",
+   "camadas": [
+    {
+     "nome": "Lombada Troca",
+     "tipo": "forma",
+     "forma": "ret",
+     "x": 745.1950361326293,
+     "y": 522.9960827284394,
+     "w": 118,
+     "h": 690,
+     "preench": "#4A6FE3",
+     "raio": [
+      6,
+      6,
+      0,
+      0
+     ],
+     "rot": -10,
+     "id": "cw1061u"
+    },
+    {
+     "nome": "Dobra Troca",
+     "tipo": "forma",
+     "forma": "ret",
+     "x": 853.3670586717947,
+     "y": 513.5322570455917,
+     "w": 9,
+     "h": 690,
+     "preench": "#000000",
+     "opac": 0.14,
+     "rot": -10,
+     "id": "cl93tpi"
+    },
+    {
+     "nome": "Texto Troca",
+     "tipo": "texto",
+     "texto": "traga um, leve outro",
+     "tam": 62,
+     "rot": -100,
+     "alinhar": "esquerda",
+     "fonte": "Bricolage Grotesque",
+     "peso": 700,
+     "cor": "#FFF4DF",
+     "x": 503.4328291013793,
+     "y": 847.4960827284394,
+     "id": "cad4scq"
+    }
+   ],
+   "id": "cpqbn6z"
+  },
+  {
+   "nome": "Assinatura",
+   "tipo": "texto",
+   "texto": "Evento fictício, peça de demonstração",
+   "x": 60,
+   "y": 1278,
+   "tam": 32,
+   "fonte": "Bricolage Grotesque",
+   "peso": 400,
+   "cor": "#1D1B4B",
+   "id": "c3et75o"
+  }
+ ]
+}

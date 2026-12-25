@@ -1,0 +1,59 @@
+{
+ "quando": "2026-12-25T20:14:44.509Z",
+ "arquivos": {
+  "png": {
+   "bytes": 1929010,
+   "avisos": []
+  },
+  "psd": {
+   "bytes": 13439015,
+   "avisos": []
+  }
+ },
+ "qa": {
+  "itens": [],
+  "erros": 0,
+  "avisos": 0,
+  "tons": {
+   "media": 89.3,
+   "p1": 4,
+   "p99": 255
+  },
+  "cores": [
+   "#FFD318",
+   "#08080A",
+   "#FFFFFF"
+  ],
+  "fontes": [
+   "Barlow Condensed",
+   "Goatsark"
+  ],
+  "camadas": 10
+ },
+ "psd": {
+  "difMedia": 0.023,
+  "pixelsDiferentes": 0,
+  "difComposto": 0,
+  "camadas": {
+   "texto": 4,
+   "imagem": 4,
+   "inteligente": 3,
+   "forma": 0,
+   "ajuste": 1,
+   "grupo": 0,
+   "cor": 1,
+   "degrade": 1,
+   "mascara": 3,
+   "recortadas": 0,
+   "efeitos": 1,
+   "total": 11
+  },
+  "avisos": [],
+  "textos": [
+   "2026",
+   "CAMPEÃO",
+   "NOVORIZONTINO",
+   "BRASILEIRÃO SÉRIE B"
+  ]
+ }
+}

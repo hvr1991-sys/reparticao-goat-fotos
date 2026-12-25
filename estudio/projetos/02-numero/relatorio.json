@@ -1,0 +1,60 @@
+{
+ "quando": "2026-12-25T20:14:44.347Z",
+ "arquivos": {
+  "png": {
+   "bytes": 1160110,
+   "avisos": []
+  },
+  "psd": {
+   "bytes": 7768048,
+   "avisos": []
+  }
+ },
+ "qa": {
+  "itens": [],
+  "erros": 0,
+  "avisos": 0,
+  "tons": {
+   "media": 56.6,
+   "p1": 8,
+   "p99": 255
+  },
+  "cores": [
+   "#FFD318",
+   "#FFFFFF",
+   "#B3B3B3"
+  ],
+  "fontes": [
+   "Barlow Condensed",
+   "Goatsark"
+  ],
+  "camadas": 10
+ },
+ "psd": {
+  "difMedia": 0,
+  "pixelsDiferentes": 0,
+  "difComposto": 0,
+  "camadas": {
+   "texto": 5,
+   "imagem": 2,
+   "inteligente": 2,
+   "forma": 1,
+   "ajuste": 1,
+   "grupo": 1,
+   "cor": 1,
+   "degrade": 0,
+   "mascara": 0,
+   "recortadas": 2,
+   "efeitos": 0,
+   "total": 11
+  },
+  "avisos": [],
+  "textos": [
+   "73",
+   "PONTOS",
+   "21 VITÓRIAS\n10 EMPATES\n7 DERROTAS",
+   "Novorizontino, campeão da Série B 2026",
+   "Primeiro título nacional do clube"
+  ]
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "quando": "2026-12-25T20:15:45.124Z",
+ "arquivos": {
+  "png": {
+   "bytes": 2071649,
+   "avisos": []
+  },
+  "psd": {
+   "bytes": 27480910,
+   "avisos": []
+  }
+ },
+ "qa": {
+  "itens": [
+   {
+    "nivel": "aviso",
+    "regra": "contraste",
+    "msg": "Contraste 2.2:1 no ponto mais difícil (ideal 3:1)",
+    "camada": "Data"
+   }
+  ],
+  "erros": 0,
+  "avisos": 1,
+  "tons": {
+   "media": 72.1,
+   "p1": 4,
+   "p99": 255
+  },
+  "cores": [
+   "#08080A",
+   "#FFD318",
+   "#FFFFFF",
+   "#B3B3B3"
+  ],
+  "fontes": [
+   "Barlow Condensed",
+   "Goatsark"
+  ],
+  "camadas": 14
+ },
+ "psd": {
+  "difMedia": 0,
+  "pixelsDiferentes": 0,
+  "difComposto": 0,
+  "camadas": {
+   "texto": 4,
+   "imagem": 5,
+   "inteligente": 3,
+   "forma": 0,
+   "ajuste": 3,
+   "grupo": 2,
+   "cor": 1,
+   "degrade": 0,
+   "mascara": 2,
+   "recortadas": 1,
+   "efeitos": 1,
+   "total": 15
+  },
+  "avisos": [],
+  "textos": [
+   "28.11",
+   "SÁBADO",
+   "X KARLSRUHER",
+   "2. BUNDESLIGA"
+  ]
+ }
+}

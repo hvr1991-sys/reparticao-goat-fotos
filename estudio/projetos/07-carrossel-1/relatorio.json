@@ -1,0 +1,57 @@
+{
+ "quando": "2026-12-25T20:14:50.146Z",
+ "arquivos": {
+  "png": {
+   "bytes": 1500960,
+   "avisos": []
+  },
+  "psd": {
+   "bytes": 5624341,
+   "avisos": []
+  }
+ },
+ "qa": {
+  "itens": [],
+  "erros": 0,
+  "avisos": 0,
+  "tons": {
+   "media": 99.8,
+   "p1": 7,
+   "p99": 255
+  },
+  "cores": [
+   "#08080A",
+   "#FFFFFF",
+   "#FFD318"
+  ],
+  "fontes": [
+   "Goatsark",
+   "Barlow Condensed"
+  ],
+  "camadas": 7
+ },
+ "psd": {
+  "difMedia": 0,
+  "pixelsDiferentes": 0,
+  "difComposto": 0,
+  "camadas": {
+   "texto": 2,
+   "imagem": 3,
+   "inteligente": 2,
+   "forma": 1,
+   "ajuste": 1,
+   "grupo": 0,
+   "cor": 1,
+   "degrade": 0,
+   "mascara": 1,
+   "recortadas": 0,
+   "efeitos": 0,
+   "total": 8
+  },
+  "avisos": [],
+  "textos": [
+   "O ATAQUE QUE\nFEZ O CAMPEÃO",
+   "Novorizontino na Série B 2026"
+  ]
+ }
+}

@@ -1,0 +1,150 @@
+{
+ "versao": 1,
+ "nome": "73 pontos",
+ "w": 1080,
+ "h": 1350,
+ "fundo": "#08080A",
+ "identidade": "goat",
+ "fontes": [],
+ "assets": {
+  "festa": {
+   "src": "../../../fotos/993a165c-a39a-49dd-a8f7-65f5154e0881-j421/3.jpg"
+  }
+ },
+ "camadas": [
+  {
+   "nome": "Número",
+   "tipo": "grupo",
+   "camadas": [
+    {
+     "nome": "73",
+     "tipo": "texto",
+     "texto": "73",
+     "x": 540,
+     "y": 60,
+     "tam": 1200,
+     "fonte": "Barlow Condensed",
+     "peso": 700,
+     "cor": "#FFD318",
+     "alinhar": "centro",
+     "tracking": -14,
+     "id": "coyeilk"
+    },
+    {
+     "nome": "Festa do título",
+     "tipo": "imagem",
+     "asset": "festa",
+     "x": -330,
+     "y": 10,
+     "w": 1590,
+     "h": 1060,
+     "recortar": true,
+     "id": "cy9rld1"
+    },
+    {
+     "nome": "Foto com mais corte",
+     "tipo": "ajuste",
+     "ajuste": {
+      "tipo": "curvas",
+      "pontos": [
+       [
+        0,
+        0
+       ],
+       [
+        60,
+        42
+       ],
+       [
+        180,
+        205
+       ],
+       [
+        255,
+        255
+       ]
+      ]
+     },
+     "recortar": true,
+     "id": "c37w73o"
+    }
+   ],
+   "mescla": "normal",
+   "id": "crr0sx1"
+  },
+  {
+   "nome": "Pontos",
+   "tipo": "texto",
+   "texto": "PONTOS",
+   "x": 54,
+   "y": 962,
+   "tam": 132,
+   "fonte": "Goatsark",
+   "peso": 400,
+   "cor": "#FFD318",
+   "id": "ct060cl"
+  },
+  {
+   "nome": "Campanha",
+   "tipo": "texto",
+   "texto": "21 VITÓRIAS\n10 EMPATES\n7 DERROTAS",
+   "x": 1026,
+   "y": 956,
+   "tam": 47,
+   "fonte": "Barlow Condensed",
+   "peso": 500,
+   "cor": "#FFFFFF",
+   "alinhar": "direita",
+   "entrelinha": 1.08,
+   "id": "c4j9t93"
+  },
+  {
+   "nome": "Fio",
+   "tipo": "forma",
+   "forma": "ret",
+   "x": 54,
+   "y": 1110,
+   "w": 972,
+   "h": 3,
+   "preench": "#FFD318",
+   "id": "c0kxnle"
+  },
+  {
+   "nome": "Frase",
+   "tipo": "texto",
+   "texto": "Novorizontino, *campeão da Série B 2026*",
+   "x": 54,
+   "y": 1146,
+   "tam": 56,
+   "fonte": "Barlow Condensed",
+   "peso": 300,
+   "cor": "#FFFFFF",
+   "destaque": {
+    "peso": 700
+   },
+   "id": "cxi6v5q"
+  },
+  {
+   "nome": "Título",
+   "tipo": "texto",
+   "texto": "Primeiro título nacional do clube",
+   "x": 54,
+   "y": 1206,
+   "tam": 38,
+   "fonte": "Barlow Condensed",
+   "peso": 400,
+   "cor": "#B3B3B3",
+   "id": "cvdzirt"
+  },
+  {
+   "nome": "Logo Canal GOAT",
+   "tipo": "imagem",
+   "asset": "logo-amarelo",
+   "x": 906,
+   "y": 1226,
+   "w": 120,
+   "h": 73.10647639956092,
+   "id": "cie7w6v"
+  }
+ ]
+}

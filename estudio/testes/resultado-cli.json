@@ -1,0 +1,62 @@
+{
+ "quando": "2026-12-25T20:26:15.835Z",
+ "ok": 11,
+ "total": 11,
+ "testes": [
+  {
+   "n": "novo projeto na identidade livre",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "operações em lote",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "desfazer e refazer",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "árvore de camadas e histórico",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "operação inválida dá erro e não altera",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "final: PNG, PSD, relatório e reabertura",
+   "ok": true,
+   "d": "{\"difMedia\":0,\"pixelsDiferentes\":0,\"difComposto\":0,\"camadas\":{\"texto\":1,\"imagem\":1,\"inteli"
+  },
+  {
+   "n": "importar PSD como projeto",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "render em JPG e WebP",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "recorte por cor",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "identidades",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "consulta ao catálogo",
+   "ok": true,
+   "d": ""
+  }
+ ]
+}

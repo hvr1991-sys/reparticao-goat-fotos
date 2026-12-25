@@ -1,0 +1,11 @@
+node_modules/
+dist/
+site/
+vendor/
+# miniaturas de terceiros: só para estudo local, não republicar
+editorial/referencias/imagens/
+# saídas pesadas: refaça com "final"
+projetos/**/*.png
+projetos/**/*.psd
+projetos/**/*.jpg
+projetos/**/*.webp

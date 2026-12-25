@@ -1,0 +1,1404 @@
+[
+ {
+  "id": "01_campanha",
+  "categoria": "campanha",
+  "titulo": "Nike What the Football — Joan Comellas",
+  "tema": "Colagem publicitária, fotografia e ilustração",
+  "estudo": "Aprender como unificar fotografias, grafismos e energia tipográfica sem perder a hierarquia; analisar ritmo e áreas de descanso.",
+  "fonte": "https://joancomellas.design/What-the-football-NIKE-Women-s-World-Cup-2023",
+  "url_imagem_original": "https://freight.cargo.site/t/original/i/40782b763b8634908ff76da1767e192a6cf2a98fc4de5264d67c70c47cacb2cf/Screenshot-2023-06-29-at-5.00.09-PM.png",
+  "arquivo": "imagens/01_campanha.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   384,
+   384
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "campanha",
+   "colagem",
+   "pincel",
+   "energia"
+  ],
+  "densidade": "alta",
+  "status": "consulta",
+  "analise": {
+   "observado": "Letras de pincel pretas gigantes descem em diagonal; atletas em cor e desenhos entram entre as letras; fundo branco.",
+   "principios": [
+    "Um único elemento preto une fotos de origens muito diferentes",
+    "Sobreposição alternada (letra na frente, atleta na frente) cria profundidade sem sombra",
+    "Branco em volta segura uma peça cheia"
+   ],
+   "recursos_do_motor": [
+    "pincelada",
+    "pincel-seco",
+    "máscara por camada"
+   ],
+   "nao_reproduzir": "o letreiro de pincel com atletas entrelaçados nem os personagens desenhados",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "02_editorial",
+  "categoria": "editorial",
+  "titulo": "Howler — Forest",
+  "tema": "Direção de arte de revistas e identidade editorial",
+  "estudo": "Estudar como uma linguagem consistente admite capas muito diferentes; variar enquadramento e composição sem perder reconhecimento.",
+  "fonte": "https://www.behance.net/gallery/95438123/Howler",
+  "url_imagem_original": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/f42afd95438123.5e975d2cddbf9.jpg",
+  "arquivo": "imagens/02_editorial.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   384,
+   384
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "editorial",
+   "sistema",
+   "capa",
+   "revista"
+  ],
+  "densidade": "média",
+  "status": "consulta",
+  "analise": {
+   "observado": "Várias capas da mesma revista sobre azul; o nome muda de cor e de posição, a imagem muda de linguagem.",
+   "principios": [
+    "Constância numa coisa só (o nome) libera todo o resto",
+    "Família se reconhece pelo sistema, não pela repetição do layout"
+   ],
+   "recursos_do_motor": [
+    "identidades",
+    "papéis de fonte"
+   ],
+   "nao_reproduzir": "o logotipo e o conjunto de capas",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "03_sistema",
+  "categoria": "sistema",
+  "titulo": "Seleção da Turquia — rebrand Euro 2024",
+  "tema": "Sistema visual de jogo, escalação e placar",
+  "estudo": "Comparar peças do mesmo sistema: invariantes de marca, densidade informativa, contraste e flexibilidade.",
+  "fonte": "https://www.behance.net/gallery/201427481/social-media-rebrand-turkey-national-team",
+  "url_imagem_original": "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/b2b4ed201427481.667430d4598fe.png",
+  "arquivo": "imagens/03_sistema.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   384,
+   384
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "sistema",
+   "escalação",
+   "gol",
+   "sistema",
+   "vermelho"
+  ],
+  "densidade": "média",
+  "status": "consulta",
+  "analise": {
+   "observado": "Peças em vermelho, preto e cinza; fitas brilhantes atravessam todas; texto serifado fino.",
+   "principios": [
+    "Um elemento gráfico que atravessa as peças costura a série",
+    "Duas cores e um neutro bastam para escalação, gol e placar"
+   ],
+   "recursos_do_motor": [
+    "forma caminho com degradê",
+    "camadas atrás e na frente"
+   ],
+   "nao_reproduzir": "as fitas vermelhas e a divisão da grade",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "04_matchday",
+  "categoria": "matchday",
+  "titulo": "Matchday Benfica × Marseille — Vyacheslav Pankov",
+  "tema": "Tipografia de alto impacto e atleta em ação",
+  "estudo": "Estudar a relação entre direção do movimento, grandes massas tipográficas e bloco informativo; criar uma composição diferente.",
+  "fonte": "https://www.behance.net/gallery/178079773/Official-football-matchday-designs-2023-2024-season",
+  "url_imagem_original": "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/ed9fb9178079773.66212faf46653.jpg",
+  "arquivo": "imagens/04_matchday.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   384,
+   384
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "matchday",
+   "matchday",
+   "jogo",
+   "noite"
+  ],
+  "densidade": "média",
+  "status": "consulta",
+  "analise": {
+   "observado": "Título branco pesado cruzado por palavra manuscrita laranja; atleta embaixo saindo de brilho laranja; dados pequenos à esquerda.",
+   "principios": [
+    "Contraste de naturezas (geométrico e manuscrito) dá voz ao título",
+    "A luz do fundo tem a cor da segunda palavra e amarra foto e texto",
+    "Dados de serviço cabem num bloco só, pequeno e alinhado"
+   ],
+   "recursos_do_motor": [
+    "noite-de-decisao",
+    "luz de contorno",
+    "trechos com fontes diferentes"
+   ],
+   "nao_reproduzir": "a palavra cruzada sobre o título e o arco laranja",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "05_sistema",
+  "categoria": "sistema",
+  "titulo": "Manchester United 2021/22 — conceito de rebrand",
+  "tema": "Reconhecimento de marca e adaptação social",
+  "estudo": "Analisar hierarquia de informação e coerência de cor em formatos distintos, sem replicar a interface ou a marca.",
+  "fonte": "https://www.behance.net/gallery/128520493/Manchester-United-2122-Social-Media-Rebrand",
+  "url_imagem_original": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_opt_1/5f4cf8128520493.6157915e00a3e.gif",
+  "arquivo": "imagens/05_sistema.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   384,
+   384
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "sistema",
+   "sistema",
+   "celular",
+   "vermelho"
+  ],
+  "densidade": "baixa",
+  "status": "consulta",
+  "analise": {
+   "observado": "Apresentação do sistema em celular sobre vermelho; peças com faixas amarelas irregulares.",
+   "principios": [
+    "Validar a peça dentro da tela em que ela será vista",
+    "Cor chapada da marca aguenta sozinha o fundo"
+   ],
+   "recursos_do_motor": [
+    "duotone",
+    "preview reduzida"
+   ],
+   "nao_reproduzir": "a interface de celular como moldura e as formas amarelas",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "06_matchday",
+  "categoria": "matchday",
+  "titulo": "Olympique Lyonnais × Bordeaux — Iker Arroyo Hormigo",
+  "tema": "Montagem multicena e recortes esportivos",
+  "estudo": "Investigar como múltiplos recortes podem construir narrativa com escala, profundidade e contraste; evitar excesso de elementos.",
+  "fonte": "https://www.behance.net/gallery/113039419/MATCHDAY-FOOTBALL-POSTERS-2021",
+  "url_imagem_original": "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/1f1595113039419.60202878144af.jpg",
+  "arquivo": "imagens/06_matchday.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   512,
+   512
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "matchday",
+   "matchday",
+   "jogo",
+   "montagem"
+  ],
+  "densidade": "média",
+  "status": "consulta",
+  "analise": {
+   "observado": "Atleta de frente e de costas em tamanho grande, cortados na mesma forma; ele de novo, inteiro e pequeno, no centro; vermelho chapado.",
+   "principios": [
+    "Três escalas da mesma pessoa contam mais que três pessoas",
+    "A repetição funciona porque cada pose informa algo diferente (rosto, número, ação)"
+   ],
+   "recursos_do_motor": [
+    "recorte",
+    "máscara de recorte em forma",
+    "sombra de contato"
+   ],
+   "nao_reproduzir": "a dupla frente e costas com a figura pequena no centro",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "07_editorial",
+  "categoria": "editorial",
+  "titulo": "Howler — Issue 02",
+  "tema": "Conceito editorial e capa ilustrada",
+  "estudo": "Aprender a traduzir uma pauta em metáfora visual e a organizar uma capa sem depender de fórmula de pôster.",
+  "fonte": "https://www.behance.net/gallery/7944305/Howler-Issue-02",
+  "url_imagem_original": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/6657db7944305.584079b62db8a.jpg",
+  "arquivo": "imagens/07_editorial.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   512,
+   512
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "editorial",
+   "capa",
+   "ilustração",
+   "conceito"
+  ],
+  "densidade": "alta",
+  "status": "consulta",
+  "analise": {
+   "observado": "Capa ilustrada: personagem de máscara de mergulho, traço preto grosso e cores planas.",
+   "principios": [
+    "Metáfora visual pode substituir a foto quando a pauta é uma ideia",
+    "Contorno constante unifica muitas cores"
+   ],
+   "recursos_do_motor": [
+    "gravura",
+    "posterizar",
+    "paleta limitada"
+   ],
+   "nao_reproduzir": "a ilustração e a metáfora do mergulhador",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "08_sistema",
+  "categoria": "sistema",
+  "titulo": "SK Sturm Graz — Tomasz Brzeziński",
+  "tema": "Identidade de campanha e matchdays",
+  "estudo": "Identificar a coerência entre atmosfera, tipografia, cores e aplicações móveis; variar soluções dentro de uma família.",
+  "fonte": "https://www.behance.net/gallery/194729223/SK-Sturm-Graz-UECL-Posters-202324",
+  "url_imagem_original": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/862ea7194729223.660333afd0018.png",
+  "arquivo": "imagens/08_sistema.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   384,
+   384
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "sistema",
+   "matchday",
+   "sistema",
+   "listras"
+  ],
+  "densidade": "média",
+  "status": "consulta",
+  "analise": {
+   "observado": "Peças em preto e verde num fundo de listras verticais preto e branco.",
+   "principios": [
+    "Um padrão tirado da camisa do clube vira cenário e assinatura",
+    "Fotos dessaturadas aceitam qualquer composição"
+   ],
+   "recursos_do_motor": [
+    "listras",
+    "cor-da-marca",
+    "preto-e-branco"
+   ],
+   "nao_reproduzir": "as listras com três celulares",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "09_minimalismo",
+  "categoria": "minimalismo",
+  "titulo": "Arsenal × Leeds — Joaquin Moyano",
+  "tema": "Silhueta, geometria e contraste cromático",
+  "estudo": "Estudar economia de elementos, foco único e legibilidade; criar outro protagonismo gráfico sem repetir o motivo visual.",
+  "fonte": "https://www.behance.net/gallery/232768047/Arsenal-Social-Media-Rebrand-202526",
+  "url_imagem_original": "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/e08011232768047.68a33a2d237b9.png",
+  "arquivo": "imagens/09_minimalismo.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   512,
+   512
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "minimalismo",
+   "matchday",
+   "minimalismo",
+   "silhueta"
+  ],
+  "densidade": "baixa",
+  "status": "consulta",
+  "analise": {
+   "observado": "Quase tudo preto; mão em silhueta contra um sol; título pequeno branco e dados minúsculos.",
+   "principios": [
+    "Um gesto reconhecível dispensa rosto",
+    "Título pequeno fica forte quando nada compete com ele",
+    "O ponto mais claro da peça é o foco, mesmo no canto"
+   ],
+   "recursos_do_motor": [
+    "silhueta",
+    "grão"
+   ],
+   "nao_reproduzir": "a mão contra o sol e a posição do título",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "10_sistema",
+  "categoria": "sistema",
+  "titulo": "Bundesliga Next Gen — visual guidelines",
+  "tema": "Guia de marca e formatos sociais",
+  "estudo": "Estudar como regras de identidade funcionam em stories e peças de engajamento; observar espaço reservado para conteúdo.",
+  "fonte": "https://www.behance.net/gallery/139979783/Bundesliga-Next-Gen-Visual-Guidelines",
+  "url_imagem_original": "https://mir-s3-cdn-cf.behance.net/project_modules/max_632_webp/53a87d139979783.6239a2f628107.jpg",
+  "arquivo": "imagens/10_sistema.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   512,
+   512
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "sistema",
+   "dados",
+   "artilharia",
+   "sistema"
+  ],
+  "densidade": "média",
+  "status": "consulta",
+  "analise": {
+   "observado": "Página de manual com módulos de estatística em azul-marinho e vermelho.",
+   "principios": [
+    "Módulo fixo para foto, número e nome acelera a série e protege a leitura",
+    "O número é o maior elemento quando o dado é a notícia"
+   ],
+   "recursos_do_motor": [
+    "grupos",
+    "alinhar e distribuir"
+   ],
+   "nao_reproduzir": "os módulos da liga",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "11_composicao",
+  "categoria": "composicao",
+  "titulo": "Enzo Fernández — Brendon Leonardo",
+  "tema": "Retratos e fotografia de ação em camadas",
+  "estudo": "Analisar relação de escalas, repetição controlada, recorte, textura e informação de serviço.",
+  "fonte": "https://www.behance.net/gallery/211191669/ENZO-FERNANDEZ-OFFICIAL-FOOTBALL-MATCHDAY-DESIGNS",
+  "url_imagem_original": "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/5d23d4211191669.67a6595782abe.png",
+  "arquivo": "imagens/11_composicao.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   384,
+   384
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "composicao",
+   "matchday",
+   "jogo",
+   "colagem"
+  ],
+  "densidade": "alta",
+  "status": "consulta",
+  "analise": {
+   "observado": "Retrato grande e perfil atrás, ação na frente, papel cinza texturizado, escudos grandes no alto.",
+   "principios": [
+    "Planos com nitidez e contraste decrescentes afastam o fundo",
+    "Textura clara deixa a foto saturada mandar",
+    "Repetição só com mudança de escala e pose"
+   ],
+   "recursos_do_motor": [
+    "colagem-rasgada",
+    "papel",
+    "desfoque no fundo"
+   ],
+   "nao_reproduzir": "o trio retrato, perfil e ação nessa ordem",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "12_recordes",
+  "categoria": "recordes",
+  "titulo": "Peter Shalulile — 100 gols",
+  "tema": "Número como elemento gráfico e narrativa do marco",
+  "estudo": "Estudar como um dado vira protagonista com fotografias em diálogo. Não copiar o recorte do número nem o disposição.",
+  "fonte": "https://www.behance.net/gallery/168999291/Peter-Shalulile-100-Goals-In-The-PSL",
+  "url_imagem_original": "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/f69d8c168999291.6445568b975bd.jpg",
+  "arquivo": "imagens/12_recordes.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   384,
+   384
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "recordes",
+   "recorde",
+   "número",
+   "carreira"
+  ],
+  "densidade": "média",
+  "status": "consulta",
+  "analise": {
+   "observado": "O número 100 é a janela por onde aparecem três fases da carreira; fundo cinza claro com linhas de relevo.",
+   "principios": [
+    "O dado vira moldura da história",
+    "Cada janela com uma época só",
+    "Fundo quase vazio para o número respirar"
+   ],
+   "recursos_do_motor": [
+    "máscara de recorte no texto",
+    "relevo"
+   ],
+   "nao_reproduzir": "três fotos dentro do 100",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "13_anuncios",
+  "categoria": "anuncios",
+  "titulo": "Jonathan David — anúncio LOSC",
+  "tema": "Contratação oficial e tipografia",
+  "estudo": "Estudar contraste entre nome, foto principal e identificação; escolher construção própria para anúncios.",
+  "fonte": "https://www.losc.fr/actualites-foot-lille/jonathan-david-losc-done-deal",
+  "url_imagem_original": "https://www.losc.fr/sites/default/files/wysiwyg/DAVID_1_1.jpg",
+  "arquivo": "imagens/13_anuncios.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   384,
+   384
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "anuncios",
+   "contratação",
+   "anúncio",
+   "raios"
+  ],
+  "densidade": "alta",
+  "status": "consulta",
+  "analise": {
+   "observado": "Atleta gritando sobre vermelho, nome em letras futuristas, raios saindo da moldura.",
+   "principios": [
+    "Expressão forte pede fundo simples na mesma cor",
+    "Raios apontam para o rosto, não para o texto",
+    "Sobrenome domina, primeiro nome apoia"
+   ],
+   "recursos_do_motor": [
+    "raios-de-cartaz",
+    "sobreporDegrade"
+   ],
+   "nao_reproduzir": "a moldura de interface e o letreiro do nome",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "14_dados",
+  "categoria": "dados",
+  "titulo": "Opta — storytelling do Mundial de Clubes 2025",
+  "tema": "Visualização de dados aplicada ao esporte",
+  "estudo": "Analisar quais métricas exigem gráfico, mapa ou número; cuidar de legenda, unidade, fonte e comparação.",
+  "fonte": "https://www.statsperform.com/insights/opta-powering-club-world-cup-storytelling/",
+  "url_imagem_original": "https://www.statsperform.com/site/assets/files/28624/flashscore.828x548.png",
+  "arquivo": "imagens/14_dados.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   384,
+   384
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "dados",
+   "dados",
+   "mapa de calor",
+   "estatística"
+  ],
+  "densidade": "alta",
+  "status": "consulta",
+  "analise": {
+   "observado": "Quatro cartões: linha do tempo, mapa de calor, rede de passes e terços do campo; azul-petróleo e rosa.",
+   "principios": [
+    "Cada pergunta tem um gráfico próprio",
+    "Cor de destaque só no dado",
+    "Mesmo cabeçalho em todos permite comparar"
+   ],
+   "recursos_do_motor": [
+    "calor",
+    "formas",
+    "grupos"
+   ],
+   "nao_reproduzir": "os cartões e a dupla de cores",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "15_titulos",
+  "categoria": "titulos",
+  "titulo": "Liverpool — From Doubters to Believers",
+  "tema": "Título, atmosfera, taça e celebração",
+  "estudo": "Estudar narrativa de conquista e iluminação coerente; manter escala e materiais plausíveis em uma composição original.",
+  "fonte": "https://www.behance.net/gallery/99695561/From-Doubters-to-Believers-Liverpool-Premier-League",
+  "url_imagem_original": "https://mir-s3-cdn-cf.behance.net/project_modules/disp/af787799695561.5ef8bddbf21bd.png",
+  "arquivo": "imagens/15_titulos.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   384,
+   384
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "titulos",
+   "título",
+   "campeão",
+   "taça"
+  ],
+  "densidade": "alta",
+  "status": "consulta",
+  "analise": {
+   "observado": "Taça grande no alto em sépia, equipe pequena embaixo, título branco no meio, tinta espirrada nas bordas.",
+   "principios": [
+    "Objeto maior que o time dá a dimensão da conquista",
+    "Uma temperatura só une taça, time e textura",
+    "Textura fica nas bordas e deixa o centro limpo"
+   ],
+   "recursos_do_motor": [
+    "noite-de-decisao",
+    "tinta-e-respingo",
+    "filtro-foto"
+   ],
+   "nao_reproduzir": "a taça sobre o time em sépia com letras esticadas ao fundo",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "16_recordes",
+  "categoria": "recordes",
+  "titulo": "Hoffenheim — Official Achievement Design",
+  "tema": "Homenagem com múltiplos momentos",
+  "estudo": "Aprender como uma imagem dominante e momentos secundários podem contar trajetória; evitar repetição gratuita.",
+  "fonte": "https://www.behance.net/gallery/160497277/OFFICIAL-ACHIEVEMENT-DESIGN-2021-2022",
+  "url_imagem_original": "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/6c8717160497277.63b583fe5a869.jpg",
+  "arquivo": "imagens/16_recordes.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   384,
+   384
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "recordes",
+   "recorde",
+   "número",
+   "homenagem"
+  ],
+  "densidade": "alta",
+  "status": "consulta",
+  "analise": {
+   "observado": "Número branco atrás do herói de mãos juntas; momentos pequenos em volta; perfil azul no fundo.",
+   "principios": [
+    "O número atrás do corpo vira cenário e continua legível",
+    "Emoção calma no centro, ação nas laterais",
+    "Um azul só em três luminosidades cria os planos"
+   ],
+   "recursos_do_motor": [
+    "cor-da-marca",
+    "ordem de camadas",
+    "luz de contorno"
+   ],
+   "nao_reproduzir": "o herói central com a roda de momentos",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "17_anuncios",
+  "categoria": "anuncios",
+  "titulo": "Yanis Begraoui — Sport Cover",
+  "tema": "Anúncio de contratação com recortes",
+  "estudo": "Estudar relação entre poses, consistência cromática, título e movimento; não reutilizar a mesma disposição.",
+  "fonte": "https://www.behance.net/gallery/126006067/Official-football-designs-for-Sport-Cover",
+  "url_imagem_original": "https://mir-s3-cdn-cf.behance.net/project_modules/disp/f7132b126006067.6124e93337abf.jpg",
+  "arquivo": "imagens/17_anuncios.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   384,
+   384
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "anuncios",
+   "contratação",
+   "anúncio",
+   "nome"
+  ],
+  "densidade": "alta",
+  "status": "consulta",
+  "analise": {
+   "observado": "Nome gigante em bloco roxo; figura inteira cobre parte das letras; retrato acima com halo claro.",
+   "principios": [
+    "Nome conhecido aguenta perder pedaço de letras; nome novo, não",
+    "Halo claro atrás da cabeça separa sem contorno artificial"
+   ],
+   "recursos_do_motor": [
+    "ordem de camadas",
+    "degradê radial"
+   ],
+   "nao_reproduzir": "o nome coberto pela figura com o prédio ao fundo",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "18_dados",
+  "categoria": "dados",
+  "titulo": "Editorial Infographics 2020–21",
+  "tema": "Infográfico editorial",
+  "estudo": "Examinar como dados e tipografia se organizam para leitura; confirmar conteúdo no original antes de implementar.",
+  "fonte": "https://www.behance.net/gallery/148613489/Editorial-Infographics-2020-21",
+  "url_imagem_original": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_opt_1/c37a80148613489.62d8715736359.jpg",
+  "arquivo": "imagens/18_dados.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   384,
+   384
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "dados",
+   "dados",
+   "infográfico",
+   "revista"
+  ],
+  "densidade": "alta",
+  "status": "consulta",
+  "analise": {
+   "observado": "Página verde com barras, fluxo e grade de pontos; título condensado em dois pesos.",
+   "principios": [
+    "Uma cor de papel e tons dela organizam muitos gráficos",
+    "Título e texto formam coluna; gráficos ocupam o resto",
+    "Rótulos pequenos, perto do dado"
+   ],
+   "recursos_do_motor": [
+    "formas",
+    "tipografia condensada"
+   ],
+   "nao_reproduzir": "o arranjo de gráficos da página",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "19_minimalismo",
+  "categoria": "minimalismo",
+  "titulo": "Sweden vs Switzerland — Carl Michael Ulfstedt",
+  "tema": "Pôster tipográfico e formas abstratas",
+  "estudo": "Aprender a criar intensidade esportiva sem depender de efeitos fotográficos, trabalhando peso, eixo, ritmo e contraste.",
+  "fonte": "https://www.behance.net/gallery/67429205/Poster-Sweden-vs-Switzerland-030718-1600",
+  "url_imagem_original": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_opt_1/0addc267429205.5b3b273a4b923.png",
+  "arquivo": "imagens/19_minimalismo.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   512,
+   512
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "minimalismo",
+   "tipografia",
+   "minimalismo",
+   "placar"
+  ],
+  "densidade": "média",
+  "status": "consulta",
+  "analise": {
+   "observado": "Letras cinza monumentais quebram em linhas; duas esferas metálicas e linhas coloridas finíssimas.",
+   "principios": [
+    "Quebra incomum da palavra vira ritmo quando a leitura sobrevive",
+    "Uma linha fina de cor pesa mais que uma mancha",
+    "Degradê com grão dá matéria à letra sem brilho"
+   ],
+   "recursos_do_motor": [
+    "sobreporDegrade",
+    "grão",
+    "formas elípticas"
+   ],
+   "nao_reproduzir": "as esferas com linhas sobre o nome dos países",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "20_anuncios",
+  "categoria": "anuncios",
+  "titulo": "Karim Adeyemi — Borussia Dortmund",
+  "tema": "Anúncio oficial com cor de marca",
+  "estudo": "Estudar uma comunicação direta, retrato, título legível e textura sutil; preservar a foto e buscar soluções próprias.",
+  "fonte": "https://x.com/BlackYellow/status/1524049131232239617",
+  "url_imagem_original": "https://pbs.twimg.com/media/FSZdEXpWQAAXu24.jpg",
+  "arquivo": "imagens/20_anuncios.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   384,
+   384
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "anuncios",
+   "contratação",
+   "anúncio",
+   "colagem",
+   "amarelo"
+  ],
+  "densidade": "média",
+  "status": "consulta",
+  "analise": {
+   "observado": "Recorte com borda de papel branco sobre amarelo; nome em duas tiras, uma clara e outra preta; pinceladas pretas.",
+   "principios": [
+    "Borda rasgada assume o recorte em vez de escondê-lo",
+    "Pose que aponta para a câmera resolve o anúncio",
+    "Duas cores e textura discreta bastam"
+   ],
+   "recursos_do_motor": [
+    "colagem-rasgada",
+    "pincelada",
+    "papel"
+   ],
+   "nao_reproduzir": "o recorte sobre amarelo com o nome em tiras",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "21_dados",
+  "categoria": "dados",
+  "titulo": "Opta World Football Infographics",
+  "tema": "Dados organizados como história visual",
+  "estudo": "Analisar relação entre dados, comparações e design editorial; não confundir adornos com informação.",
+  "fonte": "https://www.behance.net/gallery/55306359/Opta-World-Football-Infographics",
+  "url_imagem_original": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_opt_1/cff42755306359.597f685fd1f65.jpg",
+  "arquivo": "imagens/21_dados.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   384,
+   384
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "dados",
+   "dados",
+   "infográfico",
+   "tabela"
+  ],
+  "densidade": "alta",
+  "status": "consulta",
+  "analise": {
+   "observado": "Barras horizontais amarelas por liga, semicírculos por posição, tabela no canto; moldura amarela.",
+   "principios": [
+    "Mesma estrutura por linha permite ler na vertical",
+    "Legenda no começo da leitura",
+    "Cor por categoria, nunca por enfeite"
+   ],
+   "recursos_do_motor": [
+    "formas",
+    "distribuir"
+   ],
+   "nao_reproduzir": "as barras com semicírculos",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "22_recordes",
+  "categoria": "recordes",
+  "titulo": "Yusuf Yazici — 100 partidas pelo LOSC",
+  "tema": "Marco de carreira e dados esportivos",
+  "estudo": "Aprender a conciliar retrospectiva fotográfica, estatística central e evidências complementares sem ruído.",
+  "fonte": "https://www.losc.fr/actualites/2023-10-16/yusuf-yazici-je-suis-tres-heureux-lille",
+  "url_imagem_original": "https://www.losc.fr/sites/default/files/inline-images/1080x1080_LOSC_YusufYazici_100Matchs.jpg",
+  "arquivo": "imagens/22_recordes.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   384,
+   384
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "recordes",
+   "recorde",
+   "número",
+   "homenagem"
+  ],
+  "densidade": "alta",
+  "status": "consulta",
+  "analise": {
+   "observado": "Atleta com taça e outras duas poses em carmim; número manuscrito grande e resumo abaixo.",
+   "principios": [
+    "Hierarquia curta: número, palavra, contexto",
+    "Fundo na cor do clube une fotos de anos diferentes"
+   ],
+   "recursos_do_motor": [
+    "cor-da-marca",
+    "duotone"
+   ],
+   "nao_reproduzir": "o trio de poses com número manuscrito",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "23_dados",
+  "categoria": "dados",
+  "titulo": "Opta — mapa de gols e assistências de Salah",
+  "tema": "Visualização espacial de desempenho",
+  "estudo": "Estudar semântica de cores, marcadores, campo e totalizadores; usar dados reais e escala adequada.",
+  "fonte": "https://sporty.com/news/the-numbers-game-haaland-and-salah-eye-records-as-man-city-face-liverpool/1cjrnoyzol58t1we09nfwwr9hy",
+  "url_imagem_original": "https://images.performgroup.com/di/library/omnisport/8f/1b/mohamed-salah_8g9xdw11a4p91s69dxyewg84n.jpeg?t=1523076002",
+  "arquivo": "imagens/23_dados.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   512,
+   512
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "dados",
+   "dados",
+   "gols",
+   "mapa"
+  ],
+  "densidade": "média",
+  "status": "consulta",
+  "analise": {
+   "observado": "Campo escuro com pontos vermelhos e linhas douradas; totais à direita.",
+   "principios": [
+    "O campo é o eixo do gráfico",
+    "Forma e cor diferentes para gol e assistência",
+    "Totais ao lado respondem antes do mapa"
+   ],
+   "recursos_do_motor": [
+    "formas",
+    "calor",
+    "linhas"
+   ],
+   "nao_reproduzir": "o mapa e os dados",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "24_titulos",
+  "categoria": "titulos",
+  "titulo": "Total CAF Champions League 2018 Final",
+  "tema": "Comunicação de final continental",
+  "estudo": "Investigar como apresentar magnitude competitiva e informação de serviço sem recorrer a símbolos copiados.",
+  "fonte": "https://www.behance.net/gallery/72387031/Total-CAF-Champions-League-2018-Final",
+  "url_imagem_original": "https://mir-s3-cdn-cf.behance.net/project_modules/max_632_webp/d68d0472387031.5be6c4a21620e.png",
+  "arquivo": "imagens/24_titulos.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   384,
+   384
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "titulos",
+   "título",
+   "final",
+   "taça"
+  ],
+  "densidade": "baixa",
+  "status": "consulta",
+  "analise": {
+   "observado": "Taça erguida por duas mãos, fundo dourado esfumaçado, título em pincel à direita.",
+   "principios": [
+    "Mãos sem rosto fazem o torcedor se ver na cena",
+    "Luz do fundo na cor do metal"
+   ],
+   "recursos_do_motor": [
+    "noite-de-decisao",
+    "fumaça",
+    "recorte"
+   ],
+   "nao_reproduzir": "as mãos com a taça e o letreiro",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "25_editorial",
+  "categoria": "editorial",
+  "titulo": "MUNDIAL — Issue 37",
+  "tema": "Reportagem visual, cor e contraste entre personagens",
+  "estudo": "Estudar contrastes editoriais, texto de apoio, retratos e ritmo de leitura entre páginas; aplicar princípios ao carrossel.",
+  "fonte": "https://mundialmag.com/products/issue-37?variant=56657033724290",
+  "url_imagem_original": "https://mundialmag.com/cdn/shop/files/MUND260225_Spread_04_3000x.png?v=1779276105",
+  "arquivo": "imagens/25_editorial.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   512,
+   512
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "editorial",
+   "revista",
+   "carrossel",
+   "contraste"
+  ],
+  "densidade": "alta",
+  "status": "consulta",
+  "analise": {
+   "observado": "Página dupla vermelha e preta; pequenas figuras recortadas invadem colunas de texto.",
+   "principios": [
+    "Páginas opostas em cor contam oposição entre personagens",
+    "Figura que quebra a coluna cria pausa"
+   ],
+   "recursos_do_motor": [
+    "contorno de texto manual",
+    "duotone"
+   ],
+   "nao_reproduzir": "a dupla vermelho e preto com recortes",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "26_retro",
+  "categoria": "retro",
+  "titulo": "Studio–JQ — Germany 2018",
+  "tema": "Minimalismo retrô e escalação informativa",
+  "estudo": "Estudar grid, tipografia condensada, organização de informação e identidade visual abstrata.",
+  "fonte": "https://www.behance.net/gallery/65730461/2018-FIFA-World-Cup-Russia-Retro-Poster-Collection",
+  "url_imagem_original": "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/cac26a65730461.5b0520f371057.jpg",
+  "arquivo": "imagens/26_retro.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   512,
+   512
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "retro",
+   "retrô",
+   "escalação",
+   "abstrato",
+   "listras"
+  ],
+  "densidade": "média",
+  "status": "consulta",
+  "analise": {
+   "observado": "Listras em V geram ilusão; cartão branco com grade suíça e texto pequeno.",
+   "principios": [
+    "Padrão abstrato pode representar um time sem foto nem escudo",
+    "Texto pequeno e exato equilibra padrão forte"
+   ],
+   "recursos_do_motor": [
+    "listras-opticas"
+   ],
+   "nao_reproduzir": "o desenho em V da seleção",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "27_campanha",
+  "categoria": "campanha",
+  "titulo": "Nike England — Guts 2 Glory",
+  "tema": "Campanha de alto impacto e narrativa fotográfica",
+  "estudo": "Examinar direção de arte de campanha, fotografia, expressão e contraste; adaptar apenas métodos ao briefing.",
+  "fonte": "https://www.nike.com/w/england-8p57d",
+  "url_imagem_original": "https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d%2Cc_scale%2Cfl_relative%2Cw_1.0%2Ch_1.0%2Cfl_layer_apply/0a4f44d7-e0b3-4c41-b109-5afb71254282/Nike%2BNTK%2BEngland.png",
+  "arquivo": "imagens/27_campanha.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   512,
+   512
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "campanha",
+   "campanha",
+   "cinema",
+   "elenco"
+  ],
+  "densidade": "alta",
+  "status": "consulta",
+  "analise": {
+   "observado": "Quatro rostos em volta de uma figura pequena correndo; azul-noite, pele natural, título gótico vermelho, créditos no rodapé.",
+   "principios": [
+    "Luz de mesma direção faz fotos separadas parecerem uma cena",
+    "Olhares para lados diferentes criam tensão",
+    "Uma cor quente só, no título"
+   ],
+   "recursos_do_motor": [
+    "cartaz-de-cinema"
+   ],
+   "nao_reproduzir": "a pirâmide de rostos com título gótico",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "28_editorial",
+  "categoria": "editorial",
+  "titulo": "Victory Journal — The Main Event",
+  "tema": "Fotografia documental e narrativa editorial",
+  "estudo": "Aprender a dar espaço à fotografia, posicionar título e sustentar emoção sem efeitos excessivos.",
+  "fonte": "https://shop.victoryjournal.com/products/issue-7",
+  "url_imagem_original": "https://shop.victoryjournal.com/cdn/shop/products/Victory_7_10_grande.png?v=1410375096",
+  "arquivo": "imagens/28_editorial.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   384,
+   384
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "editorial",
+   "revista",
+   "capa",
+   "espaço"
+  ],
+  "densidade": "baixa",
+  "status": "consulta",
+  "analise": {
+   "observado": "Título preto em minúsculas no alto, colunas de texto, foto grande cortada ao lado.",
+   "principios": [
+    "Peso do título e branco à volta valem mais que efeito",
+    "Corte ousado mostra o necessário e prende"
+   ],
+   "recursos_do_motor": [
+    "documental"
+   ],
+   "nao_reproduzir": "a página e a foto",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "29_editorial",
+  "categoria": "editorial",
+  "titulo": "MUNDIAL — Cult Heroes Special",
+  "tema": "Colagem, grid e recortes nostálgicos",
+  "estudo": "Estudar como regularidade e quebra de grid orientam a leitura; criar uma estrutura própria.",
+  "fonte": "https://mundialmag.com/collections/back-issues/products/mundial-magazine-back-issue-27",
+  "url_imagem_original": "https://mundialmag.com/cdn/shop/files/27002_076-077_3cb36397-dc0b-4089-b044-652310ba6a6b_900x.jpg?v=1737733165",
+  "arquivo": "imagens/29_editorial.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   512,
+   512
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "editorial",
+   "revista",
+   "colagem",
+   "grade"
+  ],
+  "densidade": "alta",
+  "status": "consulta",
+  "analise": {
+   "observado": "Mesma foto repetida em grade, uma figura inteira rompe a grade, círculos coloridos e palavra à mão.",
+   "principios": [
+    "Regra primeiro, quebra depois: uma só",
+    "Círculos conduzem o olho pela grade"
+   ],
+   "recursos_do_motor": [
+    "grade",
+    "distribuir",
+    "colagem-rasgada"
+   ],
+   "nao_reproduzir": "a grade de retratos com círculos",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "30_retro",
+  "categoria": "retro",
+  "titulo": "Mark van Leeuwen — World Cup Nostalgia Posters",
+  "tema": "Tipografia retro e síntese gráfica",
+  "estudo": "Analisar como um número, cores e poucas formas estabelecem uma identidade memorável; criar outro vocabulário.",
+  "fonte": "https://www.behance.net/gallery/251196807/World-Cup-Nostalgia-Posters",
+  "url_imagem_original": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/1cde23251196807.6a311da373201.jpg",
+  "arquivo": "imagens/30_retro.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   384,
+   384
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "retro",
+   "retrô",
+   "número",
+   "tipografia"
+  ],
+  "densidade": "baixa",
+  "status": "consulta",
+  "analise": {
+   "observado": "O número 70 é desenhado pelas próprias palavras, em verde e vermelho sobre papel claro.",
+   "principios": [
+    "Texto e forma podem ser a mesma coisa",
+    "Duas cores e papel já trazem a época"
+   ],
+   "recursos_do_motor": [
+    "texto em círculo",
+    "máscara de recorte",
+    "impresso-antigo"
+   ],
+   "nao_reproduzir": "o 70 formado por letras",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "31_editorial",
+  "categoria": "editorial",
+  "titulo": "MUNDIAL — Meet the Gurus",
+  "tema": "Fotografia, cultura e narrativa",
+  "estudo": "Estudar quando uma imagem ampla conta mais do que efeitos; trabalhar título em relação às áreas de menor conflito.",
+  "fonte": "https://mundialmag.com/products/issue-36?variant=56036238885250",
+  "url_imagem_original": "https://mundialmag.com/cdn/shop/files/MUND36_SITE_SPREADS_MIDDLE_GURUS_3000x.png?v=1764771679",
+  "arquivo": "imagens/31_editorial.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   512,
+   512
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "editorial",
+   "revista",
+   "fotografia",
+   "lugar"
+  ],
+  "densidade": "baixa",
+  "status": "consulta",
+  "analise": {
+   "observado": "Foto ampla de jogo de bairro ocupa a dupla; título amarelo alto no céu.",
+   "principios": [
+    "Título mora na área calma da foto",
+    "O lugar é protagonista: não recortar",
+    "Cor do título existe na cena"
+   ],
+   "recursos_do_motor": [
+    "documental",
+    "letra esticada"
+   ],
+   "nao_reproduzir": "a foto e o título no céu",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "32_dados",
+  "categoria": "dados",
+  "titulo": "Punto81 — Loving Football",
+  "tema": "Diagramação esportiva e dados históricos",
+  "estudo": "Investigar divisão de informações equivalentes, espaços e alinhamento entre equipes; usar dados verificáveis.",
+  "fonte": "https://www.punto81.com/lovingfootballmagazine.html",
+  "url_imagem_original": "https://www.punto81.com/img/work/lovingfootballmagazine/match1.jpg",
+  "arquivo": "imagens/32_dados.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   384,
+   384
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "dados",
+   "dados",
+   "jogo",
+   "histórico",
+   "escalação"
+  ],
+  "densidade": "alta",
+  "status": "consulta",
+  "analise": {
+   "observado": "Página de almanaque: dois atletas ao centro, escalações espelhadas, dados do jogo.",
+   "principios": [
+    "Simetria comunica dois lados iguais",
+    "Serviço completo em corpo pequeno com alinhamento rígido"
+   ],
+   "recursos_do_motor": [
+    "alinhar",
+    "preto-e-branco"
+   ],
+   "nao_reproduzir": "a página espelhada",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "33_editorial",
+  "categoria": "editorial",
+  "titulo": "MUNDIAL — Snapshots in Black and White",
+  "tema": "Fotografia monocromática e texto",
+  "estudo": "Estudar contraste, respiro, hierarquia editorial e uso de imagem de arquivo.",
+  "fonte": "https://mundialmag.com/products/issue-36?variant=56036238885250",
+  "url_imagem_original": "https://mundialmag.com/cdn/shop/files/MUND36_SITE_SPREADS_MIDDLE_SNAPSHOTS_3000x.png?v=1764771679",
+  "arquivo": "imagens/33_editorial.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   512,
+   512
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "editorial",
+   "revista",
+   "arquivo",
+   "preto e branco",
+   "homenagem"
+  ],
+  "densidade": "média",
+  "status": "consulta",
+  "analise": {
+   "observado": "Dupla preta, título claro condensado sobreposto a foto antiga, colunas claras.",
+   "principios": [
+    "Preto e branco une arquivos de qualidades diferentes",
+    "Preto generoso dá peso à memória"
+   ],
+   "recursos_do_motor": [
+    "preto-e-branco"
+   ],
+   "nao_reproduzir": "a dupla e as fotos de arquivo",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "34_retro",
+  "categoria": "retro",
+  "titulo": "FIFA — pôster Rússia 2018",
+  "tema": "Ilustração, geometria e memória visual",
+  "estudo": "Analisar síntese conceitual, ritmo de formas e acabamento gráfico; não reproduzir a ilustração ou sua composição.",
+  "fonte": "https://collect.fifa.com/marketplace/P_P05",
+  "url_imagem_original": "https://collect.fifa.com/_next/image?q=75&url=https%3A%2F%2Fstorage.googleapis.com%2Fprod-fifa-cms-storage%2F79c95924-ee91-48a1-ba08-86861e89c54f.png&w=1080",
+  "arquivo": "imagens/34_retro.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   384,
+   384
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "retro",
+   "retrô",
+   "raios",
+   "gravura",
+   "cartaz"
+  ],
+  "densidade": "média",
+  "status": "consulta",
+  "analise": {
+   "observado": "Goleiro em gravura toca a bola; raios laranja e verde; texto condensado no canto.",
+   "principios": [
+    "Diagonal do corpo e raios chegam ao mesmo ponto",
+    "Foto virada em traço conversa com cor chapada",
+    "Poucas tintas sobre papel"
+   ],
+   "recursos_do_motor": [
+    "impresso-antigo",
+    "raios-de-cartaz",
+    "gravura"
+   ],
+   "nao_reproduzir": "o goleiro com a bola e o sol",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ },
+ {
+  "id": "35_editorial",
+  "categoria": "editorial",
+  "titulo": "Panenka #123 — Iñaki Williams",
+  "tema": "Retrato e citação em revista",
+  "estudo": "Estudar equilíbrio entre retrato, espaço negativo e tipografia de destaque; respeitar fidelidade textual.",
+  "fonte": "https://tienda.panenka.org/es/panenka-123",
+  "url_imagem_original": "https://tienda.panenka.org/content/images/thumbs/0002882_panenka-123.jpeg",
+  "arquivo": "imagens/35_editorial.jpg",
+  "uso": "Miniatura de consulta editorial; não é asset de produção.",
+  "resolucao_preview_px": [
+   512,
+   512
+  ],
+  "tipo": "referencia_de_estudo",
+  "licenca": "Não verificada para produção; somente consulta.",
+  "data_catalogacao": "2026-12-25",
+  "tags": [
+   "editorial",
+   "citação",
+   "entrevista",
+   "revista",
+   "retrato"
+  ],
+  "densidade": "baixa",
+  "status": "consulta",
+  "analise": {
+   "observado": "Retrato em perfil à esquerda; citação serifada clara à direita sobre cinza-escuro.",
+   "principios": [
+    "O rosto olha para a frase",
+    "Serifa grande e leve dá voz a quem fala",
+    "Fundo tirado do próprio retrato"
+   ],
+   "recursos_do_motor": [
+    "documental",
+    "serifa editorial"
+   ],
+   "nao_reproduzir": "o retrato e a citação",
+   "base": "miniatura de 384 px do pacote; a obra original não foi aberta em alta"
+  }
+ }
+]

@@ -1,0 +1,186 @@
+{
+ "versao": 1,
+ "nome": "Mateo Retegui · Al Qadsiah",
+ "w": 1080,
+ "h": 1350,
+ "fundo": "#08080A",
+ "identidade": "goat",
+ "fontes": [],
+ "assets": {
+  "retegui": {
+   "src": "../../assets/derivados/retegui-borda-limpa.png"
+  }
+ },
+ "camadas": [
+  {
+   "nome": "Luz do fundo",
+   "tipo": "degrade",
+   "estilo": "radial",
+   "cx": 0.68,
+   "cy": 0.36,
+   "escala": 1.3,
+   "cores": [
+    [
+     0,
+     "#FFE470"
+    ],
+    [
+     0.55,
+     "#FFD318"
+    ],
+    [
+     1,
+     "#F0B800"
+    ]
+   ],
+   "id": "ctopzxw"
+  },
+  {
+   "nome": "Retegui",
+   "tipo": "texto",
+   "texto": "RETEGUI",
+   "x": -368.9653795045273,
+   "y": 513.5,
+   "tam": 470,
+   "fonte": "Goatsark",
+   "peso": 400,
+   "cor": "#08080A",
+   "rot": -90,
+   "w": 1090,
+   "ajustar": "largura",
+   "tamMax": 700,
+   "tracking": -8,
+   "decorativo": true,
+   "id": "cw21j0p"
+  },
+  {
+   "nome": "Atleta",
+   "tipo": "grupo",
+   "camadas": [
+    {
+     "nome": "Sombra no fundo",
+     "tipo": "imagem",
+     "asset": "retegui",
+     "x": 330,
+     "y": 190,
+     "w": 830,
+     "h": 1425.6624605678232,
+     "opac": 0.35,
+     "mescla": "multiplicar",
+     "efeitos": {
+      "sobreporCor": {
+       "cor": "#7A4A00"
+      }
+     },
+     "filtros": [
+      {
+       "tipo": "desfoque",
+       "raio": 28
+      }
+     ],
+     "id": "crfxde8"
+    },
+    {
+     "nome": "Mateo Retegui",
+     "tipo": "imagem",
+     "asset": "retegui",
+     "x": 300,
+     "y": 176,
+     "w": 830,
+     "h": 1425.6624605678232,
+     "borda": {
+      "contrair": 1,
+      "suavizar": 0.6,
+      "descontaminar": 3
+     },
+     "id": "csmqcro"
+    },
+    {
+     "nome": "Recorte de luz",
+     "tipo": "ajuste",
+     "ajuste": {
+      "tipo": "curvas",
+      "pontos": [
+       [
+        0,
+        0
+       ],
+       [
+        70,
+        58
+       ],
+       [
+        185,
+        200
+       ],
+       [
+        255,
+        255
+       ]
+      ]
+     },
+     "recortar": true,
+     "id": "chce5me"
+    }
+   ],
+   "id": "c9hmvma"
+  },
+  {
+   "nome": "Base escura",
+   "tipo": "cor",
+   "cor": "#08080A",
+   "mascara": {
+    "tipo": "degrade",
+    "de": [
+     0,
+     1190
+    ],
+    "ate": [
+     0,
+     980
+    ]
+   },
+   "id": "ca27u16"
+  },
+  {
+   "nome": "Nome",
+   "tipo": "texto",
+   "texto": "MATEO *RETEGUI*",
+   "x": 1026,
+   "y": 1192,
+   "tam": 56,
+   "fonte": "Goatsark",
+   "peso": 400,
+   "cor": "#FFFFFF",
+   "alinhar": "direita",
+   "destaque": {
+    "cor": "#FFD318"
+   },
+   "id": "cppcuka"
+  },
+  {
+   "nome": "Clube",
+   "tipo": "texto",
+   "texto": "ATACANTE DO AL QADSIAH",
+   "x": 1026,
+   "y": 1262,
+   "tam": 36,
+   "fonte": "Barlow Condensed",
+   "peso": 500,
+   "cor": "#FFFFFF",
+   "alinhar": "direita",
+   "tracking": 60,
+   "id": "c9z63fb"
+  },
+  {
+   "nome": "Logo Canal GOAT",
+   "tipo": "imagem",
+   "asset": "logo-amarelo",
+   "x": 54,
+   "y": 1196,
+   "w": 150,
+   "h": 91.38309549945116,
+   "id": "cegvkg2"
+  }
+ ]
+}

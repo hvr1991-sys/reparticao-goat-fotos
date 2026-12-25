@@ -1,0 +1,14 @@
+{
+  "name": "estudio-goat",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Estúdio de design: motor de camadas, PSD editável, editor web e linha de comando do agente",
+  "scripts": {
+    "build": "node ferramentas/build.mjs",
+    "test": "node testes/rodar.mjs",
+    "servir": "node ferramentas/servir.mjs"
+  },
+  "dependencies": { "ag-psd": "34.2.10" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

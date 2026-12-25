@@ -1,0 +1,115 @@
+[
+ {
+  "d": "01-dia-de-jogo",
+  "w": 1080,
+  "h": 1350,
+  "dif": 0.29,
+  "camadas": 15,
+  "tipos": {
+   "image": 10,
+   "group": 2,
+   "adjustment": 3
+  }
+ },
+ {
+  "d": "02-numero",
+  "w": 1080,
+  "h": 1350,
+  "dif": 46.11,
+  "camadas": 11,
+  "tipos": {
+   "image": 9,
+   "group": 1,
+   "adjustment": 1
+  }
+ },
+ {
+  "d": "03-apresentacao",
+  "w": 1080,
+  "h": 1350,
+  "dif": 0.31,
+  "camadas": 12,
+  "tipos": {
+   "image": 10,
+   "group": 1,
+   "adjustment": 1
+  }
+ },
+ {
+  "d": "04-campeao",
+  "w": 1080,
+  "h": 1350,
+  "dif": 0.39,
+  "camadas": 11,
+  "tipos": {
+   "image": 10,
+   "adjustment": 1
+  }
+ },
+ {
+  "d": "05-tabela",
+  "w": 1080,
+  "h": 1350,
+  "dif": 0,
+  "camadas": 194,
+  "tipos": {
+   "image": 172,
+   "group": 22
+  }
+ },
+ {
+  "d": "06-capa",
+  "w": 1080,
+  "h": 1350,
+  "dif": 0.14,
+  "camadas": 6,
+  "tipos": {
+   "image": 5,
+   "adjustment": 1
+  }
+ },
+ {
+  "d": "07-carrossel-1",
+  "w": 1080,
+  "h": 1350,
+  "dif": 0.51,
+  "camadas": 8,
+  "tipos": {
+   "image": 7,
+   "adjustment": 1
+  }
+ },
+ {
+  "d": "07-carrossel-2",
+  "w": 1080,
+  "h": 1350,
+  "dif": 0,
+  "camadas": 110,
+  "tipos": {
+   "image": 108,
+   "group": 2
+  }
+ },
+ {
+  "d": "07-carrossel-3",
+  "w": 1080,
+  "h": 1350,
+  "dif": 0,
+  "camadas": 20,
+  "tipos": {
+   "image": 17,
+   "group": 3
+  }
+ },
+ {
+  "d": "08-campanha-feira",
+  "w": 1080,
+  "h": 1350,
+  "dif": 0,
+  "camadas": 28,
+  "tipos": {
+   "image": 22,
+   "group": 6
+  }
+ }
+]

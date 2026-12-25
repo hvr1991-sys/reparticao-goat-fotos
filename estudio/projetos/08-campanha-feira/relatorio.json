@@ -1,0 +1,71 @@
+{
+ "quando": "2026-12-25T20:14:50.105Z",
+ "arquivos": {
+  "png": {
+   "bytes": 189726,
+   "avisos": []
+  },
+  "psd": {
+   "bytes": 996556,
+   "avisos": []
+  }
+ },
+ "qa": {
+  "itens": [],
+  "erros": 0,
+  "avisos": 0,
+  "tons": {
+   "media": 184.8,
+   "p1": 33,
+   "p99": 244
+  },
+  "cores": [
+   "#1D1B4B",
+   "#E4432D",
+   "#000000",
+   "#FFF4DF",
+   "#FFC845",
+   "#2F7D6B",
+   "#F4A7B9",
+   "#4A6FE3"
+  ],
+  "fontes": [
+   "Gloock",
+   "Big Shoulders",
+   "Instrument Serif",
+   "Bricolage Grotesque",
+   "Young Serif"
+  ],
+  "camadas": 27
+ },
+ "psd": {
+  "difMedia": 0.028,
+  "pixelsDiferentes": 0.08,
+  "difComposto": 0,
+  "camadas": {
+   "texto": 8,
+   "imagem": 0,
+   "inteligente": 0,
+   "forma": 13,
+   "ajuste": 0,
+   "grupo": 6,
+   "cor": 1,
+   "degrade": 0,
+   "mascara": 0,
+   "recortadas": 0,
+   "efeitos": 0,
+   "total": 28
+  },
+  "avisos": [],
+  "textos": [
+   "Puxe um",
+   "FEIRA DO LIVRO",
+   "12 a 21 de março",
+   "das 10h às 21h",
+   "Praça da Matriz",
+   "ENTRADA LIVRE",
+   "traga um, leve outro",
+   "Evento fictício, peça de demonstração"
+  ]
+ }
+}

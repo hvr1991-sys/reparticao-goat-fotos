@@ -1,0 +1,143 @@
+{
+ "quando": "2026-12-25T20:28:26.626Z",
+ "endereco": "local",
+ "ok": 27,
+ "total": 27,
+ "testes": [
+  {
+   "n": "tela de identidade: GOAT, Livre e Adicionar",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "criar arte GOAT a partir de estrutura",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "colocar foto do computador",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "mover no canvas com o ponteiro e desfazer",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "escalar pela alça mantém proporção",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "pincel de máscara esconde a área pintada",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "clarear local pinta curva com máscara, sem tocar na foto",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "nova camada de curvas e edição no gráfico",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "LUT do estúdio",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "modo de mesclagem e opacidade pelo painel",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "comandos escritos",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "comando desconhecido é recusado com aviso",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "direção visual pela biblioteca, em camadas, e desfazer",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "biblioteca, histórico e versões",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "inspecionar",
+   "ok": true,
+   "d": "1 problema(s) para corrigir"
+  },
+  {
+   "n": "exportar png",
+   "ok": true,
+   "d": "568 KB"
+  },
+  {
+   "n": "exportar jpg",
+   "ok": true,
+   "d": "163 KB"
+  },
+  {
+   "n": "exportar webp",
+   "ok": true,
+   "d": "100 KB"
+  },
+  {
+   "n": "exportar psd",
+   "ok": true,
+   "d": "4541 KB"
+  },
+  {
+   "n": "exportar estudio",
+   "ok": true,
+   "d": "3925 KB"
+  },
+  {
+   "n": "reabrir o PSD exportado como camadas",
+   "ok": true,
+   "d": "12 camadas, 5 textos, 3 ajustes"
+  },
+  {
+   "n": "reabrir o projeto .estudio",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "adicionar identidade própria com logo e fonte, e usar",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "identidade própria continua depois de recarregar",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "identidade Livre não carrega nada da GOAT",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "celular: criar, sem rolagem lateral",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "sem erros no console",
+   "ok": true,
+   "d": ""
+  }
+ ]
+}

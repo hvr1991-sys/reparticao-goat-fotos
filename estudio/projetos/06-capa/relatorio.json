@@ -1,0 +1,57 @@
+{
+ "quando": "2026-12-25T20:14:47.062Z",
+ "arquivos": {
+  "png": {
+   "bytes": 1590384,
+   "avisos": []
+  },
+  "psd": {
+   "bytes": 9501959,
+   "avisos": []
+  }
+ },
+ "qa": {
+  "itens": [],
+  "erros": 0,
+  "avisos": 0,
+  "tons": {
+   "media": 138.8,
+   "p1": 15,
+   "p99": 238
+  },
+  "cores": [
+   "#0E1F10",
+   "#17211A",
+   "#F3EFE4"
+  ],
+  "fontes": [
+   "Gloock",
+   "Instrument Sans"
+  ],
+  "camadas": 5
+ },
+ "psd": {
+  "difMedia": 0,
+  "pixelsDiferentes": 0,
+  "difComposto": 0,
+  "camadas": {
+   "texto": 2,
+   "imagem": 2,
+   "inteligente": 1,
+   "forma": 0,
+   "ajuste": 1,
+   "grupo": 0,
+   "cor": 1,
+   "degrade": 0,
+   "mascara": 1,
+   "recortadas": 1,
+   "efeitos": 0,
+   "total": 6
+  },
+  "avisos": [],
+  "textos": [
+   "Antes\ndo jogo",
+   "O gramado, o vestiário e a luz:\nquem trabalha para a bola rolar."
+  ]
+ }
+}

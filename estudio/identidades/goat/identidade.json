@@ -1,0 +1,131 @@
+{
+  "id": "goat",
+  "nome": "Canal GOAT",
+  "descricao": "Preto, branco e amarelo. GOATSARK em títulos, Barlow Condensed em dados e textos.",
+  "cores": {
+    "principal": "#FFD318",
+    "fundo": "#08080A",
+    "superficie": [
+      "#121214",
+      "#141416"
+    ],
+    "texto": "#FFFFFF",
+    "textoSuave": "#B3B3B3",
+    "cinzas": [
+      "#D0D0D0",
+      "#B3B3B3",
+      "#9C9C9C",
+      "#696969"
+    ],
+    "carrossel": "#FFBE00",
+    "vitoria": "#2DC653",
+    "empate": "#C4C4C4",
+    "derrota": "#F04438"
+  },
+  "fontes": [
+    {
+      "familia": "Barlow Condensed",
+      "peso": 300,
+      "ps": "BarlowCondensed-Light",
+      "src": "../../../kit/artes-goat/fonts/BarlowCondensed-Light.woff2"
+    },
+    {
+      "familia": "Barlow Condensed",
+      "peso": 400,
+      "ps": "BarlowCondensed-Regular",
+      "src": "../../../kit/artes-goat/fonts/BarlowCondensed-Regular.woff2"
+    },
+    {
+      "familia": "Barlow Condensed",
+      "peso": 500,
+      "ps": "BarlowCondensed-Medium",
+      "src": "../../../kit/artes-goat/fonts/BarlowCondensed-Medium.woff2"
+    },
+    {
+      "familia": "Barlow Condensed",
+      "peso": 600,
+      "ps": "BarlowCondensed-SemiBold",
+      "src": "../../../kit/artes-goat/fonts/BarlowCondensed-SemiBold.woff2"
+    },
+    {
+      "familia": "Barlow Condensed",
+      "peso": 700,
+      "ps": "BarlowCondensed-Bold",
+      "src": "../../../kit/artes-goat/fonts/BarlowCondensed-Bold.woff2"
+    },
+    {
+      "familia": "Barlow Semi Condensed",
+      "peso": 300,
+      "ps": "BarlowSemiCondensed-Light",
+      "src": "../../../kit/artes-goat/fonts/BarlowSemiCondensed-300.woff2"
+    },
+    {
+      "familia": "Barlow Semi Condensed",
+      "peso": 800,
+      "ps": "BarlowSemiCondensed-ExtraBold",
+      "src": "../../../kit/artes-goat/fonts/BarlowSemiCondensed-800.woff2"
+    },
+    {
+      "familia": "Goatsark",
+      "peso": 400,
+      "ps": "Goatsark",
+      "src": "../../../kit/artes-goat/fonts/Goatsark.woff2",
+      "semCedilha": true
+    }
+  ],
+  "papeis": {
+    "impacto": {
+      "fonte": "Goatsark",
+      "peso": 400
+    },
+    "titulo": {
+      "fonte": "Goatsark",
+      "peso": 400
+    },
+    "dado": {
+      "fonte": "Barlow Condensed",
+      "peso": 600
+    },
+    "apoio": {
+      "fonte": "Barlow Condensed",
+      "peso": 300
+    }
+  },
+  "logos": [
+    {
+      "id": "logo-amarelo",
+      "nome": "Logo amarelo",
+      "src": "../../../kit/artes-goat/img/logo-amarelo.png",
+      "uso": "fundo escuro (padrão)"
+    },
+    {
+      "id": "logo-branco",
+      "nome": "Logo branco",
+      "src": "../../../kit/artes-goat/img/logo-branco.png",
+      "uso": "fundo escuro com muito amarelo"
+    },
+    {
+      "id": "logo-preto",
+      "nome": "Logo preto",
+      "src": "../../../kit/artes-goat/img/logo-preto.png",
+      "uso": "fundo amarelo ou claro"
+    },
+    {
+      "id": "escudo-cor",
+      "nome": "Escudo colorido",
+      "src": "../../../kit/artes-goat/img/escudo-cor.png",
+      "uso": "escudo da marca"
+    }
+  ],
+  "regras": {
+    "logoObrigatorio": false,
+    "logoUnico": false,
+    "logoMin": 0,
+    "logoRespiro": 24,
+    "margem": 54,
+    "formatoPadrao": "feed",
+    "proibido": []
+  },
+  "tom": [],
+  "fontesDasRegras": "Pedido do usuário e PROMPT_COMPLETO.md do pacote, seção Canal GOAT. Cores, fontes e logos: kit vigente."
+}

@@ -1,0 +1,59 @@
+{
+ "quando": "2026-12-25T20:14:48.628Z",
+ "arquivos": {
+  "png": {
+   "bytes": 146871,
+   "avisos": []
+  },
+  "psd": {
+   "bytes": 1072849,
+   "avisos": []
+  }
+ },
+ "qa": {
+  "itens": [],
+  "erros": 0,
+  "avisos": 0,
+  "tons": {
+   "media": 61.8,
+   "p1": 14,
+   "p99": 255
+  },
+  "cores": [
+   "#0E0E10",
+   "#FFD318",
+   "#FFFFFF"
+  ],
+  "fontes": [
+   "Barlow Condensed"
+  ],
+  "camadas": 109
+ },
+ "psd": {
+  "difMedia": 0.153,
+  "pixelsDiferentes": 0.3,
+  "difComposto": 0,
+  "camadas": {
+   "texto": 5,
+   "imagem": 1,
+   "inteligente": 1,
+   "forma": 100,
+   "ajuste": 0,
+   "grupo": 2,
+   "cor": 2,
+   "degrade": 0,
+   "mascara": 0,
+   "recortadas": 0,
+   "efeitos": 0,
+   "total": 110
+  },
+  "avisos": [],
+  "textos": [
+   "67",
+   "GOLS\nFEITOS",
+   "32",
+   "GOLS\nSOFRIDOS",
+   "Mais que o dobro do que levou"
+  ]
+ }
+}

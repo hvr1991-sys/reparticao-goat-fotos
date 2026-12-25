@@ -1,0 +1,219 @@
+{
+ "versao": 1,
+ "nome": "Carrossel 3",
+ "w": 1080,
+ "h": 1350,
+ "fundo": "#08080A",
+ "identidade": "goat",
+ "fontes": [],
+ "assets": {},
+ "camadas": [
+  {
+   "nome": "Fundo",
+   "tipo": "cor",
+   "cor": "#0E0E10",
+   "id": "cv29yvf"
+  },
+  {
+   "nome": "Título",
+   "tipo": "texto",
+   "texto": "DOIS NOMES,\n*29 DOS 67 GOLS*",
+   "x": 54,
+   "y": 76,
+   "tam": 150,
+   "fonte": "Goatsark",
+   "peso": 400,
+   "cor": "#FFFFFF",
+   "entrelinha": 1.05,
+   "w": 972,
+   "ajustar": "largura",
+   "destaque": {
+    "cor": "#FFD318"
+   },
+   "id": "cz9f8k0"
+  },
+  {
+   "nome": "Robson",
+   "tipo": "texto",
+   "texto": "ROBSON",
+   "x": 54,
+   "y": 478,
+   "tam": 88,
+   "fonte": "Barlow Condensed",
+   "peso": 700,
+   "cor": "#FFFFFF",
+   "id": "cw87cuh"
+  },
+  {
+   "nome": "Robson gols",
+   "tipo": "grupo",
+   "camadas": [
+    {
+     "nome": "Barra Robson gols",
+     "tipo": "forma",
+     "forma": "ret",
+     "x": 54,
+     "y": 572,
+     "w": 742,
+     "h": 150,
+     "preench": "#FFD318",
+     "id": "ch04z49"
+    },
+    {
+     "nome": "Valor Robson gols",
+     "tipo": "texto",
+     "texto": "17",
+     "x": 76,
+     "y": 604,
+     "tam": 124,
+     "fonte": "Barlow Condensed",
+     "peso": 700,
+     "cor": "#08080A",
+     "id": "cj63cbc"
+    }
+   ],
+   "id": "cxkii4c"
+  },
+  {
+   "nome": "Rótulo Robson",
+   "tipo": "texto",
+   "texto": "17 gols",
+   "x": 54,
+   "y": 748,
+   "tam": 40,
+   "fonte": "Barlow Condensed",
+   "peso": 400,
+   "cor": "#B3B3B3",
+   "id": "c8oz7nu"
+  },
+  {
+   "nome": "Rômulo",
+   "tipo": "texto",
+   "texto": "RÔMULO",
+   "x": 54,
+   "y": 868,
+   "tam": 88,
+   "fonte": "Barlow Condensed",
+   "peso": 700,
+   "cor": "#FFFFFF",
+   "id": "crxgyqs"
+  },
+  {
+   "nome": "Rômulo gols",
+   "tipo": "grupo",
+   "camadas": [
+    {
+     "nome": "Barra Rômulo gols",
+     "tipo": "forma",
+     "forma": "ret",
+     "x": 54,
+     "y": 962,
+     "w": 522,
+     "h": 150,
+     "preench": "#FFD318",
+     "id": "cu8kr2z"
+    },
+    {
+     "nome": "Valor Rômulo gols",
+     "tipo": "texto",
+     "texto": "12",
+     "x": 76,
+     "y": 994,
+     "tam": 124,
+     "fonte": "Barlow Condensed",
+     "peso": 700,
+     "cor": "#08080A",
+     "id": "cvrkmnx"
+    }
+   ],
+   "id": "cnfcu3a"
+  },
+  {
+   "nome": "Rômulo assistências",
+   "tipo": "grupo",
+   "camadas": [
+    {
+     "nome": "Barra Rômulo assistências",
+     "tipo": "forma",
+     "forma": "ret",
+     "x": 582,
+     "y": 962,
+     "w": 434,
+     "h": 150,
+     "preench": "#D0D0D0",
+     "id": "cwwqsfo"
+    },
+    {
+     "nome": "Valor Rômulo assistências",
+     "tipo": "texto",
+     "texto": "10",
+     "x": 604,
+     "y": 994,
+     "tam": 124,
+     "fonte": "Barlow Condensed",
+     "peso": 700,
+     "cor": "#08080A",
+     "id": "c3w30mj"
+    }
+   ],
+   "id": "cdjjgxv"
+  },
+  {
+   "nome": "Rótulo gols Rômulo",
+   "tipo": "texto",
+   "texto": "12 gols",
+   "x": 54,
+   "y": 1138,
+   "tam": 40,
+   "fonte": "Barlow Condensed",
+   "peso": 400,
+   "cor": "#B3B3B3",
+   "id": "cr360nt"
+  },
+  {
+   "nome": "Rótulo assistências Rômulo",
+   "tipo": "texto",
+   "texto": "10 assistências",
+   "x": 582,
+   "y": 1138,
+   "tam": 40,
+   "fonte": "Barlow Condensed",
+   "peso": 400,
+   "cor": "#B3B3B3",
+   "id": "ccbfsvk"
+  },
+  {
+   "nome": "Fio contínuo",
+   "tipo": "forma",
+   "forma": "ret",
+   "x": 0,
+   "y": 1206,
+   "w": 850,
+   "h": 6,
+   "preench": "#FFD318",
+   "id": "cr2pafe"
+  },
+  {
+   "nome": "Apoio",
+   "tipo": "texto",
+   "texto": "Rômulo somou 22 participações diretas",
+   "x": 54,
+   "y": 1248,
+   "tam": 44,
+   "fonte": "Barlow Condensed",
+   "peso": 400,
+   "cor": "#FFFFFF",
+   "id": "cytmrsk"
+  },
+  {
+   "nome": "Logo Canal GOAT",
+   "tipo": "imagem",
+   "asset": "logo-amarelo",
+   "x": 906,
+   "y": 1232,
+   "w": 120,
+   "h": 73.10647639956092,
+   "id": "cun4rlh"
+  }
+ ]
+}

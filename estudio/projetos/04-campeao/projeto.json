@@ -1,0 +1,208 @@
+{
+ "versao": 1,
+ "nome": "Novorizontino campeão",
+ "w": 1080,
+ "h": 1350,
+ "fundo": "#08080A",
+ "identidade": "goat",
+ "fontes": [],
+ "assets": {
+  "time": {
+   "src": "../../../fotos/993a165c-a39a-49dd-a8f7-65f5154e0881-j421/2.jpg"
+  },
+  "taca": {
+   "src": "../../assets/derivados/novorizontino-taca-bracos.png"
+  }
+ },
+ "camadas": [
+  {
+   "nome": "Time com a taça",
+   "tipo": "imagem",
+   "asset": "time",
+   "x": -587.6,
+   "y": -109.2,
+   "w": 2184,
+   "h": 1456,
+   "id": "cytx2x0"
+  },
+  {
+   "nome": "Céu fechado",
+   "tipo": "degrade",
+   "ang": 90,
+   "cores": [
+    [
+     0,
+     "#0B1A3A",
+     0
+    ],
+    [
+     0.46,
+     "#0B1A3A",
+     0
+    ],
+    [
+     0.62,
+     "#0B1A3A",
+     0.9
+    ],
+    [
+     1,
+     "#050B1C",
+     0.97
+    ]
+   ],
+   "mescla": "multiplicar",
+   "id": "cgblrui"
+  },
+  {
+   "nome": "2026",
+   "tipo": "texto",
+   "texto": "2026",
+   "x": 40,
+   "y": 250,
+   "tam": 620,
+   "fonte": "Barlow Condensed",
+   "peso": 700,
+   "cor": "#FFD318",
+   "alinhar": "centro",
+   "w": 1000,
+   "ajustar": "largura",
+   "tracking": -10,
+   "decorativo": true,
+   "mascara": {
+    "tipo": "degrade",
+    "de": [
+     0,
+     560
+    ],
+    "ate": [
+     0,
+     740
+    ]
+   },
+   "id": "cke4tox"
+  },
+  {
+   "nome": "Taça e braços",
+   "tipo": "imagem",
+   "asset": "taca",
+   "x": 88.39999999999998,
+   "y": -5.200000000000003,
+   "w": 780,
+   "h": 832,
+   "mascara": {
+    "tipo": "degrade",
+    "de": [
+     0,
+     620
+    ],
+    "ate": [
+     0,
+     700
+    ]
+   },
+   "efeitos": {
+    "sombra": {
+     "cor": "#02060F",
+     "ang": 90,
+     "dist": 14,
+     "tam": 34,
+     "opac": 0.6
+    }
+   },
+   "id": "cgjx2dh"
+  },
+  {
+   "nome": "Cor geral",
+   "tipo": "ajuste",
+   "ajuste": {
+    "tipo": "curvas",
+    "pontos": [
+     [
+      0,
+      0
+     ],
+     [
+      60,
+      46
+     ],
+     [
+      190,
+      205
+     ],
+     [
+      255,
+      255
+     ]
+    ]
+   },
+   "id": "cyvofa0"
+  },
+  {
+   "nome": "Base escura",
+   "tipo": "cor",
+   "cor": "#08080A",
+   "mascara": {
+    "tipo": "degrade",
+    "de": [
+     0,
+     1160
+    ],
+    "ate": [
+     0,
+     860
+    ]
+   },
+   "id": "czjeyao"
+  },
+  {
+   "nome": "Campeão",
+   "tipo": "texto",
+   "texto": "CAMPEÃO",
+   "x": 54,
+   "y": 1030,
+   "tam": 300,
+   "fonte": "Goatsark",
+   "peso": 400,
+   "cor": "#FFFFFF",
+   "w": 972,
+   "ajustar": "largura",
+   "id": "cx5yi86"
+  },
+  {
+   "nome": "Clube",
+   "tipo": "texto",
+   "texto": "NOVORIZONTINO",
+   "x": 54,
+   "y": 1230,
+   "tam": 50,
+   "fonte": "Goatsark",
+   "peso": 400,
+   "cor": "#FFD318",
+   "id": "cbufq80"
+  },
+  {
+   "nome": "Competição",
+   "tipo": "texto",
+   "texto": "BRASILEIRÃO SÉRIE B",
+   "x": 54,
+   "y": 1284,
+   "tam": 32,
+   "fonte": "Barlow Condensed",
+   "peso": 400,
+   "cor": "#FFFFFF",
+   "tracking": 70,
+   "id": "c758d2o"
+  },
+  {
+   "nome": "Logo Canal GOAT",
+   "tipo": "imagem",
+   "asset": "logo-amarelo",
+   "x": 906,
+   "y": 1226,
+   "w": 120,
+   "h": 73.10647639956092,
+   "id": "cfn7c30"
+  }
+ ]
+}

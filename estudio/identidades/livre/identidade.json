@@ -1,0 +1,69 @@
+{
+  "id": "livre",
+  "nome": "Livre",
+  "descricao": "Sem marca: paleta, fontes e composição nascem do briefing. Nada da identidade GOAT entra aqui.",
+  "cores": {},
+  "fontes": [
+    {
+      "familia": "Instrument Sans",
+      "peso": 400,
+      "ps": "InstrumentSans-Regular",
+      "src": "../../assets/fontes/InstrumentSans-Regular.ttf"
+    },
+    {
+      "familia": "Instrument Sans",
+      "peso": 700,
+      "ps": "InstrumentSans-Bold",
+      "src": "../../assets/fontes/InstrumentSans-Bold.ttf"
+    },
+    {
+      "familia": "Instrument Serif",
+      "peso": 400,
+      "ps": "InstrumentSerif-Regular",
+      "src": "../../assets/fontes/InstrumentSerif-Regular.ttf"
+    },
+    {
+      "familia": "Gloock",
+      "peso": 400,
+      "ps": "Gloock-Regular",
+      "src": "../../assets/fontes/Gloock-Regular.ttf"
+    },
+    {
+      "familia": "Young Serif",
+      "peso": 400,
+      "ps": "YoungSerif-Regular",
+      "src": "../../assets/fontes/YoungSerif-Regular.ttf"
+    },
+    {
+      "familia": "Big Shoulders",
+      "peso": 400,
+      "ps": "BigShoulders-Regular",
+      "src": "../../assets/fontes/BigShoulders-Regular.ttf"
+    },
+    {
+      "familia": "Big Shoulders",
+      "peso": 700,
+      "ps": "BigShoulders-Bold",
+      "src": "../../assets/fontes/BigShoulders-Bold.ttf"
+    },
+    {
+      "familia": "Bricolage Grotesque",
+      "peso": 400,
+      "ps": "BricolageGrotesque-Regular",
+      "src": "../../assets/fontes/BricolageGrotesque-Regular.ttf"
+    },
+    {
+      "familia": "Bricolage Grotesque",
+      "peso": 700,
+      "ps": "BricolageGrotesque-Bold",
+      "src": "../../assets/fontes/BricolageGrotesque-Bold.ttf"
+    }
+  ],
+  "papeis": {},
+  "logos": [],
+  "regras": {
+    "margem": 54
+  },
+  "tom": [],
+  "fontesLivres": true
+}

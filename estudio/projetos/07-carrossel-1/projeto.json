@@ -1,0 +1,120 @@
+{
+ "versao": 1,
+ "nome": "Carrossel 1",
+ "w": 1080,
+ "h": 1350,
+ "fundo": "#08080A",
+ "identidade": "goat",
+ "fontes": [],
+ "assets": {
+  "gol": {
+   "src": "../../../fotos/382526f7-de1a-402f-b53b-d4969c321eda-j210/1.png"
+  }
+ },
+ "camadas": [
+  {
+   "nome": "Comemoração",
+   "tipo": "imagem",
+   "asset": "gol",
+   "x": -190,
+   "y": -20,
+   "w": 1472,
+   "h": 982.1,
+   "id": "crcullf"
+  },
+  {
+   "nome": "Mais corte",
+   "tipo": "ajuste",
+   "ajuste": {
+    "tipo": "curvas",
+    "pontos": [
+     [
+      0,
+      0
+     ],
+     [
+      70,
+      44
+     ],
+     [
+      180,
+      190
+     ],
+     [
+      255,
+      250
+     ]
+    ]
+   },
+   "id": "c6ytn04"
+  },
+  {
+   "nome": "Base escura",
+   "tipo": "cor",
+   "cor": "#08080A",
+   "mascara": {
+    "tipo": "degrade",
+    "de": [
+     0,
+     1040
+    ],
+    "ate": [
+     0,
+     640
+    ]
+   },
+   "id": "chycjnd"
+  },
+  {
+   "nome": "Título",
+   "tipo": "texto",
+   "texto": "O ATAQUE QUE\n*FEZ O CAMPEÃO*",
+   "x": 54,
+   "y": 940,
+   "tam": 150,
+   "fonte": "Goatsark",
+   "peso": 400,
+   "cor": "#FFFFFF",
+   "entrelinha": 1,
+   "w": 972,
+   "ajustar": "largura",
+   "destaque": {
+    "cor": "#FFD318"
+   },
+   "id": "cgrlqcj"
+  },
+  {
+   "nome": "Fio contínuo",
+   "tipo": "forma",
+   "forma": "ret",
+   "x": 54,
+   "y": 1206,
+   "w": 1026,
+   "h": 6,
+   "preench": "#FFD318",
+   "id": "cnrp3da"
+  },
+  {
+   "nome": "Apoio",
+   "tipo": "texto",
+   "texto": "Novorizontino na Série B 2026",
+   "x": 54,
+   "y": 1248,
+   "tam": 44,
+   "fonte": "Barlow Condensed",
+   "peso": 400,
+   "cor": "#FFFFFF",
+   "id": "cewiew3"
+  },
+  {
+   "nome": "Logo Canal GOAT",
+   "tipo": "imagem",
+   "asset": "logo-amarelo",
+   "x": 906,
+   "y": 1232,
+   "w": 120,
+   "h": 73.10647639956092,
+   "id": "cvgla6x"
+  }
+ ]
+}

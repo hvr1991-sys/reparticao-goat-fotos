@@ -1,0 +1,101 @@
+{
+ "versao": 1,
+ "nome": "Capa · Antes do jogo",
+ "w": 1080,
+ "h": 1350,
+ "fundo": "#EDE8DA",
+ "identidade": "livre",
+ "fontes": [
+  {
+   "familia": "Gloock",
+   "peso": 400,
+   "ps": "Gloock-Regular",
+   "src": "../../assets/fontes/Gloock-Regular.ttf"
+  },
+  {
+   "familia": "Instrument Sans",
+   "peso": 400,
+   "ps": "InstrumentSans-Regular",
+   "src": "../../assets/fontes/InstrumentSans-Regular.ttf"
+  }
+ ],
+ "assets": {
+  "gramado": {
+   "src": "../../../fotos/f5e82219-1078-40b3-ac9b-f186e8880c51-j40/1.jpg"
+  }
+ },
+ "camadas": [
+  {
+   "nome": "Gramado",
+   "tipo": "imagem",
+   "asset": "gramado",
+   "x": -30,
+   "y": 610,
+   "w": 1470,
+   "h": 904.2133333333334,
+   "id": "co0vzgd"
+  },
+  {
+   "nome": "Verde contido",
+   "tipo": "ajuste",
+   "ajuste": {
+    "tipo": "matiz-saturacao",
+    "saturacao": -12,
+    "faixas": {
+     "verdes": {
+      "saturacao": -22,
+      "luminosidade": -6
+     }
+    }
+   },
+   "recortar": true,
+   "id": "c0g4r2v"
+  },
+  {
+   "nome": "Grama mais funda",
+   "tipo": "cor",
+   "cor": "#0E1F10",
+   "mascara": {
+    "tipo": "degrade",
+    "de": [
+     0,
+     1300
+    ],
+    "ate": [
+     0,
+     1130
+    ]
+   },
+   "opac": 0.72,
+   "mescla": "multiplicar",
+   "id": "c78of2w"
+  },
+  {
+   "nome": "Título",
+   "tipo": "texto",
+   "texto": "Antes\ndo jogo",
+   "x": 60,
+   "y": 76,
+   "tam": 282,
+   "fonte": "Gloock",
+   "peso": 400,
+   "cor": "#17211A",
+   "entrelinha": 0.86,
+   "tracking": -18,
+   "id": "coycwl8"
+  },
+  {
+   "nome": "Chamada",
+   "tipo": "texto",
+   "texto": "O gramado, o vestiário e a luz:\nquem trabalha para a bola rolar.",
+   "x": 60,
+   "y": 1224,
+   "tam": 38,
+   "fonte": "Instrument Sans",
+   "peso": 400,
+   "cor": "#F3EFE4",
+   "entrelinha": 1.3,
+   "id": "cf28agl"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "quando": "2026-12-25T20:14:44.355Z",
+ "arquivos": {
+  "png": {
+   "bytes": 1672761,
+   "avisos": []
+  },
+  "psd": {
+   "bytes": 16016478,
+   "avisos": [
+    "\"Sombra no fundo\": filtros aplicados em pixels; o original vai junto numa camada oculta"
+   ]
+  }
+ },
+ "qa": {
+  "itens": [],
+  "erros": 0,
+  "avisos": 0,
+  "tons": {
+   "media": 127.1,
+   "p1": 8,
+   "p99": 224
+  },
+  "cores": [
+   "#08080A",
+   "#FFFFFF",
+   "#FFD318"
+  ],
+  "fontes": [
+   "Goatsark",
+   "Barlow Condensed"
+  ],
+  "camadas": 10
+ },
+ "psd": {
+  "difMedia": 0,
+  "pixelsDiferentes": 0,
+  "difComposto": 0,
+  "camadas": {
+   "texto": 3,
+   "imagem": 6,
+   "inteligente": 3,
+   "forma": 0,
+   "ajuste": 1,
+   "grupo": 1,
+   "cor": 1,
+   "degrade": 0,
+   "mascara": 1,
+   "recortadas": 1,
+   "efeitos": 1,
+   "total": 12
+  },
+  "avisos": [],
+  "textos": [
+   "RETEGUI",
+   "MATEO RETEGUI",
+   "ATACANTE DO AL QADSIAH"
+  ]
+ }
+}

@@ -1,0 +1,229 @@
+{
+ "quando": "2026-12-25T20:25:45.892Z",
+ "ok": 37,
+ "total": 37,
+ "testes": [
+  {
+   "area": "Camadas",
+   "funcao": "ordem, visibilidade e opacidade",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "area": "Camadas",
+   "funcao": "grupo isolado, atravessar e opacidade de grupo",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "area": "Camadas",
+   "funcao": "máscara de recorte (clipping)",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "area": "Camadas",
+   "funcao": "preenchimento 0 mantém efeitos",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "area": "Camadas",
+   "funcao": "os 25 modos de mesclagem",
+   "ok": true,
+   "det": "25 modos"
+  },
+  {
+   "area": "Máscaras",
+   "funcao": "degradê, radial, pincel, polígono, imagem",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "area": "Máscaras",
+   "funcao": "somar, subtrair, inverter, suavizar, expandir",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "area": "Seleção",
+   "funcao": "por cor, varinha e luminosidade",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "area": "Seleção",
+   "funcao": "refino de borda: contrair, suavizar, descontaminar",
+   "ok": true,
+   "det": "franja verde 128→32"
+  },
+  {
+   "area": "Ajustes",
+   "funcao": "os 15 ajustes rodam e mudam a imagem",
+   "ok": true,
+   "det": "15 ajustes; LUT conferida em valor"
+  },
+  {
+   "area": "Ajustes",
+   "funcao": "ajuste com máscara e recortado na camada",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "area": "Filtros",
+   "funcao": "todos os filtros, não destrutivos",
+   "ok": true,
+   "det": "18 filtros; original intacto"
+  },
+  {
+   "area": "Efeitos",
+   "funcao": "sombra, sombra interna, brilhos, traço, cor e degradê",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "area": "Efeitos",
+   "funcao": "sombra projetada, de contato e reflexo como camadas próprias",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "area": "Texturas",
+   "funcao": "todas as texturas procedurais",
+   "ok": true,
+   "det": "grao, nuvens, linhas, pontos, riscos, feixes, particulas, raios, respingos, papel, listras, relevo, calor"
+  },
+  {
+   "area": "Filtros",
+   "funcao": "redução de ruído preserva contorno",
+   "ok": true,
+   "det": "ruído 6.9→1.8, contorno 141→128"
+  },
+  {
+   "area": "Filtros",
+   "funcao": "separação de frequências recompõe a foto",
+   "ok": true,
+   "det": "dif. média 0.50/255"
+  },
+  {
+   "area": "Estilos",
+   "funcao": "toda direção visual aplica, muda a imagem, desfaz e só cria camadas editáveis",
+   "ok": true,
+   "det": "12 direções"
+  },
+  {
+   "area": "Estilos",
+   "funcao": "papel rasgado, volume e pincelada criam camada própria e o texto segue vivo",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "area": "Estilos",
+   "funcao": "mesmo desenho na prévia reduzida e no arquivo final",
+   "ok": true,
+   "det": "dif. média 1.15/255"
+  },
+  {
+   "area": "Tipografia",
+   "funcao": "letra esticada continua texto no PSD; texto em círculo desenha com acento",
+   "ok": true,
+   "det": "esticar 2, dif. 0.00/255"
+  },
+  {
+   "area": "Transformar",
+   "funcao": "rotação, espelho, inclinação",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "area": "Transformar",
+   "funcao": "perspectiva por quatro cantos",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "area": "Transformar",
+   "funcao": "distorções arco, onda, bandeira, bojo",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "area": "Tipografia",
+   "funcao": "fonte própria, peso, tracking, quebra e ajuste automático",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "area": "Tipografia",
+   "funcao": "topo óptico das maiúsculas cai exatamente em y",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "area": "Tipografia",
+   "funcao": "destaque por trecho, contorno vazado e cedilha da Goatsark",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "area": "Histórico",
+   "funcao": "desfazer e refazer 12 operações voltam ao mesmo estado",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "area": "Histórico",
+   "funcao": "operação com erro não deixa rastro; camada travada é respeitada",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "area": "Alinhar",
+   "funcao": "alinhar e distribuir",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "area": "Exportar",
+   "funcao": "PNG idêntico à prévia; JPG e WebP com dimensão certa",
+   "ok": true,
+   "det": "dif. média png 0, jpg 0.78, webp 0.64"
+  },
+  {
+   "area": "Exportar",
+   "funcao": "transparência preservada em PNG e escala 2x",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "area": "PSD",
+   "funcao": "grava e reabre: grupos, texto vivo, forma vetorial, objeto inteligente, máscara, clipping, ajuste, efeitos",
+   "ok": true,
+   "det": "recomposto das camadas: dif. média 0.048/255"
+  },
+  {
+   "area": "PSD",
+   "funcao": "todos os 15 ajustes voltam como camada de ajuste",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "area": "PSD",
+   "funcao": "todos os modos de mesclagem voltam iguais",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "area": "PSD",
+   "funcao": "perspectiva em objeto inteligente e recorte com máscara",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "area": "Segurança",
+   "funcao": "PSD e LUT corrompidos dão erro claro, sem travar",
+   "ok": true,
+   "det": ""
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "quando": "2026-12-25T20:15:03.087Z",
+ "arquivos": {
+  "png": {
+   "bytes": 114587,
+   "avisos": []
+  },
+  "psd": {
+   "bytes": 789253,
+   "avisos": []
+  }
+ },
+ "qa": {
+  "itens": [],
+  "erros": 0,
+  "avisos": 0,
+  "tons": {
+   "media": 59.2,
+   "p1": 14,
+   "p99": 255
+  },
+  "cores": [
+   "#0E0E10",
+   "#FFFFFF",
+   "#FFD318",
+   "#08080A",
+   "#B3B3B3",
+   "#D0D0D0"
+  ],
+  "fontes": [
+   "Goatsark",
+   "Barlow Condensed"
+  ],
+  "camadas": 19
+ },
+ "psd": {
+  "difMedia": 0,
+  "pixelsDiferentes": 0,
+  "difComposto": 0,
+  "camadas": {
+   "texto": 10,
+   "imagem": 1,
+   "inteligente": 1,
+   "forma": 4,
+   "ajuste": 0,
+   "grupo": 3,
+   "cor": 2,
+   "degrade": 0,
+   "mascara": 0,
+   "recortadas": 0,
+   "efeitos": 0,
+   "total": 20
+  },
+  "avisos": [],
+  "textos": [
+   "DOIS NOMES,\n29 DOS 67 GOLS",
+   "ROBSON",
+   "17",
+   "17 gols",
+   "RÔMULO",
+   "12",
+   "10",
+   "12 gols",
+   "10 assistências",
+   "Rômulo somou 22 participações diretas"
+  ]
+ }
+}

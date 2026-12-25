@@ -1,0 +1,34 @@
+---
+name: estudio-inspetor-visual
+description: Revisa e reprova peças do estúdio antes da entrega - renderiza, olha, mede, pontua pela rubrica do usuário, manda corrigir e valida o PSD.
+---
+
+# Inspetor visual
+
+Dono da aprovação. Seja mais duro que o usuário.
+
+1. `node estudio/cli.mjs final <projeto.json> --formatos png,psd` gera arte, PSD e relatório.
+2. **Abra o PNG e olhe**: inteiro, a 360 px de largura e a 200% nas bordas dos recortes. Nunca dê nota sem ver.
+3. Corrija erros da inspeção. Aviso pode ficar só com motivo escrito.
+4. Releia cada palavra e número contra o briefing e a fonte.
+5. Pontue. Meta: **90**.
+
+| Critério | Peso |
+|---|---|
+| Conceito | 15 |
+| Composição e hierarquia | 15 |
+| Fotografia e recorte | 14 |
+| Tipografia | 12 |
+| Cor e luz | 10 |
+| Acabamento | 10 |
+| Identidade, precisão e conteúdo | 10 |
+| Originalidade | 10 |
+| Edição e exportação | 4 |
+
+Nota 0 a 5 por critério; pontos = nota ÷ 5 × peso. Escreva uma frase de evidência por nota.
+
+**Reprova direto:** dado ou texto errado, uso indevido de foto, atleta/escudo/uniforme errado, pessoa alterada, texto ilegível, arquivo "editável" achatado, cópia reconhecível, dimensão errada, peça não renderizada.
+
+Abaixo de 90: liste os 3 defeitos que mais custam, corrija, renderize e olhe de novo. Após 3 voltas sem subir, troque a direção.
+
+6. Confira no relatório a reabertura do PSD: camadas, textos vivos, diferença. Diga ao usuário o que ficou em pixels.

@@ -1,0 +1,233 @@
+{
+ "versao": 1,
+ "nome": "Dia de jogo · Hertha x Karlsruher",
+ "w": 1080,
+ "h": 1350,
+ "fundo": "#08080A",
+ "identidade": "goat",
+ "fontes": [],
+ "assets": {
+  "torcida": {
+   "src": "../../../fotos/oficial-hertha-berlim-202611251428/1.jpg"
+  },
+  "bandeira": {
+   "src": "../../assets/derivados/hertha-bandeira.png"
+  }
+ },
+ "camadas": [
+  {
+   "nome": "Fundo",
+   "tipo": "grupo",
+   "camadas": [
+    {
+     "nome": "Torcida",
+     "tipo": "imagem",
+     "asset": "torcida",
+     "x": -700,
+     "y": -6,
+     "w": 2029.9999999999998,
+     "h": 1352.56,
+     "id": "ceji3ru"
+    },
+    {
+     "nome": "Torcida sem cor",
+     "tipo": "ajuste",
+     "ajuste": {
+      "tipo": "matiz-saturacao",
+      "saturacao": -72
+     },
+     "id": "cxy1tpg"
+    },
+    {
+     "nome": "Torcida escura",
+     "tipo": "ajuste",
+     "ajuste": {
+      "tipo": "curvas",
+      "pontos": [
+       [
+        0,
+        0
+       ],
+       [
+        70,
+        14
+       ],
+       [
+        160,
+        52
+       ],
+       [
+        255,
+        92
+       ]
+      ]
+     },
+     "id": "ct6yj3n"
+    },
+    {
+     "nome": "Escurece topo",
+     "tipo": "cor",
+     "cor": "#08080A",
+     "mascara": {
+      "tipo": "degrade",
+      "de": [
+       0,
+       0
+      ],
+      "ate": [
+       0,
+       420
+      ]
+     },
+     "opac": 0.8,
+     "id": "cuw9xx0"
+    },
+    {
+     "nome": "Escurece base",
+     "tipo": "cor",
+     "cor": "#08080A",
+     "mascara": {
+      "tipo": "degrade",
+      "de": [
+       0,
+       1120
+      ],
+      "ate": [
+       0,
+       820
+      ]
+     },
+     "id": "cguwhsa"
+    }
+   ],
+   "id": "ca2at9a"
+  },
+  {
+   "nome": "Data",
+   "tipo": "texto",
+   "texto": "28.11",
+   "x": 1030,
+   "y": 150,
+   "tam": 440,
+   "fonte": "Barlow Condensed",
+   "peso": 700,
+   "cor": "#FFD318",
+   "alinhar": "direita",
+   "tracking": -10,
+   "id": "c97bwwe"
+  },
+  {
+   "nome": "Bandeira",
+   "tipo": "grupo",
+   "camadas": [
+    {
+     "nome": "Bandeira do Hertha",
+     "tipo": "imagem",
+     "asset": "bandeira",
+     "x": -62,
+     "y": 237.6,
+     "w": 1247,
+     "h": 812,
+     "efeitos": {
+      "sombra": {
+       "cor": "#000000",
+       "ang": 90,
+       "dist": 26,
+       "tam": 60,
+       "opac": 0.75
+      }
+     },
+     "id": "crl6w1v"
+    },
+    {
+     "nome": "Contraste do tecido",
+     "tipo": "ajuste",
+     "ajuste": {
+      "tipo": "curvas",
+      "pontos": [
+       [
+        0,
+        0
+       ],
+       [
+        64,
+        52
+       ],
+       [
+        190,
+        205
+       ],
+       [
+        255,
+        255
+       ]
+      ]
+     },
+     "recortar": true,
+     "id": "cdvawh6"
+    }
+   ],
+   "id": "cz85v89"
+  },
+  {
+   "nome": "Dia",
+   "tipo": "texto",
+   "texto": "SÁBADO",
+   "x": 1026,
+   "y": 66,
+   "tam": 70,
+   "fonte": "Barlow Condensed",
+   "peso": 400,
+   "cor": "#FFFFFF",
+   "alinhar": "direita",
+   "tracking": 20,
+   "id": "c8af17k"
+  },
+  {
+   "nome": "Adversário",
+   "tipo": "texto",
+   "texto": "X KARLSRUHER",
+   "x": 54,
+   "y": 1080,
+   "tam": 208,
+   "fonte": "Goatsark",
+   "peso": 400,
+   "cor": "#FFFFFF",
+   "w": 972,
+   "ajustar": "largura",
+   "trechos": [
+    {
+     "t": "X ",
+     "cor": "#FFD318"
+    },
+    {
+     "t": "KARLSRUHER"
+    }
+   ],
+   "id": "codhxb5"
+  },
+  {
+   "nome": "Competição",
+   "tipo": "texto",
+   "texto": "2. BUNDESLIGA",
+   "x": 54,
+   "y": 1262,
+   "tam": 34,
+   "fonte": "Barlow Condensed",
+   "peso": 500,
+   "cor": "#B3B3B3",
+   "tracking": 120,
+   "id": "cfswy7z"
+  },
+  {
+   "nome": "Logo Canal GOAT",
+   "tipo": "imagem",
+   "asset": "logo-amarelo",
+   "x": 906,
+   "y": 1226,
+   "w": 120,
+   "h": 73.10647639956092,
+   "id": "cj5a9rs"
+  }
+ ]
+}
