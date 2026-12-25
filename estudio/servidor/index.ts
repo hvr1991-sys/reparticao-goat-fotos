@@ -1,0 +1,175 @@
+// Designer GOAT: servidor do site (função do Supabase). Guarda pedidos, chama o Claude e entrega as artes.
+// O site fala por ações com `sessao`; a sessão do Claude usa ações w_ com o token do próprio pedido.
+import { createClient } from "npm:@supabase/supabase-js@2";
+const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+const BUCKET = "designer-goat", LIMITE = 250 * 2 ** 20, POR_DIA = 40;
+const ROTINA = "https://api.anthropic.com/v1/claude_code/routines/trig_01VxYyxyj1kqi1UUBgVTSrfu/fire";
+const ORIGENS = ["https://designer-goat.vercel.app", "http://localhost:4173", "http://127.0.0.1:4199"];
+const FORMATOS = ["feed", "story", "quadrado", "paisagem", "capa-youtube", "x-post"];
+const cors = (r: Request) => { const o = r.headers.get("origin") ?? ""; return { "Access-Control-Allow-Origin": ORIGENS.includes(o) ? o : ORIGENS[0], "Access-Control-Allow-Headers": "content-type", "Access-Control-Allow-Methods": "POST, OPTIONS", "Vary": "Origin" }; };
+class Falha extends Error { constructor(m: string, public status = 400) { super(m); } }
+const falha = (m: string, s = 400): never => { throw new Falha(m, s); };
+const txt = (v: unknown, n: number) => (typeof v === "string" ? v.replace(/\u0000/g, "").trim().slice(0, n) : "");
+const hex = (b: ArrayBuffer | Uint8Array) => [...new Uint8Array(b as ArrayBuffer)].map((x) => x.toString(16).padStart(2, "0")).join("");
+const sha = async (s: string) => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
+const aleat = (n = 32) => hex(crypto.getRandomValues(new Uint8Array(n)));
+const uuid = (v: unknown) => (typeof v === "string" && /^[0-9a-f]{8}-[0-9a-f-]{27}$/.test(v) ? v : falha("Código inválido."));
+const igual = (a: string, b: string) => { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };
+const ok = <T>(r: { data: T; error: any }): NonNullable<T> => { if (r.error) { console.error(r.error.message); falha("Não deu para concluir agora. Tente de novo.", 500); } return r.data as NonNullable<T>; };
+
+async function derivar(senha: string, sal: string) {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(senha), "PBKDF2", false, ["deriveBits"]);
+  return hex(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: new TextEncoder().encode(sal), iterations: 210000 }, k, 256));
+}
+const guardaSenha = async (s: string) => { const sal = aleat(16); return `${sal}:${await derivar(s, sal)}`; };
+const confere = async (s: string, g: string) => { const [sal, h] = g.split(":"); return igual(await derivar(s, sal), h); };
+async function freio(chave: string, max: number, min = 15) {
+  const desde = new Date(Date.now() - min * 60e3).toISOString();
+  const { count } = await sb.from("dg_tentativas").select("id", { count: "exact", head: true }).eq("chave", chave).gte("em", desde);
+  if ((count ?? 0) >= max) falha("Muitas tentativas. Espere 15 minutos.", 429);
+  await sb.from("dg_tentativas").insert({ chave });
+}
+async function abreSessao(id: string) { const t = aleat(); ok(await sb.from("dg_sessoes").insert({ hash: await sha(t), usuario: id, expira: new Date(Date.now() + 60 * 864e5).toISOString() }).select()); return t; }
+
+const nomeSeguro = (n: unknown) => txt(n, 120).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w.-]+/g, "-").replace(/^[.-]+/, "") || "arquivo";
+const links = async (ps: string[], s = 6 * 3600) => { if (!ps.length) return {} as Record<string, string>; const d = ok(await sb.storage.from(BUCKET).createSignedUrls(ps, s)) as any[]; return Object.fromEntries(d.filter((x) => x.signedUrl).map((x) => [x.path, x.signedUrl])); };
+const comUrl = async (l: any[]) => { const u = await links(l.filter((x) => x.path).map((x) => x.path)); return l.map((x) => (x.path ? { ...x, url: u[x.path] ?? null } : x)); };
+async function subir(path: string) { const d = ok(await sb.storage.from(BUCKET).createSignedUploadUrl(path, { upsert: true })) as any; return { path, envio: d.signedUrl }; }
+async function pasta(p: string) { return (ok(await sb.storage.from(BUCKET).list(p, { limit: 1000 })) as any[]).filter((o) => o.id).map((o) => ({ path: `${p}/${o.name}`, tam: Number(o.metadata?.size ?? 0) })); }
+async function uso() { const d = ok(await sb.rpc("dg_uso")) as any; return Number(d ?? 0); }
+/** anexos: só arquivos que esta pessoa enviou, ou links https */
+const itens = (l: unknown, dono: string) => (Array.isArray(l) ? l : []).slice(0, 12).map((i: any) => {
+  if (typeof i?.path === "string" && i.path.startsWith(`envios/${dono}/`) && !i.path.includes("..")) return { path: i.path, nome: txt(i.nome, 160), papel: txt(i.papel, 40) };
+  if (typeof i?.url === "string" && /^https:\/\/[^\s]{4,900}$/.test(i.url)) return { url: i.url, nome: txt(i.nome, 160), papel: "link" };
+  return null;
+}).filter(Boolean);
+
+async function chamarClaude(p: any) {
+  const chave = Deno.env.get("DG_ROTINA_TOKEN");
+  if (!chave) return { ok: false, motivo: "O Claude ainda não foi conectado ao site. O pedido está guardado: conecte e toque em Tentar de novo." };
+  const r = await fetch(ROTINA, { method: "POST", headers: { Authorization: `Bearer ${chave}`, "anthropic-version": "2023-06-01", "anthropic-beta": "experimental-cc-routine-2026-04-01", "Content-Type": "application/json" }, body: JSON.stringify({ text: `${p.rodada > 1 ? "MUDANÇA em arte já entregue" : "PEDIDO NOVO"} do site Designer GOAT.\npedido=${p.id}\ntoken=${p.worker_token}` }) }).catch(() => null);
+  if (!r) return { ok: false, motivo: "Não consegui falar com o Claude agora. Toque em Tentar de novo." };
+  const b = await r.json().catch(() => ({}));
+  if (!r.ok) return { ok: false, motivo: r.status === 401 || r.status === 403 ? "A chave que liga o site ao Claude não vale mais. Troque a chave e tente de novo." : r.status === 429 ? "O limite do Claude foi atingido. O pedido está guardado: tente de novo mais tarde." : `O Claude recusou o chamado (${r.status}). Tente de novo.` };
+  return { ok: true, sessao: b.claude_code_session_url ?? null };
+}
+async function disparar(p: any) {
+  const r = await chamarClaude(p) as any;
+  await sb.from("dg_pedidos").update(r.ok ? { sessao_url: r.sessao, passo: "O Claude está abrindo o estúdio" } : { status: "erro", passo: r.motivo }).eq("id", p.id);
+  return { disparado: r.ok, motivo: r.motivo ?? null };
+}
+const agora = () => new Date().toISOString();
+
+async function claude(acao: string, b: any) {
+  const p = (await sb.from("dg_pedidos").select("*").eq("id", uuid(b.pedido)).maybeSingle()).data;
+  if (!p || typeof b.token !== "string" || !igual(b.token, p.worker_token) || p.arquivado) falha("Pedido ou token inválido.", 403);
+  if (acao === "w_pedido") {
+    const { worker_token: _w, dono: _d, sessao_url: _s, ...pub } = p;
+    const idv = /^[0-9a-f-]{36}$/.test(p.identidade) ? (await sb.from("dg_identidades").select("*").eq("id", p.identidade).maybeSingle()).data : null;
+    const licoes = ok(await sb.from("dg_licoes").select("texto,titulo,criado_em").order("criado_em"));
+    return { pedido: { ...pub, anexos: await comUrl(p.anexos), artes: await comUrl(p.artes), mensagens: await Promise.all(p.mensagens.map(async (m: any) => ({ ...m, anexos: await comUrl(m.anexos ?? []) }))) }, identidade: idv ? { nome: idv.nome, cores: idv.cores, notas: idv.notas, arquivos: await comUrl(idv.arquivos) } : null, licoes };
+  }
+  if (acao === "w_projeto") { const a = p.artes.find((x: any) => x.projeto === b.projeto); if (!a) falha("Projeto não encontrado.", 404); return { url: (await links([a.projeto]))[a.projeto] ?? null }; }
+  if (acao === "w_passo") { const passo = txt(b.passo, 160); ok(await sb.from("dg_pedidos").update({ status: "producao", ...(passo ? { passo } : {}), atualizado_em: agora() }).eq("id", p.id).in("status", ["fila", "producao", "ajuste"]).select("id")); return { ok: true }; }
+  if (acao === "w_envio") return subir(`artes/${p.id}/r${p.rodada}/${nomeSeguro(b.nome)}`);
+  if (acao === "w_pronto") {
+    const base = `artes/${p.id}/r${p.rodada}/`, lista = (Array.isArray(b.artes) ? b.artes : []).slice(0, 12).map((a: any) => ({ nome: txt(a?.nome, 80) || "Arte", formato: txt(a?.formato, 30), w: Number(a?.w) || 0, h: Number(a?.h) || 0, rodada: p.rodada, tipo: "imagem", path: String(a?.png ?? ""), projeto: String(a?.projeto ?? "") }));
+    const tem = new Set((await pasta(base.slice(0, -1))).map((x) => x.path));
+    if (!lista.length || lista.some((a: any) => !tem.has(a.path) || !tem.has(a.projeto))) falha("Envie PNG e projeto de cada arte antes de concluir.");
+    ok(await sb.from("dg_pedidos").update({ status: "pronto", passo: "", artes: [...p.artes.filter((a: any) => a.rodada !== p.rodada), ...lista], mensagens: [...p.mensagens, { de: "claude", texto: txt(b.texto, 3000) || "Arte pronta.", em: agora(), rodada: p.rodada }], atualizado_em: agora() }).eq("id", p.id).select("id"));
+    return { ok: true };
+  }
+  if (acao === "w_erro") { const t = txt(b.texto, 1500) || "Não deu para concluir."; ok(await sb.from("dg_pedidos").update({ status: "erro", passo: t, atualizado_em: agora() }).eq("id", p.id).select("id")); return { ok: true }; }
+  if (acao === "w_licao") { const t = txt(b.texto, 500); if (t.length < 8) falha("Escreva a lição."); ok(await sb.from("dg_licoes").insert({ texto: t, titulo: p.titulo, pedido: p.id }).select("id")); return { ok: true }; }
+  return falha("Ação desconhecida.");
+}
+
+async function atende(req: Request, b: any) {
+  const acao = String(b?.acao ?? "");
+  if (acao.startsWith("w_")) return claude(acao, b);
+  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "?";
+  const email = txt(b.email, 160).toLowerCase(), senha = typeof b.senha === "string" ? b.senha.slice(0, 200) : "";
+  if (acao === "ativar" || acao === "cadastrar") {
+    await freio("cad:" + ip, 10);
+    const nome = txt(b.nome, 80);
+    if (!nome || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) falha("Preencha nome e e-mail.");
+    if (senha.length < 8) falha("A senha precisa de 8 caracteres ou mais.");
+    let dono = false;
+    if (acao === "ativar") { // código de uso único do dono do site
+      const h = await sha(txt(b.codigo, 100)), { data } = await sb.from("dg_config").delete().eq("nome", "ativacao").eq("valor", h).select();
+      if (!data?.length) falha("Este código não vale ou já foi usado.", 403);
+      dono = true;
+    }
+    const { data: u, error } = await sb.from("dg_usuarios").insert({ email, nome, senha: await guardaSenha(senha), admin: dono, aprovado: dono }).select("id,nome,admin").single();
+    if (error || !u) { if (dono) await sb.from("dg_config").insert({ nome: "ativacao", valor: await sha(txt(b.codigo, 100)) }); falha("Não deu para criar o acesso com esse e-mail."); }
+    return dono ? { sessao: await abreSessao(u!.id), quem: u } : { ok: true };
+  }
+  if (acao === "entrar") {
+    await freio("ent:" + ip, 30); await freio("ent:" + email, 10);
+    const u = (await sb.from("dg_usuarios").select("*").eq("email", email).maybeSingle()).data;
+    const certo = await confere(senha, u?.senha ?? "0".repeat(32) + ":" + "0".repeat(64));
+    if (!u || !certo) falha("E-mail ou senha incorretos.", 401);
+    if (!u.aprovado) falha("Seu acesso ainda não foi liberado.", 403);
+    await sb.from("dg_tentativas").delete().eq("chave", "ent:" + email); await sb.from("dg_sessoes").delete().lt("expira", agora());
+    return { sessao: await abreSessao(u.id), quem: { id: u.id, nome: u.nome, admin: u.admin } };
+  }
+
+  const hs = await sha(String(b.sessao ?? "")), s = (await sb.from("dg_sessoes").select("expira,dg_usuarios(id,nome,admin,aprovado)").eq("hash", hs).maybeSingle()).data as any;
+  const eu = s && +new Date(s.expira) > Date.now() && s.dg_usuarios?.aprovado ? s.dg_usuarios : falha("Entre de novo.", 401);
+  const meuPedido = async (id: unknown) => { const p = (await sb.from("dg_pedidos").select("*").eq("id", uuid(id)).maybeSingle()).data; if (!p || p.arquivado || (p.dono !== eu.id && !eu.admin)) falha("Arte não encontrada.", 404); return p; };
+  const cabe = async () => { if (await uso() > LIMITE) falha("O espaço do site está cheio. Apague artes antigas para liberar."); };
+
+  switch (acao) {
+    case "sair": await sb.from("dg_sessoes").delete().eq("hash", hs); return { ok: true };
+    case "listar": {
+      let q = sb.from("dg_pedidos").select("id,titulo,status,passo,identidade,artes,criado_em,atualizado_em,dono,dg_usuarios(nome)").eq("arquivado", false).order("atualizado_em", { ascending: false }).limit(60); if (!eu.admin) q = q.eq("dono", eu.id);
+      const ps = ok(await q) as any[], ult = (p: any) => p.artes.at(-1) && p.artes.find((a: any) => a.rodada === p.artes.at(-1).rodada), u = await links(ps.map(ult).filter(Boolean).map((a: any) => a.path));
+      const ids = ok(await sb.from("dg_identidades").select("id,nome,cores,arquivos").order("criado_em")) as any[];
+      return { quem: eu, ligado: !!Deno.env.get("DG_ROTINA_TOKEN"), uso: await uso(), limite: LIMITE, pedidos: ps.map(({ dg_usuarios: d, dono, artes, ...p }: any) => { const a = ult({ artes }); return { ...p, n: artes.length, por: dono === eu.id ? null : d?.nome ?? null, capa: a ? { url: u[a.path], w: a.w, h: a.h } : null }; }), identidades: await Promise.all(ids.map(async (i) => ({ ...i, arquivos: await comUrl(i.arquivos) }))) };
+    }
+    case "ver": { const { worker_token: _w, dono: _d, ...p } = await meuPedido(b.pedido), us = await links(p.artes.map((a: any) => a.projeto).filter(Boolean)); return { pedido: { ...p, artes: (await comUrl(p.artes)).map((a: any) => ({ ...a, projetoUrl: us[a.projeto] ?? null })), anexos: await comUrl(p.anexos), mensagens: await Promise.all(p.mensagens.map(async (m: any) => ({ ...m, anexos: await comUrl(m.anexos ?? []) }))) } }; }
+    case "enviar": { await cabe(); const tam = Number(b.tam); if (!(tam > 0 && tam <= 40 * 2 ** 20)) falha("Cada arquivo pode ter até 40 MB."); if (!/\.(png|jpe?g|webp|avif|svg|psd|ttf|otf|woff2?|pdf|estudio)$/i.test(String(b.nome))) falha("Tipo de arquivo não aceito."); return subir(`envios/${eu.id}/${crypto.randomUUID()}/${nomeSeguro(b.nome)}`); }
+    case "criar": {
+      const pedido = txt(b.pedido, 8000); if (pedido.length < 8) falha("Conte com um pouco mais de detalhe o que você quer criar.");
+      await cabe();
+      const { count } = await sb.from("dg_pedidos").select("id", { count: "exact", head: true }).eq("dono", eu.id).gte("criado_em", new Date(Date.now() - 864e5).toISOString()); if ((count ?? 0) >= POR_DIA) falha("Limite de pedidos de hoje atingido.");
+      const identidade = b.identidade; if (!["goat", "livre"].includes(identidade)) { const i = (await sb.from("dg_identidades").select("id").eq("id", uuid(identidade)).maybeSingle()).data; if (!i) falha("Escolha a identidade visual."); }
+      const formatos = (Array.isArray(b.formatos) ? b.formatos : []).filter((f: any) => FORMATOS.includes(f)).slice(0, 4), titulo = pedido.split(/\n/)[0].replace(/\s+/g, " ").slice(0, 70);
+      const p = ok(await sb.from("dg_pedidos").insert({ dono: eu.id, titulo, pedido, identidade, formatos: formatos.length ? formatos : ["feed"], estilo: txt(b.estilo, 60), anexos: itens(b.anexos, eu.id) }).select("*").single()) as any;
+      return { id: p.id, ...await disparar(p) };
+    }
+    case "mudar": {
+      const p = await meuPedido(b.pedido), texto = txt(b.texto, 4000); if (texto.length < 3) falha("Escreva o que mudar."); if (!p.artes.length) falha("Esta arte ainda não ficou pronta.");
+      const up = ok(await sb.from("dg_pedidos").update({ status: "ajuste", passo: "Na fila", rodada: p.rodada + 1, mensagens: [...p.mensagens, { de: "voce", texto, anexos: itens(b.anexos, eu.id), em: agora(), rodada: p.rodada + 1 }], atualizado_em: agora() }).eq("id", p.id).in("status", ["pronto", "erro"]).select("*")) as any[];
+      if (!up.length) falha("Espere a arte atual terminar para pedir outra mudança."); return disparar(up[0]);
+    }
+    case "repetir": { const p = await meuPedido(b.pedido), parado = Date.now() - +new Date(p.atualizado_em) > 45 * 60e3; const up = ok(await sb.from("dg_pedidos").update({ status: p.rodada > 1 ? "ajuste" : "fila", passo: "Na fila", atualizado_em: agora() }).eq("id", p.id).eq("atualizado_em", p.atualizado_em).in("status", parado ? ["erro", "fila", "producao", "ajuste"] : ["erro"]).select("*")) as any[]; if (!up.length) falha("O Claude já está trabalhando nesta arte."); return disparar(up[0]); }
+    case "manualEnvio": { const p = await meuPedido(b.pedido); if (p.status !== "pronto") falha("Espere a arte terminar."); await cabe(); return subir(`artes/${p.id}/manual/${crypto.randomUUID()}-${nomeSeguro(b.nome)}`); }
+    case "manualSalvar": { // versão ajustada à mão no editor vira a versão atual
+      const p = await meuPedido(b.pedido), base = `artes/${p.id}/manual/`, tem = new Set((await pasta(base.slice(0, -1))).map((x) => x.path)); if (!tem.has(b.png) || !tem.has(b.projeto)) falha("O envio não terminou. Tente de novo.");
+      const velha = p.artes.find((a: any) => a.path === b.origem) ?? p.artes.at(-1), r = p.rodada + 1, irmas = p.artes.filter((a: any) => a.rodada === velha?.rodada).map((a: any) => a === velha ? { ...a, path: b.png, projeto: b.projeto, w: Number(b.w) || a.w, h: Number(b.h) || a.h, rodada: r } : { ...a, rodada: r });
+      const up = ok(await sb.from("dg_pedidos").update({ rodada: r, artes: [...p.artes, ...irmas], mensagens: [...p.mensagens, { de: "voce", texto: "Ajuste feito à mão no editor.", manual: true, em: agora(), rodada: r }], atualizado_em: agora() }).eq("id", p.id).eq("status", "pronto").eq("rodada", p.rodada).select("id")) as any[]; if (!up.length) falha("A arte mudou enquanto você editava. Baixe sua versão e abra de novo."); return { ok: true };
+    }
+    case "apagar": { const p = await meuPedido(b.pedido); if (["producao", "fila", "ajuste"].includes(p.status) && Date.now() - +new Date(p.atualizado_em) < 45 * 60e3) falha("Espere terminar para apagar."); const ps = [...new Set([...p.artes.flatMap((a: any) => [a.path, a.projeto]), ...p.anexos.map((a: any) => a.path), ...p.mensagens.flatMap((m: any) => (m.anexos ?? []).map((a: any) => a.path)), ...(await pasta(`artes/${p.id}/manual`)).map((x) => x.path)].filter(Boolean))] as string[]; if (ps.length) ok(await sb.storage.from(BUCKET).remove(ps)); await sb.from("dg_pedidos").delete().eq("id", p.id); return { ok: true }; }
+    case "identidadeNova": { const nome = txt(b.nome, 60); if (!nome) falha("Dê um nome à identidade."); const cores = Object.fromEntries(["principal", "fundo", "texto"].map((k) => [k, /^#[0-9a-f]{6}$/i.test(b.cores?.[k]) ? b.cores[k] : "#111111"])); const i = ok(await sb.from("dg_identidades").insert({ dono: eu.id, nome, cores, notas: txt(b.notas, 2000), arquivos: itens(b.arquivos, eu.id).filter((x: any) => x.path) }).select("id").single()) as any; return { id: i.id }; }
+    case "identidadeApagar": { const i = (await sb.from("dg_identidades").select("*").eq("id", uuid(b.id)).maybeSingle()).data; if (!i || (i.dono !== eu.id && !eu.admin)) falha("Identidade não encontrada.", 404); const ps = i.arquivos.map((a: any) => a.path); if (ps.length) await sb.storage.from(BUCKET).remove(ps); await sb.from("dg_identidades").delete().eq("id", i.id); return { ok: true }; }
+    case "senha": { const u = ok(await sb.from("dg_usuarios").select("senha").eq("id", eu.id).single()) as any; await freio("senha:" + eu.id, 10); if (!await confere(senha, u.senha)) falha("A senha atual não confere."); const n = typeof b.nova === "string" ? b.nova.slice(0, 200) : ""; if (n.length < 8) falha("A senha nova precisa de 8 caracteres ou mais."); await sb.from("dg_usuarios").update({ senha: await guardaSenha(n) }).eq("id", eu.id); await sb.from("dg_sessoes").delete().eq("usuario", eu.id).neq("hash", hs); return { ok: true }; }
+    case "licoes": return { licoes: ok(await sb.from("dg_licoes").select("id,texto,titulo,criado_em").order("criado_em", { ascending: false })) };
+  }
+  if (!eu.admin) falha("Ação não permitida.", 403);
+  switch (acao) {
+    case "licaoApagar": await sb.from("dg_licoes").delete().eq("id", uuid(b.id)); return { ok: true };
+    case "pessoas": return { pessoas: ok(await sb.from("dg_usuarios").select("id,nome,email,admin,aprovado").order("criado_em")) };
+    case "liberar": ok(await sb.from("dg_usuarios").update({ aprovado: true }).eq("id", uuid(b.id)).select("id")); return { ok: true };
+    case "remover": if (b.id === eu.id) falha("Você não pode remover o próprio acesso."); await sb.from("dg_usuarios").delete().eq("id", uuid(b.id)).eq("admin", false); return { ok: true };
+  }
+  return falha("Ação desconhecida.");
+}
+
+Deno.serve(async (req) => {
+  const h = { ...cors(req), "Content-Type": "application/json", "Cache-Control": "no-store" }, r = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: h });
+  if (req.method === "OPTIONS") return new Response(null, { headers: h });
+  if (req.method !== "POST") return r({ erro: "Use POST." }, 405);
+  try { const t = await req.text(); if (t.length > 200000) return r({ erro: "Pedido grande demais." }, 413); return r(await atende(req, JSON.parse(t))); }
+  catch (e) { if (e instanceof Falha) return r({ erro: e.message }, e.status); console.error((e as Error).message); return r({ erro: "Não deu para concluir agora. Tente de novo." }, 500); }
+});

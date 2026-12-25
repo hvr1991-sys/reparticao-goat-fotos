@@ -1,0 +1,70 @@
+{
+ "teste": "enviar arte, alterar no Photopea e trazer de volta",
+ "identidade": "goat",
+ "alteracaoVoltou": true,
+ "textoVoltou": [
+  "DOMINGO",
+  "Goatsark"
+ ],
+ "antes": [
+  [
+   "Data",
+   "texto"
+  ],
+  [
+   "Hora",
+   "texto"
+  ],
+  [
+   "Mandante",
+   "texto"
+  ],
+  [
+   "Visitante",
+   "texto"
+  ],
+  [
+   "Competição",
+   "texto"
+  ],
+  [
+   "Logo Canal GOAT",
+   "imagem"
+  ]
+ ],
+ "depois": [
+  [
+   "Fundo",
+   "cor"
+  ],
+  [
+   "Data",
+   "texto"
+  ],
+  [
+   "Hora",
+   "texto"
+  ],
+  [
+   "Mandante",
+   "texto"
+  ],
+  [
+   "Visitante",
+   "texto"
+  ],
+  [
+   "Competição",
+   "texto"
+  ],
+  [
+   "Mexida no Photopea",
+   "imagem"
+  ]
+ ],
+ "resultado": "implementada e testada",
+ "limite": "5 de 5 textos voltaram editáveis; o fundo volta como camada; serviço externo com anúncios",
+ "rede": [
+  "static.cloudflareinsights.com net::ERR_TUNNEL_CONNECTION_FAILED"
+ ]
+}

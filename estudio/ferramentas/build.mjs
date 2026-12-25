@@ -8,9 +8,10 @@ if (fs.existsSync(p('app/index.html'))) {
   for (const f of fs.readdirSync(p('app'))) fs.cpSync(p('app', f), p('site', f), { recursive: true });
   fs.copyFileSync(p('dist/motor.js'), p('site/motor.js'));
   const ids = []; // identidades com arquivos copiados para o site
-  for (const d of fs.readdirSync(p('identidades'))) { const f = p('identidades', d, 'identidade.json'); if (!fs.existsSync(f)) continue; const id = JSON.parse(fs.readFileSync(f)); if (id.privada) continue; for (const x of [...id.fontes, ...id.logos]) { const o = path.resolve(p('identidades', d), x.src), n = `id/${d}-${path.basename(o)}`; fs.copyFileSync(o, p('site', n)); x.src = n; } ids.push(id); }
+  for (const d of fs.readdirSync(p('identidades'))) { const f = p('identidades', d, 'identidade.json'); if (!fs.existsSync(f)) continue; const id = JSON.parse(fs.readFileSync(f)); if (id.privada) continue; for (const x of [...id.fontes, ...id.logos]) { const o = path.resolve(p('identidades', d), x.src), n = `id/${d}-${path.basename(o)}`; fs.copyFileSync(o, p('site', n)); x.src = n; const tt = x.ps && p('assets/fontes/para-photopea', x.ps + '.ttf'); if (tt && fs.existsSync(tt)) { x.ttf = `id/${d}-${x.ps}.ttf`; fs.copyFileSync(tt, p('site', x.ttf)); } } ids.push(id); }
   ids.sort((a, b) => ({ goat: 0, livre: 1 }[a.id] ?? 2) - ({ goat: 0, livre: 1 }[b.id] ?? 2)); fs.writeFileSync(p('site/identidades.json'), JSON.stringify(ids));
   const cat = p('editorial/referencias/catalogo.json'); fs.writeFileSync(p('site/referencias.json'), JSON.stringify(fs.existsSync(cat) ? JSON.parse(fs.readFileSync(cat)).map(r => ({ titulo: r.titulo, categoria: r.categoria, tags: r.tags, principios: r.analise.principios, nao_reproduzir: r.analise.nao_reproduzir, fonte: r.fonte })) : []));
+  const { ESTILOS } = await import('../motor/estilos.js'); fs.writeFileSync(p('site/estilos.json'), JSON.stringify(Object.entries(ESTILOS).map(([id, s]) => ({ id, nome: s.nome, quando: s.quando }))));
   const ls = p('assets/luts'); fs.mkdirSync(p('site/luts')); const luts = []; for (const f of fs.readdirSync(ls).filter(f => f.endsWith('.cube'))) { fs.copyFileSync(path.join(ls, f), p('site/luts', f)); luts.push(f); } fs.writeFileSync(p('site/luts.json'), JSON.stringify(luts));
 }
 console.log('ok:', (fs.statSync(p('dist/motor.js')).size / 1024 | 0) + ' KB motor');

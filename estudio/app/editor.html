@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data: https://llmigqclpddpzcvpeufi.supabase.co; font-src 'self' blob: data:; connect-src 'self' blob: data: https://llmigqclpddpzcvpeufi.supabase.co; style-src 'self' 'unsafe-inline'; frame-src https://www.photopea.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Editor manual · Designer GOAT</title>
+<link rel="icon" href="icone.svg">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header id="topo">
+  <a id="bPed" href="./">Pedidos</a>
+  <button id="bInicio" title="Novo ou abrir">Arquivo</button>
+  <button id="bId" title="Trocar identidade visual"></button>
+  <span id="nomeDoc" contenteditable="true" spellcheck="false" role="textbox" aria-label="Nome do projeto"></span>
+  <span class="mola"></span>
+  <button id="bDesf" title="Desfazer (Ctrl+Z)" aria-label="Desfazer">↶</button>
+  <button id="bRef" title="Refazer (Ctrl+Shift+Z)" aria-label="Refazer">↷</button>
+  <button id="bAntes" title="Segure para ver o antes">Antes</button>
+  <button id="bInsp">Inspecionar</button>
+  <button id="bExp" class="forte">Exportar</button><button id="bSalvaArte" class="forte" hidden>Salvar na arte</button>
+</header>
+<nav id="ferr" aria-label="Ferramentas"></nav>
+<main id="palco"><canvas id="cv"></canvas><canvas id="ov" tabindex="0" aria-label="Área da arte"></canvas>
+  <div id="zoom"><button data-z="-" aria-label="Diminuir zoom">−</button><button data-z="0" id="zTxt"></button><button data-z="+" aria-label="Aumentar zoom">+</button><button id="bGuias" title="Guias, margem segura e encaixe">Guias</button></div>
+  <div id="barraF"></div><div id="aviso" role="status"></div></main>
+<aside id="lado"><div class="abas" role="tablist"><button data-aba="camadas">Camadas</button><button data-aba="props">Ajustes</button><button data-aba="bib">Biblioteca</button><button data-aba="hist">Histórico</button><button data-aba="cmd">Comandos</button></div><section id="painel"></section></aside>
+<dialog id="dlg"></dialog>
+<input type="file" id="arq" hidden>
+<script src="api.js"></script><script src="motor.js"></script><script src="app.js"></script>
+</body>
+</html>

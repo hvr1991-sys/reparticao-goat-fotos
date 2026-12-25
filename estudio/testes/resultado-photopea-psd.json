@@ -1,0 +1,42 @@
+[
+ {
+  "d": "01-dia-de-jogo",
+  "erro": "page.waitForFunction: Timeout 30000ms exceeded."
+ },
+ {
+  "d": "02-numero",
+  "erro": "page.waitForFunction: Timeout 30000ms exceeded."
+ },
+ {
+  "d": "03-apresentacao",
+  "erro": "page.waitForFunction: Timeout 30000ms exceeded."
+ },
+ {
+  "d": "04-campeao",
+  "erro": "page.waitForFunction: Timeout 30000ms exceeded."
+ },
+ {
+  "d": "05-tabela",
+  "erro": "page.waitForFunction: Timeout 30000ms exceeded."
+ },
+ {
+  "d": "06-capa",
+  "erro": "page.waitForFunction: Timeout 30000ms exceeded."
+ },
+ {
+  "d": "07-carrossel-1",
+  "erro": "page.waitForFunction: Timeout 30000ms exceeded."
+ },
+ {
+  "d": "07-carrossel-2",
+  "erro": "page.waitForFunction: Timeout 30000ms exceeded."
+ },
+ {
+  "d": "07-carrossel-3",
+  "erro": "page.waitForFunction: Timeout 30000ms exceeded."
+ },
+ {
+  "d": "08-campanha-feira",
+  "erro": "page.waitForFunction: Timeout 30000ms exceeded."
+ }
+]

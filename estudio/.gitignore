@@ -9,3 +9,6 @@ projetos/**/*.png
 projetos/**/*.psd
 projetos/**/*.jpg
 projetos/**/*.webp
+# pedidos do site: conteúdo privado, nunca no repositório público
+pedidos/
+identidades/pedido-*
