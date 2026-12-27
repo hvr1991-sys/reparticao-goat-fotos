@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Saira"; font-weight: 700; src: url("assets/fonts/Saira-BoldItalic.woff2") format("woff2"); }
+      @font-face { font-family: "Oxanium"; font-weight: 500; src: url("assets/fonts/Oxanium-500.woff2") format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #1f2a6e; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .cena, .cam { position: absolute; inset: 0; }
+      .cena { overflow: hidden; } #cB { opacity: 0; }
+      .ab { position: absolute; display: block; }
+      .fd { position: absolute; left: -80px; top: -80px; width: 1240px; height: 2080px; }
+      .t { position: absolute; white-space: nowrap; line-height: 1; font-family: "Saira"; font-weight: 700; color: #fff; letter-spacing: -.035em; }
+      #s1 img, #s2 img { width: 1000px; }
+      .oco { color: transparent; -webkit-text-stroke: 1.6px rgba(255,255,255,.62); }
+      /* texto impresso: furinhos de retícula dentro da letra, como na referência */
+      .imp { background: radial-gradient(circle at 50% 50%, #aab0dc 0 1.5px, #fff 2.3px) 0 0 / 8px 8px; -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .cena.x { opacity: 0; }
+      .num { position: absolute; inset: 0; opacity: 0; overflow: hidden; } .num .t { left: 0; width: 1080px; text-align: center; top: 285px; font-size: 520px; }
+      .fx { position: absolute; left: -120px; width: 1320px; background: #1f2a6e; }
+      .cx { position: absolute; width: 132px; height: 110px; top: 1500px; border: 5px solid #FFD318; color: #FFD318; font: 700 52px/100px "Saira"; text-align: center; letter-spacing: -.03em; }
+      .fita { position: absolute; left: -500px; width: 2100px; height: 420px; background: #FFD318; }
+      .lk { position: absolute; } .lk i { position: absolute; display: block; height: 7px; background: currentColor; }
+      .lk b { position: absolute; font-family: "Oxanium"; font-weight: 500; line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="16.8" data-width="1080" data-height="1920">
+      <!-- CENA A: papel azul-marinho -->
+      <div class="cena" id="cA"><div class="cam" id="camA">
+        <img class="fd" id="fA" src="assets/img/fundo-a.jpg" alt="" />
+        <svg class="ab" id="curvas" data-layout-ignore viewBox="0 0 1080 1920" style="left:0;top:0;width:1080px;height:1920px" fill="none" stroke="#4a7bea" stroke-width="3"><path d="M455 0 C420 180 440 330 520 480" /><path d="M620 0 C600 240 700 420 1080 520" /><path d="M470 1860 C500 1560 720 1400 1080 1370" /><path d="M720 1720 C760 1590 900 1540 1080 1540" /></svg>
+        <img class="ab" id="zA" src="assets/img/zebra-azul.webp" alt="" style="left:0;top:0;width:590px" />
+        <img class="ab" id="zY" src="assets/img/zebra-amarela.webp" alt="" style="left:-104px;top:960px;width:160px" />
+        <div class="t oco" id="oA" data-layout-ignore style="left:-30px;top:640px;font-size:620px">993</div>
+        <img class="ab" id="tr2" src="assets/img/trave.jpg" alt="" style="left:-300px;top:1360px;width:730px" />
+        <img class="ab" id="p1" src="assets/img/papel-1.webp" alt="" style="left:-60px;top:1500px;width:1240px" />
+        <img class="ab" id="p2" src="assets/img/papel-2.webp" alt="" style="left:-120px;top:-60px;width:660px" />
+        <img class="ab" id="tr" src="assets/img/trave.jpg" alt="Trave" style="left:0;top:0;width:560px" />
+        <div class="t imp" id="g0" style="left:120px;top:770px;font-size:460px">993</div>
+        <div class="t imp" id="g1" data-layout-allow-occlusion data-layout-allow-overlap style="left:36px;top:560px;font-size:290px">993</div>
+        <div class="t imp" id="g2" data-layout-allow-occlusion style="left:440px;top:1130px;font-size:250px">GOLS</div>
+        <div class="lk" id="lkA" data-layout-ignore style="left:300px;top:872px;width:460px;height:150px;color:#FFD318">
+          <i id="a1" style="left:0;top:0;width:265px"></i><i id="a2" style="left:0;top:142px;width:250px"></i>
+          <b class="ch" style="left:0;top:16px;font-size:92px">a</b><b class="ch" style="left:52px;top:16px;font-size:92px">l</b>
+          <b class="ch" style="left:88px;top:50px;font-size:92px">n</b><b class="ch" style="left:140px;top:50px;font-size:92px">a</b><b class="ch" style="left:192px;top:50px;font-size:92px">s</b><b class="ch" style="left:239px;top:50px;font-size:92px">s</b><b class="ch" style="left:286px;top:50px;font-size:92px">r</b>
+          <svg class="ab" style="left:330px;top:-14px;width:180px;height:180px;overflow:visible" viewBox="0 0 180 180" fill="none" stroke="#FFD318" stroke-width="3.5">
+            <path id="esc" d="M90 4 C108 18 136 22 156 18 C164 60 166 120 90 172 C14 120 16 60 24 18 C44 22 72 18 90 4 Z" />
+            <g id="ests" fill="#FFD318" stroke="none"></g>
+          </svg>
+        </div>
+      </div></div>
+
+      <!-- CENA B: tecido amarelo -->
+      <div class="cena" id="cB"><div class="cam" id="camB">
+        <img class="fd" id="fB" src="assets/img/fundo-b.jpg" alt="" />
+        <img class="ab" id="p3" src="assets/img/papel-3.webp" alt="" style="left:-130px;top:470px;width:400px" />
+        <img class="ab" id="zN" src="assets/img/zebra-navy.webp" alt="" style="left:-10px;top:-46px;width:660px" />
+        <img class="ab" id="p5" src="assets/img/papel-2.webp" alt="" style="left:-60px;top:-110px;width:760px" />
+        <img class="ab" id="p4" src="assets/img/papel-4.webp" alt="" style="left:-70px;top:1760px;width:1240px" />
+        <div class="t oco" id="oB" data-layout-ignore style="left:0;top:900px;font-size:430px">CRISTIANO</div>
+        <svg class="ab" id="crest" data-layout-ignore viewBox="0 0 560 860" style="left:-150px;top:1010px;width:560px;height:860px;overflow:visible" fill="none" stroke="#0b0b0b" stroke-width="4.5">
+          <path d="M268 10 L286 62 L341 62 L297 95 L313 148 L268 116 L223 148 L239 95 L195 62 L250 62 Z" />
+          <circle cx="262" cy="500" r="290" /><circle cx="262" cy="500" r="268" />
+          <path d="M-8 440 H532 M-8 640 H532" /><path d="M210 236 V440 M314 236 V440 M210 640 V764 M314 640 V764" /><path d="M210 330 H60 M314 330 H464" />
+          <text x="296" y="590" text-anchor="middle" font-family="Saira" font-weight="700" font-size="170" letter-spacing="-6">CR7</text>
+        </svg>
+        <img class="ab" id="tinta" src="assets/img/tinta.webp" alt="" style="left:236px;top:1590px;width:230px;transform:rotate(24deg)" />
+        <div id="s1" class="ab" data-layout-ignore style="left:-186px;top:-20px;width:1000px;height:1160px"><img class="ab" src="assets/img/st-0.webp" alt="" /><img class="ab" src="assets/img/st-1.webp" alt="" /><img class="ab" src="assets/img/st-2.webp" alt="" /><img class="ab" src="assets/img/st-3.webp" alt="" /><img class="ab" src="assets/img/st-4.webp" alt="" /></div>
+        <div id="s2" class="ab" data-layout-ignore style="left:532px;top:252px;width:1000px;height:1160px"><img class="ab" src="assets/img/st-0.webp" alt="" /><img class="ab" src="assets/img/st-1.webp" alt="" /><img class="ab" src="assets/img/st-2.webp" alt="" /><img class="ab" src="assets/img/st-3.webp" alt="" /><img class="ab" src="assets/img/st-4.webp" alt="" /></div>
+        <div class="t" id="n1" data-layout-allow-occlusion style="left:44px;top:944px;font-size:196px">RONALDO</div>
+        <div class="lk" id="lkB" data-layout-ignore style="left:640px;top:1604px;width:390px;height:210px;color:#0b0b0b">
+          <i id="b1" style="left:0;top:0;width:300px;height:10px"></i><i id="b2" style="left:0;top:200px;width:392px;height:10px"></i>
+          <b class="cb" style="left:0px;top:12px;font-size:112px">9</b><b class="cb" style="left:66px;top:12px;font-size:112px">9</b><b class="cb" style="left:132px;top:12px;font-size:112px">3</b><b class="cb" style="left:204px;top:82px;font-size:108px">g</b><b class="cb" style="left:264px;top:82px;font-size:108px">o</b><b class="cb" style="left:328px;top:82px;font-size:108px">l</b><b class="cb" style="left:352px;top:82px;font-size:108px">s</b>
+        </div>
+        <div class="ab" id="card" style="left:195px;top:480px;width:670px;height:1045px;background:url(assets/img/grama.jpg) center/760px 1130px"></div>
+        <!-- o atleta sai de dentro do cartão: cortado só na base dele, a cabeça passa por cima -->
+        <div class="ab" id="jan" style="left:0;top:0;width:1080px;height:1525px;overflow:hidden"><img class="ab" id="atl" src="assets/img/atleta.webp" alt="Cristiano Ronaldo de braços cruzados com a camisa do Al Nassr" style="left:149px;top:340px;width:764px" /></div>
+        <svg class="ab" id="selo" data-layout-ignore viewBox="-190 -190 380 380" style="left:650px;top:440px;width:380px;height:380px;overflow:visible">
+          <g id="seloG" fill="#fff" font-family="Saira" font-weight="700" font-size="44"></g>
+          <path id="seloB" fill="#fff" d="M0 -84 C18 -72 42 -70 62 -76 C72 -30 74 40 0 88 C-74 40 -72 -30 -62 -76 C-42 -70 -18 -72 0 -84 Z" />
+        </svg>
+      </div></div>
+
+      <!-- CENA C: contagem dos gols até o 993 -->
+      <div class="cena x" id="cC" data-layout-ignore><div class="cam" id="camC"><div class="num" id="q986"><img class="fd" src="assets/img/fundo-a.jpg" alt="" /><div class="t" data-layout-allow-occlusion style="color:#FFD318">986</div><img class="ab" src="assets/img/corpo-a.webp" alt="" style="left:263px;top:640px;width:554px" /></div><div class="num" id="q987"><img class="fd" src="assets/img/fundo-b.jpg" alt="" /><div class="t" data-layout-allow-occlusion style="color:#0b0b0b">987</div><img class="ab" src="assets/img/corpo-b.webp" alt="" style="left:300px;top:640px;width:454px" /></div><div class="num" id="q988"><img class="fd" src="assets/img/fundo-a.jpg" alt="" /><div class="t" data-layout-allow-occlusion style="color:#FFD318">988</div><img class="ab" src="assets/img/corpo-c.webp" alt="" style="left:320px;top:640px;width:426px" /></div><div class="num" id="q989"><img class="fd" src="assets/img/fundo-b.jpg" alt="" /><div class="t" data-layout-allow-occlusion style="color:#0b0b0b">989</div><img class="ab" src="assets/img/atleta.webp" alt="" style="left:150px;top:660px;width:800px" /></div><div class="num" id="q990"><img class="fd" src="assets/img/fundo-a.jpg" alt="" /><div class="t" data-layout-allow-occlusion style="color:#FFD318">990</div><img class="ab" src="assets/img/festa.webp" alt="" style="left:0;top:1140px;width:1080px" /></div><div class="num" id="q991"><img class="fd" src="assets/img/fundo-b.jpg" alt="" /><div class="t" data-layout-allow-occlusion style="color:#0b0b0b">991</div><img class="ab" src="assets/img/corpo-c.webp" alt="" style="left:200px;top:610px;width:640px" /></div><div class="num" id="q992"><img class="fd" src="assets/img/fundo-a.jpg" alt="" /><div class="t" data-layout-allow-occlusion style="color:#FFD318">992</div><img class="ab" src="assets/img/perfil.webp" alt="" style="left:110px;top:640px;width:820px" /></div></div></div>
+
+      <!-- CENA D: 993 GOLS -->
+      <div class="cena x" id="cD"><div class="cam" id="camD">
+        <div class="ab" id="d1" style="inset:0"><img class="fd" id="fD" src="assets/img/fundo-b.jpg" alt="" />
+          <div class="t" id="d993" data-layout-allow-occlusion data-layout-allow-overlap style="left:0;width:1080px;text-align:center;top:265px;font-size:530px;text-shadow:0 10px 0 #1f2a6e">993</div>
+          <img class="ab" id="dA" src="assets/img/atleta.webp" alt="Cristiano Ronaldo" style="left:50px;top:660px;width:980px" />
+          <div class="fx" id="dF" style="top:1190px;height:270px"></div>
+          <div class="t" id="dG" data-layout-allow-overlap data-layout-allow-occlusion style="left:0;width:1080px;text-align:center;top:1142px;font-size:310px;color:#FFD318">GOLS</div>
+        </div>
+        <div class="ab" id="d2" style="inset:0;opacity:0"><img class="fd" id="fD2" src="assets/img/fundo-a.jpg" alt="" />
+          <div id="linhas" class="ab" data-layout-ignore style="left:0;top:0"><div class="t oco ln" style="left:-300px;top:260px;font-size:330px">993 GOLS 993 GOLS</div><div class="t oco ln" style="left:-300px;top:590px;font-size:330px">993 GOLS 993 GOLS</div><div class="t oco ln" style="left:-300px;top:920px;font-size:330px">993 GOLS 993 GOLS</div><div class="t oco ln" style="left:-300px;top:1250px;font-size:330px">993 GOLS 993 GOLS</div><div class="t oco ln" style="left:-300px;top:1580px;font-size:330px">993 GOLS 993 GOLS</div></div>
+          <div class="t" id="e993" data-layout-allow-occlusion data-layout-allow-overlap style="left:0;width:1080px;text-align:center;top:265px;font-size:530px;color:#FFD318">993</div>
+          <div class="t" id="eG" data-layout-allow-occlusion data-layout-allow-overlap style="left:0;width:1080px;text-align:center;top:680px;font-size:400px">GOLS</div>
+          <img class="ab" id="dB" src="assets/img/perfil.webp" alt="" style="left:160px;top:950px;width:760px" />
+        </div>
+      </div></div>
+
+      <!-- CENA E: FALTAM 7 PARA O MILÉSIMO -->
+      <div class="cena x" id="cE"><div class="cam" id="camE">
+        <img class="fd" id="fE" src="assets/img/fundo-a.jpg" alt="" />
+        <img class="ab" id="eZ" src="assets/img/zebra-azul.webp" alt="" style="left:-60px;top:560px;width:640px;opacity:.7" />
+        <img class="ab" id="eT" src="assets/img/trave.jpg" alt="" style="left:560px;top:760px;width:600px" />
+        <img class="ab" id="eP" src="assets/img/papel-1.webp" alt="" style="left:-60px;top:1690px;width:1240px" />
+        <div class="t oco" id="eO" data-layout-ignore style="left:-60px;top:420px;font-size:1300px">7</div>
+        <div class="t" id="eF" style="left:0;width:1080px;text-align:center;top:285px;font-size:235px">FALTAM</div>
+        <div class="t" id="e7" data-layout-allow-overlap style="left:0;width:1080px;text-align:center;top:400px;font-size:1020px;color:#FFD318;text-shadow:0 14px 0 #0b0b0b">7</div>
+        <div class="t" id="eM" style="left:0;width:1080px;text-align:center;top:1325px;font-size:112px">PARA O MILÉSIMO</div>
+        <div class="cx" style="left:54px">994</div><div class="cx" style="left:194px">995</div><div class="cx" style="left:334px">996</div><div class="cx" style="left:474px">997</div><div class="cx" style="left:614px">998</div><div class="cx" style="left:754px">999</div><div class="cx" style="left:894px">1000</div>
+      </div></div>
+
+      <!-- CENA F: cartaz final -->
+      <div class="cena x" id="cF"><div class="cam" id="camF">
+        <img class="fd" id="fF" src="assets/img/fundo-b.jpg" alt="" />
+        <img class="ab" id="zF" src="assets/img/zebra-navy.webp" alt="" style="left:-10px;top:-46px;width:660px" /><img class="ab" src="assets/img/papel-2.webp" alt="" style="left:-60px;top:-110px;width:760px" />
+        <div class="t" id="f993" data-layout-allow-occlusion data-layout-allow-overlap style="left:0;width:1080px;text-align:center;top:255px;font-size:520px;text-shadow:0 10px 0 #1f2a6e">993</div>
+        <div class="t" id="fG" data-layout-allow-occlusion data-layout-allow-overlap style="left:0;width:1080px;text-align:center;top:680px;font-size:265px;color:#0b0b0b">GOLS</div>
+        <img class="ab" id="fA2" src="assets/img/festa.webp" alt="Cristiano Ronaldo comemorando de braços abertos" style="left:10px;top:840px;width:1060px" />
+        <div class="ab" id="fB2" style="left:-60px;top:1310px;width:1200px;height:700px"><img class="ab" src="assets/img/papel-1.webp" alt="" style="left:0;top:-90px;width:1200px" /><div class="ab" style="left:0;top:70px;width:1200px;height:660px;background:#1f2a6e url(assets/img/fundo-a.jpg) center/cover"></div></div>
+        <div class="t" id="fT" data-layout-allow-occlusion style="left:0;width:1080px;text-align:center;top:1385px;font-size:185px">FALTAM <span id="f7" style="display:inline-block;color:#FFD318">7</span></div>
+        <div class="t" id="fM" data-layout-allow-occlusion style="left:0;width:1080px;text-align:center;top:1555px;font-size:112px;color:#FFD318">PARA O MILÉSIMO</div>
+      </div></div>
+      <div class="ab" id="fitas" data-layout-ignore style="inset:0;overflow:hidden"><div class="fita" style="top:-260px"></div><div class="fita" style="top:140px"></div><div class="fita" style="top:540px"></div><div class="fita" style="top:940px"></div><div class="fita" style="top:1340px"></div><div class="fita" style="top:1740px"></div></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), Z = (t) => Math.max(0, t - .012), S = (s, v, t) => tl.set(s, v, Z(t)), T = (s, v, t, d, e = "expo.out") => tl.to(s, { ...v, duration: d, ease: e }, Z(t));
+      const on = (s, t) => { gsap.set(s, { opacity: 0 }); S(s, { opacity: 1 }, t); }, off = (s, t) => S(s, { opacity: 0 }, t);
+      const pula = (s, a, b, p = .1) => { const P = [[0,0],[19,-13],[-15,17],[11,22],[-21,-9],[7,-20]]; let i = 0; for (let t = a; t < b; t += p) { const q = P[i++ % 6]; S(s, { x: q[0], y: q[1] }, t); } };
+      const degraus = (s, prop, vs, t, p = .067) => vs.forEach((v, i) => S(s, { [prop]: v }, t + i * p));   // animação "em 2", 15 quadros por segundo
+      const estagio = (id, seq, t, p = .067) => { const im = [...document.querySelectorAll(id + " img")]; seq.forEach((q, i) => im.forEach((e, k) => S(e, { opacity: k === q ? 1 : 0 }, t + i * p))); };
+      const estrela = (x, y, r) => { let d = ""; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .42 : r; d += (i ? "L" : "M") + (x + Math.cos(a) * q).toFixed(1) + " " + (y + Math.sin(a) * q).toFixed(1); } return d + "Z"; };
+      $("#ests").innerHTML = [0,1,2,3,4].map((i) => `<path class="es" d="${estrela(26 + i * 32, 90, 14)}"/>`).join("");
+      // texto em volta do selo: letra por letra, para poder "escrever" girando
+      const frase = "993 GOLS AL NASSR 993 GOLS AL NASSR "; $("#seloG").innerHTML = [...frase].map((c, i) => `<text class="sl" text-anchor="middle" y="-128" transform="rotate(${(i * 360 / frase.length - 70).toFixed(1)})">${c === " " ? "" : c}</text>`).join("");
+
+      /* ===== CENA A · 0 a 1,4 s ===== */
+      pula("#fA", 0, 1.4);
+      gsap.set("#oA", { opacity: 0, transformOrigin: "50% 50%", scale: .92 });
+      S("#oA", { opacity: 1 }, 0); T("#oA", { scale: 1.1 }, 0, .24, "none"); off("#oA", .25);
+      S("#oA", { opacity: .8, scale: 1.55, x: -170, y: 60 }, .4); T("#oA", { x: -260 }, .4, .13, "none"); off("#oA", .52);
+      S("#oA", { opacity: 1, scale: 2.5, x: 40, y: 120 }, .66); T("#oA", { scale: 5.2, x: -400 }, .66, .14, "power2.in"); off("#oA", .8);
+      gsap.set("#curvas", { opacity: 0 }); S("#curvas", { opacity: .9 }, .866); T("#curvas", { x: 26, y: -18 }, .866, .4, "none");
+      // assinatura "al nassr" se escreve
+      gsap.set(["#a1", "#a2"], { scaleX: 0, transformOrigin: "0 50%" }); gsap.set("#a1", { transformOrigin: "100% 50%" });
+      T("#a1", { scaleX: 1 }, 0, .3, "power2.out"); T("#a2", { scaleX: 1 }, 0, .3, "power2.out");
+      document.querySelectorAll(".ch").forEach((e, i) => { gsap.set(e, { clipPath: "inset(0 100% 0 0)" }); T(e, { clipPath: "inset(0 -8% 0 0)" }, [.33,.53,.4,.6,.73,.86,1.0][i], .2, "steps(3)"); });
+      document.querySelectorAll(".es").forEach((e, i) => { gsap.set(e, { opacity: 0 }); S(e, { opacity: 1 }, .067 + i * .1); });
+      gsap.set("#esc", { strokeDasharray: 520, strokeDashoffset: 520 }); T("#esc", { strokeDashoffset: 0 }, .8, .3, "power2.out");
+      // zebrados pulam de lugar
+      gsap.set("#zA", { opacity: 0 }); S("#zA", { opacity: .55, x: 0, y: -390, scale: .8 }, .133); S("#zA", { x: 560, y: 250, opacity: .85, scale: .8 }, .267);
+      S("#zA", { x: 260, y: 636, scale: 1, opacity: .8 }, .333); S("#zA", { x: -42, y: 1270, scale: .95, opacity: .9 }, .666);
+      gsap.set("#zY", { clipPath: "inset(0 0 100% 0)" }); degraus("#zY", "clipPath", ["inset(0 0 88% 0)", "inset(0 0 40% 0)", "inset(0 0 0% 0)"], .2);
+      // trave: aparece embaixo, salta para o alto, centro, e assenta à direita
+      gsap.set("#tr", { opacity: 0, transformOrigin: "50% 50%" }); S("#tr", { opacity: 1, x: 268, y: 1010, scale: 1.14, rotation: 1.2 }, .2); S("#tr", { x: 300, y: 1030, scale: 1, rotation: 0 }, .267);
+      S("#tr", { x: 60, y: 250, scale: .92 }, .333); T("#tr", { scale: .87 }, .333, .14); S("#tr", { x: 252, y: 706, scale: .87 }, .6);
+      T("#tr", { x: 462, y: 325, scale: .88 }, .74, .1, "power3.inOut"); T("#tr", { scale: .94, x: 470, y: 300 }, .9, .07); T("#tr", { scale: 1, x: 492, y: 285 }, 1.04, .08);
+      on("#tr2", .73); T("#tr2", { scale: 1.06, transformOrigin: "0 100%" }, .92, .1);
+      // papel rasgado cresce em degraus da direita para a esquerda
+      gsap.set("#p1", { clipPath: "inset(0 0 0 100%)" }); degraus("#p1", "clipPath", [95, 80, 68, 58, 50, 42, 35, 30].map((v) => `polygon(${v + 4}% 0, 100% 0, 100% 100%, ${v}% 100%)`), .267); T("#p1", { y: -70 }, .9, .4, "power1.out");
+      gsap.set("#p2", { clipPath: "inset(0 100% 0 0)" }); degraus("#p2", "clipPath", ["inset(0 72% 0 0)", "inset(0 58% 0 0)", "inset(0 40% 0 0)", "inset(0 26% 0 0)", "inset(0 0% 0 0)"], .267); T("#p2", { y: -130 }, .9, .15, "power2.in");
+      // GOL
+      gsap.set("#g0", { opacity: 0, letterSpacing: ".1em", x: -60 }); S("#g0", { opacity: 1 }, .32); T("#g0", { letterSpacing: "-.035em", x: 0, scale: .92 }, .32, .12, "power3.out"); off("#g0", .52);
+      ["#g1", "#g2"].forEach((g, i) => { gsap.set(g, { opacity: 0, scale: .55, transformOrigin: i ? "60% 50%" : "50% 50%", x: i ? 60 : 110, y: i ? 70 : 60 }); S(g, { opacity: 1 }, .65);
+        T(g, { scale: .98, x: 0, y: 0 }, .68, .1); T(g, { scale: 1.42, x: i ? 34 : 12, y: i ? 36 : 14 }, .82, .12, "power2.inOut"); T(g, { scale: 1.12, x: i ? -4 : 0 }, .96, .08, "power2.in"); T(g, { scale: .62, x: i ? 40 : 62 }, 1.03, .15, "power2.out"); });
+      // mergulho na assinatura e recuo
+      gsap.set("#camA", { transformOrigin: "52% 49.5%" }); T("#camA", { scale: 5.2 }, 1.14, .07, "power3.in"); T("#camA", { scale: 2.1, rotation: -2 }, 1.22, .17, "power2.out");
+
+      /* ===== CENA B · 1,4 s em diante ===== */
+      off("#cA", 1.4); S("#cB", { opacity: 1 }, 1.4); pula("#fB", 1.4, 7.6);
+      gsap.set("#camB", { transformOrigin: "50% 50%", scale: 2.4, rotation: -24 }); S("#camB", { scale: 1.12, rotation: 0 }, 1.467); T("#camB", { scale: 1 }, 1.6, .35);
+      estagio("#s1", [4], 1.4); gsap.set("#s2 img", { opacity: 0 });
+      gsap.set("#s1", { y: -240 }); S("#s1", { y: -640 }, 1.467); T("#s1", { y: 0 }, 1.6, .36, "power3.out");
+      // nome: estoura maior que a tela e recua
+      on("#n1", 1.53); gsap.set("#n1", { transformOrigin: "42% 50%", scale: 1.35 }); T("#n1", { scale: 1.95, y: -30 }, 1.56, .11, "power2.out"); T("#n1", { scale: .98, y: 0 }, 1.8, .15, "power3.inOut"); T("#n1", { scale: 1 }, 1.95, .4, "none");
+      gsap.set("#oB", { opacity: 0 }); S("#oB", { opacity: 1, x: -260, y: 0 }, 1.66); S("#oB", { scale: 1.75, transformOrigin: "0 50%", x: -120, y: -40 }, 1.8); T("#oB", { x: -330 }, 1.8, .3, "none"); S("#oB", { scale: 1, x: -420, y: 60 }, 2.1); T("#oB", { x: -560 }, 2.1, .3, "none"); off("#oB", 2.42);
+      document.querySelectorAll(".sl").forEach((e, i) => { gsap.set(e, { opacity: 0 }); S(e, { opacity: 1 }, 1.56 + i * .029); });
+      gsap.set("#seloG", { svgOrigin: "0 0", rotation: -40 }); T("#seloG", { rotation: 95 }, 1.5, 1.4, "none");
+      gsap.set("#seloB", { scale: 0, transformOrigin: "50% 50%", rotation: -50 }); T("#seloB", { scale: 1 }, 1.6, .16, "back.out(1.5)"); T("#seloB", { rotation: 6 }, 1.6, 1.0, "none");
+      T("#selo", { scale: 0, x: 40, transformOrigin: "50% 50%" }, 2.62, .24, "power2.in");
+      // fio vira cartão de grama; rosto se desfaz em grãos
+      gsap.set("#card", { clipPath: "inset(100% 0% 0% 0%)" }); S("#card", { clipPath: "inset(99.6% 0% 0% 0%)" }, 2.06); T("#card", { clipPath: "inset(97% 0% 0% 0%)" }, 2.07, .06, "none"); T("#card", { clipPath: "inset(18% 0% 0% 0%)" }, 2.13, .27, "power1.inOut"); T("#card", { clipPath: "inset(0% 0% 0% 0%)" }, 2.4, .3, "expo.out");
+      T("#s1", { y: -190 }, 2.13, .09, "power2.in"); estagio("#s1", [3, 2, 2, 1, 0], 2.18); T("#s1", { y: 70, scale: 1.12 }, 2.22, .2, "none"); off("#s1 img", 2.46);
+      off("#n1", 2.44);
+      // o atleta sobe de dentro do cartão
+      gsap.set("#atl", { y: 1190 }); T("#atl", { y: 950 }, 2.36, .06, "none"); T("#atl", { y: 0 }, 2.42, .62, "power4.out");
+      // papel e zebrado do alto entram em degraus
+      gsap.set("#p3", { clipPath: "inset(0 100% 0 0)" }); degraus("#p3", "clipPath", ["inset(0 60% 0 0)", "inset(0 30% 0 0)", "inset(0 0% 0 0)"], 2.267);
+      gsap.set(["#zN", "#p5"], { clipPath: "inset(0 100% 0 0)" }); degraus("#zN", "clipPath", [70, 62, 52, 40, 28, 20, 10, 0].map((v) => `inset(0 ${v}% 0 0)`), 2.4); degraus("#p5", "clipPath", [60, 50, 40, 30, 15, 0].map((v) => `inset(0 ${v}% 0 0)`), 2.4);
+      gsap.set("#p4", { y: 150 }); T("#p4", { y: 40 }, 2.06, .3);
+      estagio("#s2", [0, 1, 2, 3, 4], 2.74, .05); gsap.set("#s2", { x: 60 }); T("#s2", { x: 0 }, 2.74, .3);
+      document.querySelectorAll("#crest > *").forEach((e, i) => { gsap.set(e, { strokeDasharray: 2200, strokeDashoffset: 2200 }); T(e, { strokeDashoffset: 0 }, 2.72 + i * .03, .55, "power1.inOut"); });
+      on("#tinta", 2.79); gsap.set("#tinta", { clipPath: "inset(0 0 70% 0)" }); degraus("#tinta", "clipPath", ["inset(0 0 45% 0)", "inset(0 0 15% 0)", "inset(0 0 0% 0)"], 2.8);
+      // assinatura "gol 993"
+      gsap.set("#b1", { scaleX: 0, transformOrigin: "100% 50%" }); gsap.set("#b2", { scaleX: 0, transformOrigin: "30% 50%" }); T("#b1", { scaleX: 1 }, 2.92, .35, "power1.out"); T("#b2", { scaleX: 1 }, 2.92, .35, "power1.out");
+      document.querySelectorAll(".cb").forEach((e, i) => { gsap.set(e, { clipPath: "inset(0 100% 0 0)" }); T(e, { clipPath: "inset(0 -8% 0 0)" }, [3.13,3.24,3.35,3.2,3.31,3.42,3.52][i], .2, "steps(3)"); });
+      // batida de câmera 3,5 a 3,93
+      gsap.set("#camB", { transformOrigin: "50% 50%" }); T("#camB", { scale: 1.05 }, 3.4, .13, "power1.in"); T("#camB", { scale: 1.5 }, 3.53, .16, "power2.in"); S("#camB", { scale: .8 }, 3.72); T("#camB", { scale: 1 }, 3.74, .2, "expo.out");
+      T("#camB", { scale: 1.012 }, 3.95, .64, "none");
+      /* ===== CENA C · contagem, na batida (140 BPM: 0,4286 s) ===== */
+      off("#cB", 4.244); S("#cC", { opacity: 1 }, 4.244); off("#cC", 5.959);
+      [4.244, 4.673, 4.887, 5.101, 5.316, 5.53, 5.744].forEach((t, i) => { const q = "#q" + (986 + i), f = [5.959, 5.744, 5.53, 5.316, 5.101, 4.887, 4.673][6 - i];
+        S(q, { opacity: 1 }, t); off(q, f); gsap.set(q + " .t", { transformOrigin: "50% 50%" }); S(q + " .t", { scale: 1.35 }, t); T(q + " .t", { scale: 1 }, t, .15, "power3.out");
+        const m = q + " img:last-child"; S(m, i % 2 ? { x: 90 } : { y: 110 }, t); T(m, { x: 0, y: 0 }, t, .18, "power3.out"); });
+      gsap.set("#camC", { transformOrigin: "50% 40%" }); T("#camC", { scale: 1.12 }, 4.3, 1.65, "power2.in");
+      /* ===== CENA D · 993 GOLS ===== */
+      S("#cD", { opacity: 1 }, 5.959); off("#cD", 9.387); pula("#fD", 5.96, 7.67); pula("#fD2", 7.68, 9.38);
+      gsap.set(["#d993", "#dG", "#e993", "#eG", "#camD"], { transformOrigin: "50% 50%" });
+      S("#d993", { scale: 2.2 }, 5.959); T("#d993", { scale: .95 }, 5.97, .14, "power3.in"); T("#d993", { scale: 1 }, 6.12, .2, "back.out(2)");
+      gsap.set("#dA", { y: 700 }); T("#dA", { y: 0 }, 6.05, .42, "power4.out"); T("#dA", { scale: 1.05, transformOrigin: "50% 100%" }, 6.5, 1.15, "none");
+      gsap.set("#dF", { scaleX: 0, transformOrigin: "0 50%", rotation: -4 }); T("#dF", { scaleX: 1 }, 6.36, .14, "power3.out");
+      gsap.set("#dG", { opacity: 0, rotation: -4 }); S("#dG", { opacity: 1, x: 900 }, 6.387); T("#dG", { x: 0 }, 6.387, .2, "power4.out"); T("#dG", { scale: 1.07 }, 6.816, .06, "none"); T("#dG", { scale: 1 }, 6.89, .2, "power2.out");
+      T("#camD", { scale: 1.05, rotation: -1 }, 6.65, .95, "none");
+      // virada: fundo azul, perfil, GOLS do tamanho do número
+      S("#d2", { opacity: 1 }, 7.673); off("#d1", 7.673); S("#camD", { scale: 1.3, rotation: 3 }, 7.673); T("#camD", { scale: 1, rotation: 0 }, 7.68, .3, "power4.out");
+      document.querySelectorAll(".ln").forEach((e, i) => { S(e, { x: i % 2 ? -260 : 0 }, 7.673); T(e, { x: i % 2 ? 60 : -420 }, 7.673, 1.75, "none"); });
+      S("#e993", { x: -1000 }, 7.673); T("#e993", { x: 0 }, 7.68, .22, "power4.out"); S("#eG", { x: 1000 }, 7.673); T("#eG", { x: 0 }, 7.76, .24, "power4.out");
+      gsap.set("#dB", { y: 900 }); T("#dB", { y: 0 }, 7.84, .4, "power4.out"); [8.53, 8.744].forEach((t) => { T(["#e993", "#eG"], { scale: 1.06 }, t, .05, "none"); T(["#e993", "#eG"], { scale: 1 }, t + .06, .13, "power2.out"); });
+      T("#camD", { scale: 1.06 }, 8.0, 1.12, "none"); T("#camD", { scale: 4.2, rotation: -6 }, 9.14, .24, "power3.in");
+      /* ===== CENA E · FALTAM 7 PARA O MILÉSIMO ===== */
+      S("#cE", { opacity: 1 }, 9.387); off("#cE", 12.867); pula("#fE", 9.39, 13.0);
+      gsap.set(["#camE", "#eF", "#e7", "#eM", ".cx"], { transformOrigin: "50% 50%" }); S("#camE", { scale: .82 }, 9.387); T("#camE", { scale: 1 }, 9.39, .24, "expo.out"); S("#fE", { scale: 1.3 }, 9.387); S("#fE", { scale: 1 }, 9.7);
+      S("#eF", { scale: 1.7 }, 9.387); T("#eF", { scale: 1 }, 9.39, .2, "power4.out");
+      gsap.set("#e7", { opacity: 0 }); S("#e7", { opacity: 1, scale: 3.2, rotation: 14 }, 9.74); T("#e7", { scale: .94, rotation: 0 }, 9.74, .1, "power2.in"); T("#e7", { scale: 1 }, 9.85, .25, "back.out(2.5)");
+      T("#camE", { y: 26, rotation: 1 }, 9.84, .04, "none"); T("#camE", { y: -14, rotation: -.6 }, 9.89, .05, "none"); T("#camE", { y: 0, rotation: 0 }, 9.95, .12);
+      on("#eO", 9.84); gsap.set("#eO", { transformOrigin: "50% 50%" }); T("#eO", { x: 90, scale: 1.12 }, 9.84, 3.1, "none");
+      gsap.set(["#eT", "#eZ"], { opacity: 0 }); S("#eT", { opacity: 1, x: 120, y: -200 }, 9.816); S("#eT", { x: 0, y: 0 }, 9.95); S("#eT", { x: -620, y: 60 }, 11.10); S("#eT", { x: 0, y: -120 }, 11.959); S("#eZ", { opacity: .8, x: 0 }, 9.88); S("#eZ", { x: 540, y: -80 }, 10.673); S("#eZ", { x: 0, y: 100 }, 11.53);
+      gsap.set("#eP", { y: 260 }); T("#eP", { y: 0 }, 9.95, .3);
+      gsap.set("#eM", { clipPath: "inset(-10% 100% -10% 0)" }); T("#eM", { clipPath: "inset(-10% -3% -10% 0)" }, 10.673, .3, "steps(6)"); T("#eM", { scale: 1.06 }, 11.0, .1, "power2.out"); T("#eM", { scale: 1 }, 11.1, .2);
+      // os sete que faltam: 994 a 1000, um por meia batida
+      document.querySelectorAll(".cx").forEach((e, i) => { const t = 11.101 + i * .2143, u = i === 6; gsap.set(e, { opacity: 0 }); S(e, { opacity: 1, scale: 2 }, t); T(e, { scale: 1 }, t, .11, "power3.in");
+        S(e, { backgroundColor: "#FFD318", color: "#1f2a6e" }, t); if (!u) S(e, { backgroundColor: "rgba(0,0,0,0)", color: "#FFD318" }, t + .2143);
+        T("#e7", { scale: 1.035 }, t, .05, "none"); T("#e7", { scale: 1 }, t + .06, .12, "none"); });
+      T("#camE", { scale: 1.05 }, 11.1, 1.7, "none");
+      // fitas amarelas fecham a tela e abrem no cartaz
+      gsap.set("#fitas", { rotation: -8, scale: 1.25 }); gsap.set(".fita", { x: -2200 }); document.querySelectorAll(".fita").forEach((e, i) => { const o = i * .012, q = i % 2 ? 1 : -1; S(e, { x: 2200 * q }, 12.7); T(e, { x: 0 }, 12.72 + o, .1, "power3.out"); T(e, { x: -2200 * q }, 12.84 + o, .2, "power1.in"); });
+      /* ===== CENA F · cartaz ===== */
+      S("#cF", { opacity: 1 }, 12.867); pula("#fF", 13.02, 16.8, .133);
+      gsap.set(["#f993", "#fG", "#fT", "#fM", "#f7", "#camF"], { transformOrigin: "50% 50%" });
+      S("#f993", { scale: 1.5 }, 12.867); T("#f993", { scale: 1 }, 12.93, .24, "power4.out"); gsap.set("#fG", { y: 260, opacity: 0 }); S("#fG", { opacity: 1 }, 13.2); T("#fG", { y: 0 }, 13.2, .22, "power4.out");
+      gsap.set("#fA2", { y: 1000 }); T("#fA2", { y: 0 }, 13.18, .45, "power4.out"); gsap.set("#fB2", { y: 620 }); T("#fB2", { y: 0 }, 13.08, .26, "power4.out");
+      gsap.set(["#fT", "#fM"], { opacity: 0 }); S("#fT", { opacity: 1, x: -1000 }, 13.6); T("#fT", { x: 0 }, 13.6, .22, "power4.out"); S("#fM", { opacity: 1, x: 1000 }, 13.72); T("#fM", { x: 0 }, 13.72, .22, "power4.out");
+      [14.53, 15.387].forEach((t) => { T("#f7", { scale: 1.18, rotation: -6 }, t, .06, "none"); T("#f7", { scale: 1, rotation: 0 }, t + .07, .3, "back.out(2)"); T(["#f993", "#fG"], { scale: 1.035 }, t, .06, "none"); T(["#f993", "#fG"], { scale: 1 }, t + .07, .3, "power2.out"); });
+      T("#camF", { scale: 1.03 }, 13.8, 3.0, "none");
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
