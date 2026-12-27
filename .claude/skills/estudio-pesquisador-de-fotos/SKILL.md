@@ -13,6 +13,8 @@ Dono de `estudio/assets/fotos.json`.
    Caminho que funciona aqui, em um minuto:
    - WebSearch com `allowed_domains: ["x.com"]` e o nome da pessoa e do clube, em português, inglês e na língua do país: aparecem posts do **perfil oficial do clube, da liga ou da seleção**. Faça de 2 a 4 buscas.
    - `node cli.mjs foto trazer pedidos/<id>/fotos <link do post> <link do post>` baixa as fotos em tamanho original, monta `folha.jpg` numerada e anota a origem em `origem.json`. Abra a folha e escolha pela pose. Também aceita página de clube e de liga e link direto de imagem.
+   - Post de vídeo responde "post sem foto": siga para o próximo.
+   - O escudo do clube no canto da foto oficial é normal: deixe fora do recorte. Marca de agência ou jornal bloqueia a foto.
    - Prefira foto limpa. Arte pronta do clube, com letra e moldura, só se a pessoa sair inteira no recorte.
    - Wikimedia Commons e Openverse têm licença clara, mas limitam o uso: uma tentativa basta. 403 ou 429, passe adiante.
    - Recorte de foto de jogo: `node cli.mjs recortar foto.jpg saida.png --metodo ia --caixa x,y,w,h`, com a caixa em pixels em volta da pessoa.
