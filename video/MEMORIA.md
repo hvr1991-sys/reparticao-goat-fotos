@@ -131,3 +131,6 @@ fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já est
 - **Giro especial sem narração** (dez/2026, `projetos/giro-natal-2026-film/`, 69 s): mesmo motor do `giro-2212-film`; `sem_voz.py` inventa os tempos (cortes na batida, leitura garantida) e a trilha
   fica cheia. Se a narração chegar depois, seguir "Como refazer" no `CREDITOS.md` do projeto. `cima=1` numa batida põe a palavra na frente do recorte quando um braço cobriria uma letra;
   grupo de jogadores e braços erguidos: descer o recorte até a palavra ficar livre. Neymar no Santos e fotos novas de clubes ainda faltam no banco `fotos/`.
+- **Anime 2D gerado por IA** (dez/2026, `projetos/anime-cristiano-film/`, 50 s, ainda sem retorno do dono): quadros no Nano Banana Pro usando quadros da própria referência como estilo
+  (uma pose só, trocando a camisa por edição) → Kling 2.5 com quadro inicial/final (325 créditos por 5 s em 1080p, ~4 min) → `gerar.py` monta câmera, lascas brancas, textos e cartaz em PIL (1 min de render) e `som.py` a trilha com SFX.
+  Conferir sempre: número da camisa nas costas (o modelo inventa), bola entrando no gol (dar o quadro final com a bola na rede) e número por clube (no Sporting ele não era 7). 7.500 créditos no total, 1.120 só da trilha.
