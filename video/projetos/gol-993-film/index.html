@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Saira"; font-weight: 700; src: url("assets/fonts/Saira-BoldItalic.woff2") format("woff2"); }
+      @font-face { font-family: "Oxanium"; font-weight: 500; src: url("assets/fonts/Oxanium-500.woff2") format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #1f2a6e; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .cena, .cam { position: absolute; inset: 0; }
+      .cena { overflow: hidden; } #cB { opacity: 0; }
+      .ab { position: absolute; display: block; }
+      .fd { position: absolute; left: -80px; top: -80px; width: 1240px; height: 2080px; }
+      .t { position: absolute; white-space: nowrap; line-height: 1; font-family: "Saira"; font-weight: 700; color: #fff; letter-spacing: -.035em; }
+      #s1 img, #s2 img { width: 1000px; }
+      .oco { color: transparent; -webkit-text-stroke: 1.6px rgba(255,255,255,.62); }
+      /* texto impresso: furinhos de retícula dentro da letra, como na referência */
+      .imp { background: radial-gradient(circle at 50% 50%, #aab0dc 0 1.5px, #fff 2.3px) 0 0 / 8px 8px; -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .lk { position: absolute; } .lk i { position: absolute; display: block; height: 7px; background: currentColor; }
+      .lk b { position: absolute; font-family: "Oxanium"; font-weight: 500; line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="7.6" data-width="1080" data-height="1920">
+      <!-- CENA A: papel azul-marinho -->
+      <div class="cena" id="cA"><div class="cam" id="camA">
+        <img class="fd" id="fA" src="assets/img/fundo-a.jpg" alt="" />
+        <svg class="ab" id="curvas" data-layout-ignore viewBox="0 0 1080 1920" style="left:0;top:0;width:1080px;height:1920px" fill="none" stroke="#4a7bea" stroke-width="3"><path d="M455 0 C420 180 440 330 520 480" /><path d="M620 0 C600 240 700 420 1080 520" /><path d="M470 1860 C500 1560 720 1400 1080 1370" /><path d="M720 1720 C760 1590 900 1540 1080 1540" /></svg>
+        <img class="ab" id="zA" src="assets/img/zebra-azul.webp" alt="" style="left:0;top:0;width:590px" />
+        <img class="ab" id="zY" src="assets/img/zebra-amarela.webp" alt="" style="left:-104px;top:960px;width:160px" />
+        <div class="t oco" id="oA" data-layout-ignore style="left:-30px;top:640px;font-size:640px">GOL</div>
+        <img class="ab" id="tr2" src="assets/img/trave.jpg" alt="" style="left:-300px;top:1360px;width:730px" />
+        <img class="ab" id="p1" src="assets/img/papel-1.webp" alt="" style="left:-60px;top:1500px;width:1240px" />
+        <img class="ab" id="p2" src="assets/img/papel-2.webp" alt="" style="left:-120px;top:-60px;width:660px" />
+        <img class="ab" id="tr" src="assets/img/trave.jpg" alt="Trave" style="left:0;top:0;width:560px" />
+        <div class="t imp" id="g0" style="left:120px;top:770px;font-size:420px">GOL</div>
+        <div class="t imp" id="g1" data-layout-allow-occlusion data-layout-allow-overlap style="left:36px;top:560px;font-size:270px">GOL</div>
+        <div class="t imp" id="g2" data-layout-allow-occlusion style="left:548px;top:1130px;font-size:270px">993</div>
+        <div class="lk" id="lkA" data-layout-ignore style="left:300px;top:872px;width:460px;height:150px;color:#FFD318">
+          <i id="a1" style="left:0;top:0;width:265px"></i><i id="a2" style="left:0;top:142px;width:250px"></i>
+          <b class="ch" style="left:0;top:16px;font-size:92px">a</b><b class="ch" style="left:52px;top:16px;font-size:92px">l</b>
+          <b class="ch" style="left:88px;top:50px;font-size:92px">n</b><b class="ch" style="left:140px;top:50px;font-size:92px">a</b><b class="ch" style="left:192px;top:50px;font-size:92px">s</b><b class="ch" style="left:239px;top:50px;font-size:92px">s</b><b class="ch" style="left:286px;top:50px;font-size:92px">r</b>
+          <svg class="ab" style="left:330px;top:-14px;width:180px;height:180px;overflow:visible" viewBox="0 0 180 180" fill="none" stroke="#FFD318" stroke-width="3.5">
+            <path id="esc" d="M90 4 C108 18 136 22 156 18 C164 60 166 120 90 172 C14 120 16 60 24 18 C44 22 72 18 90 4 Z" />
+            <g id="ests" fill="#FFD318" stroke="none"></g>
+          </svg>
+        </div>
+      </div></div>
+
+      <!-- CENA B: tecido amarelo -->
+      <div class="cena" id="cB"><div class="cam" id="camB">
+        <img class="fd" id="fB" src="assets/img/fundo-b.jpg" alt="" />
+        <img class="ab" id="p3" src="assets/img/papel-3.webp" alt="" style="left:-130px;top:470px;width:400px" />
+        <img class="ab" id="zN" src="assets/img/zebra-navy.webp" alt="" style="left:-10px;top:-46px;width:660px" />
+        <img class="ab" id="p5" src="assets/img/papel-2.webp" alt="" style="left:-60px;top:-110px;width:760px" />
+        <img class="ab" id="p4" src="assets/img/papel-4.webp" alt="" style="left:-70px;top:1760px;width:1240px" />
+        <div class="t oco" id="oB" data-layout-ignore style="left:0;top:900px;font-size:430px">CRISTIANO</div>
+        <svg class="ab" id="crest" data-layout-ignore viewBox="0 0 560 860" style="left:-150px;top:1010px;width:560px;height:860px;overflow:visible" fill="none" stroke="#0b0b0b" stroke-width="4.5">
+          <path d="M268 10 L286 62 L341 62 L297 95 L313 148 L268 116 L223 148 L239 95 L195 62 L250 62 Z" />
+          <circle cx="262" cy="500" r="290" /><circle cx="262" cy="500" r="268" />
+          <path d="M-8 440 H532 M-8 640 H532" /><path d="M210 236 V440 M314 236 V440 M210 640 V764 M314 640 V764" /><path d="M210 330 H60 M314 330 H464" />
+          <text x="296" y="590" text-anchor="middle" font-family="Saira" font-weight="700" font-size="170" letter-spacing="-6">CR7</text>
+        </svg>
+        <img class="ab" id="tinta" src="assets/img/tinta.webp" alt="" style="left:236px;top:1590px;width:230px;transform:rotate(24deg)" />
+        <div id="s1" class="ab" data-layout-ignore style="left:-186px;top:-20px;width:1000px;height:1160px"><img class="ab" src="assets/img/st-0.webp" alt="" /><img class="ab" src="assets/img/st-1.webp" alt="" /><img class="ab" src="assets/img/st-2.webp" alt="" /><img class="ab" src="assets/img/st-3.webp" alt="" /><img class="ab" src="assets/img/st-4.webp" alt="" /></div>
+        <div id="s2" class="ab" data-layout-ignore style="left:532px;top:252px;width:1000px;height:1160px"><img class="ab" src="assets/img/st-0.webp" alt="" /><img class="ab" src="assets/img/st-1.webp" alt="" /><img class="ab" src="assets/img/st-2.webp" alt="" /><img class="ab" src="assets/img/st-3.webp" alt="" /><img class="ab" src="assets/img/st-4.webp" alt="" /></div>
+        <div class="t" id="n1" data-layout-allow-occlusion style="left:44px;top:944px;font-size:196px">RONALDO</div>
+        <div class="lk" id="lkB" data-layout-ignore style="left:640px;top:1604px;width:390px;height:210px;color:#0b0b0b">
+          <i id="b1" style="left:0;top:0;width:300px;height:10px"></i><i id="b2" style="left:0;top:200px;width:392px;height:10px"></i>
+          <b class="cb" style="left:-2px;top:12px;font-size:120px">g</b><b class="cb" style="left:66px;top:12px;font-size:120px">o</b><b class="cb" style="left:138px;top:12px;font-size:120px">l</b>
+          <b class="cb" style="left:178px;top:74px;font-size:132px">9</b><b class="cb" style="left:250px;top:74px;font-size:132px">9</b><b class="cb" style="left:322px;top:74px;font-size:132px">3</b>
+        </div>
+        <div class="ab" id="card" style="left:195px;top:480px;width:670px;height:1045px;background:url(assets/img/grama.jpg) center/760px 1130px"></div>
+        <!-- o atleta sai de dentro do cartão: cortado só na base dele, a cabeça passa por cima -->
+        <div class="ab" id="jan" style="left:0;top:0;width:1080px;height:1525px;overflow:hidden"><img class="ab" id="atl" src="assets/img/atleta.webp" alt="Cristiano Ronaldo de braços cruzados com a camisa do Al Nassr" style="left:149px;top:340px;width:764px" /></div>
+        <svg class="ab" id="selo" data-layout-ignore viewBox="-190 -190 380 380" style="left:650px;top:440px;width:380px;height:380px;overflow:visible">
+          <g id="seloG" fill="#fff" font-family="Saira" font-weight="700" font-size="44"></g>
+          <path id="seloB" fill="#fff" d="M0 -84 C18 -72 42 -70 62 -76 C72 -30 74 40 0 88 C-74 40 -72 -30 -62 -76 C-42 -70 -18 -72 0 -84 Z" />
+        </svg>
+        <div class="t" id="n2" data-layout-allow-overlap style="left:0;width:1080px;text-align:center;top:866px;font-size:166px;text-shadow:0 5px 0 rgba(20,30,90,.55),0 0 26px rgba(20,30,90,.35)">GOL 993</div>
+      </div></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), Z = (t) => Math.max(0, t - .012), S = (s, v, t) => tl.set(s, v, Z(t)), T = (s, v, t, d, e = "expo.out") => tl.to(s, { ...v, duration: d, ease: e }, Z(t));
+      const on = (s, t) => { gsap.set(s, { opacity: 0 }); S(s, { opacity: 1 }, t); }, off = (s, t) => S(s, { opacity: 0 }, t);
+      const pula = (s, a, b, p = .1) => { const P = [[0,0],[19,-13],[-15,17],[11,22],[-21,-9],[7,-20]]; let i = 0; for (let t = a; t < b; t += p) { const q = P[i++ % 6]; S(s, { x: q[0], y: q[1] }, t); } };
+      const degraus = (s, prop, vs, t, p = .067) => vs.forEach((v, i) => S(s, { [prop]: v }, t + i * p));   // animação "em 2", 15 quadros por segundo
+      const estagio = (id, seq, t, p = .067) => { const im = [...document.querySelectorAll(id + " img")]; seq.forEach((q, i) => im.forEach((e, k) => S(e, { opacity: k === q ? 1 : 0 }, t + i * p))); };
+      const estrela = (x, y, r) => { let d = ""; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .42 : r; d += (i ? "L" : "M") + (x + Math.cos(a) * q).toFixed(1) + " " + (y + Math.sin(a) * q).toFixed(1); } return d + "Z"; };
+      $("#ests").innerHTML = [0,1,2,3,4].map((i) => `<path class="es" d="${estrela(26 + i * 32, 90, 14)}"/>`).join("");
+      // texto em volta do selo: letra por letra, para poder "escrever" girando
+      const frase = "GOL 993 AL NASSR  GOL 993 AL NASSR  "; $("#seloG").innerHTML = [...frase].map((c, i) => `<text class="sl" text-anchor="middle" y="-128" transform="rotate(${(i * 360 / frase.length - 70).toFixed(1)})">${c === " " ? "" : c}</text>`).join("");
+
+      /* ===== CENA A · 0 a 1,4 s ===== */
+      pula("#fA", 0, 1.4);
+      gsap.set("#oA", { opacity: 0, transformOrigin: "50% 50%", scale: .92 });
+      S("#oA", { opacity: 1 }, 0); T("#oA", { scale: 1.1 }, 0, .24, "none"); off("#oA", .25);
+      S("#oA", { opacity: .8, scale: 1.55, x: -170, y: 60 }, .4); T("#oA", { x: -260 }, .4, .13, "none"); off("#oA", .52);
+      S("#oA", { opacity: 1, scale: 2.5, x: 40, y: 120 }, .66); T("#oA", { scale: 5.2, x: -400 }, .66, .14, "power2.in"); off("#oA", .8);
+      gsap.set("#curvas", { opacity: 0 }); S("#curvas", { opacity: .9 }, .866); T("#curvas", { x: 26, y: -18 }, .866, .4, "none");
+      // assinatura "al nassr" se escreve
+      gsap.set(["#a1", "#a2"], { scaleX: 0, transformOrigin: "0 50%" }); gsap.set("#a1", { transformOrigin: "100% 50%" });
+      T("#a1", { scaleX: 1 }, 0, .3, "power2.out"); T("#a2", { scaleX: 1 }, 0, .3, "power2.out");
+      document.querySelectorAll(".ch").forEach((e, i) => { gsap.set(e, { clipPath: "inset(0 100% 0 0)" }); T(e, { clipPath: "inset(0 -8% 0 0)" }, [.33,.53,.4,.6,.73,.86,1.0][i], .2, "steps(3)"); });
+      document.querySelectorAll(".es").forEach((e, i) => { gsap.set(e, { opacity: 0 }); S(e, { opacity: 1 }, .067 + i * .1); });
+      gsap.set("#esc", { strokeDasharray: 520, strokeDashoffset: 520 }); T("#esc", { strokeDashoffset: 0 }, .8, .3, "power2.out");
+      // zebrados pulam de lugar
+      gsap.set("#zA", { opacity: 0 }); S("#zA", { opacity: .55, x: 0, y: -390, scale: .8 }, .133); S("#zA", { x: 560, y: 250, opacity: .85, scale: .8 }, .267);
+      S("#zA", { x: 260, y: 636, scale: 1, opacity: .8 }, .333); S("#zA", { x: -42, y: 1270, scale: .95, opacity: .9 }, .666);
+      gsap.set("#zY", { clipPath: "inset(0 0 100% 0)" }); degraus("#zY", "clipPath", ["inset(0 0 88% 0)", "inset(0 0 40% 0)", "inset(0 0 0% 0)"], .2);
+      // trave: aparece embaixo, salta para o alto, centro, e assenta à direita
+      gsap.set("#tr", { opacity: 0, transformOrigin: "50% 50%" }); S("#tr", { opacity: 1, x: 268, y: 1010, scale: 1.14, rotation: 1.2 }, .2); S("#tr", { x: 300, y: 1030, scale: 1, rotation: 0 }, .267);
+      S("#tr", { x: 60, y: 250, scale: .92 }, .333); T("#tr", { scale: .87 }, .333, .14); S("#tr", { x: 252, y: 706, scale: .87 }, .6);
+      T("#tr", { x: 462, y: 325, scale: .88 }, .74, .1, "power3.inOut"); T("#tr", { scale: .94, x: 470, y: 300 }, .9, .07); T("#tr", { scale: 1, x: 492, y: 285 }, 1.04, .08);
+      on("#tr2", .73); T("#tr2", { scale: 1.06, transformOrigin: "0 100%" }, .92, .1);
+      // papel rasgado cresce em degraus da direita para a esquerda
+      gsap.set("#p1", { clipPath: "inset(0 0 0 100%)" }); degraus("#p1", "clipPath", [95, 80, 68, 58, 50, 42, 35, 30].map((v) => `polygon(${v + 4}% 0, 100% 0, 100% 100%, ${v}% 100%)`), .267); T("#p1", { y: -70 }, .9, .4, "power1.out");
+      gsap.set("#p2", { clipPath: "inset(0 100% 0 0)" }); degraus("#p2", "clipPath", ["inset(0 72% 0 0)", "inset(0 58% 0 0)", "inset(0 40% 0 0)", "inset(0 26% 0 0)", "inset(0 0% 0 0)"], .267); T("#p2", { y: -130 }, .9, .15, "power2.in");
+      // GOL
+      gsap.set("#g0", { opacity: 0, letterSpacing: ".1em", x: -60 }); S("#g0", { opacity: 1 }, .32); T("#g0", { letterSpacing: "-.035em", x: 0, scale: .92 }, .32, .12, "power3.out"); off("#g0", .52);
+      ["#g1", "#g2"].forEach((g, i) => { gsap.set(g, { opacity: 0, scale: .55, transformOrigin: i ? "60% 50%" : "50% 50%", x: i ? 60 : 110, y: i ? 70 : 60 }); S(g, { opacity: 1 }, .65);
+        T(g, { scale: .98, x: 0, y: 0 }, .68, .1); T(g, { scale: 1.42, x: i ? 34 : 12, y: i ? 36 : 14 }, .82, .12, "power2.inOut"); T(g, { scale: 1.12, x: i ? -4 : 0 }, .96, .08, "power2.in"); T(g, { scale: .62, x: i ? 40 : 62 }, 1.03, .15, "power2.out"); });
+      // mergulho na assinatura e recuo
+      gsap.set("#camA", { transformOrigin: "52% 49.5%" }); T("#camA", { scale: 5.2 }, 1.14, .07, "power3.in"); T("#camA", { scale: 2.1, rotation: -2 }, 1.22, .17, "power2.out");
+
+      /* ===== CENA B · 1,4 s em diante ===== */
+      off("#cA", 1.4); S("#cB", { opacity: 1 }, 1.4); pula("#fB", 1.4, 7.6);
+      gsap.set("#camB", { transformOrigin: "50% 50%", scale: 2.4, rotation: -24 }); S("#camB", { scale: 1.12, rotation: 0 }, 1.467); T("#camB", { scale: 1 }, 1.6, .35);
+      estagio("#s1", [4], 1.4); gsap.set("#s2 img", { opacity: 0 });
+      gsap.set("#s1", { y: -240 }); S("#s1", { y: -640 }, 1.467); T("#s1", { y: 0 }, 1.6, .36, "power3.out");
+      // nome: estoura maior que a tela e recua
+      on("#n1", 1.53); gsap.set("#n1", { transformOrigin: "42% 50%", scale: 1.35 }); T("#n1", { scale: 1.95, y: -30 }, 1.56, .11, "power2.out"); T("#n1", { scale: .98, y: 0 }, 1.8, .15, "power3.inOut"); T("#n1", { scale: 1 }, 1.95, .4, "none");
+      gsap.set("#oB", { opacity: 0 }); S("#oB", { opacity: 1, x: -260, y: 0 }, 1.66); S("#oB", { scale: 1.75, transformOrigin: "0 50%", x: -120, y: -40 }, 1.8); T("#oB", { x: -330 }, 1.8, .3, "none"); S("#oB", { scale: 1, x: -420, y: 60 }, 2.1); T("#oB", { x: -560 }, 2.1, .3, "none"); off("#oB", 2.42);
+      document.querySelectorAll(".sl").forEach((e, i) => { gsap.set(e, { opacity: 0 }); S(e, { opacity: 1 }, 1.56 + i * .029); });
+      gsap.set("#seloG", { svgOrigin: "0 0", rotation: -40 }); T("#seloG", { rotation: 95 }, 1.5, 1.4, "none");
+      gsap.set("#seloB", { scale: 0, transformOrigin: "50% 50%", rotation: -50 }); T("#seloB", { scale: 1 }, 1.6, .16, "back.out(1.5)"); T("#seloB", { rotation: 6 }, 1.6, 1.0, "none");
+      T("#selo", { scale: 0, x: 40, transformOrigin: "50% 50%" }, 2.62, .24, "power2.in");
+      // fio vira cartão de grama; rosto se desfaz em grãos
+      gsap.set("#card", { clipPath: "inset(100% 0% 0% 0%)" }); S("#card", { clipPath: "inset(99.6% 0% 0% 0%)" }, 2.06); T("#card", { clipPath: "inset(97% 0% 0% 0%)" }, 2.07, .06, "none"); T("#card", { clipPath: "inset(18% 0% 0% 0%)" }, 2.13, .27, "power1.inOut"); T("#card", { clipPath: "inset(0% 0% 0% 0%)" }, 2.4, .3, "expo.out");
+      T("#s1", { y: -190 }, 2.13, .09, "power2.in"); estagio("#s1", [3, 2, 2, 1, 0], 2.18); T("#s1", { y: 70, scale: 1.12 }, 2.22, .2, "none"); off("#s1 img", 2.46);
+      off("#n1", 2.44);
+      // o atleta sobe de dentro do cartão
+      gsap.set("#atl", { y: 1190 }); T("#atl", { y: 950 }, 2.36, .06, "none"); T("#atl", { y: 0 }, 2.42, .62, "power4.out");
+      // papel e zebrado do alto entram em degraus
+      gsap.set("#p3", { clipPath: "inset(0 100% 0 0)" }); degraus("#p3", "clipPath", ["inset(0 60% 0 0)", "inset(0 30% 0 0)", "inset(0 0% 0 0)"], 2.267);
+      gsap.set(["#zN", "#p5"], { clipPath: "inset(0 100% 0 0)" }); degraus("#zN", "clipPath", [70, 62, 52, 40, 28, 20, 10, 0].map((v) => `inset(0 ${v}% 0 0)`), 2.4); degraus("#p5", "clipPath", [60, 50, 40, 30, 15, 0].map((v) => `inset(0 ${v}% 0 0)`), 2.4);
+      gsap.set("#p4", { y: 150 }); T("#p4", { y: 40 }, 2.06, .3);
+      estagio("#s2", [0, 1, 2, 3, 4], 2.74, .05); gsap.set("#s2", { x: 60 }); T("#s2", { x: 0 }, 2.74, .3);
+      document.querySelectorAll("#crest > *").forEach((e, i) => { gsap.set(e, { strokeDasharray: 2200, strokeDashoffset: 2200 }); T(e, { strokeDashoffset: 0 }, 2.72 + i * .03, .55, "power1.inOut"); });
+      on("#tinta", 2.79); gsap.set("#tinta", { clipPath: "inset(0 0 70% 0)" }); degraus("#tinta", "clipPath", ["inset(0 0 45% 0)", "inset(0 0 15% 0)", "inset(0 0 0% 0)"], 2.8);
+      // assinatura "gol 993"
+      gsap.set("#b1", { scaleX: 0, transformOrigin: "100% 50%" }); gsap.set("#b2", { scaleX: 0, transformOrigin: "30% 50%" }); T("#b1", { scaleX: 1 }, 2.92, .35, "power1.out"); T("#b2", { scaleX: 1 }, 2.92, .35, "power1.out");
+      document.querySelectorAll(".cb").forEach((e, i) => { gsap.set(e, { clipPath: "inset(0 100% 0 0)" }); T(e, { clipPath: "inset(0 -8% 0 0)" }, [3.13,3.3,3.45,3.2,3.35,3.5][i], .2, "steps(3)"); });
+      // batida de câmera 3,5 a 3,93
+      gsap.set("#camB", { transformOrigin: "50% 50%" }); T("#camB", { scale: 1.05 }, 3.4, .13, "power1.in"); T("#camB", { scale: 1.5 }, 3.53, .16, "power2.in"); S("#camB", { scale: .8 }, 3.72); T("#camB", { scale: 1 }, 3.74, .2, "expo.out");
+      T("#camB", { scale: 1.012 }, 3.95, .64, "none");
+      // no quadro aproximado o estêncil desce, para o cabelo não passar por baixo da mosca
+      S("#s2", { y: 150 }, 4.6); T("#s2", { y: 0 }, 5.43, .42, "power2.out");
+      // clarão + nome sobre o peito
+      on("#n2", 4.6); gsap.set("#n2", { transformOrigin: "50% 50%", scale: .74 }); T("#n2", { scale: 1.16 }, 4.63, .05, "none"); T("#n2", { scale: 1.75 }, 4.72, .1, "power2.out"); T("#n2", { scale: .98 }, 4.86, .08, "power2.in"); T("#n2", { scale: 1 }, 4.94, .38, "none"); off("#n2", 5.33);
+      T("#camB", { scale: 1.13 }, 4.63, .05, "none"); T("#camB", { scale: 1.25 }, 4.74, .09, "power2.out"); T("#camB", { scale: 1.27 }, 4.83, .48, "none");
+      S("#camB", { scale: 1.36 }, 5.33); T("#camB", { scale: 1 }, 5.43, .42, "power2.out"); T("#camB", { scale: 1.035 }, 5.86, 1.74, "none");
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
