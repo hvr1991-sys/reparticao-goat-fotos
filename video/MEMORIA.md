@@ -131,3 +131,6 @@ fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já est
 - **Giro especial sem narração** (dez/2026, `projetos/giro-natal-2026-film/`, 69 s): mesmo motor do `giro-2212-film`; `sem_voz.py` inventa os tempos (cortes na batida, leitura garantida) e a trilha
   fica cheia. Se a narração chegar depois, seguir "Como refazer" no `CREDITOS.md` do projeto. `cima=1` numa batida põe a palavra na frente do recorte quando um braço cobriria uma letra;
   grupo de jogadores e braços erguidos: descer o recorte até a palavra ficar livre. Neymar no Santos e fotos novas de clubes ainda faltam no banco `fotos/`.
+- **Timelapse com a bola travada** (dez/2026, `projetos/cr7-ano-a-ano-film/`, 9:16, 34 s, ainda sem retorno do dono): sobre o GIF de referência dele, a bola fica parada no mesmo ponto e a foto troca atrás,
+  com o número gigante entre as duas; rajada de fotos em 1/3 s e a principal segura até o próximo ano (1 s por ano, 120 BPM). A bola de cada foto foi achada com YOLOX (onnx, classe "sports ball"), que acerta quase sempre
+  (conferir na folha: já confundiu o escudo da Champions). `abre` em `dados.json` mostra mais da foto quando o rosto é cortado. Fotos do Cristiano por ano: categorias "Cristiano Ronaldo in AAAA" do Commons e @Cristiano no X (fxtwitter).
