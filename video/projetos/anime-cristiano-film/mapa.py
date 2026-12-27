@@ -72,7 +72,7 @@ def camera(t):
     return list(K[-1][1:])
 @lru_cache(None)
 def kid(n, pose):
-    im = Image.open(f'assets/kid_{n}_{pose}.png'); return im
+    im = Image.open(f'assets/kid_{n}_{pose}.png'); im.load(); return im
 def cam_t(t):
     dx = dy = 0
     for b in [p[4] for p in P] + [TODOS]:

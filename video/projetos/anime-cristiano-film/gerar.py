@@ -115,40 +115,61 @@ def confete(im, t, a, cores, n=90):
     for i in range(n):
         v = r.uniform(500, 1150); x = r.uniform(0, W) + 60 * math.sin(t * 3 + i); y0 = r.uniform(-1500, -40); y = (y0 + v * (t - a)); s = r.uniform(12, 26); g = t * r.uniform(4, 9) + i
         if y > H + 40: y = (y + 40) % (H + 80) - 40
-        if -40 < y and not (200 < x < 880 and 590 < y < 1010): d.polygon([(x + s * math.cos(g), y + s * .6 * math.sin(g)), (x + s * .5 * math.cos(g + 1.6), y + s * math.sin(g + 1.6)), (x - s * math.cos(g), y - s * .6 * math.sin(g)), (x - s * .5 * math.cos(g + 1.6), y - s * math.sin(g + 1.6))], fill=cores[i % len(cores)])
-T992, T8, TLOGO = 54.5, 57.0, 61.0
-def poster992(t, capa=False):
-    """conta de 1 a 992 e trava; depois a câmera mergulha no buraco do 9"""
-    im = raios(ROXO, t * 1.8, [OURO, CI, BR]); k = pr(t, T992, T992 + .9); n = 992 if k >= 1 or capa else int(1 + 990 * (1 - (1 - k) ** 2.2)); tr = T992 + .9
-    z = 1 + (.22 * (1 - sai(pr(t, tr, tr + .2))) if t >= tr else .02 * math.sin(t * 50)) + .03 * (t - T992)
-    cola(im, palavra(str(n), 725, OURO, None), 540, 590, z); base(im, heroi(), 1 + .05 * (t - T992) + .10 * (1 - sai(pr(t, T992, T992 + .3))))
-    p = pr(t, tr + .05, tr + .2)
-    if p > 0: cola(im, palavra('GOLS', 250, ROXO, OURO), 540, 1590, 1 + .4 * (1 - sai(p)))
+        if -40 < y and not (50 < x < 1030 and 90 < y < 810): d.polygon([(x + s * math.cos(g), y + s * .6 * math.sin(g)), (x + s * .5 * math.cos(g + 1.6), y + s * math.sin(g + 1.6)), (x - s * math.cos(g), y - s * .6 * math.sin(g)), (x - s * .5 * math.cos(g + 1.6), y - s * math.sin(g + 1.6))], fill=cores[i % len(cores)])
+# final (v4): a menina da abertura sai de casa | entram no campo de mãos dadas (992, faltam 8) | ele entrega a bola | as bolas viram os zeros do 1000 no céu da rua
+T_PORTA, T_TUNEL, T8, T_BOLA, T_CEU, T1000 = 51, 54, 56, 58, 60.25, 61
+def poster992(t=56):
+    """só a capa"""
+    im = raios(ROXO, t * 1.8, [OURO, CI, BR]); cola(im, palavra('992', 725, OURO, None), 540, 590, 1.018); base(im, heroi(), 1.075); cola(im, palavra('GOLS', 250, ROXO, OURO), 540, 1590); return im
+def tunel(t):
+    """o número mora na luz do arco e a câmera avança com eles"""
+    s = (t - T_TUNEL) * .95; u = (t - T_TUNEL) / (T_BOLA - T_TUNEL); im = clipe('tunel', s); tr = T_TUNEL + 1
+    if t < T8:
+        k = pr(t, T_TUNEL + .1, tr); n = 992 if k >= 1 else int(1 + 990 * (1 - (1 - k) ** 2.2)); z = 1 + (.22 * (1 - sai(pr(t, tr, tr + .2))) if k >= 1 else .02 * math.sin(t * 50))
+        cola(im, palavra(str(n), 480, ROXO, None), 540, 500, z); p = pr(t, tr + .05, tr + .2)
+        if p > 0: cola(im, palavra('GOLS', 120, OURO, ROXO), 540, 745, 1 + .4 * (1 - sai(p)))
+    else:
+        z = 1 + .6 * (1 - sai(pr(t, T8, T8 + .18))); cola(im, palavra('FALTAM', 130, ROXO, None), 540, 325, z); cola(im, palavra('8', 400, ROXO, None), 540, 545, z)
+        p = pr(t, T8 + .35, T8 + .5)
+        if p > 0: cola(im, palavra('PARA O MILÉSIMO', 96, OURO, ROXO), 540, 765, 1 + .3 * (1 - sai(p)))
+    return cam3(im, 1 + .10 * u, 540, 900 - 60 * u, .8 * math.sin(u * math.pi * 2))
+@lru_cache(None)
+def bola(d, g): return Image.open('assets/bola_ouro.png').convert('RGBA').rotate(g, Image.BICUBIC).resize((d, d), Image.LANCZOS)
+@lru_cache(None)
+def um(h):
+    """o 1 na mesma altura das bolas, com contorno para ler no céu"""
+    f = fonte(int(h / .70)); w = int(f.getlength('1')); im = Image.new('RGBA', (w + 40, h + 40), (0, 0, 0, 0)); ImageDraw.Draw(im).text((20, 20 + h), '1', font=f, fill=OURO, anchor='ls', stroke_width=9, stroke_fill=AMEIXA); return im
+YN, DB = 655, 240
+XB = [156, 361, 615, 869]      # centros: 1, 0, 0, 0
+CHEGA = [T_CEU + .25, T_CEU + .42, T_CEU + .59, T1000]
+def ceu1000(t):
+    s = clipe6('telhado', t - T_CEU + .1 if t < T1000 else 2.6 + (t - T1000) * .97); im = s      # o clarão esconde o salto até a comemoração
+    k = pr(t, T1000, T1000 + .3)
+    if k > 0:                                  # luz que nasce atrás do número, só no céu
+        r = raios((92, 30, 205), t * 1.6, [OURO, CI, (150, 90, 240)], x0=540, y0=YN); im = Image.composite(Image.blend(s, r, .85 * k), s, VEU)
+        confete(im, t, T1000 + .03, [OURO, CI, BR, (150, 60, 220)], 70)
+    pul = 1 + .10 * (1 - sai(pr(t, T1000, T1000 + .35))) if t >= T1000 else 1
+    pul *= 1 + .012 * math.sin((t - T1000) * math.pi * 2) if t > T1000 + .5 else 1      # respira na batida
+    for i, (x, b) in enumerate(zip(XB, CHEGA)):
+        x = 540 + (x - 540) * pul
+        if i == 0:
+            p = pr(t, b - .2, b)
+            if p > 0: cola(im, um(DB), x, YN, (1 + 2.2 * (1 - p ** 2)) * pul)
+        elif i < 3:
+            p = pr(t, b - .3, b)
+            if p > 0: cola(im, bola(DB, int(-220 * (1 - p)) - 24 * i), x, YN - 900 * (1 - p ** 2), pul)
+        else:                                  # a bola da menina: enche a tela e voa até o último zero
+            p = io(pr(t, T_CEU, b)); d = int(DB * pul + (2500 - DB) * (1 - p) ** 2.6); cola(im, bola_g(d, int(-300 * (1 - p) ** 2)), 540 + (x - 540) * p, 960 + (YN - 960) * p)
+    if t >= T1000:
+        k = pr(t, T1000 + .12, T1000 + .34)
+        if k > 0: cola(im, png(KIT + 'logo-amarelo.png', 430), 540, 215 - 60 * (1 - sai(k)), .7 + .3 * sai(k))
+        texto(im, t, T1000 + .5, 99, [('RUMO AO GOL', 150, BR, None)], y=350, passo=.12, centro=True)
     return im
-def poster8(t):
-    im = raios(CI, -t * 1.8, [BR, OURO, BR]); z = 1 + .8 * (1 - sai(pr(t, T8, T8 + .18))) + .02 * (t - T8)
-    cola(im, tinta('FALTAM', 210, BR), 540, 190, z); cola(im, palavra('8', 600, ROXO, None), 540, 550, z)
-    for i, (k, x, a) in enumerate([('pt', 130, .7), ('ng', 950, .9), ('br', 330, 1.1), ('jp', 750, 1.3)]):      # as crianças do mapa chegam pulando
-        u = pr(t, T8 + a - .4, T8 + a); s = mapa.kid(k, 'a' if u < 1 else 'b'); e = .62
-        if u > 0:
-            w, h = int(s.width * e), int(s.height * e); y = H - 60 - (150 if i > 1 else 290) * 0 - 700 * (1 - u ** 2) + (14 * math.sin(t * 38 + i) if u >= 1 else 0)
-            if i < 2: im.paste(s.resize((w, h), Image.BICUBIC), (int(x - w / 2), int(y - h - 40)), s.resize((w, h), Image.BICUBIC))
-    base(im, heroi(), .92 + .02 * (t - T8), 6)
-    for i, (k, x, a) in enumerate([('br', 200, 1.1), ('jp', 880, 1.3)]):
-        u = pr(t, T8 + a - .4, T8 + a); s = mapa.kid(k, 'a' if u < 1 else 'b'); e = .60
-        if u > 0: s = s.resize((int(s.width * e), int(s.height * e)), Image.BICUBIC); im.paste(s, (int(x - s.width / 2), int(H + 130 - s.height - 900 * (1 - u ** 2) + (10 * math.sin(t * 38 + i) if u >= 1 else 0))), s)
-    p = pr(t, T8 + .35, T8 + .5)
-    if p > 0: cola(im, palavra('PARA O MILÉSIMO', 150, ROXO, OURO), 540, 900, 1 + .3 * (1 - sai(p)))
-    return im
-def fecho(t):
-    im = raios(OURO, t * 1.5, [BR, BR, (255, 170, 0)]); confete(im, t, TLOGO + .05, [ROXO, CI, BR, (150, 60, 220)])
-    z = 1 + 1.1 * (1 - sai(pr(t, TLOGO, TLOGO + .22))) + .012 * (t - TLOGO); cola(im, png(KIT + 'logo-preto.png', 720), 540, 400, z)
-    base(im, heroi(), .86 + .012 * (t - TLOGO) + .1 * (1 - sai(pr(t, TLOGO, TLOGO + .25))))
-    for i, (k, x, a) in enumerate([('pt', 130, .1), ('jp', 950, .18), ('br', 320, .28), ('sa', 770, .36), ('ng', 545, .46)]):
-        u = pr(t, TLOGO + a - .05, TLOGO + a + .3); s = mapa.kid(k, 'a' if u < 1 else 'b'); e = .60 if i < 2 else .56
-        if u > 0:
-            s = s.resize((int(s.width * e), int(s.height * e)), Image.BICUBIC); im.paste(s, (int(x - s.width / 2), int(H + (20 if i < 2 else 170 if i < 4 else 250) - s.height - 700 * (1 - u ** 2) + (9 * math.sin(t * 36 + i) if u >= 1 and t < TLOGO + 2 else 0))), s)
-    texto(im, t, TLOGO + .5, 99, [('RUMO AO', 150, ROXO, None), ('GOL 1000', 215, OURO, ROXO)], y=640, passo=.13, centro=True); return im
+def bola_g(d, g):
+    if d <= 700: return bola(d, g) if d == DB else Image.open('assets/bola_ouro.png').convert('RGBA').rotate(g, Image.BICUBIC).resize((d, d), Image.BICUBIC)
+    return Image.open('assets/bola_ouro.png').convert('RGBA').rotate(g, Image.BICUBIC).resize((d, d), Image.BILINEAR)
+def clipe6(c, s): return q(c, int(cl(round(s * 24) + 1, 1, 144))).copy()
+VEU = Image.new('L', (1, H)); VEU.putdata([int(255 * cl((960 - y) / 220)) for y in range(H)]); VEU = VEU.resize((W, H))
 def cena(t):
     if t < 4:                                   # logo no céu -> desce até a rua -> entra pela janela da casa
         s = clipe('voo', max(0, t - .6) * 1.47); d = 1500 * (1 - io(pr(t, .5, 1.1)))
@@ -212,33 +233,32 @@ def cena(t):
         if t > 44.95: im = cor(cam(im, 1 + 3 * entra(pr(t, 44.9, 45.25)), 540, 960), OURO, pr(t, 45.05, 45.25))
         return im
     if t < 48:
-        im = cam(clipe('criancas', (t - 45.25) * 1.5), 1 + .7 * (1 - sai(pr(t, 45.25, 45.9))) + 6 * entra(pr(t, 47.5, 48)), 540, 640); im = cor(im, OURO, 1 - pr(t, 45.25, 45.5))
+        im = cam(clipe('criancas_v4', (t - 45.25) * 1.5), 1 + .7 * (1 - sai(pr(t, 45.25, 45.9))) + 6 * entra(pr(t, 47.5, 48)), 540, 640); im = cor(im, OURO, 1 - pr(t, 45.25, 45.5))
         texto(im, t, 45.6, 47.6, [('TEM UMA CRIANÇA', 110, ROXO, BR), ('SONHANDO COM O 7', 110, OURO, ROXO)], y=170); return cor(im, OURO, pr(t, 47.75, 48))
     if t < 51:                                  # o menino da Madeira e quem ele virou
         u = io(pr(t, 49.2, 50.2)); im = cam3(clipe('ceu', (t - 48) * 1.6), 1.8 - .1 * pr(t, 48, 49.2) - .5 * u, 520, 1480 - 700 * u, 3 * (1 - u)); z = 1 + 5 * entra(pr(t, 50.6, 51)); im = cam(im, z, 520, 520) if z > 1 else im
         texto(im, t, 48.2, 49.65, [('TODO HERÓI', 150, ROXO, BR), ('JÁ FOI CRIANÇA', 130, OURO, ROXO)], y=130); return cor(im, OURO, max(1 - pr(t, 48, 48.25), pr(t, 50.8, 51)))
-    if t < T992:                                # salto e pouso do SIIIU no estádio lotado
-        s = .15 + (t - 51) * 1.5 if t < 52 else 1.65 + (t - 52) * 1.25
-        sx, sy = treme(t, 52, 46, .7); a = io(pr(t, 51, 51.95)); u = sai(pr(t, 52, 52.25)); v = io(pr(t, 52.4, T992))
-        im = cam3(clipe('siu', s), 1.75 - .35 * a - .30 * u + .22 * v, 540, 640 + 330 * a + 60 * u, -8 + 8 * a + 3 * math.sin(math.pi * v)); im = cam(im, 1.06, 540, 960, sx, sy) if sx else im
-        im = cor(im, OURO, 1 - pr(t, 51, 51.2)); im = cor(im, BR, .9 * (1 - pr(t, 52, 52.22)) if t >= 52 else 0)
-        mapa.grito(im, t, 52.05, 470, 540, 330, dur=1.7); return cor(im, ROXO, pr(t, T992 - .12, T992))
-    if t < T8:
-        tr = T992 + .9; sx, sy = treme(t, tr); im = poster992(t); im = cam(im, 1.04, 540, 960, sx, sy) if sx else im
-        im = cor(im, BR, .85 * (1 - pr(t, tr, tr + .2)) if t >= tr else 0); m = entra(pr(t, T8 - .4, T8)); im = cam(im, 1 + 11 * m, 212, 462) if m > 0 else im; return cor(im, CI, pr(t, T8 - .13, T8))
-    if t < TLOGO:                               # dentro do 8 está o final
-        sx, sy = treme(t, T8); im = poster8(t); im = cam(im, 1.04, 540, 960, sx, sy) if sx else im
-        im = cor(im, BR, .85 * (1 - pr(t, T8, T8 + .2))); m = entra(pr(t, TLOGO - .75, TLOGO)); im = cam(im, 1 + 11 * m, 540, 655) if m > 0 else im; return cor(im, OURO, pr(t, TLOGO - .3, TLOGO - .1))
-    sx, sy = treme(t, TLOGO, 40, .6); im = fecho(t); im = cam(im, 1.05, 540, 960, sx, sy) if sx else im; return cor(im, BR, .9 * (1 - pr(t, TLOGO, TLOGO + .25)))
+    if t < T_TUNEL:                             # a menina da abertura sai de casa com a bola e a rua vai atrás
+        u = (t - T_PORTA) / 3; im = cam3(clipe('porta', .1 + (t - T_PORTA) * 1.25), 1.45 - .35 * sai(pr(t, T_PORTA, T_PORTA + .6)) + .06 * u, 540, 1080 - 60 * u, 3 * math.sin(u * math.pi * 1.5 + .6))
+        texto(im, t, T_PORTA + .3, T_TUNEL - .3, [('AGORA É A VEZ', 124, ROXO, BR), ('DE QUEM SONHOU', 124, ROXO, OURO)], y=130); return cor(im, OURO, 1 - pr(t, T_PORTA, T_PORTA + .2))
+    if t < T_BOLA:
+        b = T8 if t >= T8 else T_TUNEL + 1; sx, sy = treme(t, b); im = tunel(t); im = cam(im, 1.04, 540, 960, sx, sy) if sx else im
+        im = cor(im, BR, .7 * (1 - pr(t, b, b + .2)) if t >= b else 0); m = entra(pr(t, T_BOLA - .4, T_BOLA)); im = cam(im, 1 + 5 * m, 540, 860) if m > 0 else im
+        return cor(im, OURO, pr(t, T_BOLA - .15, T_BOLA))
+    if t < T_CEU:                               # ele entrega a bola; a câmera mergulha nela
+        s = .8 + (t - T_BOLA) * .78; m = entra(pr(t, T_CEU - .6, T_CEU)); im = cam3(clipe('entrega', s), 1.06 + .10 * io(pr(t, T_BOLA, T_CEU - .6)), 600, 880, -1.5 + 1.5 * pr(t, T_BOLA, T_CEU)); im = cam(im, 1 + 8 * m, 700, 1262) if m > 0 else im
+        texto(im, t, T_BOLA + .25, T_CEU - .4, [('O SONHO PASSA', 116, ROXO, BR), ('DE MÃO EM MÃO', 116, ROXO, OURO)], y=118)
+        return cor(cor(im, OURO, 1 - pr(t, T_BOLA, T_BOLA + .25)), (236, 180, 36), .9 * pr(t, T_CEU - .2, T_CEU))
+    sx, sy = treme(t, T1000, 40, .6); im = ceu1000(t); im = cam(im, 1.05, 540, 960, sx, sy) if sx else im; return cor(im, BR, .8 * (1 - pr(t, T1000, T1000 + .22)) if t >= T1000 else 0)
 TVX, TVY = 600, 700
-TROCAS = [12, 13.5, 16, 17.5, 18.75, 20.05]
+TROCAS = [12, 13.5, 16, 17.5, 18.75, 20.05, 54]
 def quadro(t):
     im = cena(t)
     for i, b in enumerate(TROCAS):
         if abs(t - b) < .17: riscos(im, (t - b + .17) / .34, i)
-    if 1.1 <= t < 51.9 and not 14.2 <= t < 15.3 and not 26 <= t < 28 and not T_BAT <= t < T_REDE:    # no close da batida a bola subiria por cima dela; na virada do jornal a manchete passaria pela mosca 
+    if 1.1 <= t < T_CEU - .35 and not 14.2 <= t < 15.3 and not 26 <= t < 28 and not T_BAT <= t < T_REDE:    # no close da batida a bola subiria por cima dela; na virada do jornal a manchete passaria pela mosca 
         m = png(KIT + 'mosca-goat.png', 150)      # em fundo claro a mesma mosca vai em ameixa
-        im.paste(AMEIXA if 8.1 <= t < 32 or 45.1 <= t < 51 else m, (W - 56 - 150, 150), m)
+        im.paste(AMEIXA if 8.1 <= t < 32 or 45.1 <= t < T_TUNEL or T_BOLA - .2 <= t else m, (W - 56 - 150, 150), m)
     return im
 def pedaco(a):
     k, i, j = a; p = subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {FPS} -i - -c:v libx264 -preset veryfast -crf 8 -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -vf scale=out_color_matrix=bt709 p{k}.mkv'.split(), stdin=subprocess.PIPE)
@@ -246,7 +266,7 @@ def pedaco(a):
     p.stdin.close(); p.wait()
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == '--capa':
-        im = poster992(56, True); m = png(KIT + 'mosca-goat.png', 150); im.paste(m, (W - 56 - 150, 150), m); im.save('capa.jpg', quality=92)
+        im = poster992(); m = png(KIT + 'mosca-goat.png', 150); im.paste(m, (W - 56 - 150, 150), m); im.save('capa.jpg', quality=92)
     elif len(sys.argv) > 1:
         os.makedirs('q', exist_ok=True)
         ts = [float(x) for x in sys.argv[1:]]; c = 8; o = Image.new('RGB', (c * 250, -(-len(ts) // c) * 444))

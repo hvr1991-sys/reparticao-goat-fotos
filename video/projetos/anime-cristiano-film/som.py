@@ -33,15 +33,16 @@ S = [('Impacto Hit4', .08, .1, 0, 1.8, .55), ('Whoosh Swipe5', .8, .4, .15, .7, 
  # mapa: whoosh do voo + impacto do pouso em cada país
  *[x for t in (38.5, 40, 41, 42, 43) for x in (('Whoosh Swipe8' if t != 41 else 'Whoosh Swipe5', t - .3, .5, .2 if t != 41 else .15, .8, .42), ('Impacto Curto', t, .4, .3, 1.2, .5))],
  ('Whoosh Hit2', 43.85, .7, .1, 1.6, .4), ('Cinematic Impacto5', 44.5, .1, 0, 1.8, .55), ('Whoosh Swipe2', 45.2, .6, .1, 1.3, .5), ('Whoosh Swipe9', 45.75, .1, 0, .4, .25),
- ('Whoosh Swipe5', 47.95, .4, .15, .7, .4), ('Whoosh Mágico2', 49.7, .3, 0, 1.1, .4), ('Whoosh Médio', 51.0, 2.8, 1.8, 1.9, .5), ('Whoosh Vibrante', 51.5, .8, .1, 1.5, .3),
- ('Impacto Épico', 52.0, .3, 0, 2.6, .75), ('Cinematic Impacto5', 52.02, .1, 0, 2.2, .6), ('Gritos Comemorando2', 53.6, 2.4, 1.2, 4.0, .30),
- ('Whoosh Swipe8', 54.45, .5, .2, .9, .45), ('Impacto Hit4', 55.4, .1, 0, 1.8, .6), ('Whoosh Swipe2', 56.95, .6, .1, 1.3, .55), ('Impacto Hit4', 57.02, .1, 0, 1.8, .55), ('Whoosh Swipe9', 57.42, .1, 0, .4, .35),
- *[('Whoosh Swipe10', t, .2, .05, .4, .2) for t in (57.6, 57.8, 58.0, 58.2, 61.3, 61.5, 61.7)],
- ('Riser Whoosh Perfeito', 60.85, 3.0, 1.0, 2.8, .5), ('Impacto Épico', 61.0, .3, 0, 3.2, .75), ('Cinematic Impacto5', 61.02, .1, 0, 2.2, .55), ('Gritos Comemorando', 62.2, 1.2, 0, 3.4, .28)]
+ ('Whoosh Swipe5', 47.95, .4, .15, .7, .4), ('Whoosh Mágico2', 49.7, .3, 0, 1.1, .4), ('Whoosh Médio', 51.0, 2.8, 1.8, 1.9, .5),
+ # final novo: rua, túnel, entrega da bola, 1000 no céu
+ ('Passos em Paralelepípedo', 51.9, .8, .3, 2.6, .30), ('Whoosh Swipe9', 51.35, .1, 0, .4, .25), ('Risada Aplauso', 52.4, 1.0, 0, 2.2, .14),
+ ('Whoosh Swipe8', 54, .5, .2, .9, .5), ('Passos Graves', 54.8, .8, .2, 3.4, .20), ('Impacto Hit4', 55.0, .1, 0, 1.8, .6), ('Gritos Comemorando2', 55.6, 2.4, 1.6, 2.6, .20),
+ ('Impacto Hit4', 56.02, .1, 0, 1.8, .55), ('Whoosh Swipe9', 56.42, .1, 0, .4, .35), ('Whoosh Swipe2', 57.95, .6, .1, 1.3, .5),
+ ('Whoosh Swipe9', 58.3, .1, 0, .4, .25), ('Whoosh Mágico2', 59.0, .3, 0, 1.1, .4), ('Whoosh Vibrante', 59.9, .8, .1, 1.5, .4), ('Whoosh Swipe5', 60.25, .4, .15, .7, .45),
+ ('Impacto Curto', 60.5, .4, .3, 1.0, .5), ('Impacto Curto', 60.67, .4, .3, 1.0, .5), ('Impacto Curto', 60.84, .4, .3, 1.0, .55),
+ ('Riser Whoosh Perfeito', 60.85, 3.0, 1.0, 2.8, .5), ('Impacto Épico', 61.0, .3, 0, 3.2, .75), ('Cinematic Impacto5', 61.02, .1, 0, 2.2, .55), ('Whoosh Swipe9', 61.55, .1, 0, .4, .25), ('Gritos Comemorando', 62.2, 1.2, 0, 3.4, .28)]
 VOZES = [('br', 38.5, .16, dict(d=1.3)), ('pt', 40.0, .16, dict(d=1.1, pan=-.25)), ('ng', 41.0, .16, dict(d=1.1)), ('sa', 42.0, .16, dict(d=1.1, pan=.2)), ('jp', 43.0, .16, dict(tom=1.12, d=1.1, pan=.3)),
-         ('ng', 44.5, .11, dict(tom=.97)), ('jp', 44.5, .11, dict(pan=-.4)), ('grupo', 44.52, .11, dict(pan=.4)),
-         ('estadio', 52.02, .20, {}), ('estadio2', 52.04, .12, {}), ('br', 52.0, .07, dict(tom=.9)),
-         ('estadio2', 61.05, .15, {}), ('ng', 61.4, .09, {}), ('jp', 61.42, .08, dict(tom=1.05))]
+         ('ng', 44.5, .11, dict(tom=.97)), ('jp', 44.5, .11, dict(pan=-.4)), ('grupo', 44.52, .11, dict(pan=.4))]      # o SIIIU fica só no mapa; o final não repete
 fx = np.zeros_like(mix)
 for n, t, pk, ini, d, g in S:
     x = ler(V + 'sfx/' + cat[n], ini, d); x = fade(x, .02, min(.45, len(x) / SR * .4)); mx = np.abs(x).max()

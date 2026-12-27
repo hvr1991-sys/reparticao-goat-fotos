@@ -1,4 +1,4 @@
-# Anime Cristiano (9:16) — v3, 64,5 s
+# Anime Cristiano (9:16) — v4, 64,5 s
 - Estilo decupado da referência do pedido (filme 2D em roxo, dourado e ciano): cenas emendadas pela câmera, linhas de velocidade, jornal que vira bola, fitas.
 - Desenhos: Magnific (Nano Banana Pro); animação: Kling 2.5 (5 s por cena, 24 q/s). Conteúdo gerado por IA: marcar no post.
 - Trilha: composta por IA no Magnific (ElevenLabs Music v2), 120 BPM, remontada nos compassos; gritos de SIIIU: ElevenLabs Sound Effects (`assets/siu/`). Sem crédito obrigatório. Efeitos: banco do canal (`video/sfx/`).
@@ -13,6 +13,12 @@
 ## O que mudou na v3 (ajuste 2)
 - Só o chute antes do jornal (20,05 a 26 s): respira, corre com passadas reais, close do pé na bola, meio segundo de voo visto de trás do gol, rede estufa, comemoração de frente. O resto é igual à v2.
 - Clipes novos: corrida40 xSuqpsNjfW (Kling 4.0), batida Sy5r8JJUb8, rede jUQbdimLD0, festa u5omzUPQLD (Kling 3.0); quadros `penalti_v3`, `batida`, `rede_ini`, `rede_fim`, `festa`. O clipe `penalti` não é mais usado.
+
+## O que mudou na v4 (ajuste 3)
+- "Sonhando com o 7": as crianças ficam de pé, com os dois pés no chão (clipe `criancas_v4`).
+- Final refeito de 51 s em diante, sem SIIIU repetido, sem recorte repetido e sem crianças pulando: a menina da abertura sai de casa com a bola, todos entram
+  no campo de mãos dadas (992, faltam 8), ele entrega a bola, e as bolas viram os zeros do 1000 no céu da rua do começo.
+- Clipes novos (Kling 3.0): criancas_v4 gOb1HEnSXO, porta rgEHfhJxtc, tunel p8GW2Rvehw, entrega 1lCFavNr4r, telhado yijgxz5PW9. `siu` e `criancas` não são mais usados.
 
 ## Refazer
 1. Clipes em `clipes/*.mp4` (fora do git; estão no Magnific do dono, 27/12/2026; quadros iniciais em `quadros/`).
