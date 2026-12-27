@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Larga";font-weight:900;src:url("assets/fonts/GiroLarga.woff2") format("woff2")}
+@font-face{font-family:"Serifa";font-weight:400;font-style:italic;src:url("assets/fonts/newsreader-latin-400-italic.woff2") format("woff2")}
+@font-face{font-family:"Serifa";font-weight:600;font-style:italic;src:url("assets/fonts/newsreader-latin-600-italic.woff2") format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fdf0e4}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#fdf0e4;color:#0e0e0e}
+#papel{position:absolute;left:-60px;top:-60px;width:1200px;height:2040px}
+.cx{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 960px}
+#mundo{position:absolute;left:0;top:0;width:0;height:0}
+.p{position:absolute;width:0;height:0;visibility:hidden}
+.p *,.tela *{position:absolute}
+.p span,.tela span,.lt b{position:relative;display:inline-block}
+.L{font-family:"Larga";font-weight:900;line-height:1;white-space:nowrap;letter-spacing:-.02em}
+.S{font-family:"Serifa";font-style:italic;font-weight:400;white-space:nowrap;line-height:1.1;letter-spacing:.02em}
+.S6{font-weight:600}
+.r{height:5px;background:#0e0e0e;transform-origin:0 50%}
+.f{overflow:hidden;background:#111}
+.f img{width:100%;height:100%;object-fit:cover;left:0;top:0}
+.oval{border:5px solid #0e0e0e;border-radius:50%;display:block;text-align:center}
+svg{overflow:visible}
+svg path,svg line,svg circle,svg rect{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tela{position:absolute;inset:0;visibility:hidden;overflow:hidden;background:#fdf0e4}
+#mosca{position:absolute;right:56px;top:150px;width:176px;height:118px;background:#fdf0e4;border:3px solid #0e0e0e;z-index:40}
+#mosca img{position:absolute;left:10px;top:10px;width:150px}
+#fx>*{position:absolute;inset:0;opacity:0;pointer-events:none}
+#fx{position:absolute;inset:0;z-index:30}
+#fx img{width:1080px;height:1920px}
+#grao{position:absolute;left:-200px;top:-200px;width:1500px;height:2400px;background:url("assets/img/grao.png");opacity:.55;z-index:35}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="27.5" data-width="1080" data-height="1920">
+<img id="papel" src="assets/img/papel.jpg"/>
+<div class="cx" id="mao"><div class="cx" id="zoom"><div id="mundo">
+
+<!-- P1 abertura: centro 0,0 -->
+<div class="p" id="p1">
+  <img id="p1mapa" src="assets/img/mapa-az-ret.png" style="left:-590px;top:-560px;width:1180px"/>
+  <img id="ano" src="assets/img/t-ano.png" style="left:-480px;top:-640px;width:720px"/>
+  <img id="novo" src="assets/img/t-novo.png" style="left:-470px;top:-300px;width:940px"/>
+  <img id="clas" src="assets/img/t-clas.png" style="left:-490px;top:-700px;width:860px"/>
+  <img id="sico" src="assets/img/t-sico.png" style="left:-490px;top:-330px;width:900px"/>
+  <div id="p1lua" style="left:-560px;top:330px;width:560px;height:560px"><img src="assets/img/lua.png" style="width:560px;left:0;top:0"/></div>
+  <img id="p1cr" src="assets/img/cr7abre.webp" style="left:-640px;top:-330px;width:1280px"/>
+  <img id="p1pin" src="assets/img/pincel-ouro.png" style="left:-440px;top:530px;width:900px;height:140px"/>
+  <div id="p1vs" style="left:-20px;top:700px;width:520px;height:180px">
+    <div class="r" style="left:0;top:0;width:500px;height:3px"></div><div class="S S6" style="left:20px;top:12px;font-size:58px">versus</div>
+    <img src="assets/img/c-hilal.png" style="left:14px;top:84px;width:470px"/><div class="r" style="left:0;top:182px;width:500px;height:3px"></div></div>
+  <img id="p1ver" src="assets/img/c-nassr.png" style="left:130px;top:-560px;width:640px;transform:rotate(-90deg)"/>
+</div>
+
+<!-- P2 campo: centro 0,1900 -->
+<div class="p" id="p2" style="top:1900px">
+  <img id="p2mapa" src="assets/img/mapa.png" style="left:-430px;top:-810px;width:860px"/>
+  <img id="p2lua" src="assets/img/lua.png" style="left:-430px;top:60px;width:820px"/>
+  <svg id="campo" style="left:0;top:0;width:1px;height:1px" stroke="#0e0e0e" stroke-width="6">
+    <line class="d" pathLength="1" x1="-520" y1="0" x2="520" y2="0"/><circle class="d" pathLength="1" r="190"/><circle r="8" style="fill:#0e0e0e"/>
+    <rect class="d" pathLength="1" x="-520" y="-880" width="1040" height="1760"/>
+    <path class="d" pathLength="1" d="M-250-880V-640H250V-880"/><path class="d" pathLength="1" d="M-250 880V640H250V880"/>
+    <path class="d" pathLength="1" d="M-110-880V-790H110V-880"/><path class="d" pathLength="1" d="M-110 880V790H110V880"/>
+    <path class="d" pathLength="1" d="M-90-640A110 110 0 0 0 90-640M-90 640A110 110 0 0 1 90 640"/></svg>
+  <div id="p2n" style="left:-300px;top:-780px;width:600px;height:600px;transform:rotate(90deg)"><img src="assets/img/cr7c.webp" style="left:180px;top:-220px;height:980px"/><img src="assets/img/pincel-ouro.png" style="left:20px;top:715px;width:560px;height:90px"/></div>
+  <div id="p2h" style="left:-300px;top:190px;width:600px;height:600px;transform:rotate(90deg)"><img src="assets/img/neves.webp" style="left:-100px;top:-80px;width:800px"/><img src="assets/img/pincel-azul.png" style="left:-90px;top:655px;width:800px;height:120px"/></div>
+  <img id="p2ln" src="assets/img/c-nassr.png" style="left:330px;top:-520px;width:760px;transform:rotate(90deg)"/><img id="p2lh" src="assets/img/c-hilal.png" style="left:-1110px;top:370px;width:760px;transform:rotate(90deg)"/>
+  <img id="p2en" src="assets/img/escudo-nassr.png" style="left:-240px;top:-640px;width:480px"/>
+  <img id="p2eh" src="assets/img/escudo-hilal.png" style="left:-196px;top:130px;width:392px"/>
+  <div class="S S6" id="vs1" style="left:-105px;top:-68px;font-size:120px">V</div><div class="S S6" id="vs2" style="left:25px;top:-68px;font-size:120px">S</div>
+  <div id="p2t" style="left:-500px;top:720px;width:1000px;height:360px">
+    <div style="left:0;top:0;width:1000px;height:330px;background:#fdf0e4"></div>
+    <div class="r" style="left:0;top:0;width:1000px"></div><img id="p2pin" src="assets/img/pincel-am.png" style="left:30px;top:26px;width:940px;height:130px"/>
+    <div class="L lt" id="derbi" style="left:0;top:32px;width:1000px;text-align:center;font-size:124px">DÉRBI DE</div>
+    <img id="riade" src="assets/img/c-riade.png" style="left:190px;top:172px;width:620px"/><div class="r" style="left:0;top:326px;width:1000px"></div></div>
+</div>
+
+<!-- P3 jornal: Hilal (620,-900) -->
+<div class="p" id="p3" style="left:620px;top:-900px">
+  <img src="assets/img/c-hilal.png" id="p3nome" style="left:20px;top:0;width:640px"/>
+  <div class="S" style="left:24px;top:172px;font-size:40px">Saudi Pro League, temporada 2026/27</div>
+  <div class="r" style="left:0;top:236px;width:1000px"></div>
+  <svg style="left:0;top:250px;width:1px;height:1px"><path class="risco" id="ris1" pathLength="1" stroke="#3e70de" stroke-width="26" d="M60 150C120 20 150 20 130 140S240 10 230 130S350 10 330 140S450 20 440 130S560 10 540 140S660 30 650 120"/></svg>
+  <div class="L lt" id="lider" style="left:12px;top:258px;font-size:196px">LÍDER</div><img src="assets/img/escudo-hilal-cheio.png" id="p3esc" style="left:850px;top:262px;width:136px"/>
+  <div class="r" style="left:0;top:462px;width:1000px"></div>
+  <div id="p3q" style="left:0;top:500px;width:640px;height:720px;border:5px solid #0e0e0e;border-radius:60px;overflow:hidden"><img src="assets/img/lua-ret.png" style="left:-60px;top:20px;width:760px"/><img id="p3m" src="assets/img/marti.webp" style="left:-20px;top:60px;width:680px"/></div>
+  <div style="left:672px;top:500px;width:5px;height:720px;background:#0e0e0e"></div>
+  <div class="f" id="p3a" style="left:710px;top:500px;width:290px;height:400px"><img src="assets/img/f-watk.jpg"/></div>
+  <div class="S" id="p3tx" style="left:712px;top:926px;font-size:44px;line-height:1.15;white-space:normal;width:300px">Al Hilal na frente depois de 16 rodadas.</div>
+  <div class="oval" id="ov1" style="left:0;top:1256px;width:660px;height:190px;background:#3e70de;color:#fff"><div class="L" style="left:0;width:650px;top:36px;font-size:112px">43 PTS</div></div>
+  <img src="assets/img/n43.png" id="p3n" style="left:700px;top:1262px;width:270px"/>
+  <div class="r" style="left:0;top:1476px;width:1000px"></div>
+  <div class="f" id="p3b" style="left:0;top:1510px;width:560px;height:680px"><img src="assets/img/f-beijo.jpg"/></div>
+  <div class="f" id="p3c" style="left:590px;top:1510px;width:410px;height:680px"><img src="assets/img/f-neves.jpg"/></div>
+  <svg style="left:420px;top:1500px;width:1px;height:1px"><path class="risco" id="ris2" pathLength="1" stroke="#ffc718" stroke-width="24" d="M0 420C60 330 20 260 90 300S60 160 140 200S130 60 210 110S230-20 300 40S330-70 400-20S470-110 560-90"/></svg>
+</div>
+<!-- P3b Nassr (620,1130) -->
+<div class="p" id="p3n2" style="left:620px;top:1400px">
+  <div class="r" style="left:0;top:0;width:1000px"></div>
+  <div class="S" style="left:20px;top:24px;font-size:46px">Três pontos atrás</div>
+  <svg style="left:0;top:80px;width:1px;height:1px"><path class="risco" id="ris3" pathLength="1" stroke="#ffc718" stroke-width="28" d="M60 150C120 20 150 20 130 140S240 10 230 130S350 10 330 140S450 20 440 130S560 10 540 140"/></svg>
+  <div class="L lt" id="vice" style="left:12px;top:86px;font-size:196px">VICE</div><img src="assets/img/escudo-nassr.png" id="p3esc2" style="left:790px;top:78px;width:200px"/>
+  <div class="r" style="left:0;top:296px;width:1000px"></div>
+  <img id="p3mp" src="assets/img/mapa-ret.png" style="left:60px;top:390px;width:900px"/>
+  <img id="p3nn" src="assets/img/c-nassr.png" style="left:30px;top:316px;width:940px"/>
+  <img id="p3f" src="assets/img/felix.webp" style="left:60px;top:430px;width:830px"/>
+  <div style="left:-20px;top:1285px;width:1040px;height:330px;background:#fdf0e4"></div><div class="r" style="left:0;top:1285px;width:1000px"></div>
+  <div class="oval" id="ov2" style="left:0;top:1320px;width:660px;height:190px;background:#ffc718"><div class="L" style="left:0;width:650px;top:36px;font-size:112px">40 PTS</div></div>
+  <div class="f" id="p3d" style="left:700px;top:1320px;width:300px;height:400px"><img src="assets/img/f-time.jpg"/></div>
+</div>
+
+<!-- P4/P5 pôster (-1650,-1250) -->
+<div class="p" id="p4" style="left:-1650px;top:-1250px">
+  <div id="p5">
+  <img id="esc" src="assets/img/escudo-am.png" style="left:20px;top:10px;width:480px"/>
+  <img id="d01" src="assets/img/c-d01.png" style="left:110px;top:60px;width:520px"/><img id="m01" src="assets/img/c-m01.png" style="left:330px;top:300px;width:660px"/>
+  <div class="S S6 lt" id="sexta" style="left:20px;top:618px;font-size:84px">sexta-feira,</div>
+  <img id="hpin" src="assets/img/pincel-am.png" style="left:-10px;top:716px;width:1010px;height:210px"/>
+  <div class="L" id="hora" style="left:0;top:716px;width:1000px;text-align:center;font-size:212px;letter-spacing:-.04em">13H30</div>
+  <div class="S S6" id="bras" style="left:520px;top:636px;width:470px;text-align:right;font-size:52px">horário de Brasília</div></div>
+  <div class="r q4" style="left:0;top:950px;width:1000px"></div>
+  <div class="S S6 lt" id="seo" style="left:0;top:962px;width:1000px;text-align:center;font-size:80px;letter-spacing:.04em">SE O NASSR</div>
+  <div class="L lt" id="vencer" style="left:0;top:1050px;width:1000px;text-align:center;font-size:150px">VENCER</div>
+  <div class="r q4" style="left:0;top:1212px;width:1000px"></div>
+  <div id="cxa" style="left:0;top:1244px;width:1000px;height:330px;border:5px solid #0e0e0e"></div>
+  <div id="ta" style="left:0;top:1244px;width:480px;height:330px"><div class="L" style="left:36px;top:30px;font-size:50px">Al Hilal</div><img src="assets/img/escudo-hilal-cheio.png" style="left:42px;top:116px;width:118px"/><div class="L" style="left:186px;top:122px;font-size:140px">43</div></div>
+  <div id="tb" style="left:520px;top:1244px;width:480px;height:330px"><div class="L" style="right:36px;top:30px;font-size:50px">Al Nassr</div><img src="assets/img/escudo-nassr.png" style="right:36px;top:118px;width:146px"/><div class="L" id="v40" style="right:206px;top:122px;font-size:140px">40</div><div class="L" id="v43" style="right:206px;top:122px;font-size:140px">43</div></div>
+  <svg style="left:0;top:1244px;width:1px;height:1px"><path class="risco" id="circ1" pathLength="1" stroke="#ffc718" stroke-width="16" d="M430 110C340 70 60 70 24 180C0 290 160 316 290 300C420 280 440 180 390 130"/><path class="risco" id="circ2" pathLength="1" stroke="#ffc718" stroke-width="16" d="M960 110C900 66 640 70 586 170C540 290 700 322 830 304C960 284 1010 190 950 120"/></svg>
+  <div class="S" style="left:0;top:1602px;font-size:46px;line-height:1.2" id="cap1">Al-Awwal Park,<br/>em Riade.</div><div class="S" style="right:-1000px;top:1602px;font-size:46px;line-height:1.2;text-align:right" id="cap2">17ª rodada<br/>do Saudita.</div>
+  <div class="f" id="g1" style="left:0;top:1740px;width:330px;height:360px"><img src="assets/img/f-felix.jpg"/><img src="assets/img/f-grito.jpg"/><img src="assets/img/f-abre.jpg"/></div>
+  <div class="f" id="g2" style="left:690px;top:1740px;width:310px;height:420px"><img src="assets/img/f-watk.jpg"/><img src="assets/img/f-neves.jpg"/><img src="assets/img/f-beijo.jpg"/></div>
+  <div style="left:200px;top:1330px;width:600px;height:960px;overflow:hidden" id="crb"><img id="p4cr" src="assets/img/cr7a.webp" style="left:0;top:150px;width:600px"/></div>
+  <div class="f" id="g3" style="left:60px;top:2010px;width:300px;height:250px"><img src="assets/img/f-time.jpg"/><img src="assets/img/f-felix.jpg"/><img src="assets/img/f-grito.jpg"/></div>
+  <div class="r q4" style="left:0;top:2290px;width:1000px"></div>
+  <svg style="left:180px;top:2330px;width:1px;height:1px"><path class="risco" id="ris4" pathLength="1" stroke="#3e70de" stroke-width="13" d="M0 130C60 20 90 20 90 120S180 20 190 110S290 20 300 120S400 30 420 110S540 20 560 90"/></svg>
+  <div class="L" id="ti1" style="left:0;top:2306px;width:1000px;text-align:center;font-size:112px">TUDO IGUAL</div><div class="L" id="ti2" style="left:0;top:2408px;width:1000px;text-align:center;font-size:112px">TUDO IGUAL</div>
+  <div class="r q4" style="left:0;top:2520px;width:1000px"></div>
+</div>
+
+<!-- P7 final: centro 0,-2700 -->
+<div class="p" id="p7" style="top:-2700px">
+  <img id="f7m" src="assets/img/mapa.png" style="left:-700px;top:120px;width:900px"/><img id="f7l" src="assets/img/lua.png" style="left:10px;top:60px;width:900px"/>
+  <div class="S S6" id="f7a" style="left:-480px;top:-850px;font-size:86px">na tela do</div>
+  <img id="f7p" src="assets/img/escudo-am.png" style="left:-440px;top:-800px;width:880px;height:640px"/>
+  <img id="f7g" src="assets/img/logo-preto.png" style="left:-440px;top:-760px;width:880px"/>
+  <img id="f7w" src="assets/img/watkins.webp" style="left:-40px;top:104px;width:600px"/>
+  <img id="f7c" src="assets/img/cr7lingua.webp" style="left:-590px;top:160px;width:810px"/>
+  <div id="f7t" style="left:-500px;top:-190px;width:1000px;height:300px"><div style="left:0;top:0;width:1000px;height:292px;background:#fdf0e4"></div>
+    <div class="r" style="left:0;top:0;width:1000px"></div>
+    <div class="L" style="left:0;top:20px;width:1000px;text-align:center;font-size:68px;line-height:84px">AL NASSR <i class="S S6" style="position:relative;font-size:76px;letter-spacing:0">x</i> AL HILAL</div>
+    <div class="r" style="left:0;top:116px;width:1000px;height:3px"></div>
+    <div class="S S6" style="left:6px;top:138px;font-size:64px;line-height:1">sexta, 01/01</div><div class="S S6" style="left:8px;top:220px;font-size:43px;line-height:1">horário de Brasília</div><div class="L" style="right:0;top:128px;font-size:142px;margin-top:8px;letter-spacing:-.04em">13H30</div>
+    <div class="r" style="left:0;top:288px;width:1000px"></div></div>
+</div>
+</div></div></div>
+
+<!-- montagem rápida -->
+<div class="tela" id="m1" style="background:#ffc718"><img src="assets/img/escudo-nassr.png" style="left:90px;top:510px;width:900px"/></div>
+<div class="tela" id="m2"><img src="assets/img/mapa-ret.png" style="left:-300px;top:300px;width:1700px"/><img src="assets/img/cr7grito.webp" style="left:-330px;top:680px;width:1480px"/></div>
+<div class="tela" id="m3" style="background:#3e70de"><img src="assets/img/escudo-hilal-cheio.png" style="left:170px;top:470px;width:740px;filter:invert(1)"/></div>
+<div class="tela" id="m4"><img src="assets/img/lua-ret.png" style="left:-300px;top:200px;width:1700px"/><img src="assets/img/marti.webp" style="left:-260px;top:500px;width:1450px"/></div>
+
+<div id="mosca"><img src="assets/img/logo-preto.png"/></div>
+<div id="fx"><div id="neg" style="background:#fff;mix-blend-mode:difference"></div><div id="pess" style="background:#fbd3b8"></div><div id="cla" style="background:#fff"></div>
+<img id="b0" src="assets/img/bloco0.png"/><img id="b1" src="assets/img/bloco1.png"/><img id="b2" src="assets/img/bloco2.png"/><img id="b3" src="assets/img/bloco3.png"/><img id="b4" src="assets/img/bloco4.png"/><img id="b5" src="assets/img/bloco5.png"/></div>
+<div id="grao"></div>
+</div>
+<script src="anima.js"></script></body></html>
