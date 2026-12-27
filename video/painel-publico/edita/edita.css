@@ -102,7 +102,7 @@ body[data-reabriu="1"] :is(.proj,.exp h3,#expTit,#sum,#sumT){display:none!import
 .tl.nova>.t2{background:var(--s1)}.t2F{width:40px;padding:6px 0;gap:3px;border-color:var(--line)}.t2F button{width:30px;height:28px;border-radius:3px}.t2F button[aria-pressed=true]{background:#f4f4f4;color:#0c0c0c}
 .t2B{min-height:38px;gap:3px;padding:0 10px;border-color:var(--line)}.t2B #t2Play{display:none}.t2B button{height:28px;width:auto;min-width:28px;border-radius:3px;padding:0 7px;display:flex;align-items:center;gap:6px;color:var(--ink);font-size:12px}.t2B button:hover{background:var(--s3)}
 .t2B [data-a="0"]::after{content:"Dividir"}.t2B [data-a="5"]::after{content:"Apagar"}.t2B [data-a="6"]::after{content:"Desfazer"}#t2Vel{height:26px;font-size:12px;border-radius:3px;background:var(--s3)}
-:is(.t2T,.t2Reg,.t2H,#t2Nomes>div,.t2L){border-color:var(--line)}.t2R{background:#141414}.t2L{background:#171717}#t2Nomes>div{background:#212121}#t2Nomes b{color:#7d7d7d}.t2Reg{background-color:#1a1a1a}
+:is(.t2T,.t2Reg,.t2H,#t2Nomes>div,.t2L){border-color:var(--line)}.t2R{background:#141414}.t2L{background:#171717}#t2Nomes>div{background:#212121}#t2Nomes b{color:#a0a0a0}.t2Reg{background-color:#1a1a1a}
 .t2c{background:#5a5a5a;border-color:#0c0c0c;border-radius:3px}.t2c.tj{background:#f0f0f0}.t2c.tj>span,.t2c.cm>span{color:#0c0c0c}.t2c.cm{background:#c2c2c2}.t2c.lg{background:repeating-linear-gradient(135deg,#2f2f2f 0 5px,#262626 5px 10px)}.t2c.lg>span{color:#c9c9c9}.t2c.ad{background:#2a2a2a}.t2c s{background:#d6d6d6}
 .t2c.on{outline:2px solid #fff;outline-offset:-2px;filter:none;z-index:2}.t2c.vd.on{background:#fff}.t2c.vd.on>span{color:#0c0c0c}
 #t2Cur{width:2px;margin-left:-.5px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.55)}
