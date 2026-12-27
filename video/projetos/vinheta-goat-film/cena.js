@@ -102,7 +102,7 @@ function monta(f, jx = 0, jy = 0) {
       [189, [0, -60, 0, 2080, 24, -8, 0]], [192, [0, -60, 0, 1940, 19, -5, 2], "o"], [203, [0, -60, 0, 2100, -14, 6, 0]], [206, [0, -60, 0, 1950, -9, 3, -1], "o"], [240, [0, -60, 0, 1880, 0, 0, 0], "o"]]);
   }
   camera(f, c, jx, jy);
-  const w = paredes[bg === W ? 1 : 0]; w.visible = true; w.position.set(975, 1495, -1500); w.scale.setScalar(1.3);   // emendas do desenho espelhado ficam fora do quadro
+  const w = paredes[bg === W ? 1 : 0]; w.visible = true; if (f < 140) { w.position.set(975, 1495, -1500); w.scale.setScalar(1.3); } else { w.position.set(1162, 1722, -1500); w.scale.setScalar(1.55); }   // emendas do desenho espelhado ficam fora do quadro
   w.material.uniforms.a.value.set(bg); w.material.uniforms.b.value.set(PAR[bg]);
   R.setClearColor(bg, 1);
 }
