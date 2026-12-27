@@ -11,8 +11,9 @@ Fonte única de qualidade. Vem do pedido inicial, do pacote enviado e das mensag
 - Evitar: brilho plástico, luz exagerada, grunge em excesso, textura gratuita, sombra incoerente, anatomia estranha, fundo impossível, o mesmo layout em série.
 
 **Referências**
-- São estudo, não modelo. Aprender princípios e técnicas, nunca copiar composição, foto, letreiro ou elemento distintivo.
-- Consultar de 3 a 5 por trabalho e conceber pelo menos 2 direções.
+- **Referência enviada no pedido é para copiar** (27/12/2026): mesma composição, letra, tratamento e acabamento, com o conteúdo do usuário e a mesma qualidade do editor de vídeo. Skill `estudio-copista`. Se o pedido marcar "só o estilo", a composição é nova.
+- Foto, pessoa, logo, escudo, nome e assinatura da referência não vêm junto.
+- O catálogo do estúdio (`editorial/`) segue sendo estudo: serve quando o pedido vem sem referência. Aí, consultar de 3 a 5 e conceber pelo menos 2 direções.
 
 **Fotos e fatos**
 - Nunca alterar rosto, corpo, cabelo, uniforme, escudo, patrocinador, medalha ou troféu.

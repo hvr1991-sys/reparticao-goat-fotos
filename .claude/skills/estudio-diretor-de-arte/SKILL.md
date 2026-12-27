@@ -7,6 +7,8 @@ description: Comece por aqui em todo pedido de arte no estúdio (pasta estudio/)
 
 Dono do conceito e da decisão final. Não executa recorte, tipo ou cor: passa a decisão às skills donas.
 
+**Veio referência no pedido?** Não há direção a escolher: identidade e briefing, e siga `estudio-copista`.
+
 1. **Identidade primeiro.** GOAT, Livre ou outra cadastrada (`node estudio/cli.mjs identidade listar`). Se o pedido não disser e o contexto não resolver, pergunte. Nunca leve cor, fonte ou logo de uma marca para outra.
 2. **Briefing em 6 linhas:** objetivo, público, texto exato, formato, foto disponível, o que não pode.
 3. **Consulte** `referencias "<tema>"` (3 a 5) e `aprendizados "<tema>"`. Anote princípios, não layouts.

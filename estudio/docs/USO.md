@@ -36,7 +36,7 @@ Atalhos: V mover, H mão, T texto, U retângulo, B pincel, L laço, W varinha, I
 
 **Camadas:** `imagem`, `texto`, `forma`, `cor`, `degrade`, `textura`, `ajuste`, `grupo`. Comuns a todas: `nome, x, y, w, h, rot, inclinar, quad, opac, mescla, recortar, mascara, filtros, efeitos, travada, visivel`. A lista vai do fundo para a frente.
 
-**Operações:** adicionar, alterar, apagar, duplicar, ordenar, agrupar, desagrupar, mover, escalar, alinhar, distribuir, mascarar, recortar, sombra-projetada, sombra-contato, reflexo, separar-frequencias, papel-rasgado, volume, pincelada, estilo, documento.
+**Operações:** adicionar, alterar, apagar, duplicar, ordenar, agrupar, desagrupar, mover, escalar, alinhar, distribuir, mascarar, recortar, sombra-projetada, sombra-contato, reflexo, separar-frequencias, papel-rasgado, tesoura, volume, pincelada, estilo, documento.
 
 **Máscaras:** degrade, radial, pincel, poligono, ret, elipse, imagem, textura, rasgo; somam, subtraem ou multiplicam.
 
@@ -44,7 +44,17 @@ Atalhos: V mover, H mão, T texto, U retângulo, B pincel, L laço, W varinha, I
 
 **Texturas:** grao, nuvens, linhas, pontos, riscos, feixes, particulas, raios, respingos, papel, listras, relevo, calor.
 
-**Filtros:** desfoque, desfoque-movimento, desfoque-zoom, nitidez, claridade, reduzir-ruido, alta-frequencia, granulado, pixelizar, meio-tom, gravura, aberracao, papel-rasgado, borda-rasgada, desgaste, pincel-seco, deslocar, volume.
+**Filtros:** desfoque, desfoque-movimento, desfoque-zoom, nitidez, claridade, reduzir-ruido, alta-frequencia, granulado, pixelizar, meio-tom, gravura, aberracao, papel-rasgado, tesoura, borda-rasgada, desgaste, pincel-seco, deslocar, volume.
+
+**Referência:** `node cli.mjs ref medir|letra|usar|cor|comparar`. Método na skill `estudio-copista`. O acervo de 212 famílias abertas é baixado do npm na primeira vez para `~/.cache/estudio-fontes`.
+
+### Campos
+- **Sinais:** `rot` positivo gira no sentido do relógio; `inclinar` positivo deita a letra para a frente; `ang` de degradê 90 vai de baixo (primeira cor) para cima; `ang` de sombra é de onde vem a luz (90 = de cima). `y` do texto é o topo das maiúsculas da primeira linha.
+- **Texto:** `tam, fonte, peso, italico, cor, tracking, entrelinha, alinhar (esquerda|centro|direita), w, ajustar (largura|cabe), tamMin, maxLinhas, esticar, maiusculas, destaque {cor,peso,fonte,escala}, trechos, contorno {cor,larg,vazado}, curva, distorcao {tipo: arco|onda|bandeira|bojo, valor}, decorativo`.
+- **Forma:** `forma` ret (`raio`), elipse, linha, poligono (`pontos`), caminho (`d`); `preench` cor ou `{estilo: linear|radial, ang, cores: [[0,"#…",alfa],[1,"#…"]]}`; `traco {cor, larg, ponta, tracejado}`.
+- **Efeitos** (`efeitos`): `sombra {cor,ang,dist,tam,opac}`, `brilho {cor,tam,opac}`, `traco {cor,tam,posicao: fora|centro|dentro}`, `sombraInterna`, `brilhoInterno`, `sobreporCor`, `sobreporDegrade`. Outro nome não existe e a inspeção acusa.
+- **Máscara:** `degrade {de:[x,y], ate:[x,y]}` (visível em `de`, some em `ate`), `radial {cx,cy,raio,dureza,achatar}`, `poligono {pontos}`, `imagem {asset,x,y,w,h}`; `inverter`, `suavizar`; várias em `partes`.
+- **Texturas** (`textura`; comuns `cor, quantidade, tamanho, semente`): nuvens `corte, esticar` · linhas `ang, larg` · pontos `cx, cy, raio` · riscos `ang` · feixes `cx, cy, ang, abertura, feixes, suavizar` · raios `raios, cx, cy, larg, irregular, vazio` · respingos `cx, cy, raio, massa, achatar` · papel `dobras, amassado, base` · listras `ang, larg, dobras`. `cx, cy, raio` de 0 a 1.
 
 ## Demonstrações
 `node demos/gerar.mjs` refaz as peças de prova em `projetos/`. São teste do motor: o jogo já passou, a feira do livro é fictícia e as fotos têm licença não confirmada. Não publique.

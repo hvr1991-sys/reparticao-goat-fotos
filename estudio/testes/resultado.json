@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-25T21:07:50.111Z",
- "ok": 37,
- "total": 37,
+ "quando": "2026-12-27T19:22:17.041Z",
+ "ok": 40,
+ "total": 40,
  "testes": [
   {
    "area": "Camadas",
@@ -73,7 +73,7 @@
    "area": "Filtros",
    "funcao": "todos os filtros, não destrutivos",
    "ok": true,
-   "det": "18 filtros; original intacto"
+   "det": "19 filtros; original intacto"
   },
   {
    "area": "Efeitos",
@@ -116,6 +116,12 @@
    "funcao": "papel rasgado, volume e pincelada criam camada própria e o texto segue vivo",
    "ok": true,
    "det": ""
+  },
+  {
+   "area": "Estilos",
+   "funcao": "contorno de tesoura cobre o recorte, sai reto e deixa o vão grande aberto",
+   "ok": true,
+   "det": "255,0,0"
   },
   {
    "area": "Estilos",
@@ -216,6 +222,18 @@
   {
    "area": "PSD",
    "funcao": "perspectiva em objeto inteligente e recorte com máscara",
+   "ok": true,
+   "det": ""
+  },
+  {
+   "area": "PSD",
+   "funcao": "texto inclinado volta inclinado e no mesmo lugar",
+   "ok": true,
+   "det": "12° dif 0.00"
+  },
+  {
+   "area": "Inspeção",
+   "funcao": "efeito com nome errado é apontado",
    "ok": true,
    "det": ""
   },

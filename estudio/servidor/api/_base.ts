@@ -13,6 +13,7 @@ const ESQUEMA = [
   "create table if not exists dg_pedidos (id uuid primary key default gen_random_uuid(), dono uuid references dg_usuarios(id) on delete set null, titulo text not null, pedido text not null, identidade text not null default 'goat', formatos jsonb not null default '[\"feed\"]', estilo text not null default '', anexos jsonb not null default '[]', status text not null default 'fila' check (status in ('fila','producao','pronto','erro','ajuste')), passo text not null default '', mensagens jsonb not null default '[]', artes jsonb not null default '[]', rodada int not null default 1, worker_token text not null, sessao_url text, arquivado boolean not null default false, criado_em timestamptz not null default now(), atualizado_em timestamptz not null default date_trunc('milliseconds', now()))",
   "create index if not exists dg_pedidos_dono on dg_pedidos(dono, criado_em desc)",
   "create table if not exists dg_licoes (id uuid primary key default gen_random_uuid(), texto text not null, titulo text not null default '', pedido uuid references dg_pedidos(id) on delete set null, criado_em timestamptz not null default now())",
+  "create table if not exists dg_referencias (id uuid primary key default gen_random_uuid(), dono uuid references dg_usuarios(id) on delete set null, nome text not null, notas text not null default '', path text not null unique, criado_em timestamptz not null default now())",
   "create table if not exists dg_arquivos (path text primary key, tam bigint not null default 0, em timestamptz not null default now())",
 ];
 let _c: any, pronto: Promise<unknown> | null = null;
@@ -87,8 +88,12 @@ export async function apagar(ps: string[]) {
   await q("delete from dg_arquivos where path in (select jsonb_array_elements_text($1::jsonb))", [JSON.stringify(ps)]);
 }
 export const daPasta = async (p: string) => (await q("select path from dg_arquivos where starts_with(path, $1)", [p + "/"])).map((x) => x.path as string);
-/** envios com mais de 2 dias que nenhum pedido ou identidade usa */
+/** dos arquivos dados, os que nenhum outro pedido, identidade ou a biblioteca de referências usa */
+export async function semUso(ps: string[], menos: string) {
+  return (await q("select path from dg_arquivos a where path in (select jsonb_array_elements_text($1::jsonb)) and not exists (select 1 from dg_pedidos p where p.id::text <> $2 and strpos(p.anexos::text || p.mensagens::text, a.path) > 0) and not exists (select 1 from dg_identidades i where strpos(i.arquivos::text, a.path) > 0) and not exists (select 1 from dg_referencias r where r.path = a.path)", [JSON.stringify(ps), menos])).map((x) => x.path as string);
+}
+/** envios com mais de 2 dias que nenhum pedido, identidade ou referência usa */
 export async function faxina() {
-  const l = await q("select path from dg_arquivos a where em < now() - interval '2 days' and starts_with(path, 'envios/') and not exists (select 1 from dg_pedidos p where strpos(p.anexos::text || p.mensagens::text, a.path) > 0) and not exists (select 1 from dg_identidades i where strpos(i.arquivos::text, a.path) > 0) limit 100");
+  const l = await q("select path from dg_arquivos a where em < now() - interval '2 days' and starts_with(path, 'envios/') and not exists (select 1 from dg_pedidos p where strpos(p.anexos::text || p.mensagens::text, a.path) > 0) and not exists (select 1 from dg_identidades i where strpos(i.arquivos::text, a.path) > 0) and not exists (select 1 from dg_referencias r where r.path = a.path) limit 100");
   await apagar(l.map((x) => x.path));
 }

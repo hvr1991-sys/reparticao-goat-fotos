@@ -25,9 +25,11 @@ Dono da aprovação. Seja mais duro que o usuário.
 | Originalidade | 10 |
 | Edição e exportação | 4 |
 
+**Pedido com referência para copiar:** "Conceito" e "Originalidade" (25 pontos) viram **Fidelidade à referência**: assinatura completa, lugar e tamanho dos elementos, desenho da letra, tratamento da foto, textura. Dê a nota com `comparacao.jpg` aberta. Abaixo de 4 em 5, não entregue.
+
 Nota 0 a 5 por critério; pontos = nota ÷ 5 × peso. Escreva uma frase de evidência por nota.
 
-**Reprova direto:** dado ou texto errado, uso indevido de foto, atleta/escudo/uniforme errado, pessoa alterada, texto ilegível, arquivo "editável" achatado, cópia reconhecível, dimensão errada, peça não renderizada.
+**Reprova direto:** dado ou texto errado, uso indevido de foto, atleta/escudo/uniforme errado, pessoa alterada, texto ilegível, arquivo "editável" achatado, cópia de obra do catálogo (não vale para a referência do pedido), foto ou logo tirados da referência, dimensão errada, peça não renderizada.
 
 Abaixo de 90: liste os 3 defeitos que mais custam, corrija, renderize e olhe de novo. Após 3 voltas sem subir, troque a direção.
 

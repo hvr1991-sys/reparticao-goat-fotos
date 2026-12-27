@@ -303,6 +303,14 @@ export function aplicaFiltro(img, f) {
     case 'papel-rasgado': { // vira a folha rasgada em volta do recorte: borda externa irregular, miolo branco e fibras
       const e = f._e || 1, L = (f.largura ?? 22) * e, A = (f.aspereza ?? 14) * e, D = distancia(alfa(d), w, h), g = ruido(f.semente ?? 5, 2), n = ruido((f.semente ?? 5) + 1, 5), k = hex(f.cor || '#F3F0E8'), fb = ruido((f.semente ?? 5) + 2, 2);
       for (let y = 0, j = 0; y < h; y++) for (let x = 0; x < w; x++, j++) { const i = j * 4; if (D[j] > L * 2 + A * 2) { d[i + 3] = 0; continue; } const X = x / e, Y = y / e, lim = L * (.45 + 1.1 * g(X / 90, Y / 90)) + A * (n(X / 22, Y / 22) - .5) * 2, c = clamp(lim - D[j] + .5), fora = lim - D[j], t = .94 + .1 * fb(X / 2.2, Y / 3) - .1 * clamp(1 - fora / (5 * e)) * n(X / 6, Y / 6); d[i] = k.r * t; d[i + 1] = k.g * t; d[i + 2] = k.b * t; d[i + 3] = 255 * c; } break; }
+    case 'tesoura': { // contorno cortado à tesoura: margem em volta do recorte, em linhas retas; vãos grandes continuam abertos
+      const e = f._e || 1, corte = (f.corte ?? 16) * e, L = (f.largura ?? 24) * e + corte * .5, D = distancia(alfa(d), w, h), k = hex(f.cor || '#FFFFFF'), dentro = (x, y) => x >= 0 && y >= 0 && x < w && y < h && D[y * w + x] <= L;
+      const lig = new Map(), W1 = w + 1, liga = (a, b) => { const v = lig.get(a); v ? v.push(b) : lig.set(a, [b]); };
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { if (!dentro(x, y)) continue; const a = y * W1 + x; if (!dentro(x, y - 1)) liga(a, a + 1); if (!dentro(x + 1, y)) liga(a + 1, a + 1 + W1); if (!dentro(x, y + 1)) liga(a + 1 + W1, a + W1); if (!dentro(x - 1, y)) liga(a + W1, a); }
+      const reta = p => { const n = p.length; let q = 0, m = 0; for (let i = 0; i < n; i++) { const z = (p[i][0] - p[0][0]) ** 2 + (p[i][1] - p[0][1]) ** 2; if (z > m) { m = z; q = i; } } const fica = new Set([0, q]), pl = [[0, q], [q, n]]; while (pl.length) { const [a, b] = pl.pop(), A = p[a], B = p[b % n], dx = B[0] - A[0], dy = B[1] - A[1], c = Math.hypot(dx, dy) || 1; let mx = 0, j = -1; for (let i = a + 1; i < b; i++) { const z = Math.abs((p[i][0] - A[0]) * dy - (p[i][1] - A[1]) * dx) / c; if (z > mx) { mx = z; j = i; } } if (mx > corte) { fica.add(j); pl.push([a, j], [j, b]); } } return [...fica].sort((a, b) => a - b).map(i => p[i]); };
+      const T = new OffscreenCanvas(w, h), g = T.getContext('2d'); g.fillStyle = '#000'; g.beginPath(); for (const [ini] of lig) while (lig.get(ini)?.length) { const p = []; let v = ini; do { p.push([v % W1, Math.floor(v / W1)]); const s = lig.get(v); v = s.pop(); } while (v !== ini && lig.get(v)?.length); let ar = 0; p.forEach((a, i) => { const b = p[(i + 1) % p.length]; ar += a[0] * b[1] - b[0] * a[1]; }); if (ar / 2 < 0 && -ar / 2 < (L * 2.2) ** 2 || p.length < 4) continue; reta(p).forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](q[0], q[1])); g.closePath(); } g.fill();
+      const o = g.getImageData(0, 0, w, h).data; for (let i = 0; i < d.length; i += 4) { d[i] = k.r; d[i + 1] = k.g; d[i + 2] = k.b; d[i + 3] = o[i + 3]; } break;
+    }
     case 'borda-rasgada': { const e = f._e || 1, A = (f.aspereza ?? 10) * e, inv = alfa(d).map(v => 255 - v), D = distancia(inv, w, h), g = ruido(f.semente ?? 5, 5); for (let y = 0, j = 0; y < h; y++) for (let x = 0; x < w; x++, j++) if (d[j * 4 + 3]) d[j * 4 + 3] *= clamp(D[j] - A * 2 * Math.max(0, g(x / e / 26, y / e / 26) - .35) + .5); break; }
     case 'desgaste': { // tinta falhada: come o alfa em ilhas e pontos
       const e = f._e || 1, q = (f.quantidade ?? 40) / 100, S = f.tamanho ?? 70, g = ruido(f.semente ?? 9, 5), n = ruido((f.semente ?? 9) + 4, 2); for (let y = 0, j = 0; y < h; y++) for (let x = 0; x < w; x++, j++) if (d[j * 4 + 3]) { const X = x / e, Y = y / e, z = g(X / S, Y / S) * .62 + n(X / 2.6, Y / 2.6) * .38, lim = .28 + q * .34; d[j * 4 + 3] *= clamp((z - lim) * 14 + .5); } break; }
@@ -321,7 +329,7 @@ export function aplicaFiltro(img, f) {
   }
   return img;
 }
-export const FILTROS = ['reduzir-ruido', 'desfoque', 'desfoque-movimento', 'desfoque-zoom', 'nitidez', 'claridade', 'alta-frequencia', 'granulado', 'pixelizar', 'meio-tom', 'aberracao', 'papel-rasgado', 'borda-rasgada', 'desgaste', 'pincel-seco', 'gravura', 'deslocar', 'volume'];
+export const FILTROS = ['reduzir-ruido', 'desfoque', 'desfoque-movimento', 'desfoque-zoom', 'nitidez', 'claridade', 'alta-frequencia', 'granulado', 'pixelizar', 'meio-tom', 'aberracao', 'papel-rasgado', 'tesoura', 'borda-rasgada', 'desgaste', 'pincel-seco', 'gravura', 'deslocar', 'volume'];
 
 // ---------- seleções ----------
 /** seleção por faixa de cor */

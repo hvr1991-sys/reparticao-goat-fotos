@@ -5,7 +5,7 @@ description: Consulta e amplia o catálogo de referências de design do estúdio
 
 # Pesquisador de referências
 
-Dono de `estudio/editorial/`.
+Dono de `estudio/editorial/`. Vale para o catálogo do estúdio. Referência enviada pela pessoa no pedido é para copiar: `estudio-copista`.
 
 **Consultar:** `node estudio/cli.mjs referencias "recorde número" --n 5`. Misture categorias: pelo menos uma fora do tema.
 

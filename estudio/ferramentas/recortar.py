@@ -16,9 +16,19 @@ def refina(rgb, a, r=12, eps=1e-3):
     q = np.clip((q - .12) / .76, 0, 1) * 255
     return np.where(faixa > 0, q, a).astype(np.uint8)
 
+def limpa(e, s):
+    """foto que já veio recortada: tira o degrau da borda e o resto de fundo, sem mexer no miolo"""
+    import cv2
+    im = np.array(Image.open(e).convert('RGBA')); a = im[..., 3]; h, w = a.shape; k = max(1.6, max(h, w) / 700)
+    b = cv2.copyMakeBorder(a, 40, 40, 40, 40, cv2.BORDER_REPLICATE).astype(np.float32); q = cv2.GaussianBlur(b, (0, 0), k)[40:-40, 40:-40]; q = np.clip((q - 140) * 3.2, 0, 255); perto = cv2.dilate((np.abs(cv2.Laplacian(a, cv2.CV_32F)) > 8).astype(np.uint8), np.ones((int(k * 6) | 1,) * 2)); n = np.where(perto > 0, np.minimum(q, 255), a).astype(np.uint8)
+    firme = cv2.erode((a > 250).astype(np.uint8), np.ones((int(k * 3) | 1,) * 2)); borda = ((firme == 0) & (n > 0)).astype(np.uint8); _, lab = cv2.distanceTransformWithLabels((1 - firme).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); ys, xs = np.where(firme > 0); mapa = np.zeros((lab.max() + 1, 3), np.uint8); mapa[lab[ys, xs]] = im[ys, xs, :3]; cor = cv2.GaussianBlur(mapa[lab], (0, 0), 1); rgb = np.where(borda[..., None] > 0, cor, im[..., :3]); os.makedirs(os.path.dirname(os.path.abspath(s)), exist_ok=True); Image.fromarray(np.dstack([rgb, n]).astype(np.uint8)).save(s); print(f'{s} · recorte recebido, borda limpa · {w}x{h} · confira a borda a 100% antes de usar')
+
 def main():
     e, s = sys.argv[1:3]; met = sys.argv[3] if len(sys.argv) > 3 else 'auto'; cx = sys.argv[4] if len(sys.argv) > 4 else ''; cor = sys.argv[5] if len(sys.argv) > 5 else ''
-    rgb = np.array(Image.open(e).convert('RGB')); h, w = rgb.shape[:2]; usado = met
+    im0 = Image.open(e)
+    if met in ('auto', 'limpar') and im0.mode in ('RGBA', 'LA', 'P') and (np.array(im0.convert('RGBA'))[..., 3] < 10).mean() > .03: return limpa(e, s)
+    if met == 'limpar': sys.exit('Esta imagem não tem fundo transparente: use auto, grabcut ou contorno')
+    rgb = np.array(im0.convert('RGB')); h, w = rgb.shape[:2]; usado = met
     if met == 'contorno':
         import cv2
         j = json.load(open(cx)); f = int(j.get('faixa', 14)); base = np.zeros((h, w), np.uint8)
