@@ -131,3 +131,5 @@ fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já est
 - **Giro especial sem narração** (dez/2026, `projetos/giro-natal-2026-film/`, 69 s): mesmo motor do `giro-2212-film`; `sem_voz.py` inventa os tempos (cortes na batida, leitura garantida) e a trilha
   fica cheia. Se a narração chegar depois, seguir "Como refazer" no `CREDITOS.md` do projeto. `cima=1` numa batida põe a palavra na frente do recorte quando um braço cobriria uma letra;
   grupo de jogadores e braços erguidos: descer o recorte até a palavra ficar livre. Neymar no Santos e fotos novas de clubes ainda faltam no banco `fotos/`.
+- **Animação de gol de atleta** (dez/2026, `projetos/gol-993-film/`, 9:16, 10,4 s, ainda sem retorno do dono): estilo da referência "Gol atleta" (colagem de papel, retícula, rosto em estêncil que
+  se forma no granulado, mergulho com desfoque radial + clarão nas viradas, 140 BPM). Texturas em `dados/texturas.py`, viradas e som em `post.py`. Para outro gol, trocar os três dígitos e o selo.

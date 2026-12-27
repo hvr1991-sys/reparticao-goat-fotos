@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "GiroLarga"; font-weight: 900; src: url("assets/fonts/GiroLarga.woff2") format("woff2"); }
+      @font-face { font-family: "GiroMedia"; font-weight: 900; src: url("assets/fonts/GiroMedia.woff2") format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #1b2f86; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .cena, .cam { position: absolute; inset: 0; }
+      .cena { overflow: hidden; }
+      #cB, #cC { opacity: 0; }
+      .cam { transform-origin: 50% 48%; }
+      .fd { position: absolute; left: -100px; top: -100px; width: 1280px; height: 2120px; }
+      .tx { position: absolute; white-space: nowrap; line-height: 1; font-family: "GiroLarga"; font-weight: 900; letter-spacing: -.03em; }
+      .tx > span { display: inline-block; transform: skewX(-10deg); }
+      .br { color: #fff; }
+      .oco > span { color: transparent; -webkit-text-stroke: 2.5px rgba(255,255,255,.75); }
+      .ab { position: absolute; }
+      .lock { position: absolute; }
+      .lock i { position: absolute; height: 9px; background: #FFD318; display: block; transform-origin: 0 50%; }
+      .num { position: absolute; font-family: "GiroMedia"; font-weight: 900; line-height: 1; letter-spacing: -.03em; color: #0b0b0b; }
+      .num > span { display: inline-block; transform: skewX(-8deg); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 27; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10.4" data-width="1080" data-height="1920">
+      <!-- CENA A: azul, colagem GOL -->
+      <div class="cena" id="cA"><div class="cam" id="camA">
+        <img class="fd" id="fA" src="assets/img/fundo-azul.jpg" alt="" />
+        <div class="tx oco" id="oA" data-layout-ignore style="left:-250px;top:560px;font-size:560px"><span>GOL</span></div>
+        <img class="ab" id="ls1" src="assets/img/listras-azuis.webp" alt="" style="left:40px;top:1080px;width:520px" />
+        <img class="ab" id="ls2" src="assets/img/listras-amarelas.webp" alt="" style="left:-330px;top:700px;width:420px" />
+        <img class="ab" id="tr2" src="assets/img/trave.jpg" alt="" style="left:-90px;top:1290px;width:430px" />
+        <img class="ab" id="rg1" src="assets/img/rasgo1.webp" alt="" style="left:-60px;top:1590px;width:1240px" />
+        <img class="ab" id="rg2" src="assets/img/rasgo2.webp" alt="" style="left:-90px;top:-205px;width:1240px;transform:rotate(180deg)" />
+        <img class="ab" id="tr1" src="assets/img/trave.jpg" alt="" style="left:300px;top:1090px;width:470px" />
+        <div class="lock" id="lkA" style="left:216px;top:905px;width:648px;height:130px">
+          <i id="la1" style="left:0;top:0;width:470px"></i>
+          <div class="tx" id="lat" style="left:4px;top:28px;font-size:100px;color:#FFD318;clip-path:inset(0 0 0 0)"><span>AL NASSR</span></div>
+          <i id="la2" style="left:190px;top:132px;width:470px"></i>
+        </div>
+        <div class="tx br" id="g2" style="left:420px;top:1130px;font-size:200px"><span>GOL</span></div>
+        <div class="tx br" id="g1" data-layout-allow-occlusion style="left:100px;top:780px;font-size:310px"><span>GOL</span></div>
+      </div></div>
+
+      <!-- CENA B: amarelo, nome + rosto em estêncil + foto -->
+      <div class="cena" id="cB"><div class="cam" id="camB">
+        <img class="fd" id="fB" src="assets/img/fundo-amarelo.jpg" alt="" />
+        <div class="tx oco" id="oB" data-layout-ignore style="left:-380px;top:960px;font-size:470px"><span>CRIS7IANO</span></div>
+        <div id="sg" class="ab" data-layout-ignore style="left:20px;top:215px;width:900px;height:1073px">
+          <img class="ab s0" src="assets/img/st-grito-0.webp" alt="" /><img class="ab s1" src="assets/img/st-grito-1.webp" alt="" /><img class="ab s2" src="assets/img/st-grito-2.webp" alt="" /><img class="ab s3" src="assets/img/st-grito-3.webp" alt="" /><img class="ab s4" src="assets/img/st-grito-4.webp" alt="" />
+        </div>
+        <img class="ab" id="rb1" src="assets/img/rasgo2.webp" alt="" style="left:-80px;top:1620px;width:1240px" />
+        <svg class="ab" id="selo" data-layout-ignore viewBox="-170 -170 340 340" style="left:690px;top:640px;width:340px;height:340px;overflow:visible">
+          <defs><path id="arco" d="M0 -128 A128 128 0 1 1 -.1 -128" /></defs>
+          <g id="seloG"><text font-family="GiroMedia" font-weight="900" font-size="39" fill="#0b0b0b"><textPath href="#arco" textLength="790">GOL 993 • AL NASSR • GOL 993 • CR7 •</textPath></text></g>
+          <polygon id="seloB" points="0,-74 62,-46 80,18 34,72 -40,70 -78,12 -58,-50" fill="#fff" />
+          <text id="selo7" x="-2" y="34" text-anchor="middle" font-family="GiroLarga" font-weight="900" font-size="96" fill="#0b0b0b">7</text>
+        </svg>
+        <div class="ab" id="cartao" style="left:110px;top:352px;width:860px;height:975px;overflow:hidden">
+          <img class="ab" id="fg" src="assets/img/foto-grito.jpg" alt="Cristiano Ronaldo gritando gol pelo Al Nassr" style="left:0;top:0;width:860px" />
+        </div>
+        <div class="tx br" id="n1" data-layout-allow-overlap style="left:62px;top:1300px;font-size:134px;text-shadow:0 6px 0 #0b1440"><span>CRISTIANO</span></div>
+        <div class="tx" id="n2" style="left:62px;top:1430px;font-size:150px;color:#0b0b0b"><span>RONALDO</span></div>
+      </div></div>
+
+      <!-- CENA C: pôster GOL 993 -->
+      <div class="cena" id="cC"><div class="cam" id="camC">
+        <img class="fd" id="fC" src="assets/img/fundo-amarelo.jpg" alt="" style="transform:scaleX(-1)" />
+        <div id="sl" class="ab" data-layout-ignore style="left:250px;top:1010px;width:800px;height:878px">
+          <img class="ab s0" src="assets/img/st-lingua-0.webp" alt="" /><img class="ab s1" src="assets/img/st-lingua-1.webp" alt="" /><img class="ab s2" src="assets/img/st-lingua-2.webp" alt="" /><img class="ab s3" src="assets/img/st-lingua-3.webp" alt="" /><img class="ab s4" src="assets/img/st-lingua-4.webp" alt="" />
+        </div>
+        <img class="ab" id="lc" src="assets/img/listras-azuis.webp" alt="" style="left:-170px;top:1160px;width:560px" />
+        <img class="ab" id="rc" src="assets/img/rasgo1.webp" alt="" style="left:-60px;top:1560px;width:1240px" />
+        <div class="ab" id="grama" style="left:130px;top:1075px;width:820px;height:960px;background:url(assets/img/grama-azul.jpg) center/cover"></div>
+        <div class="tx br" id="gc" data-layout-allow-occlusion style="left:64px;top:290px;font-size:236px;text-shadow:0 9px 0 #0b1440"><span>GOL</span></div>
+        <div class="num" id="d1" data-layout-allow-occlusion data-layout-allow-overlap style="left:56px;top:478px;font-size:525px"><span>9</span></div>
+        <div class="num" id="d2" data-layout-allow-occlusion data-layout-allow-overlap style="left:362px;top:478px;font-size:525px"><span>9</span></div>
+        <div class="num" id="d3" data-layout-allow-occlusion data-layout-allow-overlap style="left:668px;top:478px;font-size:525px"><span>3</span></div>
+        <img class="ab" id="heroi" src="assets/img/heroi.webp" alt="Cristiano Ronaldo comemora de braços abertos com a camisa do Al Nassr" style="left:-15px;top:1124px;width:1110px" />
+        <div class="tx br" id="nc" data-layout-allow-overlap style="left:56px;top:1530px;font-size:82px;font-family:GiroMedia;text-shadow:0 5px 0 #0b1440"><span>CRISTIANO RONALDO</span></div>
+      </div></div>
+
+      <div id="flash"></div>
+      <!-- a mosca entra no post.py, por cima de tudo, para não borrar nas viradas -->
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const B = 60 / 140, b = (n) => n * B;           // trilha a 140 BPM; a virada cai na batida 5
+      const J = (sel, t, d, v) => tl.fromTo(sel, v[0], { ...v[1], duration: d, ease: v[2] || "expo.out", immediateRender: false }, t);
+      const some = (sel, t) => { tl.set(sel, { opacity: 0 }, 0); tl.set(sel, { opacity: 1 }, t); };
+      // textura viva: papel e grão pulam a 10 quadros por segundo, como na referência
+      const pula = (sel, t0, t1) => { const P = [[0,0],[22,-14],[-16,20],[12,26],[-24,-8],[8,-24]]; let i = 0; for (let t = t0; t < t1; t += .1) { const p = P[i++ % 6]; tl.set(sel, { x: p[0], y: p[1] }, t); } };
+      const treme = (sel, t, f = 1) => tl.fromTo(sel, { x: 0, y: 0 }, { keyframes: { x: [0, -20 * f, 15 * f, -8 * f, 4 * f, 0], y: [0, 12 * f, -9 * f, 5 * f, -2 * f, 0] }, duration: .32, ease: "none", immediateRender: false }, t);
+      const clarao = (t, a = 1, d = .2) => tl.fromTo("#flash", { opacity: a }, { opacity: 0, duration: d, ease: "power2.out", immediateRender: false }, t);
+      const granula = (id, t, passo, volta) => { const k = volta ? [3, 2, 1, 0] : [0, 1, 2, 3, 4]; for (let i = 0; i < 5; i++) tl.set(`${id} .s${i}`, { opacity: 0 }, volta ? t : 0);
+        k.forEach((q, i) => { tl.set(`${id} .s${q}`, { opacity: 1 }, t + i * passo); if (i < k.length - 1 || volta) tl.set(`${id} .s${q}`, { opacity: 0 }, t + (i + 1) * passo); }); };
+
+      /* ---------- CENA A (0 a 5 batidas) ---------- */
+      pula("#fA", 0, b(5));
+      tl.set(["#tr1", "#tr2", "#g2", "#ls1", "#ls2", "#la1", "#la2", "#lat"], { opacity: 0 }, 0);
+      J("#g1", 0, .3, [{ scale: 2.3, opacity: 1 }, { scale: 1 }]);
+      clarao(0.06, .7, .22); treme("#camA", .1, 1);
+      tl.fromTo("#oA", { x: 260, scale: .8 }, { x: -160, scale: 1.25, duration: b(5), ease: "none" }, 0);
+      // 1: a trave entra pulando de lugar
+      tl.set("#tr1", { opacity: 1 }, b(1)); J("#tr1", b(1), .28, [{ scale: .3, x: 0, y: 0 }, { scale: 1 }, "back.out(1.6)"]);
+      tl.set("#ls2", { opacity: 1 }, b(1)); J("#ls2", b(1), .35, [{ x: -120 }, { x: 0 }]);
+      J("#rg1", b(1), .4, [{ x: 1200, rotation: 4 }, { x: 0, rotation: 0 }]); tl.set("#rg1", { opacity: 0 }, 0); tl.set("#rg1", { opacity: 1 }, b(1));
+      // 2: GOL sobe, a trave vai para a direita, o segundo GOL bate
+      tl.to("#g1", { x: -44, y: -350, scale: .58, duration: .3, ease: "expo.out", transformOrigin: "0 50%" }, b(2));
+      tl.to("#tr1", { x: 270, y: -745, duration: .3, ease: "expo.out" }, b(2));
+      tl.set("#g2", { opacity: 1 }, b(2) + .08); J("#g2", b(2) + .08, .3, [{ scale: 2 }, { scale: 1 }]);
+      tl.set("#ls1", { opacity: 1 }, b(2)); J("#ls1", b(2), .35, [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)" }, "steps(5)"]);
+      tl.set("#rg2", { opacity: 0 }, 0); tl.set("#rg2", { opacity: 1 }, b(2)); J("#rg2", b(2), .4, [{ x: -1100 }, { x: 0 }]);
+      // assinatura AL NASSR se desenha
+      tl.set(["#la1", "#la2"], { opacity: 1 }, b(2.5)); J(["#la1", "#la2"], b(2.5), .35, [{ scaleX: 0 }, { scaleX: 1 }]);
+      tl.set("#lat", { opacity: 1 }, b(2.7)); J("#lat", b(2.7), .35, [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 -5% 0 0)" }, "steps(6)"]);
+      // 3: tudo cresce na batida, segunda trave
+      tl.set("#tr2", { opacity: 1 }, b(3)); J("#tr2", b(3), .3, [{ y: 260, scale: .7 }, { y: 0, scale: 1 }]);
+      tl.to("#g1", { scale: .66, duration: .22, ease: "expo.out" }, b(3)); tl.to("#g2", { scale: 1.2, x: 0, y: 40, duration: .22, ease: "expo.out" }, b(3));
+      tl.to("#g1", { scale: .58, duration: .28, ease: "expo.inOut" }, b(3.7)); tl.to("#g2", { scale: 1, x: 40, y: 60, duration: .28, ease: "expo.inOut" }, b(3.7));
+      tl.to("#camA", { scale: 5.5, duration: b(.8), ease: "power4.in" }, b(4.2));
+
+      /* ---------- CENA B (5 a 11) ---------- */
+      const tB = b(5); tl.set("#cA", { opacity: 0 }, tB); tl.set("#cB", { opacity: 1 }, tB); clarao(tB, 1, .26);
+      pula("#fB", tB, b(11));
+      treme("#camB", tB + .03, 1.2);
+      J("#camB", tB, .5, [{ scale: 1.35 }, { scale: 1 }]);
+      granula("#sg", tB + .1, .07);
+      tl.fromTo("#sg", { y: 40 }, { y: -10, duration: b(3), ease: "none", immediateRender: false }, tB);
+      J("#n1", tB, .5, [{ scale: 2.6, x: -260 }, { scale: 1, x: 0 }]);
+      some("#n2", b(6)); J("#n2", b(6), .35, [{ x: 900 }, { x: 0 }]); treme("#camB", b(6) + .12, .6);
+      tl.fromTo("#oB", { x: 200 }, { x: -330, duration: b(6), ease: "none", immediateRender: false }, tB);
+      some("#rb1", tB + .2); J("#rb1", tB + .2, .45, [{ x: -1200 }, { x: 0 }]);
+      some("#selo", b(6.3)); J("#selo", b(6.3), .4, [{ scale: 0 }, { scale: 1 }, "back.out(1.7)"]);
+      tl.fromTo("#seloG", { rotation: 0, svgOrigin: "0 0" }, { rotation: 150, duration: b(5), ease: "none", immediateRender: false }, b(6));
+      // 8: um fio se abre e vira a foto
+      some("#cartao", b(8) - .12);
+      J("#cartao", b(8) - .12, .12, [{ clipPath: "inset(49.6% 45% 49.6% 45%)" }, { clipPath: "inset(49.6% 0% 49.6% 0%)" }, "power2.out"]);
+      tl.to("#cartao", { clipPath: "inset(0% 0% 0% 0%)", duration: .3, ease: "expo.out" }, b(8));
+      tl.fromTo("#fg", { scale: 1.3 }, { scale: 1.04, duration: b(3), ease: "expo.out", immediateRender: false }, b(8));
+      tl.set("#sg", { opacity: 0 }, b(8) + .06); tl.to("#selo", { scale: 0, duration: .15, ease: "power2.in" }, b(8) - .12);
+      treme("#camB", b(8) + .02, .7);
+      tl.fromTo("#camB", { scale: 1 }, { scale: 1.07, duration: .16, ease: "expo.out", yoyo: true, repeat: 1, immediateRender: false }, b(9.5));
+      tl.to("#camB", { scale: 5, duration: b(.75), ease: "power4.in" }, b(10.25));
+
+      /* ---------- CENA C (11 ao fim) ---------- */
+      const tC = b(11); tl.set("#cB", { opacity: 0 }, tC); tl.set("#cC", { opacity: 1 }, tC); clarao(tC, 1, .26);
+      pula("#fC", tC, 10.4);
+      granula("#sl", tC, .05);
+      ["#d1", "#d2", "#d3"].forEach((d, i) => { const t = b(11 + i * .5); some(d, t); J(d, t, .3, [{ scale: 1.9, transformOrigin: "50% 60%" }, { scale: 1 }]); treme("#camC", t + .04, .9); });
+      some("#gc", b(12.5)); J("#gc", b(12.5), .3, [{ x: -900 }, { x: 0 }]);
+      // 13: o estêncil se desfaz, o cartão de grama sobe e ele aparece
+      granula("#sl", b(13) - .05, .05, true); tl.set("#sl .s4", { opacity: 0 }, b(13) - .05);
+      some("#grama", b(13)); J("#grama", b(13), .35, [{ y: 900 }, { y: 0 }]);
+      some("#heroi", b(13.3)); J("#heroi", b(13.3), .55, [{ y: 860 }, { y: 0 }]);
+      some("#rc", b(13)); J("#rc", b(13), .4, [{ x: 1200 }, { x: 0 }]);
+      some("#lc", b(13.5)); J("#lc", b(13.5), .35, [{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)" }, "steps(5)"]);
+      // 15: soco de câmera + nome
+      clarao(b(15), .75, .2); treme("#camC", b(15) + .02, 1);
+      J("#camC", b(15), .45, [{ scale: 1.12 }, { scale: 1 }]);
+      some("#nc", b(15)); J("#nc", b(15), .4, [{ scale: 2.2 }, { scale: 1 }]);
+      tl.to("#nc", { x: -1200, duration: .28, ease: "power3.in" }, b(17.4));
+      // 18: última batida e quadro final parado, só respirando
+      J("#camC", b(18), .5, [{ scale: 1.08 }, { scale: 1 }]); clarao(b(18), .35, .18);
+      tl.fromTo("#heroi", { scale: 1, transformOrigin: "50% 100%" }, { scale: 1.025, duration: 10.4 - b(18), ease: "none", immediateRender: false }, b(18));
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
