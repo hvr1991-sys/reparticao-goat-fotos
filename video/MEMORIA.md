@@ -131,3 +131,6 @@ fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já est
 - **Giro especial sem narração** (dez/2026, `projetos/giro-natal-2026-film/`, 69 s): mesmo motor do `giro-2212-film`; `sem_voz.py` inventa os tempos (cortes na batida, leitura garantida) e a trilha
   fica cheia. Se a narração chegar depois, seguir "Como refazer" no `CREDITOS.md` do projeto. `cima=1` numa batida põe a palavra na frente do recorte quando um braço cobriria uma letra;
   grupo de jogadores e braços erguidos: descer o recorte até a palavra ficar livre. Neymar no Santos e fotos novas de clubes ainda faltam no banco `fotos/`.
+- **Chamada do clássico no estilo "edit" de basquete** (dez/2026, `projetos/chamada-classico-film/`, 36,5 s, ainda sem retorno do dono): renderizador próprio em Python (`render.py`, OpenCV, 2 min para o vídeo todo)
+  com câmera por pontos que persegue a bola, borrão de movimento, nome letra a letra na camisa, palavra atrás do atleta (RobustVideoMatting em onnx) e vazamento de luz. Os vídeos verticais do @AlNassrFC_EN no X (1296x2304) têm
+  ângulos do gramado ótimos; do Al Hilal só achamos um vídeo de torcedor, então os craques dele entram em foto com profundidade. Os perfis do X não abrem mais pela api.fxtwitter.com, só post por post (`/i/status/<id>`).
