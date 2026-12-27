@@ -7,7 +7,7 @@
 
 ## Números
 2002: 5, 2003: 1, 2004: 13, 2005: 15, 2006: 25, 2007: 34, 2008: 35, 2009: 30, 2010: 48, 2011: 60, 2012: 63, 2013: 69, 2014: 61, 2015: 57, 2016: 55, 2017: 53, 2018: 49, 2019: 39, 2020: 44, 2021: 47, 2022: 16, 2023: 54, 2024: 43, 2025: 41, 2026: 35. Soma = 992 (992 em 23/12/2026, Supercopa Saudita: Infobae, ESPN).
-2003 a 2009 conferidos jogo a jogo (temporadas do Manchester United e gols pela seleção na Wikipédia); 2014 a 2025 em beIN Sports e World Soccer Talk; 2026 em ronaldorecords.com. A soma também bate com 957 no fim de 2025.
+2003 a 2008 conferidos jogo a jogo (temporadas do Manchester United e gols pela seleção na Wikipédia); 2014 a 2025 em beIN Sports e World Soccer Talk; 2002 e 2010 a 2013 no FutDados (por busca); 2009 fecha pela soma; 2026 em ronaldorecords.com. A soma também bate com 957 no fim de 2025.
 Opta não conta um gol de outubro de 2026 (dado como contra); aqui vale a conta da liga saudita, a do canal.
 
 ## Referência (GIF pin.it/5bN1HGkSc): assinatura aplicada
