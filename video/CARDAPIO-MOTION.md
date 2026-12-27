@@ -12,6 +12,10 @@ No painel, em **Referências**, busque por "motion", "tarja", "gráfico", "trans
 aparecem no mesmo cardápio dos outros. Dá para marcar mais de um no mesmo pedido (ex.: Título cinético + Tarja de nome
 + Revelação de número). No pedido escrito também vale citar o nome do estilo.
 
+## Antes de escolher o estilo
+O estilo diz como a peça parece; a linguagem diz como ela se move. Sem referência no pedido, escolha a linguagem e escreva a folha de
+ritmo pela skill `linguagens-de-motion`, depois venha para a tabela.
+
 ## O que usar para cada pedido
 
 | O cliente quer | Estilo (nº) | Como fazer |

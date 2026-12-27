@@ -170,7 +170,10 @@ canto superior direito em top 54, right 110, largura 150. Em 16:9 a legenda fica
    (com `--pedido/--token/--api` para o Instagram vir pela função).
    **Referência é obrigatória de estudar, não de ler** (o dono reclamou que com referência tudo saía igual):
    a) `python3 video/tools/decupar_ref.py ref.mp4 ref-decup/` e abrir TODAS as `planos-NN.jpg` (cada linha = início, meio e
-      fim do trecho: a diferença mostra zoom, pan, giro, tremor, recorte e como o texto entra);
+      fim do trecho: a diferença mostra zoom, pan, giro, tremor, recorte e como o texto entra). Rodar em segundo plano (1 a 3 min).
+      Ela também grava `medidas.md`: tempo dos cortes, transição e câmera de cada plano, cor/contorno/posição/tamanho da legenda,
+      textos por cima, BPM e se os cortes caem na batida. É medida, não opinião: usar esses números no projeto; o texto lido pode vir
+      com letra trocada e a câmera é estimativa, então confirmar nas imagens;
    b) preencher a `ref-decup/decupagem.md` inteira (câmera, recorte, texto, elementos, transição, som de cada trecho) e a
       "assinatura do estilo": as 3 a 6 coisas que fazem aquele vídeo ser ele (ex.: pessoa recortada na frente de palavra 3D
       gigante; fita que passa na frente e atrás do corpo; legenda que muda de fonte a cada frase; desfoque total como transição);
@@ -180,12 +183,16 @@ canto superior direito em top 54, right 110, largura 150. Em 16:9 a legenda fica
       ±30%) vêm dela, não do padrão do canal. Do canal ficam só cores/fonte da identidade (quando a referência não pede
       outra fonte), som (−14 LUFS, SFX limpos) e mosca/tarja. Não reaproveitar o projeto anterior como molde;
    e) antes de entregar: `python3 video/tools/decupar_ref.py --comparar ref.mp4 final.mp4 comparacao.jpg`, olhar e corrigir
-      o que não lembra a referência; nas notas da entrega, listar "Da referência apliquei: …" (item por item).
+      o que não lembra a referência; `python3 video/tools/ritmo.py final.mp4 --ref ref.mp4` e resolver cada ✗ (ritmo longe da
+      referência, abertura parada, trecho morto) ou explicar por que fica; nas notas da entrega, listar "Da referência apliquei: …" (item por item).
    Prévia do Instagram: quando o dono cola um link do Instagram, o painel dispara a rotina com "PRÉVIA do Instagram";
    a sessão só roda `python3 video/tools/previa.py --previa <previa> --token <token> --api <api> --url <url>` (ações `wp_*`)
    e o arquivo vira o bruto do pedido (`uploads/<previa>/instagram.mp4`), já com `url` assinada.
+   **Sem referência** (vídeo criativo, abertura, vinheta, notícias, lançamento): ler a skill `linguagens-de-motion`, escolher UMA linguagem
+   de movimento, escrever a folha de ritmo antes de animar e não repetir a linguagem do último vídeo do mesmo tipo.
 3. Produzir seguindo o `CLAUDE.md` (HyperFrames, regras do canal, −14 LUFS), num projeto novo
-   `video/projetos/<slug>-film/`.
+   `video/projetos/<slug>-film/`. Antes de entregar qualquer vídeo com motion: `python3 video/tools/ritmo.py final.mp4` e a skill `revisao-de-motion`.
+   (Corte simples e entrega rápida não precisam.)
 4. Entregar cada versão (com/sem legenda) em até 45 MB (limite do painel: 50 MB). Padrão aprovado: H.264 em
    duas passadas com a taxa calculada pela duração (`V = 45*8*1024*1024/dur/1000 - 192` kbps; `-preset slow`,
    `-maxrate 9M -bufsize 12M`, AAC 192k, `+faststart`). Teste no Ceará 94 (85 s): 303 MB → 45 MB sem diferença

@@ -16,8 +16,9 @@ Do Video Motion Craft (MIT; partes em Apache 2.0, ver `THIRD-PARTY-NOTICES.md`).
 ## Passo a passo
 1. `npx hyperframes check <pasta>` até dar zero erro. Pega texto cortado, coberto ou sem contraste.
 2. Tire quadros do MP4 final a cada meio segundo e nos cortes. Olhe um por um.
-3. Passe por `referencias/review-checklist.md`. As regras e os motivos estão em `referencias/motion-laws.md`.
-4. Responda com o tempo de cada problema ("aos 7,2 s o título cobre o queixo"), conserte e revise de novo. "Ficou bom no geral" não vale.
+3. Rode `python3 video/tools/ritmo.py final.mp4` (com `--ref ref.mp4` se houver referência) e resolva cada ✗. Se o ritmo estiver fraco, siga `../linguagens-de-motion/refazer.md`: refazer planos, não polir.
+4. Passe por `referencias/review-checklist.md`. As regras e os motivos estão em `referencias/motion-laws.md`.
+5. Responda com o tempo de cada problema ("aos 7,2 s o título cobre o queixo"), conserte e revise de novo. "Ficou bom no geral" não vale.
 
 ## O que mais denuncia vídeo de IA
 - Tudo entra ao mesmo tempo, só com fade, na mesma velocidade.
