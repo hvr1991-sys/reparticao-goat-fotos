@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Fotos no lugar certo: marca as fotos da referência, encaixa a nossa no mesmo lugar e tamanho, confere e acusa foto repetida.
+  fotos <ref> <fotos.json>                     desenha as marcas sobre a referência em fotos.jpg
+  encaixar <projeto.json> <camada> <fotos.json> <n> --cabeca x,y,w,h     (cabeça na NOSSA foto, em % da imagem)
+  conferir <projeto.json> <fotos.json>
+  repetidas <projeto.json>
+fotos.json: {"alinhar": "proporcional" | "alto", "fotos": [{"n": 1, "papel": "principal", "caixa": [x,y,w,h], "cabeca": [x,y,w,h], "pose": "…", "frente_de": "…", "atras_de": "…"}]}
+Tudo em % da referência. "cabeca" vai do alto do cabelo ao queixo. Sem pessoa, deixe "cabeca" fora: vale a "caixa". Foto que não vai ter equivalente leva "motivo"."""
+import argparse, json, os, sys
+import cv2, numpy as np
+from PIL import Image, ImageDraw
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from referencia import rotulo
+
+ler = lambda f: json.load(open(f, encoding="utf8"))
+def grava(f, o): json.dump(o, open(f, "w", encoding="utf8"), ensure_ascii=False, indent=1)
+def quatro(v, nome):
+    v = [float(k) for k in (v.split(",") if isinstance(v, str) else v)]
+    if len(v) != 4 or v[2] <= 0 or v[3] <= 0: sys.exit(f"{nome}: use x,y,largura,altura em %")
+    return v
+def camadas(ls, on=True):
+    for L in ls:
+        v = on and L.get("visivel") is not False and (L.get("opac") if L.get("opac") is not None else 1) > .02
+        yield L, v
+        yield from camadas(L.get("camadas") or [], v)
+def acha(p, nome):
+    r = [L for L, _ in camadas(p["camadas"]) if L["tipo"] == "imagem" and nome in (L.get("nome"), L.get("id"))]
+    if len(r) != 1: sys.exit(f'{"Não há" if not r else "Há mais de uma"} camada de imagem "{nome}". Há: ' + ", ".join(L["nome"] for L, _ in camadas(p["camadas"]) if L["tipo"] == "imagem"))
+    return r[0]
+def arquivo(proj, p, L):
+    s = (p.get("assets") or {}).get(L["asset"], {}).get("src")
+    return os.path.join(os.path.dirname(os.path.abspath(proj)), s) if s else None
+def mapa(f):
+    m = ler(f); m.setdefault("alinhar", "proporcional")
+    if m["fotos"] and not m.get("tamanho"): 
+        d = os.path.dirname(os.path.abspath(f)); r = [x for x in os.listdir(d) if x.startswith("ref.")]
+        if not r: sys.exit('Ponha "tamanho": [largura, altura] da referência no fotos.json')
+        m["tamanho"] = list(Image.open(os.path.join(d, r[0])).size)
+    for q in m["fotos"]:
+        quatro(q["caixa"], f'foto {q.get("n")}, caixa')
+        if q.get("cabeca"): quatro(q["cabeca"], f'foto {q["n"]}, cabeca')
+    return m
+def alvo(m, q, W, H, cab):
+    """caixa da referência em pixels da nossa arte: mesma escala nos dois eixos, centro no mesmo lugar"""
+    rw, rh = m["tamanho"]; s = min(W / rw, H / rh); x, y, w, h = q["cabeca"] if cab else q["caixa"]
+    cy = (y + h / 2) / 100 * rh * s if m["alinhar"] == "alto" else (y + h / 2) / 100 * H
+    return (x + w / 2) / 100 * W, cy, w / 100 * rw * s, h / 100 * rh * s
+def miolo(f):
+    """parte que não é transparente, em fração da imagem"""
+    im = Image.open(f)
+    if im.mode not in ("RGBA", "LA", "P"): return 0, 0, 1, 1, im.size
+    a = np.asarray(im.convert("RGBA"))[..., 3] > 40; ys, xs = np.where(a.any(1))[0], np.where(a.any(0))[0]
+    if not len(ys): sys.exit(f + ": imagem vazia")
+    return xs[0] / im.width, ys[0] / im.height, (xs[-1] + 1 - xs[0]) / im.width, (ys[-1] + 1 - ys[0]) / im.height, im.size
+def naArte(L, u):
+    """retângulo da imagem (fração) -> centro x, centro y, largura e altura na arte"""
+    r = L.get("recorte") or {"x": 0, "y": 0, "w": 1, "h": 1}; x, y, w, h = [(u[0] - r["x"]) / r["w"], (u[1] - r["y"]) / r["h"], u[2] / r["w"], u[3] / r["h"]]
+    dx, dy = (x + w / 2 - .5) * L["w"] * (-1 if L.get("flipX") else 1), (y + h / 2 - .5) * L["h"]; t = np.radians(L.get("rot") or 0)
+    return L["x"] + L["w"] / 2 + dx * np.cos(t) - dy * np.sin(t), L["y"] + L["h"] / 2 + dx * np.sin(t) + dy * np.cos(t), w * L["w"], h * L["h"]
+
+
+def fotos(a):
+    m = mapa(a.mapa); im = Image.open(a.ref).convert("RGB"); k = 1100 / max(im.size); im = im.resize((round(im.width * k), round(im.height * k))); d = ImageDraw.Draw(im); C = ["#00e5ff", "#ffd318", "#ff4fd8", "#58ff6a"]
+    for i, q in enumerate(m["fotos"]):
+        for c, l in ((q["caixa"], 4), (q.get("cabeca"), 2)):
+            if c: d.rectangle([c[0] / 100 * im.width, c[1] / 100 * im.height, (c[0] + c[2]) / 100 * im.width, (c[1] + c[3]) / 100 * im.height], outline=C[i % 4], width=l)
+        d.text((q["caixa"][0] / 100 * im.width + 8, q["caixa"][1] / 100 * im.height + 8), f'{q["n"]} {q.get("papel", "")}', fill=C[i % 4], font=rotulo(26))
+    s = os.path.join(os.path.dirname(os.path.abspath(a.mapa)), "fotos.jpg"); im.save(s, quality=88); n = len(m["fotos"]); u = sum(not q.get("motivo") for q in m["fotos"]); print(f"{n} foto(s) na referência: são {u} fotos diferentes na nossa arte. Abra {s} e confira se as caixas cercam cada pessoa e cada cabeça.")
+
+
+def encaixar(a):
+    p = ler(a.projeto); m = mapa(a.mapa); L = acha(p, a.camada); q = next((x for x in m["fotos"] if x["n"] == a.n), None) or sys.exit(f"Não há foto {a.n} no mapa"); f = arquivo(a.projeto, p, L); mx, my, mw, mh, (iw, ih) = miolo(f)
+    if q.get("cabeca") and not a.cabeca: sys.exit("Diga onde está a cabeça na nossa foto: --cabeca x,y,w,h em % da imagem (do alto do cabelo ao queixo). `ref medir foto.png pasta` faz a grade.")
+    cab = bool(q.get("cabeca")); u = [v / 100 for v in quatro(a.cabeca, "--cabeca")] if cab else [mx, my, mw, mh]; W, H = p["w"], p["h"]; cx, cy, aw, ah = alvo(m, q, W, H, cab)
+    L.pop("recorte", None); esc = ah / (u[3] * ih) if cab else max(ah / (u[3] * ih), aw / (u[2] * iw)) if mw > .98 and mh > .98 else min(ah / (u[3] * ih), aw / (u[2] * iw))
+    L["w"], L["h"] = round(iw * esc, 2), round(ih * esc, 2); L["x"] = L["y"] = 0; x, y, _, _ = naArte(L, u); L["x"], L["y"] = round(cx - x, 2), round(cy - y, 2)
+    q["camada"], q["foto_cabeca"] = L["nome"], [v * 100 for v in u] if cab else None; q.pop("motivo", None); grava(a.projeto, p); grava(a.mapa, m)
+    print(f'{L["nome"]}: x {L["x"]:.0f}, y {L["y"]:.0f}, {L["w"]:.0f}×{L["h"]:.0f}')
+    if esc > 1.15: print(f"  atenção: foto ampliada {esc:.2f}x, vai perder nitidez. Procure uma maior.")
+    contas(p, L, q, m, (mx, my, mw, mh))
+
+
+def contas(p, L, q, m, mi):
+    """medidas da foto na arte contra a referência; devolve os erros"""
+    W, H = p["w"], p["h"]; cab = bool(q.get("cabeca")); u = [v / 100 for v in q["foto_cabeca"]] if cab and q.get("foto_cabeca") else mi; x, y, w, h = naArte(L, u); cx, cy, aw, ah = alvo(m, q, W, H, cab); nome = "cabeça" if cab else "foto"; tam = h / ah if cab else max(w / aw, h / ah) if abs(w / aw - 1) < abs(h / ah - 1) else h / ah
+    dx, dy = (x - cx) / W * 100, (y - cy) / H * 100; print(f'foto {q["n"]} ({L["nome"]}): {nome} com {tam * 100:.0f}% do tamanho da referência; {abs(dx):.1f}% para a {"direita" if dx > 0 else "esquerda"}, {abs(dy):.1f}% para {"baixo" if dy > 0 else "cima"}'); erros = []
+    if not .87 <= tam <= 1.15: erros.append(f"tamanho {tam * 100:.0f}%")
+    if abs(dx) > 5 or abs(dy) > 5: erros.append("fora do lugar")
+    bx, by, bw, bh = naArte(L, mi); rx, ry, rw, rh = alvo(m, q, W, H, False); base, rb = min(H, by + bh / 2), min(H, ry + rh / 2)
+    if base < rb - H * .06: print(f"  a foto acaba {round((rb - base) / H * 100)}% antes da base que ela tem na referência: procure uma foto com mais corpo ou esconda o corte como a referência faz")
+    if cab: print(f"  largura do corpo: {min(W, bx + bw / 2) - max(0, bx - bw / 2):.0f}px, na referência {min(W, rx + rw / 2) - max(0, rx - rw / 2):.0f}px" + ("" if .75 < bw / rw < 1.35 else ". Muito diferente: a pose ou o enquadramento não são os da referência"))
+    return erros
+
+
+def conferir(a):
+    p = ler(a.projeto); m = mapa(a.mapa); W, H = p["w"], p["h"]; ruim = []; usadas = {}
+    if not m["fotos"]: return print("Referência sem foto: nada a encaixar.")
+    livre = abs(W / H / (m["tamanho"][0] / m["tamanho"][1]) - 1) > .3
+    for q in m["fotos"]:
+        if q.get("motivo"): print(f'foto {q["n"]}: fica de fora. {q["motivo"]}'); continue
+        L = next((L for L, v in camadas(p["camadas"]) if v and L["tipo"] == "imagem" and L.get("nome") == q.get("camada")), None)
+        if not L: ruim.append(f'foto {q["n"]}: sem foto nossa no lugar. Rode `ref encaixar`, ou escreva "motivo" no fotos.json'); continue
+        if L["asset"] in usadas: ruim.append(f'foto {q["n"]}: usa a mesma foto da {usadas[L["asset"]]}')
+        usadas[L["asset"]] = q["n"]; ruim += [f'foto {q["n"]}: {e}' for e in contas(p, L, q, m, miolo(arquivo(a.projeto, p, L))[:4])]
+    if ruim: print(("AVISO (formato bem diferente da referência): " if livre else "CORRIGIR: ") + "; ".join(ruim)); sys.exit(0 if livre and not any("mesma foto" in r or "sem foto" in r for r in ruim) else 1)
+    fora = sum(bool(q.get("motivo")) for q in m["fotos"]); print("Cabeça no lugar e no tamanho da referência. Leia as observações acima, se houver." + (f" {fora} foto(s) da referência sem equivalente: diga na entrega." if fora else ""))
+
+
+def traços(f):
+    im = Image.open(f).convert("RGBA"); im.thumbnail((900, 900)); x = np.asarray(im); g = cv2.cvtColor(x[..., :3], cv2.COLOR_RGB2GRAY); a = (x[..., 3] > 200).astype(np.uint8) * 255; ys, xs = np.where(a > 0); return g, a, max(1, len(ys))
+def mesma(A, B):
+    """a mesma fotografia, mesmo cortada, virada, girada ou com outra cor? pontos que casam espalhados pela imagem toda"""
+    s = cv2.SIFT_create(2500, contrastThreshold=.02); melhor = 0.
+    for vira in (False, True):
+        g, a = (cv2.flip(A[0], 1), cv2.flip(A[1], 1)) if vira else A[:2]; k1, d1 = s.detectAndCompute(g, a); k2, d2 = s.detectAndCompute(B[0], B[1])
+        if d1 is None or d2 is None or min(len(k1), len(k2)) < 12: continue
+        bons = [p[0] for p in cv2.BFMatcher().knnMatch(d1, d2, k=2) if len(p) == 2 and p[0].distance < .7 * p[1].distance]
+        if len(bons) < 12: continue
+        P, Q = np.float32([k1[b.queryIdx].pt for b in bons]), np.float32([k2[b.trainIdx].pt for b in bons]); M, dentro = cv2.estimateAffinePartial2D(P, Q, ransacReprojThreshold=4)
+        if M is None or dentro.sum() < 12: continue
+        D = dentro.ravel() > 0; area = min(cv2.contourArea(cv2.convexHull(P[D])) / A[2], cv2.contourArea(cv2.convexHull(Q[D])) / B[2]); maior = max(cv2.contourArea(cv2.convexHull(P[D])) / A[2], cv2.contourArea(cv2.convexHull(Q[D])) / B[2])
+        if D.sum() >= 25 and maior > .3: melhor = max(melhor, maior)
+    return melhor
+
+
+def repetidas(a):
+    p = ler(a.projeto); W, H = p["w"], p["h"]; F = []; ruim = []
+    for L, v in camadas(p["camadas"]):
+        if not v or L["tipo"] != "imagem" or (p.get("assets") or {}).get(L["asset"], {}).get("marca"): continue
+        f = arquivo(a.projeto, p, L)
+        if not f or not os.path.exists(f) or f.lower().endswith(".svg") or (not L.get("quad") and L["w"] * L["h"] < W * H * .02): continue
+        F.append((L, f))
+    T = {f: traços(f) for f in {f for _, f in F}}; vistos = {}
+    for i, (L, f) in enumerate(F):
+        for M, g in F[:i]:
+            if not L.get("quad") and not M.get("quad") and all(abs(L[k] - M[k]) < W * .01 for k in "xywh"): continue  # cópia exata no mesmo lugar: tratamento
+            k = tuple(sorted((f, g)))
+            if k not in vistos: vistos[k] = 1. if f == g else mesma(T[f], T[g])
+            if vistos[k]: ruim.append(f'"{L["nome"]}" e "{M["nome"]}" são a mesma foto')
+    if ruim: print("FOTO REPETIDA, proibido: " + "; ".join(ruim) + ". Procure outra foto; se não houver, tire uma das duas."); sys.exit(1)
+    print(f"{len(F)} foto(s), nenhuma repetida.")
+
+
+P = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = P.add_subparsers(dest="cmd", required=True)
+q = s.add_parser("fotos"); q.add_argument("ref"); q.add_argument("mapa")
+q = s.add_parser("encaixar"); q.add_argument("projeto"); q.add_argument("camada"); q.add_argument("mapa"); q.add_argument("n", type=int); q.add_argument("--cabeca")
+q = s.add_parser("conferir"); q.add_argument("projeto"); q.add_argument("mapa")
+q = s.add_parser("repetidas"); q.add_argument("projeto")
+if __name__ == "__main__":
+    a = P.parse_args(); globals()[a.cmd](a)

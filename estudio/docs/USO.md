@@ -46,7 +46,7 @@ Atalhos: V mover, H mão, T texto, U retângulo, B pincel, L laço, W varinha, I
 
 **Filtros:** desfoque, desfoque-movimento, desfoque-zoom, nitidez, claridade, reduzir-ruido, alta-frequencia, granulado, pixelizar, meio-tom, gravura, aberracao, papel-rasgado, tesoura, borda-rasgada, desgaste, pincel-seco, deslocar, volume.
 
-**Referência:** `node cli.mjs ref medir|letra|usar|cor|comparar`. Método na skill `estudio-copista`. O acervo de 212 famílias abertas é baixado do npm na primeira vez para `~/.cache/estudio-fontes`.
+**Referência:** `node cli.mjs ref medir|letra|usar|cor|fotos|encaixar|conferir|repetidas|comparar`. Método na skill `estudio-copista`. O acervo de 212 famílias abertas é baixado do npm na primeira vez para `~/.cache/estudio-fontes`.
 
 ### Campos
 - **Sinais:** `rot` positivo gira no sentido do relógio; `inclinar` positivo deita a letra para a frente; `ang` de degradê 90 vai de baixo (primeira cor) para cima; `ang` de sombra é de onde vem a luz (90 = de cima). `y` do texto é o topo das maiúsculas da primeira linha.
@@ -54,6 +54,10 @@ Atalhos: V mover, H mão, T texto, U retângulo, B pincel, L laço, W varinha, I
 - **Forma:** `forma` ret (`raio`), elipse, linha, poligono (`pontos`), caminho (`d`); `preench` cor ou `{estilo: linear|radial, ang, cores: [[0,"#…",alfa],[1,"#…"]]}`; `traco {cor, larg, ponta, tracejado}`.
 - **Efeitos** (`efeitos`): `sombra {cor,ang,dist,tam,opac}`, `brilho {cor,tam,opac}`, `traco {cor,tam,posicao: fora|centro|dentro}`, `sombraInterna`, `brilhoInterno`, `sobreporCor`, `sobreporDegrade`. Outro nome não existe e a inspeção acusa.
 - **Máscara:** `degrade {de:[x,y], ate:[x,y]}` (visível em `de`, some em `ate`), `radial {cx,cy,raio,dureza,achatar}`, `poligono {pontos}`, `imagem {asset,x,y,w,h}`; `inverter`, `suavizar`; várias em `partes`.
+- **Mescla** (`mescla`): normal, multiplicar, tela, sobrepor, luz-suave, luz-forte, escurecer, clarear, subexposicao-cor, superexposicao-cor, superexposicao-linear, diferenca, exclusao, matiz, saturacao, cor, luminosidade.
+- **Caminho:** `d` usa as coordenadas da arte; dê `x:0, y:0, w` e `h` da arte.
+- **Degradê radial:** a última parada precisa ter alfa 0 por volta de 0.7 para não deixar corte na borda da elipse.
+- **Camada de textura:** `{"nome":"Poeira","tipo":"textura","textura":"pontos","cor":"#FFFFFF","quantidade":0.3,"mescla":"tela","opac":0.5}`. O nome vai em `textura` e os campos ficam soltos na camada.
 - **Texturas** (`textura`; comuns `cor, quantidade, tamanho, semente`): nuvens `corte, esticar` · linhas `ang, larg` · pontos `cx, cy, raio` · riscos `ang` · feixes `cx, cy, ang, abertura, feixes, suavizar` · raios `raios, cx, cy, larg, irregular, vazio` · respingos `cx, cy, raio, massa, achatar` · papel `dobras, amassado, base` · listras `ang, larg, dobras`. `cx, cy, raio` de 0 a 1.
 
 ## Demonstrações

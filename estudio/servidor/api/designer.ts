@@ -35,8 +35,8 @@ const nomeSeguro = (n: unknown) => txt(n, 120).normalize("NFD").replace(/[\u0300
 const comUrl = async (l: any[]) => { const u = await links(l.filter((x) => x.path).map((x) => x.path)); return l.map((x) => (x.path ? { ...x, url: u[x.path] ?? null } : x)); };
 /** anexos: só arquivos que esta pessoa enviou, da biblioteca de referências (bib), ou links https. papel "ref:copiar" ou "ref:estilo" = referência */
 const itens = (l: unknown, dono: string, bib: string[] = []) => (Array.isArray(l) ? l : []).slice(0, 16).map((i: any) => {
-  if (typeof i?.path === "string" && !i.path.includes("..") && (i.path.startsWith(`envios/${dono}/`) || (bib.includes(i.path) && /^ref:/.test(i.papel)))) return { path: i.path, nome: txt(i.nome, 160), papel: txt(i.papel, 40) };
-  if (typeof i?.url === "string" && /^https:\/\/[^\s]{4,900}$/.test(i.url)) return { url: i.url, nome: txt(i.nome, 160), papel: "link" };
+  if (typeof i?.path === "string" && !i.path.includes("..") && (i.path.startsWith(`envios/${dono}/`) || (bib.includes(i.path) && /^ref:/.test(i.papel)))) return { path: i.path, nome: txt(i.nome, 160), papel: txt(i.papel, 40), ...(txt(i.nota, 500) ? { nota: txt(i.nota, 500) } : {}) };
+  if (typeof i?.url === "string" && /^https:\/\/[^\s]{4,900}$/.test(i.url)) return { url: i.url, nome: txt(i.nome, 160), papel: /^ref:(copiar|estilo)$/.test(i.papel) ? i.papel : "link", ...(txt(i.nota, 500) ? { nota: txt(i.nota, 500) } : {}) };
   return null;
 }).filter(Boolean);
 
@@ -44,7 +44,7 @@ const ehRef = (x: any) => /^ref:(copiar|estilo)$/.test(x?.papel ?? "") && !!x.pa
 /** anexos do pedido; referência nova entra sozinha na biblioteca */
 async function anexosDe(l: unknown, dono: string) {
   const bib = (await q("select path from dg_referencias")).map((x) => x.path as string), r = itens(l, dono, bib) as any[];
-  if (r.filter(ehRef).length > 4) falha("São até 4 referências por pedido.");
+  if (r.filter((x) => /^ref:/.test(x.papel)).length > 4) falha("São até 4 referências por pedido.");
   for (const x of r.filter(ehRef)) if (!bib.includes(x.path)) await q("insert into dg_referencias (dono, nome, path) values ($1, $2, $3) on conflict (path) do nothing", [dono, x.nome.replace(/\.\w{2,5}$/, "").slice(0, 80) || "Referência", x.path]);
   return r;
 }
@@ -62,9 +62,14 @@ async function chamarClaude(p: any) {
   console.error("chamada ao Claude", chave ? "direta" : "ponte", x.status, status);
   return { ok: false, motivo: status === 404 ? "O Claude ainda não foi conectado ao site. O pedido está guardado: conecte e toque em Tentar de novo." : status === 401 || status === 403 ? "A chave que liga o site ao Claude não vale mais. Troque a chave e tente de novo." : status === 429 ? "O limite do Claude foi atingido. O pedido está guardado: tente de novo mais tarde." : `O Claude recusou o chamado (${status}). Tente de novo.` };
 }
+/** linha do tempo do pedido: o que a pessoa acompanha em "Meus pedidos" */
+const ETAPAS = ["recebido", "estudo", "fotos", "montagem", "revisao", "pronto", "erro"];
+const anota = (p: any, etapa: string, texto: string, previa?: string) => q("update dg_pedidos set evolucao = evolucao || $2::jsonb where id = $1 and jsonb_array_length(evolucao) < 200", [p.id, JSON.stringify([{ etapa, texto, em: agora(), rodada: p.rodada, ...(previa ? { previa } : {}) }])]);
+const comPrevia = async (l: any[]) => { const u = await links(l.filter((x) => x.previa).map((x) => x.previa)); return l.map((x) => (x.previa ? { ...x, previa: u[x.previa] ?? null } : x)); };
 async function disparar(p: any) {
   const r = await chamarClaude(p) as any;
   await sb.from("dg_pedidos").update(r.ok ? { sessao_url: r.sessao, passo: "O Claude está abrindo o estúdio" } : { status: "erro", passo: r.motivo }).eq("id", p.id);
+  await anota(p, r.ok ? "recebido" : "erro", r.ok ? (p.rodada > 1 ? "Mudança recebida. O Claude está abrindo o estúdio" : "Pedido recebido. O Claude está abrindo o estúdio") : r.motivo);
   return { disparado: r.ok, motivo: r.motivo ?? null };
 }
 const agora = () => new Date().toISOString();
@@ -73,23 +78,27 @@ async function claude(acao: string, b: any) {
   const p = (await sb.from("dg_pedidos").select("*").eq("id", uuid(b.pedido)).maybeSingle()).data;
   if (!p || typeof b.token !== "string" || !igual(b.token, p.worker_token) || p.arquivado) falha("Pedido ou token inválido.", 403);
   if (acao === "w_pedido") {
-    const { worker_token: _w, dono: _d, sessao_url: _s, ...pub } = p;
+    const { worker_token: _w, dono: _d, sessao_url: _s, evolucao: _e, ...pub } = p;
     const idv = /^[0-9a-f-]{36}$/.test(p.identidade) ? (await sb.from("dg_identidades").select("*").eq("id", p.identidade).maybeSingle()).data : null;
     const licoes = ok(await sb.from("dg_licoes").select("texto,titulo,criado_em").order("criado_em"));
     const fichas = Object.fromEntries((await q("select path, notas from dg_referencias where notas <> ''")).map((x) => [x.path, x.notas])), comFicha = async (l: any[]) => (await comUrl(l)).map((x: any) => (fichas[x.path] ? { ...x, ficha: fichas[x.path] } : x));
     return { pedido: { ...pub, anexos: await comFicha(p.anexos), artes: await comUrl(p.artes), mensagens: await Promise.all(p.mensagens.map(async (m: any) => ({ ...m, anexos: await comFicha(m.anexos ?? []) }))) }, identidade: idv ? { nome: idv.nome, cores: idv.cores, notas: idv.notas, arquivos: await comUrl(idv.arquivos) } : null, licoes };
   }
   if (acao === "w_projeto") { const a = p.artes.find((x: any) => x.projeto === b.projeto); if (!a) falha("Projeto não encontrado.", 404); return { url: (await links([a.projeto]))[a.projeto] ?? null }; }
-  if (acao === "w_passo") { const passo = txt(b.passo, 160); ok(await sb.from("dg_pedidos").update({ status: "producao", ...(passo ? { passo } : {}), atualizado_em: agora() }).eq("id", p.id).in("status", ["fila", "producao", "ajuste"]).select("id")); return { ok: true }; }
+  if (acao === "w_passo") {
+    const passo = txt(b.passo, 160), ult = (p.evolucao ?? []).filter((x: any) => x.rodada === p.rodada).at(-1), etapa = ETAPAS.slice(1, 5).includes(b.etapa) ? b.etapa : ETAPAS.slice(1, 5).includes(ult?.etapa) ? ult.etapa : "estudo", base = `artes/${p.id}/r${p.rodada}/`, previa = typeof b.previa === "string" && b.previa.startsWith(base) && !b.previa.includes("..") && /\.jpg$/.test(b.previa) && await chegou(b.previa) ? b.previa : undefined;
+    const up = ok(await sb.from("dg_pedidos").update({ status: p.rodada > 1 ? "ajuste" : "producao", ...(passo ? { passo } : {}), atualizado_em: agora() }).eq("id", p.id).in("status", ["fila", "producao", "ajuste"]).select("id")) as any[];
+    if (up.length && (passo || previa)) await anota(p, etapa, passo || p.passo || "Montando a arte", previa); return { ok: true };
+  }
   if (acao === "w_envio") return subir(`artes/${p.id}/r${p.rodada}/${nomeSeguro(b.nome)}`);
   if (acao === "w_pronto") {
     const base = `artes/${p.id}/r${p.rodada}/`, lista = (Array.isArray(b.artes) ? b.artes : []).slice(0, 12).map((a: any) => ({ nome: txt(a?.nome, 80) || "Arte", formato: txt(a?.formato, 30), w: Number(a?.w) || 0, h: Number(a?.h) || 0, rodada: p.rodada, tipo: "imagem", path: String(a?.png ?? ""), projeto: String(a?.projeto ?? "") }));
     const vieram = await Promise.all(lista.flatMap((a: any) => [a.path, a.projeto]).map((x: string) => x.startsWith(base) && !x.includes("..") ? chegou(x) : false));
     if (!lista.length || vieram.includes(false)) falha("Envie PNG e projeto de cada arte antes de concluir.");
-    ok(await sb.from("dg_pedidos").update({ status: "pronto", passo: "", artes: [...p.artes.filter((a: any) => a.rodada !== p.rodada), ...lista], mensagens: [...p.mensagens, { de: "claude", texto: txt(b.texto, 3000) || "Arte pronta.", em: agora(), rodada: p.rodada }], atualizado_em: agora() }).eq("id", p.id).select("id"));
+    ok(await sb.from("dg_pedidos").update({ status: "pronto", passo: "", artes: [...p.artes.filter((a: any) => a.rodada !== p.rodada), ...lista], mensagens: [...p.mensagens, { de: "claude", texto: txt(b.texto, 3000) || "Arte pronta.", em: agora(), rodada: p.rodada }], atualizado_em: agora() }).eq("id", p.id).select("id")); await anota(p, "pronto", "Arte pronta");
     return { ok: true };
   }
-  if (acao === "w_erro") { const t = txt(b.texto, 1500) || "Não deu para concluir."; ok(await sb.from("dg_pedidos").update({ status: "erro", passo: t, atualizado_em: agora() }).eq("id", p.id).select("id")); return { ok: true }; }
+  if (acao === "w_erro") { const t = txt(b.texto, 1500) || "Não deu para concluir."; ok(await sb.from("dg_pedidos").update({ status: "erro", passo: t, atualizado_em: agora() }).eq("id", p.id).select("id")); await anota(p, "erro", t.slice(0, 300)); return { ok: true }; }
   if (acao === "w_ficha") { // o que o Claude leu na referência fica guardado para o próximo pedido com ela
     const t = txt(b.texto, 6000), meu = [...p.anexos, ...p.mensagens.flatMap((m: any) => m.anexos ?? [])].some((x: any) => x.path === b.path && ehRef(x)); if (!meu || t.length < 40) falha("Ficha ou referência inválida."); await q("update dg_referencias set notas = $2 where path = $1", [b.path, t]); return { ok: true };
   }
@@ -134,11 +143,11 @@ async function atende(req: Request, b: any) {
   switch (acao) {
     case "sair": await sb.from("dg_sessoes").delete().eq("hash", hs); return { ok: true };
     case "listar": {
-      const ps = await q("select p.id, p.titulo, p.status, p.passo, p.identidade, p.artes, p.criado_em, p.atualizado_em, p.dono, u.nome as autor from dg_pedidos p left join dg_usuarios u on u.id = p.dono where not p.arquivado and ($1 or p.dono = $2) order by p.atualizado_em desc limit 60", [eu.admin, eu.id]), ult = (p: any) => p.artes.at(-1) && p.artes.find((a: any) => a.rodada === p.artes.at(-1).rodada), u = await links(ps.map(ult).filter(Boolean).map((a: any) => a.path));
+      const ps = await q("select p.id, p.titulo, p.status, p.passo, p.identidade, p.formatos, p.rodada, p.evolucao, p.artes, p.criado_em, p.atualizado_em, p.dono, u.nome as autor from dg_pedidos p left join dg_usuarios u on u.id = p.dono where not p.arquivado and ($1 or p.dono = $2) order by p.atualizado_em desc limit 60", [eu.admin, eu.id]), ult = (p: any) => p.artes.at(-1) && p.artes.find((a: any) => a.rodada === p.artes.at(-1).rodada), evo = (p: any) => (p.evolucao ?? []).filter((x: any) => x.rodada === p.rodada), u = await links([...ps.map(ult).filter(Boolean).map((a: any) => a.path), ...ps.flatMap(evo).map((x: any) => x.previa).filter(Boolean)]);
       const ids = ok(await sb.from("dg_identidades").select("id,nome,cores,arquivos").order("criado_em")) as any[], refs = await q("select id, nome, path, notas <> '' as lida from dg_referencias order by criado_em desc limit 200"), ur = await links(refs.map((x) => x.path));
-      return { quem: eu, ligado: !!(process.env.DG_ROTINA_TOKEN || process.env.DG_PONTE), uso: await uso(), limite: LIMITE, referencias: refs.map((x) => ({ ...x, url: ur[x.path] })), pedidos: ps.map(({ autor, dono, artes, ...p }: any) => { const a = ult({ artes }); return { ...p, n: artes.length, por: dono === eu.id ? null : autor ?? null, capa: a ? { url: u[a.path], w: a.w, h: a.h } : null }; }), identidades: await Promise.all(ids.map(async (i) => ({ ...i, arquivos: await comUrl(i.arquivos) }))) };
+      return { quem: eu, ligado: !!(process.env.DG_ROTINA_TOKEN || process.env.DG_PONTE), uso: await uso(), limite: LIMITE, referencias: refs.map((x) => ({ ...x, url: ur[x.path] })), pedidos: ps.map(({ autor, dono, artes, ...p }: any) => { const a = ult({ artes }); return { ...p, evolucao: evo(p).map((x: any) => (x.previa ? { ...x, previa: u[x.previa] ?? null } : x)), n: artes.length, por: dono === eu.id ? null : autor ?? null, capa: a ? { url: u[a.path], w: a.w, h: a.h } : null }; }), identidades: await Promise.all(ids.map(async (i) => ({ ...i, arquivos: await comUrl(i.arquivos) }))) };
     }
-    case "ver": { const { worker_token: _w, dono: _d, ...p } = await meuPedido(b.pedido), us = await links(p.artes.map((a: any) => a.projeto).filter(Boolean)); return { pedido: { ...p, artes: (await comUrl(p.artes)).map((a: any) => ({ ...a, projetoUrl: us[a.projeto] ?? null })), anexos: await comUrl(p.anexos), mensagens: await Promise.all(p.mensagens.map(async (m: any) => ({ ...m, anexos: await comUrl(m.anexos ?? []) }))) } }; }
+    case "ver": { const { worker_token: _w, dono: _d, ...p } = await meuPedido(b.pedido), us = await links(p.artes.map((a: any) => a.projeto).filter(Boolean)); return { pedido: { ...p, evolucao: await comPrevia(p.evolucao ?? []), artes: (await comUrl(p.artes)).map((a: any) => ({ ...a, projetoUrl: us[a.projeto] ?? null })), anexos: await comUrl(p.anexos), mensagens: await Promise.all(p.mensagens.map(async (m: any) => ({ ...m, anexos: await comUrl(m.anexos ?? []) }))) } }; }
     case "enviar": { await cabe(); const tam = Number(b.tam); if (!(tam > 0 && tam <= 40 * 2 ** 20)) falha("Cada arquivo pode ter até 40 MB."); if (!/\.(png|jpe?g|webp|avif|svg|psd|ttf|otf|woff2?|pdf|estudio)$/i.test(String(b.nome))) falha("Tipo de arquivo não aceito."); return subir(`envios/${eu.id}/${crypto.randomUUID()}/${nomeSeguro(b.nome)}`, tam); }
     case "criar": {
       const pedido = txt(b.pedido, 8000); if (pedido.length < 8) falha("Conte com um pouco mais de detalhe o que você quer criar.");

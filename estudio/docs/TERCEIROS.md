@@ -9,3 +9,5 @@
 - Photopea: serviço de terceiro aberto em janela, sem código copiado.
 - Gerador Artes GOAT (`app/modelos/`): do próprio canal, cópia da versão de 25/12/2026. Barlow e Titan One (`@fontsource/titan-one`): OFL.
 - Acervo de `ref letra` (`ferramentas/fontes.json`): 212 famílias do Fontsource, OFL, Apache-2.0 ou UFL, baixadas do npm sem rodar scripts. Não fazem parte deste repositório.
+- Recorte `--metodo ia`: `onnxruntime` (MIT, Microsoft, do PyPI) e pesos BiRefNet_lite (MIT, `onnx-community/BiRefNet_lite-ONNX`, versão fixa), baixados na primeira vez para `~/.cache/estudio-modelos`. Rodam aqui: a foto não sai da máquina. Não fazem parte deste repositório.
+- `foto trazer`: lê posts públicos do X por `api.fxtwitter.com`, sem conta. Só o link do post é enviado.

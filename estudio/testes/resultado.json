@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-27T19:22:17.041Z",
- "ok": 40,
- "total": 40,
+ "quando": "2026-12-27T19:48:49.115Z",
+ "ok": 41,
+ "total": 41,
  "testes": [
   {
    "area": "Camadas",
@@ -230,6 +230,12 @@
    "funcao": "texto inclinado volta inclinado e no mesmo lugar",
    "ok": true,
    "det": "12° dif 0.00"
+  },
+  {
+   "area": "Inspeção",
+   "funcao": "a mesma foto em dois tamanhos é erro; a cópia no mesmo lugar e o escudo passam",
+   "ok": true,
+   "det": ""
   },
   {
    "area": "Inspeção",

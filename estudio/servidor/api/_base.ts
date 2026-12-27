@@ -12,6 +12,7 @@ const ESQUEMA = [
   "create table if not exists dg_identidades (id uuid primary key default gen_random_uuid(), dono uuid references dg_usuarios(id) on delete set null, nome text not null, cores jsonb not null default '{}', notas text not null default '', arquivos jsonb not null default '[]', criado_em timestamptz not null default now())",
   "create table if not exists dg_pedidos (id uuid primary key default gen_random_uuid(), dono uuid references dg_usuarios(id) on delete set null, titulo text not null, pedido text not null, identidade text not null default 'goat', formatos jsonb not null default '[\"feed\"]', estilo text not null default '', anexos jsonb not null default '[]', status text not null default 'fila' check (status in ('fila','producao','pronto','erro','ajuste')), passo text not null default '', mensagens jsonb not null default '[]', artes jsonb not null default '[]', rodada int not null default 1, worker_token text not null, sessao_url text, arquivado boolean not null default false, criado_em timestamptz not null default now(), atualizado_em timestamptz not null default date_trunc('milliseconds', now()))",
   "create index if not exists dg_pedidos_dono on dg_pedidos(dono, criado_em desc)",
+  "alter table dg_pedidos add column if not exists evolucao jsonb not null default '[]'",
   "create table if not exists dg_licoes (id uuid primary key default gen_random_uuid(), texto text not null, titulo text not null default '', pedido uuid references dg_pedidos(id) on delete set null, criado_em timestamptz not null default now())",
   "create table if not exists dg_referencias (id uuid primary key default gen_random_uuid(), dono uuid references dg_usuarios(id) on delete set null, nome text not null, notas text not null default '', path text not null unique, criado_em timestamptz not null default now())",
   "create table if not exists dg_arquivos (path text primary key, tam bigint not null default 0, em timestamptz not null default now())",
@@ -21,7 +22,7 @@ const roda = (s: string, p: unknown[]) => (_c ??= neon(process.env.DATABASE_URL!
 const monta = async () => { for (const s of ESQUEMA) await roda(s, []); };
 export async function q(s: string, p: unknown[] = []) {
   try { return await roda(s, p); }
-  catch (e: any) { if (e?.code !== "42P01") throw e; await (pronto ??= monta().finally(() => { pronto = null; })); return roda(s, p); } // banco novo: cria as tabelas
+  catch (e: any) { if (e?.code !== "42P01" && e?.code !== "42703") throw e; await (pronto ??= monta().finally(() => { pronto = null; })); return roda(s, p); } // banco novo ou de versão anterior: cria o que falta
 }
 
 const valor = (v: any) => (v instanceof Date ? v.toISOString() : v !== null && typeof v === "object" ? JSON.stringify(v) : v);

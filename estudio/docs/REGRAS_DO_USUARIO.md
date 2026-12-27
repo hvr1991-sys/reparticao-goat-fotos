@@ -12,10 +12,13 @@ Fonte única de qualidade. Vem do pedido inicial, do pacote enviado e das mensag
 
 **Referências**
 - **Referência enviada no pedido é para copiar** (27/12/2026): mesma composição, letra, tratamento e acabamento, com o conteúdo do usuário e a mesma qualidade do editor de vídeo. Skill `estudio-copista`. Se o pedido marcar "só o estilo", a composição é nova.
+- **Posição, encaixe e tamanho das fotos também vêm da referência** (27/12/2026).
+- A pessoa pode acrescentar referências na hora de fazer o pedido, por imagem ou link.
 - Foto, pessoa, logo, escudo, nome e assinatura da referência não vêm junto.
 - O catálogo do estúdio (`editorial/`) segue sendo estudo: serve quando o pedido vem sem referência. Aí, consultar de 3 a 5 e conceber pelo menos 2 direções.
 
 **Fotos e fatos**
+- **Proibido repetir a mesma foto na mesma arte** (27/12/2026). Se a referência ou o pedido usa duas fotos, procuram-se duas fotos diferentes. Corte, espelho, cor ou tamanho diferente da mesma foto continua sendo repetição.
 - Nunca alterar rosto, corpo, cabelo, uniforme, escudo, patrocinador, medalha ou troféu.
 - Procedência e licença registradas. Sem licença clara, a foto é de consulta.
 - Dado conferido em fonte confiável. Nada inventado.
@@ -26,6 +29,7 @@ Fonte única de qualidade. Vem do pedido inicial, do pacote enviado e das mensag
 - A identidade GOAT não é aplicada a outros clientes.
 
 **Processo**
+- O site funciona como o editor de vídeo: depois do pedido, a pessoa acompanha a evolução em **Meus pedidos** (27/12/2026).
 - Renderizar, olhar, corrigir, renderizar de novo. Meta de 90 na rubrica (skill `estudio-inspetor-visual`).
 - Reabrir o PSD e conferir camadas, textos, máscaras e dimensões.
 - Entregar final e editável, com limitações ditas claramente.

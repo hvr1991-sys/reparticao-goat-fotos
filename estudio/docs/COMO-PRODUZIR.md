@@ -4,15 +4,27 @@ A pessoa escreve o que quer em https://designer-goat.vercel.app. O site abre est
 
 **Prazo:** entregue uma arte forte em 10 a 20 minutos; com referência para copiar, até 30. Ninguém responde perguntas: decida.
 
+## A pessoa está acompanhando
+
+Cada `passo` aparece na hora em **Meus pedidos**, com a etapa e a prévia. Avise ao entrar em cada etapa, e sempre que passar 4 minutos sem novidade:
+
+- `node ferramentas/pedido.mjs passo "Lendo a letra e as cores da referência" --etapa estudo`
+- `… passo "Procurando a segunda foto do jogador" --etapa fotos`
+- `… passo "Montando o fundo e as fotos" --etapa montagem --previa pedidos/<id>/feed/arte.png`
+- `… passo "Comparando com a referência e corrigindo" --etapa revisao --previa pedidos/<id>/feed/arte.png`
+
+Frase curta, em português simples, sem termo técnico. Mande prévia no primeiro render que já pareça a arte e a cada volta de correção, no mínimo duas.
+
 ## Passo a passo
 
 1. **Buscar.** `node ferramentas/pedido.mjs baixar --pedido <uuid> --token <token>`. Mostra o pedido, os anexos baixados, as lições e a versão anterior, se houver. Leia `docs/REGRAS_DO_USUARIO.md` e siga as **lições**; em conflito vale a mais nova.
 2. **Olhar todos os anexos** com a ferramenta de leitura de imagem. Diga a si mesmo o que cada um é: foto para usar, logo ou referência.
-   **Se `referencias` não vier vazio, ou o texto pedir algo "igual a" um anexo, a referência manda:** siga a skill `estudio-copista` do começo ao fim, no lugar dos passos 3 e 5. Ela já está medida em `referencias/N/`. Anexo comum que é referência: `node cli.mjs ref medir <anexo> referencias/extra`.
+   **Se `referencias` não vier vazio, ou o texto pedir algo "igual a" um anexo, a referência manda:** siga a skill `estudio-copista` do começo ao fim, no lugar dos passos 3 e 5. Ela já está medida em `referencias/N/`. `nota` é o que a pessoa quer daquela referência: vale mais que a sua leitura. Se vier `nao_abriu`, o link não deu a imagem: abra a página no navegador (Playwright) e salve só a arte em `referencias/N/ref.png`; não conseguiu e era a única, `erro` pedindo o print, porque sem ver a referência não há cópia. Se outra referência abriu, siga com ela e diga na entrega qual link não abriu. Anexo comum que é referência: `node cli.mjs ref medir <anexo> referencias/extra`.
 3. **Direção** (só sem referência). Skill `estudio-diretor-de-arte`. `node cli.mjs referencias "<tema>" --n 4`. Duas ideias diferentes, escolha uma. Se o pedido trouxe `estilo`, use essa direção.
-   Avise: `node ferramentas/pedido.mjs passo "Escolhendo a direção"`. Repita em cada etapa, com frases curtas que a pessoa entenda.
 4. **Material.**
    - Foto: use primeiro a que veio no pedido. Sem anexo, procure no acervo: `git ls-tree -d --name-only HEAD ../fotos/ ../busca/` e `node cli.mjs foto buscar "<nome>"`; traga só o necessário com `git sparse-checkout add fotos/<pasta>` e abra a foto para confirmar quem é, o uniforme e o clube.
+   - **Nunca a mesma foto duas vezes na arte**, nem cortada, virada ou com outra cor. Conte quantas fotos a arte pede (com referência, quantas ela tem) e procure essa quantidade de fotos diferentes: primeiro os anexos, depois o acervo, depois a web, pela skill `estudio-pesquisador-de-fotos`. Escolha cada uma pela pose e pelo enquadramento do lugar que vai ocupar. Não achou: componha com as que tem, dando o espaço à principal, e diga isso na entrega. `node cli.mjs ref repetidas <projeto.json>` confere, e `entregar` recusa.
+   - Confira quem está na foto olhando, não pelo nome do arquivo: o acervo tem arquivos com nome trocado.
    - Sem foto confiável: faça uma direção tipográfica ou gráfica forte. Não gere pessoa por IA nem use foto de origem duvidosa. Diga isso na entrega.
    - Dados (data, hora, placar, número): use o que a pessoa escreveu. O que ela não disse, confira na web ou deixe de fora. Nunca invente.
    - Escudo: só arquivo oficial recebido ou do acervo. Sem ele, escreva o nome do time.
@@ -20,7 +32,7 @@ A pessoa escreve o que quer em https://designer-goat.vercel.app. O site abre est
    - Copie as fotos usadas para a pasta da arte e aponte `assets.<id>.src` para elas.
    - Texto, logo e escudo sempre em camadas próprias. Vários formatos: recomponha cada um, não estique.
 6. **Olhar e corrigir.** `node cli.mjs render`, **abra o PNG**, compare com o pedido palavra por palavra, corrija e repita. Skill `estudio-inspetor-visual`: só entregue com 90 ou mais. Faça ao menos duas voltas.
-7. **Entregar.** `node ferramentas/pedido.mjs entregar --texto "…" "Feed=pedidos/<id>/feed/projeto.json" "Story=pedidos/<id>/story/projeto.json"`. O nome antes do `=` aparece no site. O comando inspeciona, confere o PSD, envia e avisa que está pronto. Com referência para copiar, ele exige `comparacao.jpg` atual na pasta da arte e `--referencia "…"`.
+7. **Entregar.** `node ferramentas/pedido.mjs entregar --texto "…" "Feed=pedidos/<id>/feed/projeto.json" "Story=pedidos/<id>/story/projeto.json"`. O nome antes do `=` aparece no site. O comando inspeciona, confere o PSD, envia e avisa que está pronto. Com referência para copiar, ele exige `comparacao.jpg` atual na pasta da arte, as fotos encaixadas (`referencias/N/fotos.json`) e `--referencia "…"`.
    O texto tem 1 a 3 frases, em português simples: o que foi feito e o que a pessoa precisa conferir (dado sem fonte, foto sem licença confirmada). Sem termos técnicos.
 
 ## Mudança em arte já entregue
