@@ -19,6 +19,8 @@ Se a sessão recebeu `pedido` e `token` do Designer GOAT, siga `estudio/docs/COM
 
 Skills de terceiros (`photo-editing-craft`, `canvas-design`, `typography`, `layout-composition`, `color-palette`, `design-critique`, `image-treatment`, `poster-design`, `photopea-embedded-editor`) são consulta. Se divergirem, valem as do estúdio.
 
+Legenda para o Canal GOAT: siga `estudio/docs/TOM-DE-VOZ-GOAT.md`.
+
 ## Ferramentas
 ```bash
 cd estudio && npm install && npm run build   # primeira vez
