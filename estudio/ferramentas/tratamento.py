@@ -44,7 +44,8 @@ def medir(a, m, cab, comum):
     L = lab(c.astype(np.uint8)); cr = np.hypot(L[..., 1], L[..., 2]); p = np.percentile(l[dentro], [3, 20, 50, 80, 97]); pele = rosto & (l > np.percentile(l[rosto], 30)); med = float(np.median(l[pele]))
     # direção da luz: plano ajustado à luz larga do rosto, sem cabelo nem olhos
     g = cv2.GaussianBlur(np.where(on, l, 0), (0, 0), comum * .07) / np.maximum(cv2.GaussianBlur(on.astype(np.float32), (0, 0), comum * .07), .05); A = np.c_[u[rosto], v[rosto], np.ones(rosto.sum())]; gxl, gyl, _ = np.linalg.lstsq(A, g[rosto] / max(20, med), rcond=None)[0]
-    banda = lambda s, t: float((cv2.GaussianBlur(l, (0, 0), s) - cv2.GaussianBlur(l, (0, 0), t))[pele].std() / max(25, med)); tinta = lambda z: (lambda q: (q - Y(q)).tolist())(c[z].mean(0))
+    banda = lambda s, t: float(np.median((np.abs(cv2.GaussianBlur(l, (0, 0), s) - cv2.GaussianBlur(l, (0, 0), t)) / (cv2.GaussianBlur(l, (0, 0), comum * .05) + 14))[pele]) * 1.48);  # relativa à luz do lugar: barba, olho e contorno aceso não contam como poro
+    tinta = lambda z: (lambda q: (q - Y(q)).tolist())(c[z].mean(0))
     esc, cla = dentro & (l <= np.percentile(l[dentro], 18)), rosto & (l >= np.percentile(l[rosto], 90))
     # contraluz: a faixa junto ao contorno contra o que vem logo para dentro, de cada lado
     d = cv2.distanceTransform((mk > 128).astype(np.uint8), cv2.DIST_L2, 5); f1, f2 = on & (d > comum * .012) & (d < comum * .05), on & (d > comum * .09) & (d < comum * .16); cc = {}; livre = (gy > y - 2) & (gy < y + h * 1.35) & (gx > 3) & (gx < c.shape[1] - 4); ld = {}
@@ -137,8 +138,17 @@ def desenha_contraluz(im, ch, lado, cor, saida):
     on[:, :p] = on[:, p:p + 1]; on[:, -p:] = on[:, -p - 1:-p]; on[-p:] = on[-p - 1:-p]
     d, f = cv2.distanceTransform(on, cv2.DIST_L2, 5), cv2.distanceTransform(1 - on, cv2.DIST_L2, 5); b = cv2.GaussianBlur(on.astype(np.float32), (0, 0), ch * .022); gx, gy = cv2.Sobel(b, cv2.CV_32F, 1, 0), cv2.Sobel(b, cv2.CV_32F, 0, 1); n = np.hypot(gx, gy) + 1e-6; s = 1 if lado == "direita" else -1
     vira = np.clip((-gx / n * s * .9 + gy / n * .42 + .1) / 1.02, 0, 1) ** 1.15; vira = cv2.GaussianBlur(vira, (0, 0), ch * .006); alta = l - cv2.GaussianBlur(l, (0, 0), ch * .012); fio = np.clip(alta / 22, 0, 1.6); escuro = np.clip((95 - cv2.GaussianBlur(l, (0, 0), ch * .02)) / 60, 0, 1); e = lambda v, q: np.exp(-v / (ch * q))
-    dentro = vira * (e(d, .0075) * 1.05 + e(d, .024) * .42 + e(d, .075) * escuro * (.10 + fio * .95) + e(d, .05) * (1 - escuro) * .22); fora = vira * (e(f, .006) * .5 + e(f, .035) * .34); q = np.where(on > 0, dentro, fora); q = np.clip(cv2.GaussianBlur(q, (0, 0), max(.6, ch * .0012)), 0, 1)
+    dentro = vira * (e(d, .0075) * 1.05 + e(d, .024) * .42 + e(d, .075) * escuro * (.10 + fio * .95) + e(d, .05) * (1 - escuro) * .22); fora = vira * (e(f, .006) * .5 + e(f, .035) * .34); hh, ww = on.shape; yy, xx = np.mgrid[:hh, :ww]; fora = fora * np.clip((np.minimum.reduce([yy - p, xx - p, ww - p - xx]) + 1) / (ch * .05), 0, 1); q = np.where(on > 0, dentro, fora); q = np.clip(cv2.GaussianBlur(q, (0, 0), max(.6, ch * .0012)), 0, 1)
     c = np.array([int(viva(cor)[i:i + 2], 16) for i in (1, 3, 5)], np.float32); t = np.clip((q - .45) / .5, 0, 1)[..., None]; rgb = c * (1 - t) + np.float32([255, 240, 214]) * t; o = np.dstack([rgb, q * 255]).astype(np.uint8)[p:p + H, p:p + W]; Image.fromarray(o).save(saida)
+
+
+def rampa(a, m):
+    """a cor da pele da referência em cada degrau de luz, da sombra ao brilho"""
+    p = a[m > 200].astype(np.float32); l = Y(p); L = lab(p[None].astype(np.uint8))[0]; cr = np.hypot(L[:, 1], L[:, 2]); o = []
+    for c, q in ((12, 9), (32, 11), (60, 16), (95, 20), (140, 24), (190, 26), (240, 15)):
+        s = np.abs(l - c) < q
+        if s.sum() > 60: s &= cr >= np.percentile(cr[s], 35); o.append([round(c / 255, 3), hexa(np.median(p[s], 0))])
+    return o if len(o) > 3 else None
 
 
 def tratar(a):
@@ -162,7 +172,8 @@ def tratar(a):
         s = np.clip((r["croma"] / max(4, depois["croma"]) - 1) * 80 * k, -40 if atras else -65, 0 if atras else 28)
         if abs(s) > 6: aj("Saturação", {"tipo": "matiz-saturacao", "saturacao": round(float(s))})
         f = lambda c, p, lim: [round(float(np.clip((i - j) * p * k, -lim, lim))) for i, j in zip(r[c], depois[c])]; sb, lz = f("tinta_sombra", 1.1, 26), f("tinta_luz", .5, 16)
-        if atras: aj("Cor da luz", {"tipo": "mapa-degrade", "cores": [[0, "#050404"], [.3, hexa(np.array([int(viva(r["cor_contorno"][atras])[i:i + 2], 16) for i in (1, 3, 5)]) * .42)], [.68, viva(r["cor_contorno"][atras])], [1, "#FFF1DC"]]}, mescla="cor", opac=.6)
+        rp = rampa(ri, rm)
+        if atras: aj("Cor da luz", {"tipo": "mapa-degrade", "cores": rp or [[0, "#050404"], [.3, hexa(np.array([int(viva(r["cor_contorno"][atras])[i:i + 2], 16) for i in (1, 3, 5)]) * .42)], [.68, viva(r["cor_contorno"][atras])], [1, "#FFF1DC"]]}, mescla="cor", opac=.6)
         if max(map(abs, sb + lz)) > 3: aj("Tinta das sombras e das luzes", {"tipo": "balanco-cor", "sombras": sb, "meios": [round((i + j) * .15) for i, j in zip(sb, lz)], "luzes": lz})
     # direção da luz: escurece o lado oposto e abre o lado da luz, com a passagem no meio da cabeça
     cx, cy, cw, ch = naArte(L, [v / 100 for v in (q.get("foto_cabeca") or [0, 0, 100, 100])]); dx, dy = r["luz_x"] - o["luz_x"], (r["luz_y"] - o["luz_y"]) * .6; forte = float(np.hypot(dx, dy)) * k; AW, AH = P["w"], P["h"]
@@ -173,10 +184,10 @@ def tratar(a):
     if qd < .72 and qd < oq * .8: ini = cy + ch * .7; fim = min(AH, L["y"] + L["h"]); novas.append({"nome": pre + "Queda de luz no corpo", "tipo": "cor", "recortar": True, "cor": base, "mescla": "normal", "opac": round(min(.92, (1 - qd) * k), 2), "mascara": {"tipo": "degrade", "de": [0, round(fim)], "ate": [0, round(min(ini, fim - 40))]}})
     # pele: relevo, poro ou alisamento, depois da curva
     F = [x for x in L.get("filtros") or [] if not x.get("tratar")]; rel, po = r["relevo"] / max(.004, depois["relevo"]), r["poro"] / max(.002, depois["poro"]); e = L["w"] / W
-    if rel > 1.12: F.append({"tipo": "claridade", "raio": round(max(4, ch * .075)), "quantidade": round(float(min(42, (rel - 1) * 45 * k))), "tratar": True})
-    elif rel < .72: F.append({"tipo": "reduzir-ruido", "raio": round(max(1.2, ch * .012), 1), "quantidade": round(float(min(16, (1 - rel) * 22 * k))), "tratar": True})
-    if atras and po < 1.15: F = [{"tipo": "reduzir-ruido", "raio": round(max(1.5, ch * .005), 1), "quantidade": 14, "tratar": True}] + [{**x, "quantidade": min(x["quantidade"], 18)} if x.get("tratar") else x for x in F]  # foto já escura: a curva acende o ruído
-    if com >= 110 and po > 1.15: F.append({"tipo": "nitidez", "raio": round(max(.8, ch * .006), 1), "quantidade": round(float(min(55, (po - 1) * 50 * k))), "tratar": True})
+    if atras or po < .8: F.append({"tipo": "reduzir-ruido", "raio": round(max(1.4, ch * .004), 1), "quantidade": 10 if po > .5 else 15, "tratar": True})
+    if rel > 1.15: F.append({"tipo": "claridade", "raio": round(max(4, ch * .06)), "quantidade": round(float(min(30, (rel - 1) * 40 * k))), "tratar": True})
+    elif rel < .92: F.append({"tipo": "claridade", "raio": round(max(3, ch * .028)), "quantidade": -round(float(min(68, 18 + (1 - rel) * 70 * k))), "tratar": True})  # passagem de luz macia, sem apagar poro nem marca
+    if com >= 110 and po > 1.15: F.append({"tipo": "nitidez", "raio": round(max(.8, ch * .006), 1), "quantidade": round(float(min(40, (po - 1) * 45 * k))), "tratar": True})
     if F: L["filtros"] = F
     else: L.pop("filtros", None)
     E = L.setdefault("efeitos", {}); E.pop("sombraInterna", None) if (E.get("sombraInterna") or {}).get("tratar") else None
