@@ -2,7 +2,7 @@
 
 ## Pedir por escrito (tela principal)
 https://designer-goat.vercel.app
-1. Entre com o seu acesso. Quem pede acesso espera a liberação de quem administra (menu com o seu nome > **Pessoas com acesso**).
+1. Entre com o seu acesso. Quem pede acesso espera a liberação de quem administra (menu com o seu nome > **Pessoas com acesso** > **Liberar**). Ali também dá para **Criar acesso** já liberado e copiar os dados para mandar.
 2. Escreva **o que você quer criar**, junte fotos, escolha identidade (GOAT, Livre ou a sua), formatos e, se quiser, um estilo.
 3. **Criar arte** chama o Claude, que produz numa sessão própria e entrega no site. Dá para fechar a página.
 4. Peça mudanças escrevendo. Cada mudança vira uma versão, e o que serve para as próximas artes vira lição.
