@@ -13,6 +13,7 @@ Fonte única de qualidade. Vem do pedido inicial, do pacote enviado e das mensag
 **Referências**
 - **Referência enviada no pedido é para copiar** (27/12/2026): mesma composição, letra, tratamento e acabamento, com o conteúdo do usuário e a mesma qualidade do editor de vídeo. Skill `estudio-copista`. Se o pedido marcar "só o estilo", a composição é nova.
 - **Posição, encaixe e tamanho das fotos também vêm da referência** (27/12/2026).
+- **Tratamento de imagem igual ao da referência** (28/12/2026): cor, textura e luz, incluindo tratamento de pele e iluminação dos personagens. Muda a luz sobre a pessoa, nunca feição, corpo, tom natural da pele ou uniforme.
 - A pessoa pode acrescentar referências na hora de fazer o pedido, por imagem ou link.
 - Foto, pessoa, logo, escudo, nome e assinatura da referência não vêm junto.
 - O catálogo do estúdio (`editorial/`) segue sendo estudo: serve quando o pedido vem sem referência. Aí, consultar de 3 a 5 e conceber pelo menos 2 direções.

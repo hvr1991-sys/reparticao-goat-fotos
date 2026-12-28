@@ -11,7 +11,7 @@ Dono da cor da foto e da paleta da peça.
 
 1. Leia o histograma: preto e branco estourados abaixo de 1%, salvo intenção.
 2. Balanço: use algo neutro da cena. Uniforme branco não é referência se houver luz colorida.
-3. Pele continua plausível para aquela pessoa. Não clareie nem escureça para "combinar".
+3. Pele continua plausível para aquela pessoa. Não clareie nem escureça para "combinar". Havendo referência, copie o tratamento dela (contraste, brilho, relevo, cor da luz e da sombra) com `ref luz`, `ref tratar` e `ref conferir-luz` (skill `estudio-copista`, passo 7): muda a luz sobre a pessoa, não o tom de pele nem as feições.
 4. Cor do uniforme e do escudo não muda, exceto quando a peça inteira vai para duas tintas ou preto e branco.
 5. Unir fotos: iguale pretos, depois contraste, depois temperatura, e só então a graduação comum.
 6. Tudo em camada de ajuste, recortada na foto ou com máscara. Nada direto no pixel.

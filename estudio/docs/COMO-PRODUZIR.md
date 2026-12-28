@@ -32,7 +32,7 @@ Frase curta, em português simples, sem termo técnico. Mande prévia no primeir
    - Copie as fotos usadas para a pasta da arte e aponte `assets.<id>.src` para elas.
    - Texto, logo e escudo sempre em camadas próprias. Vários formatos: recomponha cada um, não estique.
 6. **Olhar e corrigir.** `node cli.mjs render`, **abra o PNG**, compare com o pedido palavra por palavra, corrija e repita. Skill `estudio-inspetor-visual`: só entregue com 90 ou mais. Faça ao menos duas voltas.
-7. **Entregar.** `node ferramentas/pedido.mjs entregar --texto "…" "Feed=pedidos/<id>/feed/projeto.json" "Story=pedidos/<id>/story/projeto.json"`. O nome antes do `=` aparece no site. O comando inspeciona, confere o PSD, envia e avisa que está pronto. Com referência para copiar, ele exige `comparacao.jpg` atual na pasta da arte, as fotos encaixadas (`referencias/N/fotos.json`) e `--referencia "…"`.
+7. **Entregar.** `node ferramentas/pedido.mjs entregar --texto "…" "Feed=pedidos/<id>/feed/projeto.json" "Story=pedidos/<id>/story/projeto.json"`. O nome antes do `=` aparece no site. O comando inspeciona, confere o PSD, envia e avisa que está pronto. Com referência para copiar, ele exige `comparacao.jpg` atual na pasta da arte, as fotos encaixadas (`referencias/N/fotos.json`), o tratamento de luz, cor e pele conferido (`ref conferir-luz`) e `--referencia "…"`.
    O texto tem 1 a 3 frases, em português simples: o que foi feito e o que a pessoa precisa conferir (dado sem fonte, foto sem licença confirmada). Sem termos técnicos.
 
 ## Mudança em arte já entregue

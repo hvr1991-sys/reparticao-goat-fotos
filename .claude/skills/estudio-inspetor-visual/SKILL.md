@@ -34,3 +34,6 @@ Nota 0 a 5 por critério; pontos = nota ÷ 5 × peso. Escreva uma frase de evid�
 Abaixo de 90: liste os 3 defeitos que mais custam, corrija, renderize e olhe de novo. Após 3 voltas sem subir, troque a direção.
 
 6. Confira no relatório a reabertura do PSD: camadas, textos vivos, diferença. Diga ao usuário o que ficou em pixels.
+
+## Com referência
+O tratamento da foto (luz, contraste, cor, pele, textura) é o da referência: abra `luz-comparada.jpg` (`node cli.mjs ref conferir-luz`) e compare rosto com rosto. Skill `estudio-copista`, passo 7.

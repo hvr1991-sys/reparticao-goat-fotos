@@ -76,4 +76,4 @@ def main():
     os.makedirs(os.path.dirname(os.path.abspath(s)), exist_ok=True); Image.fromarray(np.dstack([rgb, a])).save(s)
     print(f'{s} · método {usado} · {w}x{h} · assunto ocupa {(a > 127).mean() * 100:.0f}% · confira a borda a 100% antes de usar')
 
-main()
+if __name__ == "__main__": main()

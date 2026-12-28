@@ -20,3 +20,6 @@ Dono do recorte, da luz e da profundidade.
 **Exemplo:** `[{"op":"estilo","nome":"colagem-rasgada","camada":"Atleta","cores":{"destaque":"#FFD318"}}]`
 
 Receitas com parâmetros: `estudio/editorial/tecnicas/RECEITAS.md`. Método de retoque mais longo: skill `photo-editing-craft`.
+
+## Com referência
+O tratamento da foto (luz, contraste, cor, pele, textura) é o da referência: abra `luz-comparada.jpg` (`node cli.mjs ref conferir-luz`) e compare rosto com rosto. Skill `estudio-copista`, passo 7.

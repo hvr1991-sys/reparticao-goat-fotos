@@ -32,8 +32,16 @@ A referência enviada no pedido **manda**. Aqui o elogio é "ficou igual". Não 
    d. Encaixe: `node cli.mjs ref encaixar <projeto.json> "<camada>" referencias/N/fotos.json 1 --cabeca x,y,w,h`, com a cabeça na **nossa** foto em % (`ref medir foto.png pasta` faz a grade). A cabeça fica na altura e no tamanho da referência, sem esticar. Leia os avisos: foto que acaba antes da base ou ampliada demais pede outra foto. Referência com a pessoa de corpo inteiro pede foto de corpo inteiro: perna cortada no meio da arte reprova.
    e. Encaixe não é só posição: quem passa na frente de quem, o que a pessoa cobre das letras, onde ela sangra na borda e onde se dissolve são os da referência. Refaça o tratamento (contraste, cor, contorno), sem mudar a pessoa.
    f. `node cli.mjs ref conferir <projeto.json> referencias/N/fotos.json`. A entrega é recusada se o tamanho passar de 15% ou o lugar de 5% de diferença.
-7. **Comparar**: `node cli.mjs render …` e `node cli.mjs ref comparar <ref> <arte.png> <pasta da arte>/comparacao.jpg`. Cor trocada a pedido: acrescente `--luz`. Composição alinhada pelo alto: `--topo`. Abra a imagem. Corrija as diferenças que não vêm do nosso conteúdo. **No mínimo três voltas.** Pare quando a miniatura das duas, lado a lado, parecer da mesma série.
-8. **Guardar o que aprendeu:** `node ferramentas/pedido.mjs ficha N referencias/N/ficha.md` (caminho a partir da pasta do pedido).
+7. **Tratamento da foto igual ao da referência**: luz, contraste, cor, pele e textura de cada pessoa. Vale tanto quanto o encaixe.
+   a. Letra ou logo por cima da pessoa na referência: marque em `fotos.json` como `"tapa": [[x,y,w,h]]` (em %), senão a medida lê a letra como pele.
+   b. `node cli.mjs ref luz <ref> referencias/N/fotos.json 1` mede e grava `luz-1.jpg`. **Abra** e diga em palavras: de onde vem a luz, o que está na sombra, a cor da luz e da sombra, o brilho e o poro da pele, contraluz, se o corpo escurece.
+   c. Ao escolher a foto, prefira a que já tem luz parecida: tratamento aproxima, não cria outra foto.
+   d. `node cli.mjs ref tratar <projeto.json> referencias/N/fotos.json 1`, depois do encaixe, cria as camadas "Tratamento 1 · …" presas à foto: contraste, saturação, tintas, lado da sombra, lado da luz, contraluz desenhada pela silhueta, relevo da pele. É ponto de partida: ajuste curva, opacidade e posição olhando.
+   e. O resto também é copiado: fundo, halo em volta da pessoa, névoa, grão, vinheta e a mesma temperatura de cor em tudo. Pessoa tratada sobre fundo cru parece colagem.
+   f. `node cli.mjs render …` e `node cli.mjs ref conferir-luz <projeto.json> referencias/N/fotos.json <arte.png>`. Abra `luz-comparada.jpg`. A entrega roda essa conferência e recusa erro grosso. Diferença de propósito: `"motivo_luz"` na foto, e conte na entrega.
+   g. Só luz, cor e textura mudam. Feição, corpo, tom natural da pele, sinais, tatuagem, uniforme e escudo ficam. Nada de afinar, rejuvenescer ou "limpar" o rosto. Pele granulada ou plástica reprova.
+8. **Comparar**: `node cli.mjs render …` e `node cli.mjs ref comparar <ref> <arte.png> <pasta da arte>/comparacao.jpg`. Cor trocada a pedido: acrescente `--luz`. Composição alinhada pelo alto: `--topo`. Abra a imagem. Corrija as diferenças que não vêm do nosso conteúdo. **No mínimo três voltas.** Pare quando a miniatura das duas, lado a lado, parecer da mesma série.
+9. **Guardar o que aprendeu:** `node ferramentas/pedido.mjs ficha N referencias/N/ficha.md` (caminho a partir da pasta do pedido).
 
 ## Como se faz
 
@@ -49,6 +57,7 @@ A referência enviada no pedido **manda**. Aqui o elogio é "ficou igual". Não 
 | duas tintas, foto na cor da marca | ajustes `preto-branco` + `mapa-degrade` |
 | letra 3D | op `volume` |
 | pessoa entre letras | letra, pessoa e cópia da letra com máscara |
+| contraluz, borda acesa, rosto na sombra | `ref tratar` (camada "Contraluz") |
 | luz de trás, fumaça, partículas | `degrade` radial, texturas `nuvens`, `feixes`, `particulas` em `tela` |
 | faixas de foto, arcos, janelas | formas com a foto em `recortar` |
 
