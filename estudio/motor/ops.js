@@ -58,3 +58,21 @@ export class Historico {
   estado() { return { passos: this.passos, pos: this.pos }; }
 }
 export { layoutTexto, limites, ESTILOS };
+
+/** o que mudou de um documento para o outro, em frases curtas, para virar aprendizado. Máscara e efeito só são citados, sem números */
+export function mudancas(antes, depois) {
+  const plana = (ls, m = new Map()) => { for (const L of ls || []) { m.set(L.id, L); plana(L.camadas, m); } return m; }, A = plana(antes.camadas), B = plana(depois.camadas), r = [], igual = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null), txt = L => String(L.texto ?? (L.trechos || []).map(t => t.texto).join('')).replace(/\s+/g, ' ').slice(0, 40);
+  if (antes.w !== depois.w || antes.h !== depois.h) r.push(`tamanho da arte ${antes.w}×${antes.h} para ${depois.w}×${depois.h}`);
+  for (const [id, a] of A) {
+    const b = B.get(id), n = `"${a.nome}"`; if (!b) { r.push(`apagou ${n}`); continue; }
+    const p = []; if ((a.visivel === false) !== (b.visivel === false)) { r.push(`${b.visivel === false ? 'escondeu' : 'mostrou'} ${n}`); continue; }
+    if (a.tipo === 'texto' && txt(a) !== txt(b)) p.push(`texto de "${txt(a)}" para "${txt(b)}"`);
+    const ga = a.tam || a.h, gb = b.tam || b.h, k = ga && gb ? gb / ga : 1; if (Math.abs(k - 1) > .02) p.push(`${k > 1 ? 'aumentou' : 'diminuiu'} ${Math.round(Math.abs(k - 1) * 100)}%`);
+    const cx = L => (L.x || 0) + (a.tipo === 'texto' ? 0 : (L.w || 0) / 2), cy = L => (L.y || 0) + (a.tipo === 'texto' ? 0 : (L.h || 0) / 2), dx = Math.round(cx(b) - cx(a)), dy = Math.round(cy(b) - cy(a)), mv = []; if (Math.abs(dx) > 5) mv.push(`${Math.abs(dx)}px para a ${dx > 0 ? 'direita' : 'esquerda'}`); if (Math.abs(dy) > 5) mv.push(`${Math.abs(dy)}px para ${dy > 0 ? 'baixo' : 'cima'}`); if (mv.length) p.push('moveu ' + mv.join(' e '));
+    if (Math.abs((a.rot || 0) - (b.rot || 0)) > .5) p.push('girou'); const oa = Math.round((a.opac ?? 1) * 100), ob = Math.round((b.opac ?? 1) * 100); if (oa !== ob) p.push(`opacidade de ${oa}% para ${ob}%`); if (a.asset !== b.asset) p.push('trocou a imagem');
+    for (const [c, f] of [['cor', 'cor'], ['preench', 'cor'], ['fonte', 'fonte'], ['mescla', 'mescla'], ['mascara', 'máscara'], ['filtros', 'filtros'], ['efeitos', 'efeitos'], ['ajuste', 'ajuste de cor e luz']]) if (!igual(a[c], b[c])) p.push(typeof a[c] === 'string' && typeof b[c] === 'string' ? `${f} de ${a[c]} para ${b[c]}` : `mexeu em ${f}`);
+    if (p.length) r.push(`${n}: ${p.join(', ')}`);
+  }
+  for (const [id, b] of B) if (!A.has(id)) r.push(`acrescentou "${b.nome}" (${b.tipo}${b.ajuste ? ' ' + b.ajuste.tipo : ''})`);
+  const s = r.slice(0, 14).join('; '); return s.length > 880 ? s.slice(0, 877) + '…' : s;
+}

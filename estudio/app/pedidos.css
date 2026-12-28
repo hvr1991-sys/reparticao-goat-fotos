@@ -48,3 +48,5 @@ dialog{border:1px solid var(--hl);border-radius:16px;background:var(--p1);color:
 
 a.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--a);color:var(--a);text-decoration:none;font-weight:600}a.bt:hover{background:#ffd3181f}.atu{min-width:122px}
 .nov{font-style:normal;font-size:12px;font-weight:700;background:var(--a);color:var(--k);border-radius:99px;padding:1px 7px;margin-left:8px}
+.tema{font-size:14px;margin:18px 0 4px}
+.palco .lin>button[aria-pressed=true]{border-color:var(--a,#ffd318);color:var(--a,#ffd318)}

@@ -15,6 +15,10 @@ const ESQUEMA = [
   "create index if not exists dg_pedidos_dono on dg_pedidos(dono, criado_em desc)",
   "alter table dg_pedidos add column if not exists evolucao jsonb not null default '[]'",
   "create table if not exists dg_licoes (id uuid primary key default gen_random_uuid(), texto text not null, titulo text not null default '', pedido uuid references dg_pedidos(id) on delete set null, criado_em timestamptz not null default now())",
+  "alter table dg_licoes add column if not exists tema text not null default 'geral'",
+  "update dg_licoes set tema = 'ambientacao' where tema = 'geral' and texto ~* '(névoa|reflexos|esmaec|ambienta|preto mais)'",
+  "update dg_licoes set tema = 'composicao' where tema = 'geral' and texto ~* '(layout|papel rasgado|fundo chapado)'",
+  "alter table dg_pedidos add column if not exists aprovada int",
   "create table if not exists dg_referencias (id uuid primary key default gen_random_uuid(), dono uuid references dg_usuarios(id) on delete set null, nome text not null, notas text not null default '', path text not null unique, criado_em timestamptz not null default now())",
   "create table if not exists dg_arquivos (path text primary key, tam bigint not null default 0, em timestamptz not null default now())",
 ];

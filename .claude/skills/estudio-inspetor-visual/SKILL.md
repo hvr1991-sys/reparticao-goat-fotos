@@ -35,5 +35,8 @@ Abaixo de 90: liste os 3 defeitos que mais custam, corrija, renderize e olhe de 
 
 6. Confira no relatório a reabertura do PSD: camadas, textos vivos, diferença. Diga ao usuário o que ficou em pixels.
 
+## Ambientação
+Olhe a arte a 360 px e pergunte: alguém parece colado, mais nítido, mais escuro ou de outra foto? Duas pessoas ou mais: `ref ambiente` sem CORRIGIR. "Fotografia e recorte" abaixo de 4 em 5 volta para o compositor. Confira também as três lições escolhidas no começo.
+
 ## Com referência
 O tratamento da foto (luz, contraste, cor, pele, textura) é o da referência: abra `luz-comparada.jpg` (`node cli.mjs ref conferir-luz`) e compare rosto com rosto. Skill `estudio-copista`, passo 7.

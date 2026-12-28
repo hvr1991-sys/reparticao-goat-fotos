@@ -8,6 +8,7 @@ description: Encontra, confere e registra fotografias para o estúdio com proced
 Dono de `estudio/assets/fotos.json`.
 
 0. Saiba quantas fotos a arte pede e que pose cada lugar quer. Traga essa quantidade de fotos **diferentes**: repetir a mesma, mesmo com outro corte, é proibido.
+   **Antes de procurar**, leia as lições de fotos: `node cli.mjs aprendizados fotos` e, em pedido do site, `licoes.fotos` do `pedido.json`.
 1. Procure primeiro no acervo: `cli.mjs foto buscar "<nome>"` e as pastas do repositório.
 2. Depois: clube, liga, federação, assessoria, bancos com licença compatível. Busca de imagens serve para achar a página original.
    Caminho que funciona aqui, em um minuto:
@@ -20,6 +21,7 @@ Dono de `estudio/assets/fotos.json`.
    - Recorte de foto de jogo: `node cli.mjs recortar foto.jpg saida.png --metodo ia --caixa x,y,w,h`, com a caixa em pixels em volta da pessoa.
 3. **Mesmo uniforme:** duas fotos na mesma arte são da mesma temporada (veja fornecedor, patrocínio e gola). Se a única segunda foto boa for de outra temporada, ainda vale mais que ficar sem ela: use e avise na entrega.
 3. Confira pessoa, clube, temporada, uniforme, patrocinador e evento. Em dúvida, não use.
+   **Compare as candidatas juntas, antes de recortar.** Ganha a que tem luz do mesmo lado das outras, nitidez e tamanho parecidos, olhar para dentro da arte e a pose que o lugar pede. Foto pequena ou de luz oposta fica desconexa mesmo tratada: troque.
 4. Resolução: a área usada precisa cobrir o tamanho na arte. Para protagonista, 2000 px ou mais no lado maior.
 5. Registre: `cli.mjs foto registrar arquivo.jpg --pagina URL --autor "..." --licenca "..." --assunto "..." --status autorizado|consulta|bloqueado`.
 

@@ -12,6 +12,7 @@ if (fs.existsSync(p('app/index.html'))) {
   ids.sort((a, b) => ({ goat: 0, livre: 1 }[a.id] ?? 2) - ({ goat: 0, livre: 1 }[b.id] ?? 2)); fs.writeFileSync(p('site/identidades.json'), JSON.stringify(ids));
   const cat = p('editorial/referencias/catalogo.json'); fs.writeFileSync(p('site/referencias.json'), JSON.stringify(fs.existsSync(cat) ? JSON.parse(fs.readFileSync(cat)).map(r => ({ titulo: r.titulo, categoria: r.categoria, tags: r.tags, principios: r.analise.principios, nao_reproduzir: r.analise.nao_reproduzir, fonte: r.fonte })) : []));
   const { ESTILOS } = await import('../motor/estilos.js'); fs.writeFileSync(p('site/estilos.json'), JSON.stringify(Object.entries(ESTILOS).map(([id, s]) => ({ id, nome: s.nome, quando: s.quando }))));
+  const reg = p('aprendizado/registros.jsonl'); fs.writeFileSync(p('site/licoes.json'), JSON.stringify(fs.existsSync(reg) ? fs.readFileSync(reg, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(l => l.tema).map(l => ({ texto: l.principio, tema: l.tema })) : []));
   const ls = p('assets/luts'); fs.mkdirSync(p('site/luts')); const luts = []; for (const f of fs.readdirSync(ls).filter(f => f.endsWith('.cube'))) { fs.copyFileSync(path.join(ls, f), p('site/luts', f)); luts.push(f); } fs.writeFileSync(p('site/luts.json'), JSON.stringify(luts));
 }
 console.log('ok:', (fs.statSync(p('dist/motor.js')).size / 1024 | 0) + ' KB motor');

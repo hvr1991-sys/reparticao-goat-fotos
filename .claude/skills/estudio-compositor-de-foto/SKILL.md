@@ -30,5 +30,7 @@ Não desenhe ombro falso nem gere corpo. Procure outra foto real **da mesma pess
 ## Duas ou mais pessoas lado a lado
 Iguale o tamanho do rosto pela distância dos olhos à boca, não pela altura do recorte (cabelo e queixo enganam), e ponha os olhos na mesma linha, a não ser que a referência faça diferente de propósito.
 
+Duas pessoas ou mais: marque-as em `pessoas.json` e rode `node cli.mjs ref ambiente <projeto.json> <pessoas.json> <arte.png>`. Abra `ambiente.jpg`. A foto que destoa é ajustada inteira (cabelo, rosto, roupa), nunca só no rosto.
+
 ## Cenário gerado
 Regras do Magnific: `estudio/docs/COMO-PRODUZIR.md`, passo 4. A luz forte fica só na fonte (refletor, janela, poste); o resto do estádio permanece escuro.

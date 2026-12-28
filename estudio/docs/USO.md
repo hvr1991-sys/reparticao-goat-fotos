@@ -46,7 +46,7 @@ Atalhos: V mover, H mão, T texto, U retângulo, B pincel, L laço, W varinha, I
 
 **Filtros:** desfoque, desfoque-movimento, desfoque-zoom, nitidez, claridade, reduzir-ruido, alta-frequencia, granulado, pixelizar, meio-tom, gravura, aberracao, papel-rasgado, tesoura, borda-rasgada, desgaste, pincel-seco, deslocar, volume.
 
-**Referência:** `node cli.mjs ref medir|letra|usar|cor|fotos|encaixar|conferir|luz|tratar|conferir-luz|repetidas|comparar`. Método na skill `estudio-copista`. O acervo de 212 famílias abertas é baixado do npm na primeira vez para `~/.cache/estudio-fontes`.
+**Referência:** `node cli.mjs ref medir|letra|usar|cor|fotos|encaixar|conferir|luz|tratar|conferir-luz|ambiente|repetidas|comparar`. Método na skill `estudio-copista`. O acervo de 212 famílias abertas é baixado do npm na primeira vez para `~/.cache/estudio-fontes`.
 
 ### Campos
 - **Sinais:** `rot` positivo gira no sentido do relógio; `inclinar` positivo deita a letra para a frente; `ang` de degradê 90 vai de baixo (primeira cor) para cima; `ang` de sombra é de onde vem a luz (90 = de cima). `y` do texto é o topo das maiúsculas da primeira linha.

@@ -3,6 +3,8 @@
   luz <ref> <fotos.json> <n>                      lê o tratamento da foto n da referência: luz-n.jpg e o resumo
   tratar <projeto.json> <fotos.json> <n>          cria as camadas de tratamento na nossa foto (rode depois de `ref encaixar`)
   conferir-luz <projeto.json> <fotos.json> <arte.png>    põe as pessoas lado a lado em luz-comparada.jpg e diz o que falta
+  ambiente <projeto.json> <pessoas.json|fotos.json> <arte.png>   compara as pessoas da arte entre si (preto, sombra, luz) em ambiente.jpg
+pessoas.json: {"pessoas": [{"camada": "nome da camada", "foto_cabeca": [x,y,w,h]}]}, cabeça em % da nossa foto, do alto do cabelo ao queixo.
 Letra ou logo por cima da pessoa na referência: marque em "tapa": [[x,y,w,h]] (%) na foto do fotos.json, para não entrar na medida.
 Só muda luz, cor e textura. Feição, corpo, tom natural da pele, marcas, uniforme e escudo ficam como são."""
 import argparse, json, os, sys
@@ -207,6 +209,20 @@ def tratar(a):
     poe(P["camadas"]); q["luz"] = diz(r, un, qd); grava(a.projeto, P); grava(a.mapa, mp); print(f'foto {q["n"]}, referência: {q["luz"]}.\nCamadas criadas em cima de "{L["nome"]}":'); [print("  " + n["nome"][len(pre):], json.dumps({c: v for c, v in n.items() if c not in ("nome", "id", "tipo", "recortar")}, ensure_ascii=False)[:230]) for n in novas]; print("  filtros:", json.dumps(L.get("filtros") or [], ensure_ascii=False)); print("É o ponto de partida. Renderize, rode `ref conferir-luz` e acerte olhando.")
 
 
+def visivel(P, proj, L, A):
+    """onde a pessoa da camada L aparece na arte: 255 à vista, 150 coberta por letra, selo ou outra pessoa"""
+    k = A.shape[1] / P["w"]
+    im = Image.open(arquivo(proj, P, L)).convert("RGBA"); W, H = im.size; al = np.asarray(im)[..., 3]; cs = [naArte(L, [x, y, 0, 0])[:2] for x, y in ((0, 0), (1, 0), (0, 1))]; M = cv2.getAffineTransform(np.float32([[0, 0], [W, 0], [0, H]]), np.float32(cs) * k); m = cv2.warpAffine(al, M, (A.shape[1], A.shape[0]), flags=cv2.INTER_AREA)
+    # letra, selo ou outra pessoa por cima não é pele: sai da medida
+    lista = [x for x, v in camadas(P["camadas"]) if v]; fg = int(A.shape[1] * .022)
+    for x in lista[next(i for i, x in enumerate(lista) if x is L) + 1:]:
+        if x["tipo"] == "imagem" and not x.get("recortar") and x.get("mescla", "normal") == "normal" and x.get("asset"):
+            b = np.asarray(Image.open(arquivo(proj, P, x)).convert("RGBA"))[..., 3]; Hb, Wb = b.shape; c3 = [naArte(x, [u, v, 0, 0])[:2] for u, v in ((0, 0), (1, 0), (0, 1))]; b = cv2.warpAffine(b, cv2.getAffineTransform(np.float32([[0, 0], [Wb, 0], [0, Hb]]), np.float32(c3) * k), (A.shape[1], A.shape[0]), flags=cv2.INTER_AREA); m[(b > 90) & (m > 150)] = 150
+        elif x["tipo"] == "texto" or x["tipo"] == "forma" and x.get("w", 9e9) * x.get("h", 9e9) < P["w"] * P["h"] * .03:
+            y0, h0 = x.get("y", 0) * k, max(x.get("h") or 0, x.get("tam") or 0) * k; larg = x.get("w") or P["w"]; x0 = x.get("x", 0) * k - (0 if x.get("w") else larg * k / 2); z = m[max(0, int(y0 - fg)):int(y0 + h0 + fg), max(0, int(x0 - fg)):int(x0 + larg * k + fg)]; z[z > 150] = 150
+    return m
+
+
 def conferir(a):
     P = ler(a.projeto); mp = mapa(a.mapa); ref, d = achaRef(a.mapa); A = np.asarray(abre(a.arte)); k = A.shape[1] / P["w"]; ruim, linhas = [], []
     if os.path.getmtime(a.arte) < os.path.getmtime(a.projeto): sys.exit("A arte é mais velha que o projeto: rode `node cli.mjs render` antes.")
@@ -214,14 +230,7 @@ def conferir(a):
         if q.get("motivo"): continue
         L = next((x for x, v in camadas(P["camadas"]) if v and x["tipo"] == "imagem" and x.get("nome") == q.get("camada")), None)
         if not L: ruim.append(f'foto {q["n"]}: sem foto nossa'); continue
-        im = Image.open(arquivo(a.projeto, P, L)).convert("RGBA"); W, H = im.size; al = np.asarray(im)[..., 3]; cs = [naArte(L, [x, y, 0, 0])[:2] for x, y in ((0, 0), (1, 0), (0, 1))]; M = cv2.getAffineTransform(np.float32([[0, 0], [W, 0], [0, H]]), np.float32(cs) * k); m = cv2.warpAffine(al, M, (A.shape[1], A.shape[0]), flags=cv2.INTER_AREA)
-        # letra, selo ou outra pessoa por cima não é pele: sai da medida
-        lista = [x for x, v in camadas(P["camadas"]) if v]; fg = int(A.shape[1] * .022)
-        for x in lista[next(i for i, x in enumerate(lista) if x is L) + 1:]:
-            if x["tipo"] == "imagem" and not x.get("recortar") and x.get("mescla", "normal") == "normal" and x.get("asset"):
-                b = np.asarray(Image.open(arquivo(a.projeto, P, x)).convert("RGBA"))[..., 3]; Hb, Wb = b.shape; c3 = [naArte(x, [u, v, 0, 0])[:2] for u, v in ((0, 0), (1, 0), (0, 1))]; b = cv2.warpAffine(b, cv2.getAffineTransform(np.float32([[0, 0], [Wb, 0], [0, Hb]]), np.float32(c3) * k), (A.shape[1], A.shape[0]), flags=cv2.INTER_AREA); m[(b > 90) & (m > 150)] = 150
-            elif x["tipo"] == "texto" or x["tipo"] == "forma" and x.get("w", 9e9) * x.get("h", 9e9) < P["w"] * P["h"] * .03:
-                y0, h0 = x.get("y", 0) * k, max(x.get("h") or 0, x.get("tam") or 0) * k; larg = x.get("w") or P["w"]; x0 = x.get("x", 0) * k - (0 if x.get("w") else larg * k / 2); z = m[max(0, int(y0 - fg)):int(y0 + h0 + fg), max(0, int(x0 - fg)):int(x0 + larg * k + fg)]; z[z > 150] = 150
+        m = visivel(P, a.projeto, L, A)
         cx, cy, cw, ch = [v * k for v in naArte(L, [v / 100 for v in (q.get("foto_cabeca") or [0, 0, 100, 100])])]; oc = [cx - cw / 2, cy - ch / 2, cw, ch]; ri, rm, rc = le_ref(ref, d, q); com = max(24, min(ALT, rc[3], ch)); r, o = medir(ri, rm, rc, com), medir(A, m, oc, com)
         if not r or not o: print(f'foto {q["n"]}: cabeça fora da arte ou coberta, confira olhando'); continue
         linhas.append(folha([("referência " + str(q["n"]), ri, rm, rc), ("nossa", A, m, oc)], None)); falta, grave = [], []; un, uo = cor_unica(ri, rm), cor_unica(A, m)
@@ -242,9 +251,53 @@ def conferir(a):
     if ruim: print("CORRIGIR: " + "; ".join(ruim) + '. Se for de propósito, escreva "motivo_luz" na foto em fotos.json.'); sys.exit(1)
 
 
+def recortes(a):
+    """quantas fotos recortadas de bom tamanho há na arte (só o número, para a entrega saber se precisa conferir)"""
+    P = ler(a.projeto); vistos = set()
+    for L, v in camadas(P["camadas"]):
+        if not v or L["tipo"] != "imagem" or L.get("recortar") or L.get("quad") or L.get("mescla", "normal") != "normal" or (P.get("assets") or {}).get(L["asset"], {}).get("marca") or L["w"] * L["h"] < P["w"] * P["h"] * .05: continue
+        f = arquivo(a.projeto, P, L)
+        if not f or f.lower().endswith(".svg") or not os.path.exists(f): continue
+        im = Image.open(f)
+        if im.mode in ("RGBA", "LA", "P"): m = np.asarray(im.convert("RGBA").resize((96, 96)))[..., 3]; (.08 < (m > 200).mean() < .92) and vistos.add(L["asset"])
+    print(len(vistos))
+
+
+def ambiente(a):
+    """as pessoas da arte entre si: mesmo preto, mesma cor de sombra, mesma luz. Tom de pele é de cada um e não entra na conta"""
+    P = ler(a.projeto); A = np.asarray(abre(a.arte)); k = A.shape[1] / P["w"]; G = ler(a.pessoas); G = G.get("pessoas", G.get("fotos", [])); T, F, ruim, obs = [], [], [], []
+    if os.path.getmtime(a.arte) < os.path.getmtime(a.projeto): sys.exit("A arte é mais velha que o projeto: rode `node cli.mjs render` antes.")
+    for q in G:
+        cab = q.get("foto_cabeca"); nome = q.get("camada")
+        if q.get("motivo") or not cab or not nome: continue
+        L = next((x for x, v in camadas(P["camadas"]) if v and x["tipo"] == "imagem" and nome in (x.get("nome"), x.get("id"))), None)
+        if not L: ruim.append(f'não há camada "{nome}" à vista'); continue
+        m = visivel(P, a.projeto, L, A); cx, cy, cw, ch = [v * k for v in naArte(L, [v / 100 for v in cab])]; x, y = cx - cw / 2, cy - ch / 2; X0, Y0, X1, Y1 = [int(v) for v in (max(0, x), max(0, y), min(A.shape[1], x + cw), min(A.shape[0], y + ch))]
+        if X1 - X0 < 12 or Y1 - Y0 < 12: obs.append(f"{nome}: cabeça fora da arte"); continue
+        c = A[Y0:Y1, X0:X1]; e = min(1, 256 / ch); c = cv2.resize(c, None, fx=e, fy=e, interpolation=cv2.INTER_AREA); on = cv2.resize(m[Y0:Y1, X0:X1], (c.shape[1], c.shape[0]), interpolation=cv2.INTER_AREA) > 200; gy, gx = np.mgrid[:c.shape[0], :c.shape[1]]; on &= (((gx * 1. / e + X0 - cx) / cw / .48) ** 2 + ((gy * 1. / e + Y0 - cy) / ch / .49) ** 2) < 1
+        if on.sum() < 150: obs.append(f"{nome}: rosto coberto demais para medir, confira olhando"); continue
+        z = cv2.cvtColor(c.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)[on]; l = z[:, 0]; s, t = z[l <= np.percentile(l, 18)].mean(0), z[l >= np.percentile(l, 92)].mean(0)
+        T.append({"nome": nome, "preto": float(np.percentile(l, 10)), "luz": float(np.percentile(l, 97)), "sombra": s[1:], "claro": t[1:], "ok": q.get("motivo_ambiente"), "alt": ch}); F.append((nome, A, m, [x, y, cw, ch]))
+    for t in T: print(f'{t["nome"]}: preto {t["preto"]:.1f}, luz {t["luz"]:.0f}, cor da sombra {t["sombra"][0]:+.0f}/{t["sombra"][1]:+.0f}, cor da luz {t["claro"][0]:+.0f}/{t["claro"][1]:+.0f}')
+    if len(T) > 1:
+        o = sorted(T, key=lambda t: t["preto"]); d = o[-1]["preto"] - o[0]["preto"]
+        lim = 7 if min(o[0]["alt"], o[-1]["alt"]) < .5 * max(o[0]["alt"], o[-1]["alt"]) and (o[-1]["alt"] < o[0]["alt"]) else 4  # quem está menor, mais longe na cena, pode ter o preto mais lavado; o contrário não
+        if d > lim: (obs if o[0]["ok"] or o[-1]["ok"] else ruim).append(f'"{o[0]["nome"]}" se destaca do conjunto: o preto está mais fundo que o de "{o[-1]["nome"]}" (diferença de {d:.1f}; até {lim} passa). Leve à mais macia com uma curva presa à foto inteira: cabelo, rosto e roupa')
+        for t in T:
+            r = [u for u in T if u is not t]; ds = float(np.hypot(*(t["sombra"] - np.median([u["sombra"] for u in r], 0)))); dl = t["luz"] - float(np.median([u["luz"] for u in r]))
+            if ds > 9: (obs if t["ok"] else ruim).append(f'a sombra de "{t["nome"]}" tem outra cor (diferença de {ds:.0f}; até 9 passa): tinja a sombra como a dos outros')
+            if abs(dl) > 18: obs.append(f'"{t["nome"]}" está com a luz {"mais forte" if dl > 0 else "mais fraca"} que a dos outros ({dl:+.0f}): se não for o tom da pele ou a distância na cena, iguale')
+    if F: s = os.path.join(os.path.dirname(os.path.abspath(a.projeto)), "ambiente.jpg"); I = [folha([f], None) for f in F]; o = Image.new("RGB", (max(i.width for i in I), sum(i.height + 6 for i in I))); [o.paste(i, (0, sum(j.height + 6 for j in I[:n]))) for n, i in enumerate(I)]; o.save(s, quality=88); print("Abra", s, "e a arte a 360 px de largura. Pergunta: alguém parece colado, ou de outra foto?")
+    for x in obs: print("  - " + x)
+    if ruim: print("CORRIGIR: " + "; ".join(ruim) + '. Se for de propósito, escreva "motivo_ambiente" na pessoa.'); sys.exit(1)
+    print("Ambientação: as pessoas estão no mesmo preto e na mesma cor de sombra." if len(T) > 1 else "Uma pessoa ou nenhuma: nada a igualar entre fotos.")
+
+
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = p.add_subparsers(dest="cmd", required=True)
 q = s.add_parser("luz"); q.add_argument("ref"); q.add_argument("mapa"); q.add_argument("n", type=int)
 q = s.add_parser("tratar"); q.add_argument("projeto"); q.add_argument("mapa"); q.add_argument("n", type=int); q.add_argument("--forca", type=float, default=1.)
 q = s.add_parser("conferir-luz"); q.add_argument("projeto"); q.add_argument("mapa"); q.add_argument("arte")
+q = s.add_parser("recortes"); q.add_argument("projeto")
+q = s.add_parser("ambiente"); q.add_argument("projeto"); q.add_argument("pessoas"); q.add_argument("arte")
 if __name__ == "__main__":
-    a = p.parse_args(); {"luz": luz, "tratar": tratar, "conferir-luz": conferir}[a.cmd](a)
+    a = p.parse_args(); {"luz": luz, "tratar": tratar, "conferir-luz": conferir, "ambiente": ambiente, "recortes": recortes}[a.cmd](a)

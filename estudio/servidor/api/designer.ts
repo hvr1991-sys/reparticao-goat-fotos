@@ -72,6 +72,8 @@ async function disparar(p: any) {
   return { disparado: r.ok, motivo: r.motivo ?? null };
 }
 const agora = () => new Date().toISOString();
+/** assuntos das lições, na ordem em que o Claude lê: foto e ambientação primeiro */
+const TEMAS = ["fotos", "ambientacao", "composicao", "letra", "cor", "texto", "geral"], chaveTxt = (s: string) => s.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "");
 
 async function claude(acao: string, b: any) {
   const p = (await sb.from("dg_pedidos").select("*").eq("id", uuid(b.pedido)).maybeSingle()).data;
@@ -79,9 +81,13 @@ async function claude(acao: string, b: any) {
   if (acao === "w_pedido") {
     const { worker_token: _w, dono: _d, sessao_url: _s, evolucao: _e, ...pub } = p;
     const idv = /^[0-9a-f-]{36}$/.test(p.identidade) ? (await sb.from("dg_identidades").select("*").eq("id", p.identidade).maybeSingle()).data : null;
-    const licoes = ok(await sb.from("dg_licoes").select("texto,titulo,criado_em").order("criado_em"));
+    const licoes = await q("select texto, tema, criado_em from dg_licoes order by criado_em");
+    // o que já foi pedido para mudar nas outras artes, nas palavras de quem pediu, e as artes aprovadas: servem de prova mesmo quando ninguém escreveu a lição
+    const ajustes = await q("select left(p.titulo, 70) as arte, left(m->>'texto', 500) as pedido, p.dono is not distinct from $2 as mesma_pessoa from dg_pedidos p, jsonb_array_elements(p.mensagens) m where p.id <> $1 and m->>'de' = 'voce' and m->>'texto' <> 'Ajuste feito à mão no editor.' order by m->>'em' desc limit 30", [p.id, p.dono]);
+    const boas = await q("select titulo, artes, aprovada, (select jsonb_agg(left(m->>'texto', 300)) from jsonb_array_elements(mensagens) m where m->>'de' = 'voce') as ajustes from dg_pedidos where id <> $1 and aprovada is not null and not arquivado order by (dono is not distinct from $2) desc, atualizado_em desc limit 3", [p.id, p.dono]), daBoa = (x: any) => x.artes.find((a: any) => a.rodada === x.aprovada), ub = await links(boas.map(daBoa).filter(Boolean).map((a: any) => a.path));
+    const aprovadas = boas.filter(daBoa).map((x: any) => ({ arte: x.titulo, ajustes: x.ajustes ?? [], url: ub[daBoa(x).path] }));
     const fichas = Object.fromEntries((await q("select path, notas from dg_referencias where notas <> ''")).map((x) => [x.path, x.notas])), comFicha = async (l: any[]) => (await comUrl(l)).map((x: any) => (fichas[x.path] ? { ...x, ficha: fichas[x.path] } : x));
-    return { pedido: { ...pub, anexos: await comFicha(p.anexos), artes: await comUrl(p.artes), mensagens: await Promise.all(p.mensagens.map(async (m: any) => ({ ...m, anexos: await comFicha(m.anexos ?? []) }))) }, identidade: idv ? { nome: idv.nome, cores: idv.cores, notas: idv.notas, arquivos: await comUrl(idv.arquivos) } : null, licoes };
+    return { pedido: { ...pub, anexos: await comFicha(p.anexos), artes: await comUrl(p.artes), mensagens: await Promise.all(p.mensagens.map(async (m: any) => ({ ...m, anexos: await comFicha(m.anexos ?? []) }))) }, identidade: idv ? { nome: idv.nome, cores: idv.cores, notas: idv.notas, arquivos: await comUrl(idv.arquivos) } : null, licoes, ajustes, aprovadas };
   }
   if (acao === "w_projeto") { const a = p.artes.find((x: any) => x.projeto === b.projeto); if (!a) falha("Projeto não encontrado.", 404); return { url: (await links([a.projeto]))[a.projeto] ?? null }; }
   if (acao === "w_passo") {
@@ -101,7 +107,11 @@ async function claude(acao: string, b: any) {
   if (acao === "w_ficha") { // o que o Claude leu na referência fica guardado para o próximo pedido com ela
     const t = txt(b.texto, 6000), meu = [...p.anexos, ...p.mensagens.flatMap((m: any) => m.anexos ?? [])].some((x: any) => x.path === b.path && ehRef(x)); if (!meu || t.length < 40) falha("Ficha ou referência inválida."); await q("update dg_referencias set notas = $2 where path = $1", [b.path, t]); return { ok: true };
   }
-  if (acao === "w_licao") { const t = txt(b.texto, 500); if (t.length < 8) falha("Escreva a lição."); ok(await sb.from("dg_licoes").insert({ texto: t, titulo: p.titulo, pedido: p.id }).select("id")); return { ok: true }; }
+  if (acao === "w_licao") {
+    const t = txt(b.texto, 500), tema = TEMAS.includes(b.tema) ? b.tema : "geral"; if (t.length < 8) falha("Escreva a lição.");
+    if ((await q("select texto from dg_licoes")).some((l) => chaveTxt(l.texto) === chaveTxt(t))) return { ok: true, repetida: true };
+    await q("insert into dg_licoes (texto, tema, titulo, pedido) values ($1, $2, $3, $4)", [t, tema, p.titulo, p.id]); return { ok: true };
+  }
   return falha("Ação desconhecida.");
 }
 
@@ -160,22 +170,25 @@ async function atende(req: Request, b: any) {
     }
     case "mudar": {
       const p = await meuPedido(b.pedido), texto = txt(b.texto, 4000); if (texto.length < 3) falha("Escreva o que mudar."); if (!p.artes.length) falha("Esta arte ainda não ficou pronta.");
-      const up = ok(await sb.from("dg_pedidos").update({ status: "ajuste", passo: "Na fila", rodada: p.rodada + 1, mensagens: [...p.mensagens, { de: "voce", texto, anexos: await anexosDe(b.anexos, eu.id), em: agora(), rodada: p.rodada + 1 }], atualizado_em: agora() }).eq("id", p.id).in("status", ["pronto", "erro"]).select("*")) as any[];
+      const up = ok(await sb.from("dg_pedidos").update({ status: "ajuste", passo: "Na fila", aprovada: null, rodada: p.rodada + 1, mensagens: [...p.mensagens, { de: "voce", texto, anexos: await anexosDe(b.anexos, eu.id), em: agora(), rodada: p.rodada + 1 }], atualizado_em: agora() }).eq("id", p.id).in("status", ["pronto", "erro"]).select("*")) as any[];
       if (!up.length) falha("Espere a arte atual terminar para pedir outra mudança."); return disparar(up[0]);
     }
     case "repetir": { const p = await meuPedido(b.pedido), parado = Date.now() - +new Date(p.atualizado_em) > 45 * 60e3; const up = ok(await sb.from("dg_pedidos").update({ status: p.rodada > 1 ? "ajuste" : "fila", passo: "Na fila", atualizado_em: agora() }).eq("id", p.id).eq("atualizado_em", p.atualizado_em).in("status", parado ? ["erro", "fila", "producao", "ajuste"] : ["erro"]).select("*")) as any[]; if (!up.length) falha("O Claude já está trabalhando nesta arte."); return disparar(up[0]); }
+    case "aprovar": { // a pessoa diz que esta versão ficou boa: vira exemplo para as próximas. De novo, desfaz
+      const p = await meuPedido(b.pedido); if (p.status !== "pronto" || !p.artes.length) falha("Espere a arte terminar."); const r = b.sim === false ? null : p.artes.at(-1).rodada; await q("update dg_pedidos set aprovada = $2 where id = $1", [p.id, r]); return { ok: true, aprovada: r };
+    }
     case "manualEnvio": { const p = await meuPedido(b.pedido); if (p.status !== "pronto") falha("Espere a arte terminar."); await cabe(); return subir(`artes/${p.id}/manual/${crypto.randomUUID()}-${nomeSeguro(b.nome)}`); }
     case "manualSalvar": { // versão ajustada à mão no editor vira a versão atual
       const p = await meuPedido(b.pedido), base = `artes/${p.id}/manual/`, veio = await Promise.all([b.png, b.projeto].map((x) => typeof x === "string" && x.startsWith(base) && !x.includes("..") ? chegou(x) : false)); if (veio.includes(false)) falha("O envio não terminou. Tente de novo.");
       const velha = p.artes.find((a: any) => a.path === b.origem) ?? p.artes.at(-1), r = p.rodada + 1, irmas = p.artes.filter((a: any) => a.rodada === velha?.rodada).map((a: any) => a === velha ? { ...a, path: b.png, projeto: b.projeto, w: Number(b.w) || a.w, h: Number(b.h) || a.h, rodada: r } : { ...a, rodada: r });
-      const up = ok(await sb.from("dg_pedidos").update({ rodada: r, artes: [...p.artes, ...irmas], mensagens: [...p.mensagens, { de: "voce", texto: "Ajuste feito à mão no editor.", manual: true, em: agora(), rodada: r }], atualizado_em: agora() }).eq("id", p.id).eq("status", "pronto").eq("rodada", p.rodada).select("id")) as any[]; if (!up.length) falha("A arte mudou enquanto você editava. Baixe sua versão e abra de novo."); return { ok: true };
+      const up = ok(await sb.from("dg_pedidos").update({ rodada: r, aprovada: null, artes: [...p.artes, ...irmas], mensagens: [...p.mensagens, { de: "voce", texto: "Ajuste feito à mão no editor" + (txt(b.mudou, 900) ? ": " + txt(b.mudou, 900) : "."), manual: true, em: agora(), rodada: r }], atualizado_em: agora() }).eq("id", p.id).eq("status", "pronto").eq("rodada", p.rodada).select("id")) as any[]; if (!up.length) falha("A arte mudou enquanto você editava. Baixe sua versão e abra de novo."); return { ok: true };
     }
     case "apagar": { const p = await meuPedido(b.pedido); if (["producao", "fila", "ajuste"].includes(p.status) && Date.now() - +new Date(p.atualizado_em) < 45 * 60e3) falha("Espere terminar para apagar."); const ps = [...new Set([...p.anexos.map((a: any) => a.path), ...p.mensagens.flatMap((m: any) => (m.anexos ?? []).map((a: any) => a.path))].filter(Boolean))] as string[]; await apagar([...await semUso(ps, p.id), ...await daPasta(`artes/${p.id}`)]); await sb.from("dg_pedidos").delete().eq("id", p.id); return { ok: true }; }
     case "referenciaApagar": { const r = (await q("select * from dg_referencias where id = $1", [uuid(b.id)]))[0]; if (!r || (r.dono !== eu.id && !eu.admin)) falha("Referência não encontrada.", 404); await q("delete from dg_referencias where id = $1", [r.id]); await apagar(await semUso([r.path], "")); return { ok: true }; }
     case "identidadeNova": { const nome = txt(b.nome, 60); if (!nome) falha("Dê um nome à identidade."); const cores = Object.fromEntries(["principal", "fundo", "texto"].map((k) => [k, /^#[0-9a-f]{6}$/i.test(b.cores?.[k]) ? b.cores[k] : "#111111"])); const i = ok(await sb.from("dg_identidades").insert({ dono: eu.id, nome, cores, notas: txt(b.notas, 2000), arquivos: itens(b.arquivos, eu.id).filter((x: any) => x.path) }).select("id").single()) as any; return { id: i.id }; }
     case "identidadeApagar": { const i = (await sb.from("dg_identidades").select("*").eq("id", uuid(b.id)).maybeSingle()).data; if (!i || (i.dono !== eu.id && !eu.admin)) falha("Identidade não encontrada.", 404); const ps = i.arquivos.map((a: any) => a.path); await apagar(ps); await sb.from("dg_identidades").delete().eq("id", i.id); return { ok: true }; }
     case "senha": { const u = ok(await sb.from("dg_usuarios").select("senha").eq("id", eu.id).single()) as any; await freio("senha:" + eu.id, 10); if (!await confere(senha, u.senha)) falha("A senha atual não confere."); const n = typeof b.nova === "string" ? b.nova.slice(0, 200) : ""; if (n.length < 8) falha("A senha nova precisa de 8 caracteres ou mais."); await sb.from("dg_usuarios").update({ senha: await guardaSenha(n) }).eq("id", eu.id); await sb.from("dg_sessoes").delete().eq("usuario", eu.id).neq("hash", hs); return { ok: true }; }
-    case "licoes": return { licoes: ok(await sb.from("dg_licoes").select("id,texto,titulo,criado_em").order("criado_em", { ascending: false })) };
+    case "licoes": return { licoes: await q("select id, texto, tema, titulo, criado_em from dg_licoes order by criado_em desc") };
   }
   if (!eu.admin) falha("Ação não permitida.", 403);
   switch (acao) {

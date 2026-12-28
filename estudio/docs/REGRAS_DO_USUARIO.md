@@ -31,6 +31,7 @@ Fonte única de qualidade. Vem do pedido inicial, do pacote enviado e das mensag
 
 **Processo**
 - O site funciona como o editor de vídeo: depois do pedido, a pessoa acompanha a evolução em **Meus pedidos** (27/12/2026).
+- **O Designer GOAT aprende com os ajustes de cada arte** (28/12/2026), principalmente na escolha das fotos e na ambientação. Toda mudança pedida deixa uma lição, e as lições são lidas antes de cada arte.
 - Renderizar, olhar, corrigir, renderizar de novo. Meta de 90 na rubrica (skill `estudio-inspetor-visual`).
 - Reabrir o PSD e conferir camadas, textos, máscaras e dimensões.
 - Entregar final e editável, com limitações ditas claramente.
