@@ -12,7 +12,7 @@ https://designer-goat.vercel.app
 
 ### Por trás
 - `servidor/api/`: função da Vercel, banco Neon e depósito privado Vercel Blob, só deste site e no plano grátis. Limites do código: 700 MB, 40 MB por arquivo, 40 pedidos por pessoa ao dia.
-- Chamar o Claude: com `DG_ROTINA_TOKEN` na Vercel, o site aciona direto a rotina "Designer GOAT: pedido do site". Sem ela, usa a ponte pelo producao-goat (`servidor/ponte/`, posta por `ferramentas/ponte.mjs`).
+- Chamar o Claude: com `DG_ROTINA_TOKEN` na Vercel, o site aciona direto a rotina "Designer GOAT: pedido do site". É a única ligação: nenhum outro site participa.
 - Lado do Claude: `docs/COMO-PRODUZIR.md` e `ferramentas/pedido.mjs`.
 - Publicar: `npm run build && VERCEL_TEAM=… node ferramentas/publicar.mjs`. Testar: `DG_SESSAO=… node testes/servidor.mjs`.
 - O repositório é público: pedidos, fotos enviadas e chaves nunca entram nele.
