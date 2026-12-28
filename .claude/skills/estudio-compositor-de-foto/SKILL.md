@@ -25,7 +25,7 @@ Receitas com parâmetros: `estudio/editorial/tecnicas/RECEITAS.md`. Método de r
 O tratamento da foto (luz, contraste, cor, pele, textura) é o da referência: abra `luz-comparada.jpg` (`node cli.mjs ref conferir-luz`) e compare rosto com rosto. Skill `estudio-copista`, passo 7.
 
 ## Quando a referência mostra o corpo e a foto não
-Não desenhe ombro falso nem gere corpo. Procure outra foto real **da mesma pessoa**, com o mesmo clube e uniforme atual, ombros no mesmo ângulo. Use dela só do pescoço para baixo, em camada própria atrás da cabeça, com o mesmo tratamento de luz e transparência crescente até sumir no cenário. Alinhe queixo, pescoço e gola e confira a emenda a 200%. Diga na entrega que rosto e corpo vêm de duas fotos.
+Não desenhe ombro falso nem gere corpo. Procure outra foto real **da mesma pessoa**, com o mesmo clube e uniforme atual, ombros no mesmo ângulo. Use dela só do pescoço para baixo, em camada própria atrás da cabeça, com o mesmo tratamento de luz e transparência crescente até sumir no cenário. Escale o corpo pela cabeça que a segunda foto tinha: a cabeça nova deve ficar próxima daquele tamanho, senão vira caricatura. Ponha sombra do queixo sobre o pescoço. Alinhe queixo, pescoço e gola e confira a emenda a 200%. Diga na entrega que rosto e corpo vêm de duas fotos.
 
 ## Duas ou mais pessoas lado a lado
 Iguale o tamanho do rosto pela distância dos olhos à boca, não pela altura do recorte (cabelo e queixo enganam), e ponha os olhos na mesma linha, a não ser que a referência faça diferente de propósito.
