@@ -131,3 +131,4 @@ fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já est
 - **Giro especial sem narração** (dez/2026, `projetos/giro-natal-2026-film/`, 69 s): mesmo motor do `giro-2212-film`; `sem_voz.py` inventa os tempos (cortes na batida, leitura garantida) e a trilha
   fica cheia. Se a narração chegar depois, seguir "Como refazer" no `CREDITOS.md` do projeto. `cima=1` numa batida põe a palavra na frente do recorte quando um braço cobriria uma letra;
   grupo de jogadores e braços erguidos: descer o recorte até a palavra ficar livre. Neymar no Santos e fotos novas de clubes ainda faltam no banco `fotos/`.
+- **Narração Supertonic 3** (pedido do dono, dez/2026): opção sem crédito nos dois editores; "as vozes devem seguir a entonação e estilo de fala descrito no pedido" (vale também para o Magnific). Tom por frase em `tools/narrar.py`; o dono ainda não disse qual voz prefere.

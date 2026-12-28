@@ -42,4 +42,5 @@ HeyGen (catálogo de música e efeitos do HyperFrames): login com `NODE_USE_ENV_
 ## Kit Edita Aí (somado em dez/2026)
 - Skills novas em `.claude/skills/`: motionsmith, anim-* (gráfico, 3D explodido, mapa, minimalista, low-poly, bonequinho), motion-narrado, animacao-saas, ui-para-video, som-do-video, video-referencias, impeccable, estilo-vidro, edita-ai-voz. Regras do GOAT (`CLAUDE.md`, `MEMORIA.md`) mandam quando houver conflito.
 - Motion: cardápio `video/CARDAPIO-MOTION.md`, perfil da marca `MOTIONSMITH.md` (raiz), kit em `.claude/kit/` (preparar uma vez com `bash video/setup-motion.sh`), efeitos CC0 em `video/sfx/motionsmith/`. Os 26 estilos também estão no cardápio do painel (tag `motion`).
+- Narração sem custo: `tools/narrar.py` (Supertonic 3 local; `setup-voz.sh` instala em `kits/voz`), tom por frase.
 - Voz pt-BR: conector "Edita Aí Vozes" (`.mcp.json`, voz padrão `pt-BR-Chirp3-HD-Achird`). Scripts de som/vídeo do kit em `scripts/`, método em `06-metodo/`.

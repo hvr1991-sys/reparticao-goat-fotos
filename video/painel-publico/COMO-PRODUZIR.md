@@ -66,13 +66,34 @@ vinheta passa por cima do fim do vídeo; não precisa de fade nem de tela preta 
 
 **Trilha pedida** (edição completa): o painel acrescenta ao fim do briefing uma linha `Trilha: <estilo> — <detalhe>`. Escolha a música por esse estilo (só com licença segura); "Sem trilha" = só voz e efeitos; sem a linha, o editor escolhe.
 
-**Narração pelo Magnific** (edição completa): o painel acrescenta ao fim do briefing `Narração: Magnific — <nome> (voz <id>)`; sem essa
-linha, não gere voz nenhuma. É o dono quem escolheu e autorizou gastar os créditos dele nesse pedido. Antes de editar, confira se as
+**Narração** (edição completa): a linha `Narração: …` no fim do briefing diz o motor e a voz. Sem essa linha, não gere voz nenhuma. Nunca
+troque um motor pelo outro: o Magnific gasta créditos, o Supertonic não.
+
+**Jeito de falar (vale para os dois motores)**: entonação, ritmo e atitude seguem o que o pedido descreve (briefing, roteiro, ajuste ou
+estilo de referência). Antes de gravar, escreva numa linha a direção que o pedido dá ("despojada, próxima, animada no fim") e marque o tom de
+**cada frase** a partir dela; se o pedido não descreve, tire o tom do assunto. Não use o mesmo tom no vídeo inteiro: gancho, virada e chamada pedem energia diferente.
+
+**Narração pelo Supertonic** (`Narração: Supertonic — <voz>`, sem conta e sem crédito): texto = `roteiro` do pedido, sem mudar o
+sentido (sem roteiro, escreva um curto só com o que está no briefing, sem inventar fato). Ponha um tom por frase e rode
+`python3 video/tools/narrar.py roteiro.txt assets/voz.wav --voz M1` (a primeira vez instala tudo em ~15 s; formato e ajuste fino no topo do
+arquivo). O modelo não entende instrução escrita, então o jeito de falar vem dos tons:
+`conversa` (despojado, próximo) · `animado` · `empolgado` (gancho, chamada) · `urgente` · `ironico` · `serio` (notícia) · `epico` (trailer, clássico) ·
+`suspense` · `emocionante` (homenagem) · `calmo` · `triste` · `baixinho` (segredo) · `neutro`. Fino, por linha: `[animado vel=1.2 altura=2 variacao=12 volume=1]`; silêncio: `[pausa 0.6]`.
+Vozes: M1 animado e confiante · M2 grave e sério · M3 locutor firme · M4 jovem, conversa · M5 calmo, conta história · F1 calma, tom baixo ·
+F2 alegre e jovem · F3 locutora, notícia · F4 confiante e expressiva · F5 suave e acolhedora. Com "o editor escolhe", pegue a que combina com a direção.
+Frases curtas (até ~15 palavras), números por extenso, nada em maiúsculas (a força vem do tom); nome estrangeiro que sair errado, escreva como se fala.
+A conferência no fim mostra o que o transcritor ouviu diferente: corrija e regrave quantas vezes precisar. Tempos para a animação:
+`voz.words.json` (palavras) e `voz.frases.json` (frases, tom e melodia medida: confira que a frase do gancho está mais viva que as outras).
+Limite: ele não sussurra nem ri de verdade como o Magnific; se o pedido exigir isso, entregue o mais próximo e diga nas notas. Daqui em diante, igual ao Magnific:
+skill `motion-narrado`, trilha baixa sob a voz, não falar por cima de fala do bruto, e nas notas a voz usada e "marcar o post como conteúdo com voz gerada por IA"
+(a licença do modelo exige esse aviso).
+
+**Narração pelo Magnific** (edição completa): a linha é `Narração: Magnific — <nome> (voz <id>)`. É o dono quem escolheu e autorizou gastar os créditos dele nesse pedido. Antes de editar, confira se as
 ferramentas do Magnific estão na sessão (`audio_tts`); se não estiverem, não troque por outra voz: marque `erro` com "O Magnific não está
 ligado à rotina de produção: em claude.ai/code/routines, abra "Produção GOAT: pedido do painel", adicione o conector Magnific e me peça de novo."
 Com elas: texto = `roteiro` do pedido, sem mudar o sentido (sem roteiro, escreva um curto só com o que está no briefing, sem inventar fato);
 `audio_tts_direction` e depois `audio_tts` com `voiceId` do pedido, `eleven_v4`, estabilidade 0.35, começando por
-`[casual Brazilian Portuguese accent, talking to a friend, upbeat]` (tire o "upbeat" se o tema pedir seriedade), **uma gravação só**, com
+`[casual Brazilian Portuguese accent, <a direção do pedido, em inglês>]` (sem direção no pedido: `talking to a friend, upbeat`; tire o "upbeat" se o tema pedir seriedade) e com uma marca de tom nas frases que mudam de energia, **uma gravação só**, com
 `[pause 1s]` entre blocos; números e siglas por extenso. Transcreva e confira nomes e placar; no máximo **uma** regravação, só se algo saiu
 errado (~200 créditos por minuto). Baixe para `assets/`, siga a skill `motion-narrado` (nada aparece antes de ser dito) e deixe a trilha baixa
 sob a voz. Se houver vídeo bruto com fala, a narração não fala por cima dela. Nas notas da entrega: voz usada e "marcar o post como
