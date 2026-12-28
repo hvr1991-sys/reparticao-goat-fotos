@@ -4,6 +4,7 @@ import { neon } from "@neondatabase/serverless";
 import { issueSignedToken, presignUrl, head, del } from "@vercel/blob";
 
 const ESQUEMA = [
+  "create extension if not exists pgcrypto", // confere senha em bcrypt de cadastro trazido de outro sistema
   "create table if not exists dg_usuarios (id uuid primary key default gen_random_uuid(), email text not null unique, nome text not null, senha text not null, admin boolean not null default false, aprovado boolean not null default false, criado_em timestamptz not null default now())",
   "create table if not exists dg_sessoes (hash text primary key, usuario uuid not null references dg_usuarios(id) on delete cascade, expira timestamptz not null)",
   "create table if not exists dg_tentativas (id bigint generated always as identity primary key, chave text not null, em timestamptz not null default now())",
@@ -22,7 +23,7 @@ const roda = (s: string, p: unknown[]) => (_c ??= neon(process.env.DATABASE_URL!
 const monta = async () => { for (const s of ESQUEMA) await roda(s, []); };
 export async function q(s: string, p: unknown[] = []) {
   try { return await roda(s, p); }
-  catch (e: any) { if (e?.code !== "42P01" && e?.code !== "42703") throw e; await (pronto ??= monta().finally(() => { pronto = null; })); return roda(s, p); } // banco novo ou de versão anterior: cria o que falta
+  catch (e: any) { if (!["42P01", "42703", "42883"].includes(e?.code)) throw e; await (pronto ??= monta().finally(() => { pronto = null; })); return roda(s, p); } // banco novo ou de versão anterior: cria o que falta
 }
 
 const valor = (v: any) => (v instanceof Date ? v.toISOString() : v !== null && typeof v === "object" ? JSON.stringify(v) : v);

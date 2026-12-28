@@ -21,7 +21,9 @@ async function derivar(senha: string, sal: string) {
   return hex(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: new TextEncoder().encode(sal), iterations: 210000 }, k, 256));
 }
 const guardaSenha = async (s: string) => { const sal = aleat(16); return `${sal}:${await derivar(s, sal)}`; };
-const confere = async (s: string, g: string) => { const [sal, h] = g.split(":"); return igual(await derivar(s, sal), h); };
+// Cadastro trazido de outro sistema chega com senha em bcrypt: o banco confere (pgcrypto) e o primeiro login regrava no formato daqui.
+const trazida = (g: string) => /^\$2[aby]\$\d\d\$[./A-Za-z0-9]{53}$/.test(g);
+const confere = async (s: string, g: string) => { if (trazida(g)) return !!(await q("select crypt($1, $2) = $2 as certo", [s, g]))[0]?.certo; const [sal, h] = g.split(":"); return igual(await derivar(s, sal), h); };
 async function freio(chave: string, max: number, min = 15) {
   const desde = new Date(Date.now() - min * 60e3).toISOString();
   const { count } = await sb.from("dg_tentativas").select("id", { count: "exact", head: true }).eq("chave", chave).gte("em", desde);
@@ -129,6 +131,7 @@ async function atende(req: Request, b: any) {
     const certo = await confere(senha, u?.senha ?? "0".repeat(32) + ":" + "0".repeat(64));
     if (!u || !certo) falha("E-mail ou senha incorretos.", 401);
     if (!u.aprovado) falha("Seu acesso ainda não foi liberado.", 403);
+    if (trazida(u.senha)) await sb.from("dg_usuarios").update({ senha: await guardaSenha(senha) }).eq("id", u.id);
     await sb.from("dg_tentativas").delete().eq("chave", "ent:" + email); await sb.from("dg_sessoes").delete().lt("expira", agora());
     return { sessao: await abreSessao(u.id), quem: { id: u.id, nome: u.nome, admin: u.admin } };
   }
