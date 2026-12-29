@@ -1,7 +1,9 @@
 {
  "name": "Designer GOAT",
  "short_name": "Designer GOAT",
+ "id": "/",
  "start_url": "/",
+ "scope": "/",
  "display": "standalone",
  "lang": "pt-BR",
  "background_color": "#0a0a0b",

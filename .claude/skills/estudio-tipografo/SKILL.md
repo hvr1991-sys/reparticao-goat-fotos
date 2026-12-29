@@ -19,6 +19,8 @@ Dono das letras.
 
 Recursos: `ajustar` (cabe ou ocupa a largura), `trechos`, `contorno`, `esticar`, `curva`, `distorcao`, op `volume`, op `pincelada`, filtro `desgaste`. Efeito em letra só com motivo, e um por peça.
 
+**Na identidade GOAT sem referência**, só Goatsark e Barlow (Condensed ou Semi Condensed). Nenhuma outra família, mesmo que o estilo sugira.
+
 **Na identidade Livre**, escolha a fonte pelo briefing. Serifa alta para voz editorial, grotesca condensada para urgência, humanista para serviço. Não use sempre a mesma.
 
 **Teste:** reduza a 360 px de largura e leia em voz alta.

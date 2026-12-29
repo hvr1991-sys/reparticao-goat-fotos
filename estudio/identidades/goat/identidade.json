@@ -124,7 +124,13 @@
     "logoRespiro": 24,
     "margem": 54,
     "formatoPadrao": "feed",
-    "proibido": []
+    "proibido": [],
+    "logoPadrao": {
+      "lugar": "centro embaixo",
+      "largura": 140,
+      "folga": 51,
+      "alternativa": "centro no topo, se o pé estiver ocupado"
+    }
   },
   "tom": [],
   "fontesDasRegras": "Pedido do usuário e PROMPT_COMPLETO.md do pacote, seção Canal GOAT. Cores, fontes e logos: kit vigente."

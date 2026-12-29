@@ -19,6 +19,7 @@ const ESQUEMA = [
   "update dg_licoes set tema = 'ambientacao' where tema = 'geral' and texto ~* '(névoa|reflexos|esmaec|ambienta|preto mais)'",
   "update dg_licoes set tema = 'composicao' where tema = 'geral' and texto ~* '(layout|papel rasgado|fundo chapado)'",
   "alter table dg_pedidos add column if not exists aprovada int",
+  "create table if not exists dg_avisos (endpoint text primary key, usuario uuid not null references dg_usuarios(id) on delete cascade, p256dh text not null, auth text not null, criado_em timestamptz not null default now())",
   "create table if not exists dg_referencias (id uuid primary key default gen_random_uuid(), dono uuid references dg_usuarios(id) on delete set null, nome text not null, notas text not null default '', path text not null unique, criado_em timestamptz not null default now())",
   "create table if not exists dg_arquivos (path text primary key, tam bigint not null default 0, em timestamptz not null default now())",
 ];

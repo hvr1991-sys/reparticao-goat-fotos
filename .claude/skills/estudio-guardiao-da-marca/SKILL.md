@@ -8,6 +8,7 @@ description: Confere e cadastra identidades visuais no estúdio (GOAT, Livre ou 
 Dono das identidades em `estudio/identidades/<id>/identidade.json`.
 
 - **GOAT:** preto, branco e amarelo do kit vigente; GOATSARK em títulos; Barlow Condensed em dados e textos; logo oficial. Feed 1080×1350 é o padrão.
+  Sem referência no pedido: letra e logo no padrão, `node estudio/cli.mjs padrao <projeto.json>` (logo centralizado embaixo; no topo se o pé estiver ocupado).
 - **Livre:** sem marca. Cor e fonte nascem do briefing.
 - **Nova:** `node estudio/cli.mjs identidade nova <id> --nome "..."`, depois preencha cores, fontes, papéis, logos e regras. No editor: botão Adicionar ID visual.
 

@@ -50,3 +50,6 @@ a.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-h
 .nov{font-style:normal;font-size:12px;font-weight:700;background:var(--a);color:var(--k);border-radius:99px;padding:1px 7px;margin-left:8px}
 .tema{font-size:14px;margin:18px 0 4px}
 .palco .lin>button[aria-pressed=true]{border-color:var(--a,#ffd318);color:var(--a,#ffd318)}
+.sino[aria-pressed=true]{color:var(--a)}.sino[aria-pressed=true]:before{content:'✓ '}
+.convite{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding:14px 16px;border-radius:12px;background:#ffd3181a;border:1px solid #ffd31855}.convite span{flex:1 1 260px}
+.pas{display:grid;gap:10px;margin:14px 0;padding-left:22px}

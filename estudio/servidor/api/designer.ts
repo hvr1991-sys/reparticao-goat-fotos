@@ -1,6 +1,7 @@
 // Designer GOAT: servidor do site (função da Vercel). Guarda pedidos, chama o Claude e entrega as artes.
 // O site fala por ações com `sessao`; a sessão do Claude usa ações w_ com o token do próprio pedido.
 import { sb, q, links, subir, chegou, uso, apagar, daPasta, semUso, faxina } from "./_base.js";
+import { avisa, chavePublica, de64, enderecoBom } from "./_aviso.js";
 const LIMITE = 700 * 2 ** 20, POR_DIA = 40;
 const ROTINA = "https://api.anthropic.com/v1/claude_code/routines/trig_01VxYyxyj1kqi1UUBgVTSrfu/fire";
 const ORIGENS = ["https://designer-goat.vercel.app", "http://localhost:4173", "http://127.0.0.1:4199"];
@@ -101,9 +102,10 @@ async function claude(acao: string, b: any) {
     const vieram = await Promise.all(lista.flatMap((a: any) => [a.path, a.projeto]).map((x: string) => x.startsWith(base) && !x.includes("..") ? chegou(x) : false));
     if (!lista.length || vieram.includes(false)) falha("Envie PNG e projeto de cada arte antes de concluir.");
     ok(await sb.from("dg_pedidos").update({ status: "pronto", passo: "", artes: [...p.artes.filter((a: any) => a.rodada !== p.rodada), ...lista], mensagens: [...p.mensagens, { de: "claude", texto: txt(b.texto, 3000) || "Arte pronta.", em: agora(), rodada: p.rodada }], atualizado_em: agora() }).eq("id", p.id).select("id")); await anota(p, "pronto", "Arte pronta");
+    await avisa(p.dono, { titulo: p.rodada > 1 ? "Mudança pronta" : "Arte pronta", texto: p.titulo, url: `./#arte/${p.id}`, tag: p.id });
     return { ok: true };
   }
-  if (acao === "w_erro") { const t = txt(b.texto, 1500) || "Não deu para concluir."; ok(await sb.from("dg_pedidos").update({ status: "erro", passo: t, atualizado_em: agora() }).eq("id", p.id).select("id")); await anota(p, "erro", t.slice(0, 300)); return { ok: true }; }
+  if (acao === "w_erro") { const t = txt(b.texto, 1500) || "Não deu para concluir."; ok(await sb.from("dg_pedidos").update({ status: "erro", passo: t, atualizado_em: agora() }).eq("id", p.id).select("id")); await anota(p, "erro", t.slice(0, 300)); await avisa(p.dono, { titulo: "Um pedido precisa de você", texto: `${p.titulo}: ${t.slice(0, 120)}`, url: `./#arte/${p.id}`, tag: p.id }); return { ok: true }; }
   if (acao === "w_ficha") { // o que o Claude leu na referência fica guardado para o próximo pedido com ela
     const t = txt(b.texto, 6000), meu = [...p.anexos, ...p.mensagens.flatMap((m: any) => m.anexos ?? [])].some((x: any) => x.path === b.path && ehRef(x)); if (!meu || t.length < 40) falha("Ficha ou referência inválida."); await q("update dg_referencias set notas = $2 where path = $1", [b.path, t]); return { ok: true };
   }
@@ -151,7 +153,7 @@ async function atende(req: Request, b: any) {
   const cabe = async () => { if (await uso() > LIMITE) falha("O espaço do site está cheio. Apague artes antigas para liberar."); };
 
   switch (acao) {
-    case "sair": await sb.from("dg_sessoes").delete().eq("hash", hs); return { ok: true };
+    case "sair": if (enderecoBom(b.endpoint)) await q("delete from dg_avisos where endpoint = $1 and usuario = $2", [b.endpoint, eu.id]); await sb.from("dg_sessoes").delete().eq("hash", hs); return { ok: true };
     case "listar": {
       const ps = await q("select p.id, p.titulo, p.status, p.passo, p.identidade, p.formatos, p.rodada, p.evolucao, p.artes, p.criado_em, p.atualizado_em, p.dono, u.nome as autor from dg_pedidos p left join dg_usuarios u on u.id = p.dono where not p.arquivado and ($1 or p.dono = $2) order by p.atualizado_em desc limit 60", [eu.admin, eu.id]), ult = (p: any) => p.artes.at(-1) && p.artes.find((a: any) => a.rodada === p.artes.at(-1).rodada), evo = (p: any) => (p.evolucao ?? []).filter((x: any) => x.rodada === p.rodada), u = await links([...ps.map(ult).filter(Boolean).map((a: any) => a.path), ...ps.flatMap(evo).map((x: any) => x.previa).filter(Boolean)]);
       const ids = ok(await sb.from("dg_identidades").select("id,nome,cores,arquivos").order("criado_em")) as any[], refs = await q("select id, nome, path, notas <> '' as lida from dg_referencias order by criado_em desc limit 200"), ur = await links(refs.map((x) => x.path));
@@ -174,6 +176,15 @@ async function atende(req: Request, b: any) {
       if (!up.length) falha("Espere a arte atual terminar para pedir outra mudança."); return disparar(up[0]);
     }
     case "repetir": { const p = await meuPedido(b.pedido), parado = Date.now() - +new Date(p.atualizado_em) > 45 * 60e3; const up = ok(await sb.from("dg_pedidos").update({ status: p.rodada > 1 ? "ajuste" : "fila", passo: "Na fila", atualizado_em: agora() }).eq("id", p.id).eq("atualizado_em", p.atualizado_em).in("status", parado ? ["erro", "fila", "producao", "ajuste"] : ["erro"]).select("*")) as any[]; if (!up.length) falha("O Claude já está trabalhando nesta arte."); return disparar(up[0]); }
+    case "avisoChave": return { chave: await chavePublica() };
+    case "avisoLigar": { // este aparelho passa a receber os avisos de quem está com a sessão aberta nele
+      const p = txt(b.p256dh, 200), a = txt(b.auth, 80); if (!enderecoBom(b.endpoint) || de64(p).length !== 65 || de64(a).length !== 16) falha("Este navegador não deu um endereço de aviso válido.");
+      const novo = !(await q("select 1 from dg_avisos where endpoint = $1 and usuario = $2", [b.endpoint, eu.id])).length; if (novo) await freio("aviso:" + eu.id, 20);
+      await q("insert into dg_avisos (endpoint, usuario, p256dh, auth) values ($1, $2, $3, $4) on conflict (endpoint) do update set usuario = $2, p256dh = $3, auth = $4", [b.endpoint, eu.id, p, a]);
+      await q("delete from dg_avisos where usuario = $1 and endpoint not in (select endpoint from dg_avisos where usuario = $1 order by criado_em desc limit 10)", [eu.id]);
+      return { ok: true, enviado: b.teste === true ? await avisa(eu.id, { titulo: "Avisos ligados", texto: "Você será avisado aqui quando a arte ficar pronta.", url: "./#pedidos", tag: "teste" }, b.endpoint as string) : 0 };
+    }
+    case "avisoDesligar": await q("delete from dg_avisos where endpoint = $1 and usuario = $2", [txt(b.endpoint, 1200), eu.id]); return { ok: true };
     case "aprovar": { // a pessoa diz que esta versão ficou boa: vira exemplo para as próximas. De novo, desfaz
       const p = await meuPedido(b.pedido); if (p.status !== "pronto" || !p.artes.length) falha("Espere a arte terminar."); const r = b.sim === false ? null : p.artes.at(-1).rodada; await q("update dg_pedidos set aprovada = $2 where id = $1", [p.id, r]); return { ok: true, aprovada: r };
     }

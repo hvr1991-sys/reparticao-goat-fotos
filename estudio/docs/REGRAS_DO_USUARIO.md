@@ -27,10 +27,12 @@ Fonte única de qualidade. Vem do pedido inicial, do pacote enviado e das mensag
 **Identidade**
 - Sempre uma área para escolher: GOAT, Livre ou escolher/adicionar ID visual.
 - GOAT: preto, branco e amarelo do kit vigente, GOATSARK em títulos, Barlow Condensed em dados, logos e escudos oficiais. Feed 1080×1350 e story 1080×1920.
+- **Pedido sem referência usa a letra padrão do canal e o logo na posição padrão** (29/12/2026): centralizado embaixo, medido nas artes publicadas pelo canal. Com referência, a letra e o lugar seguem a referência.
 - A identidade GOAT não é aplicada a outros clientes.
 
 **Processo**
 - O site funciona como o editor de vídeo: depois do pedido, a pessoa acompanha a evolução em **Meus pedidos** (27/12/2026).
+- A pessoa pode ligar avisos de arte pronta no celular e no computador (29/12/2026).
 - **O Designer GOAT aprende com os ajustes de cada arte** (28/12/2026), principalmente na escolha das fotos e na ambientação. Toda mudança pedida deixa uma lição, e as lições são lidas antes de cada arte.
 - Renderizar, olhar, corrigir, renderizar de novo. Meta de 90 na rubrica (skill `estudio-inspetor-visual`).
 - Reabrir o PSD e conferir camadas, textos, máscaras e dimensões.

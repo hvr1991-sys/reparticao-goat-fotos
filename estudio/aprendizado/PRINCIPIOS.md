@@ -19,7 +19,7 @@ Gerado por `cli.mjs aprender`. Leia antes de cada projeto. Vale o mais recente q
 
 ## Escopo: goat
 
-- **Logo do Canal GOAT no canto superior direito e em bom tamanho, na versão que tiver mais contraste com o fundo, a não ser que o pedido ou a referência peça outro lugar** — o logo do canal GOAT no canto direito superior e um pouco maior! _(composicao, correcao, 1x, última 2026-12-28, alexia-putellas)_
+- **Sem referência, o logo do Canal GOAT vai centralizado embaixo (ou no topo, se o pé estiver ocupado) e a letra é Goatsark com Barlow Condensed. Canto superior direito só quando a pessoa pedir, como na arte da Alexia** — quando não houver uma referencia no pedido, deve-se usar a fonte padrão do canal GOAT e seu logo na posição padrão também _(composicao, preferencia, 1x, última 2026-12-29, estudio)_
 
 ## Escopo: usuario
 
