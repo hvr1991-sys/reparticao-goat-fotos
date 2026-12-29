@@ -52,15 +52,25 @@ def batida(t0,passos,palmas,notas,melodia,oit=0,g=1.):
 pancada(1.,.9)
 batida(1.,(0,3,6,8,11),(4,),((0,26,3),(3,26,3),(6,29,2),(8,29,3),(11,31,1)),((0,74),(1,74),(2,74),(3,77),(4,79),(5,74),(6,77),(7,74),(8,80),(9,74),(10,79),(11,77)))
 poe(mu,metal([38,26,45],.45),1.,.25); poe(mu,metal([41,29,48],.4),2.,.22)
-for i in range(4): poe(bt,bumbo(.09,56+i*9),2.5+.065*i,.95); poe(bt,palma(.09),2.5+.065*i,.45+.1*i); poe(mu,sino((75,77,79,80)[i],.09),2.5+.065*i,.5); poe(fx,banco("Shutter Câmera%d"%(i+2),.07),2.5+.065*i,.35,)
-# 2,93–3,36 s: silhueta. grave que cresce com a torcida
-pancada(2.93,.55,.45); poe(gr,b808(26,.43),2.93,.75); q=T(.43); poe(mu,metal([26,38],.43,.4,0)*(.25+.75*(q/.43)[:,None]**2),2.93,.7)
-poe(tc,banco("Grito Publico",.43,TC0)*(q/.43)[:,None]**2,2.93,.5)
+for i in range(4): h=2.5+.0625*i; poe(bt,bumbo(.09,56+i*9),h,.95); poe(bt,palma(.09),h,.45+.1*i); poe(mu,sino((75,77,79,80)[i],.09),h,.5); poe(fx,banco("Shutter Câmera%d"%(i+2),.07),h,.35)
+# 2,5–3,5 s: subida contínua até a explosão. A música nunca para aqui (o dono ouviu o silêncio que havia como erro de emenda): tudo na grade e soando até a queda
+sobe=lambda d,p=2:(T(d)/d)[:,None]**p
+poe(gr,b808(27,.27),2.5,.6); poe(gr,b808(26,.78,38),2.75,.72)
+for t,g in((2.75,1.),(3.,1.),(3.25,.95)): poe(bt,bumbo(.24),t,g)
+for i in range(12):   # rufo: 1/16 e depois 1/32, crescendo
+    h=2.75+.125*i if i<4 else 3.25+.03125*(i-4); poe(bt,palma(.11 if i<4 else .05),h,(.26+.05*i) if i<4 else .24+.035*(i-4),.15*(-1)**i)
+for k,n in enumerate((74,74,77,79,80,81)): poe(mu,sino(n,.3),2.75+k*S,.36+.03*k,.25*(-1)**k)
+pancada(3.,.4,1.); poe(mu,metal([26,38,45],.78,.5,0)*(.3+.7*sobe(.78)),2.75,.65)
+d=.77; poe(fx,borda(fl(rng.normal(0,1,(int(d*R),2)),"band",(900,8000))*sobe(d,2.5),.02,.03),2.75,.30)   # vento que emenda na pancada
+poe(tc,banco("Grito Publico",1.6,TC0)[:int(d*R)]*sobe(d)*np.minimum(1,(d-T(d))/.03)[:,None],2.75,.6)
 # 3,5 s: explosão
 pancada(3.5,1.25,2.2,("Hit Orquestra Épico","Impacto Épico")); poe(mu,metal([26,38,45,50],.95,.02),3.5,.5)
-batida(3.5,(0,3,4,6,8,9),(4,8),((0,26,3),(3,26,1),(4,29,2),(6,31,2),(8,34,1),(9,33,1.7)),((0,74),(1,74),(2,77),(3,74),(4,81),(5,79),(6,77),(7,79),(8,82),(9,81),(10,77)),12,1.1)
+batida(3.5,(0,3,4,6,8,9),(4,8),((0,26,3),(3,26,1),(4,29,2),(6,31,2),(8,34,1),(9,33,2.9)),((0,74),(1,74),(2,77),(3,74),(4,81),(5,79),(6,77),(7,79),(8,82),(9,81),(10,77)),12,1.1)
 poe(tc,banco("Grito Publico",2.2,TC0),3.5,.7); poe(tc,banco("Gritos Comemorando2",2.2,.9),3.5,.6)
 for t in(4.,4.25,4.5): poe(fx,fl(banco("Impacto Distorcido3",.35),"high",120),t,.45)
+# 4,625–5 s: ponte sem buraco até a primeira palavra
+poe(mu,metal([33,45],.27,.2,0)*(.4+.6*sobe(.27)),4.74,.6); poe(fx,borda(fl(rng.normal(0,1,(int(.27*R),2)),"band",(900,8000))*sobe(.27),.01,.03),4.74,.28)
+for i in range(4): poe(bt,palma(.055),4.75+i*.0625,.28+.09*i)
 # 5–6 s: uma pancada por palavra, subindo de tom, com rufo no fim
 for i,(t,m) in enumerate(((5.,26),(5.25,29),(5.5,31),(5.75,32))):
     poe(bt,bumbo(.24,50),t,1.1); poe(bt,palma(.22),t,.6); poe(gr,b808(m,.235),t,.85); poe(mu,metal([m,m+12,m+19],.235,.01),t,.42+.04*i); poe(mu,sino(m+48,.2),t,.5); poe(mu,sino(m+60,.2),t,.35); poe(fx,banco("Impacto Distorcido3",.24),t,.6+.07*i)
@@ -74,24 +84,26 @@ poe(tg,E.tambor(48,1.3,1.2),.13,.8); poe(ep,E.metal([38,26],.85,.55),.13,.8); po
 for t,f,g in((1.,58,1),(1.5,74,.6),(1.75,74,.5),(2.,58,.95),(2.5,66,.7)): poe(tg,E.tambor(f),t,g,.2*(-1)**int(t*4))
 for t,n,d in((1.,38,.27),(1.25,38,.13),(1.375,41,.13),(1.5,43,.27),(1.75,41,.25),(2.,44,.27),(2.25,43,.13),(2.375,41,.13),(2.5,39,.26)): poe(ep,E.metal([n,n-12,n+7],d,1),t,.95)
 poe(ep,E.coro([50,57],.5,"o"),1.,.7); poe(ep,E.coro([53,56,60],.5,"a"),2.,.8)
-poe(tg,E.tambor(44,.43,1.3),2.93,.7); poe(ep,E.coro([50,57],.43,"o",.25),2.93,1.7); poe(ep,E.metal([26,38],.43,.6),2.93,.8)
+for t,g in((2.75,.8),(3.,1.),(3.25,.8),(3.375,.7)): poe(tg,E.tambor(48,.6,1.3),t,g)
+poe(ep,E.coro([50,57,62],.78,"a",.3)*(.45+.55*sobe(.78,1)),2.75,1.4); poe(ep,E.metal([38,26],.78,.75)*(.45+.55*sobe(.78,1)),2.75,.85)
 poe(tg,E.tambor(46,1.3,1.4),3.5,1.2); poe(tg,E.caixa(.6),3.5,.35); poe(ep,E.metal([38,26,45,50,53],1.0,1),3.5,1.15); poe(ep,E.coro([50,53,57,62],1.0,"a",.03),3.5,1.3)
 for t,g in((4.,.9),(4.25,.7),(4.5,.9),(4.625,.6)): poe(tg,E.tambor(60),t,g)
 for t,n,d in((4.5,46,.13),(4.625,45,.22)): poe(ep,E.metal([n,n-12,n+7],d,1),t,1.); poe(ep,E.coro([n+4,n+12],d,"a",.02),t,.8)
+poe(ep,E.coro([57,64],.3,"a",.08),4.72,1.1); poe(ep,E.metal([33,45],.28,.7),4.73,.7)
 for i,(t,m) in enumerate(((5.,26),(5.25,29),(5.5,31),(5.75,32))):   # sobe junto com as palavras
     poe(tg,E.tambor(50+4*i,.6,1.3),t,.9); poe(ep,E.metal([m+12,m,m+19],.24,1),t,.9+.08*i); poe(ep,E.coro([m+24,m+31],.24,"a",.02),t,.75+.1*i)
 poe(tg,E.tambor(42,1.6,1.6),6.,1.35); poe(tg,E.caixa(.7),6.,.4); poe(ep,E.metal([38,26,45,50,57],1.8,1),6.,1.25); poe(ep,E.coro([50,57,62,65],1.85,"a",.02),6.,.95)
 # mixagem: a música abre espaço para cada bumbo; sala só na música e nas pancadas
 tt=np.arange(N+3*R)/R; dk=np.ones(len(tt))
-for h in(1,1.375,1.75,2,2.375,3.5,3.875,4,4.25,4.5,4.625,5,5.25,5.5,5.75,6,6.75): dk*=1-.55*np.exp(-np.maximum(0,tt-h)*16)*(tt>=h-.004)
+for h in(1,1.375,1.75,2,2.375,2.75,3,3.25,3.5,3.875,4,4.25,4.5,4.625,5,5.25,5.5,5.75,6,6.75): dk*=1-.55*np.exp(-np.maximum(0,tt-h)*16)*(tt>=h-.004)
 K_EP,K_TG=1.45,.75   # quanto da trilha do 3D entra na mescla (metais e coro; tambores)
 t=T(1.8); IR=np.stack([fl(rng.normal(0,1,len(t)),"band",(250,6500))*np.exp(-t*3.6) for _ in"ab"],1); IR/=np.sqrt((IR**2).sum(0))
 sala=lambda b,g:b+g*np.stack([fftconvolve(b[:,c],IR[:,c])[:len(b)] for c in(0,1)],1)
 m=sala(mu,.16)*dk[:,None]*.80+gr*.80*(1-(1-dk)*.5)[:,None]+bt*1.0+(sala(ep,.34)*K_EP*(.35+.65*dk)[:,None]+sala(tg,.18)*K_TG)+sala(fx,.10)*.60+fl(tc,"band",(250,9000))*(.45+.55*dk)[:,None]*.75
-vz=np.ones(len(tt))
-for a,b in((.955,.993),(2.77,2.92),(3.365,3.49),(4.845,4.99),(5.965,5.993)): vz[(tt>a)&(tt<b)]=0     # respiro antes das quedas
-k=int(.008*R); m*=np.convolve(vz,np.ones(k)/k,"same")[:,None]
-m*=np.interp(tt,(0,.99,1,2.9,3.49,3.5,4.9,4.99,5,5.99,6,8),(1.05,1.05,.84,.84,.84,1.12,1.12,1,1,1.12,1.35,1.35))[:,None]   # degraus: as quedas de 3,5 e 6 s são as mais fortes
+vz=np.ones(len(tt))   # respiro antes das quedas: só abaixa (nunca silêncio total, que soa como falha), em rampa de 20 ms
+for a,b,v in((.955,.99,.3),(3.44,3.485,.45),(4.955,4.985,.5),(5.955,5.988,.35)): vz[(tt>a)&(tt<b)]=v
+k=np.hanning(int(.02*R)); m*=np.convolve(vz,k/k.sum(),"same")[:,None]
+m*=np.interp(tt,(0,.99,1,2.75,3.45,3.5,4.9,4.99,5,5.99,6,8),(1.05,1.05,.84,.80,.92,1.12,1.12,1,1,1.12,1.35,1.35))[:,None]   # degraus: as quedas de 3,5 e 6 s são as mais fortes
 if os.environ.get("STEMS"): np.savez(os.environ["STEMS"],ep=sala(ep,.34)*K_EP,tg=sala(tg,.18)*K_TG,mu=sala(mu,.16)*.8,gr=gr*.8,bt=bt,fx=sala(fx,.1)*.6)
 m=fl(m,"high",32)[:N]; m+=.55*fl(m,"band",(700,3800)); m/=np.quantile(np.abs(m),.9995); m=np.tanh(m*.8); q=int(.8*R); m[-q:]*=(np.cos(np.linspace(0,np.pi/2,q))**1.3)[:,None]; m/=np.abs(m).max()*1.05
 w=wave.open("bruto.wav","wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(R); w.writeframes((m*32767).astype("<i2").tobytes()); w.close()
