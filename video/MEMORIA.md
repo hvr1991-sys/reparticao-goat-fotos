@@ -103,7 +103,7 @@ fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já est
   palavra gigante extra larga ATRÁS da cabeça, texto pequeno com as palavras faladas, rabisco à mão, cartões inclinados com desenho animado,
   barra de digitação com o assunto, câmera que abre do close e troca com borrão vertical. **APROVADA em 22/12/2026** ("bem legal! Parabéns!"): é o modelo de todo Giro.
   Projeto: `projetos/giro-2212-film/` (`dados.json` + `gerar.py` + `anima.js` + `estilo.css`).
-- **Apresentador do Giro (escolha do dono, dez/2026)**: pessoa fictícia de IA, sempre a mesma: imagem `apresentador/apresentador-giro.jpg`,
+- **Apresentador do Giro (escolha do dono, dez/2026)**: vídeo novo dele só a pedido do dono na conversa, nunca por pedido do painel (gasta crédito); pessoa fictícia de IA, sempre a mesma: imagem `apresentador/apresentador-giro.jpg`,
   personagem "apresentador-giro-goat" no Magnific do dono. Voz **Davi Monteiro** (Magnific `audio_tts`, `eleven_v4`, voz 1455, estabilidade 0.35,
   começo `[casual Brazilian Portuguese accent, talking to a friend, upbeat]`). O dono reprovou a voz Google Chirp ("muita cara de IA") e pediu a fala
   "mais natural possível": roteiro de conversa ("Olha só", "tá", "pra"), tudo numa gravação só com `[pause 1s]` entre as notícias, depois cortar.
@@ -136,4 +136,4 @@ fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já est
   e pediu para não usar nada de robô que tenha enviado antes. A v2 é colagem gráfica: letra gigante, foto real em retícula, anel que abre a próxima cena, uma troca a cada 0,25 a 0,5 s, só preto, amarelo e branco.
   `bash gerar.sh` faz tudo em ~1 min (Canvas quadro a quadro, 4 páginas do Chromium em paralelo); a 3D no Cycles levaria mais de 2 h. Mostrar a prévia ao dono ANTES do render longo.
   Ajustes que ele pediu: trilha "mais impactante" (o trap épico com coro sintético foi recusado; a nova, em `trilha.py`, é phonk + pancadas de trailer + torcida, com silêncio antes de cada queda), final sem o logo do Canal GOAT e nome do programa menor.
-- **Personagem e "AI slop" em Three.js** (pedido do dono, dez/2026): no EDITA AÍ é a regra, no lugar de imagem ou vídeo gerado por IA; no GOAT, use também quando couber. Base pronta em `video/modelos/personagem3d/`.
+- **Personagem e "AI slop" em Three.js** (pedido do dono, dez/2026): nos dois editores é a regra, no lugar de imagem ou vídeo gerado por IA (do Magnific, só narração gasta crédito). Base pronta em `video/modelos/personagem3d/`.

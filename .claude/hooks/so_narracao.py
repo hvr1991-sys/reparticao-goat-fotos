@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""EDITA AÍ: do Magnific, só narração gasta crédito (pedido do dono, 29/12/2026).
-Hook PreToolUse das ferramentas mcp__Magnific*: recusa o resto quando a sessão foi aberta por um pedido do EDITA AÍ.
-Produção do GOAT e conversas com o dono não mudam. Teste: python3 .claude/hooks/so_narracao.py --teste"""
+"""Editor GOAT e EDITA AÍ: do Magnific, só narração gasta crédito (pedido do dono, 29/12/2026).
+Hook PreToolUse das ferramentas mcp__Magnific*: recusa o resto quando a sessão foi aberta por um pedido de um dos painéis.
+Conversas com o dono não mudam. Teste: python3 .claude/hooks/so_narracao.py --teste"""
 import json, re, sys
 
 LIVRES = re.compile(r"(audio_tts(_direction)?|audio_timing_get|magnific_start|simulate_cost|account_\w+|guides_\w+|creation_status"
@@ -14,12 +14,12 @@ def motivo(ferramenta, conversa):
     # o prompt da rotina também cita a tag, então o payload é o que vem entre a ÚLTIMA abertura e o fechamento
     antes, fim, _ = conversa.partition("</routine-fire-payload>")
     payload = antes.rsplit("<routine-fire-payload>", 1)[-1] if fim else ""
-    if "/api/edita" not in payload or any(f"pedido={p}" in payload for p in LIBERADOS):
+    if not re.search(r"/api/(edita|goat-video)", payload) or any(f"pedido={p}" in payload for p in LIBERADOS):
         return None
     if LIVRES.match(ferramenta.rsplit("__", 1)[-1]):
         return None
-    return ("No EDITA AÍ só a narração pode gastar créditos do Magnific. Não gere imagem, vídeo, música nem efeito por lá: "
-            "faça por código, com o material do pedido ou com banco de licença livre (COMO-PRODUZIR.md, seção EDITA AÍ).")
+    return ("Nos pedidos dos painéis (GOAT e EDITA AÍ) só a narração pode gastar créditos do Magnific. Não gere imagem, vídeo, música nem efeito por lá: "
+            "faça por código, com o material do pedido ou com banco de licença livre (COMO-PRODUZIR.md, seção Crédito do Magnific).")
 
 
 def teste():
@@ -27,10 +27,10 @@ def teste():
     novo, velho, goat = p % ("aaaa1111-1", "edita"), p % ("e79a0b0a-9", "edita"), p % ("bbbb2222-1", "goat-video")
     M = "mcp__Magnific_MCP__"
     for f in ("images_generate", "video_generate", "audio_music_generate", "audio_sfx_generate", "video_speak", "images_upscale", "spaces_run", "plugin_call"):
-        assert motivo(M + f, novo), f
-        assert not motivo(M + f, velho) and not motivo(M + f, goat) and not motivo(M + f, "conversa normal"), f
+        assert motivo(M + f, novo) and motivo(M + f, goat), f
+        assert not motivo(M + f, velho) and not motivo(M + f, "conversa normal"), f
     for f in ("audio_tts", "audio_tts_direction", "audio_voices_list", "creations_wait", "creations_register_download", "account_balance"):
-        assert not motivo(M + f, novo), f
+        assert not motivo(M + f, novo) and not motivo(M + f, goat), f
     print("ok")
 
 
