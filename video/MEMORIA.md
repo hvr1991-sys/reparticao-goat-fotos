@@ -136,3 +136,4 @@ fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já est
   e pediu para não usar nada de robô que tenha enviado antes. A v2 é colagem gráfica: letra gigante, foto real em retícula, anel que abre a próxima cena, uma troca a cada 0,25 a 0,5 s, só preto, amarelo e branco.
   `bash gerar.sh` faz tudo em ~1 min (Canvas quadro a quadro, 4 páginas do Chromium em paralelo); a 3D no Cycles levaria mais de 2 h. Mostrar a prévia ao dono ANTES do render longo.
   Ajustes que ele pediu: trilha "mais impactante" (o trap épico com coro sintético foi recusado; a nova, em `trilha.py`, é phonk + pancadas de trailer + torcida, com silêncio antes de cada queda), final sem o logo do Canal GOAT e nome do programa menor.
+- **Personagem e "AI slop" em Three.js** (pedido do dono, dez/2026): no EDITA AÍ é a regra, no lugar de imagem ou vídeo gerado por IA; no GOAT, use também quando couber. Base pronta em `video/modelos/personagem3d/`.

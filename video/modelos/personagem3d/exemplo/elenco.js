@@ -1,0 +1,14 @@
+// Conferência do elenco: cortes de cabelo, todas as ações e texto com vida ("1000"). node render.mjs exemplo/elenco.js folha 0,.25,.5,.75
+import * as THREE from "three"; import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js"; import { TTFLoader } from "three/addons/loaders/TTFLoader.js"; import { Font } from "three/addons/loaders/FontLoader.js"; import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
+import { cria, acoes } from "boneco3d";
+export const W = 1920, H = 1080, FPS = 30, DUR = 1;
+export async function prepara(canvas) {
+  const R = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true }); R.setSize(W, H, false); R.shadowMap.enabled = true; R.toneMapping = THREE.NeutralToneMapping;
+  const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, W / H, .1, 100); S.background = new THREE.Color("#8fb7d9"); S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture; S.environmentIntensity = .5;
+  const sol = new THREE.DirectionalLight("#fff1d8", 3); sol.position.set(4, 9, 8); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -11, right: 11, top: 8, bottom: -8 }); sol.shadow.normalBias = .03; S.add(sol, new THREE.HemisphereLight("#fff", "#889", .8));
+  const ch = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: "#9cc3e2", roughness: 1 })); ch.rotation.x = -Math.PI / 2; ch.receiveShadow = true; S.add(ch);
+  const fonte = new Font(new TTFLoader().parse(await (await fetch("/fonte.ttf")).arrayBuffer())), geo = new TextGeometry("1000", { font: fonte, size: 1.25, depth: .4, curveSegments: 6, bevelEnabled: true, bevelThickness: .05, bevelSize: .04, bevelSegments: 4 }); geo.center();
+  const L = [[{ corte: "cacheado", pele: "#7a4a2c", cabelo: "#17100c", camisa: "#d8433a", detalhe: "#ffffff", numero: 9 }, (f) => acoes.andar(f)], [{ corte: "careca", cabelo: "#3a2a20", camisa: "#1f9d63", detalhe: "#0c3b25", calcao: "#ffffff" }, (f) => acoes.apavorado(f)], [{ corte: "longo", cabelo: "#b5622a", pele: "#f0bf9b", camisa: "#6b3fc4", detalhe: "#ffd9f2", olho: "#2f7a52" }, (f) => acoes.comemorar(f)], [{ numero: 7 }, (f) => ({ ...acoes.bicicleta(f), giro: 70 })],
+    [{ membro: "#c98a10", chuteira: "#ffffff", cabelo: "#5a3400", pele: "#ffc21f", olho: "#5a3418", objeto: { malha: new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: "#ffc21f", metalness: .55, roughness: .28 })), largura: 2.7, altura: 1.05, frente: .25, rosto: 1 } }, (f) => acoes.apavorado(f)], [{ numero: 7 }, (f) => ({ ...acoes.correr(f), giro: 180 })]].map(([c, a], i) => { const b = cria(S, c); b.raiz.position.set([-6.6, -4.3, -2, .8, 4.1, 7][i], 0, 0); return [b, a]; });
+  cam.position.set(0, 2.6, 17); cam.lookAt(.2, 1.6, 0); return (t) => { for (const [b, a] of L) b.pose(a(t % 1)); R.render(S, cam); };
+}
