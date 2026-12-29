@@ -1,0 +1,87 @@
+"""Trilha original da vinheta: phonk + trailer, 120 BPM, ré menor. Batida, 808, cowbell e metais sintetizados aqui; pancadas e torcida do banco do dono. Saída: som.wav a −14 LUFS."""
+import numpy as np, subprocess, glob, os, wave
+from scipy.signal import butter, sosfilt, fftconvolve
+R=48000; N=8*R; BK="../../sfx"; S=.125; rng=np.random.default_rng(7)
+T=lambda d:np.arange(int(d*R))/R
+hz=lambda m:440*2**((m-69)/12)
+fl=lambda x,tipo,f,o=2:sosfilt(butter(o,np.array(f)/(R/2),tipo,output="sos"),x,axis=0)
+def borda(x,a=.001,r=.03):
+    e=np.ones(len(x)); a,r=max(1,int(a*R)),int(r*R); e[:a]=np.linspace(0,1,a); e[-r:]*=np.linspace(1,0,r)**1.5; return x*(e[:,None] if x.ndim>1 else e)
+def poe(b,x,t,g=1.,pan=0.):
+    if x.ndim==1: x=np.stack([x*min(1,1-pan),x*min(1,1+pan)],1)
+    i=int(round(t*R)); n=min(len(x),len(b)-i); b[i:i+n]+=x[:n]*g
+def bumbo(d=.34,f=50): t=T(d); p=2*np.pi*np.cumsum(f*(1+5.5*np.exp(-t*55)+.8*np.exp(-t*14)))/R; return borda(np.tanh(np.sin(p)*np.exp(-t*7)*4.5+fl(rng.normal(0,1,len(t)),"high",2500)*np.exp(-t*220)*1.2),.0005,.05)
+def b808(m,d,ate=None):   # grave saturado: os harmônicos fazem ele aparecer também no celular
+    t=T(d); n=m+(0 if ate is None else (ate-m)*np.clip((t/d-.45)/.4,0,1)); p=2*np.pi*np.cumsum(hz(n)*(1+1.5*np.exp(-t*50))*np.ones_like(t))/R
+    x=np.sin(p)*np.exp(-t*.9); return borda(.75*np.tanh(x*2.2)+.42*fl(np.tanh(x*14+.5),"band",(110,2400)),.002,.05)
+def palma(d=.3): t=T(d); e=sum(np.exp(-np.maximum(0,t-a)*(130 if a<.02 else 17))*(t>=a) for a in(0,.009,.018,.026)); return borda(np.stack([np.tanh(fl(rng.normal(0,1,len(t)),"band",(900,7500))*e*1.7) for _ in"ab"],1)+(np.sin(2*np.pi*195*t)*np.exp(-t*30)*.6)[:,None])
+def chim(d=.05): t=T(d); return borda(fl(rng.normal(0,1,len(t)),"high",7500,4)*np.exp(-t*75))
+def sino(m,d=.30):   # cowbell de phonk: duas quadradas desafinadas, filtradas e saturadas
+    t=T(d); f=hz(m); q=lambda k:np.tanh(6*np.sin(2*np.pi*f*k*t)); x=fl(q(1)+.8*q(1.483),"band",(f*.8,min(9000,f*7))); return borda(np.tanh(x*(np.exp(-t*30)*1.4+np.exp(-t*8)*.8)*1.5),.0008,.05)
+def metal(ms,d,abre=.05,cai=2.2):   # "braam": serras graves desafinadas, saturadas, filtro abrindo
+    t=T(d); o=np.zeros((len(t),2))
+    for m in ms:
+        for i,c in enumerate((-.09,-.03,.04,.1)):
+            p=(np.cumsum(hz(m+c)*(1-.025*np.exp(-t*30)))/R+rng.uniform())%1; s=2*p-1; pan=(-.7,.5,-.4,.7)[i]; o+=np.stack([s*(1-pan),s*(1+pan)],1)/2
+    o/=np.sqrt(len(ms)*2); a=np.clip(t/abre,0,1)**.8*(.35+.65*np.exp(-t*cai)); a=a[:,None]
+    return borda(np.tanh((fl(o,"low",420,2)*1.5+fl(o,"low",2600,2)*a*1.5)*1.9),.004,min(.3,d*.35))
+C={}; TC0=50   # segundo da gravação da torcida em que ela está mais cheia
+def banco(nome,d,ini=None):   # efeito do banco alinhado no ataque, pico 1, sempre com fim em fade
+    f=[x for x in glob.glob(BK+"/**/*.mp3",recursive=True) if os.path.basename(x).split("_byE")[0].replace(".mp3","")==nome]; assert f,nome
+    if nome not in C: C[nome]=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-t","75","-i",f[0],"-ac","2","-ar",str(R),"-f","f32le","-"],capture_output=True,check=True).stdout,np.float32).reshape(-1,2).astype(float)
+    a=C[nome]; i=int(ini*R) if ini is not None else max(0,int(np.argmax(np.abs(a).max(1)>.45*np.abs(a).max()))-int(.004*R)); x=a[i:i+int(d*R)]; return borda(x/np.abs(x).max(),.003,len(x)/R*.45)
+bt,gr,mu,fx,tc=(np.zeros((N+3*R,2)) for _ in range(5))   # batida, grave, música, efeitos, torcida
+def pancada(t,g=1,d=1.6,extra=()):
+    poe(fx,fl(banco("Cinematic Impacto4",d),"high",35),t,.75*g); poe(fx,fl(banco("Impacto Distorcido3",min(d,1.4)),"high",70),t,.8*g)
+    for n in extra: poe(fx,banco(n,d),t,.7*g)
+# 0–1 s: ignição. coração, engrenagens e subida que para seca
+for t,g in((.13,.8),(.5,.55),(.75,.7)): poe(bt,bumbo(.3,44),t,g)
+for i,t in enumerate((.24,.30,.36,.42,.62,.68,.74,.80)): poe(fx,fl(palma(.07),"high",2200),t,.35+.05*i,(-1)**i*.5)
+u=T(.82); poe(mu,fl(metal([38,26],.82,.8,0),"high",60)*(u/.82)[:,None]**1.6,.13,.55)
+sw=rng.normal(0,1,(len(u),2)); poe(fx,borda(fl(sw,"band",(1200,7000))*(u/.82)[:,None]**3,.01,.02),.13,.30)
+# 1–2,76 s e 3,5–4,84 s: batida. passo = 1/16
+def batida(t0,passos,palmas,notas,melodia,oit=0,g=1.):
+    for k in passos: poe(bt,bumbo(),t0+k*S,1.*g)
+    for k in palmas: poe(bt,palma(),t0+k*S,.62*g)
+    for k,m,n in notas: poe(gr,b808(m,n*S),t0+k*S,.68*g)
+    for k,m in melodia:
+        poe(mu,sino(m+oit),t0+k*S,.50*g,.25*(-1)**k)
+        if oit: poe(mu,sino(m),t0+k*S,.32*g,-.3*(-1)**k)
+    for k in range(int(max(passos))+1): poe(bt,chim(),t0+k*S,.22 if k%2 else .34,.4)
+pancada(1.,.9)
+batida(1.,(0,3,6,8,11),(4,),((0,26,3),(3,26,3),(6,29,2),(8,26,3),(11,31,1)),((0,74),(1,74),(3,77),(4,74),(6,79),(7,77),(8,74),(9,74),(10,81),(11,79)))
+poe(mu,metal([38,26,45],.45),1.,.55); poe(mu,metal([39,27,46],.4),2.,.55)
+for i in range(4): poe(bt,bumbo(.09,56+i*9),2.5+.065*i,.95); poe(bt,palma(.09),2.5+.065*i,.45+.1*i); poe(mu,sino(74+(0,3,5,7)[i],.09),2.5+.065*i,.5); poe(fx,banco("Shutter Câmera%d"%(i+2),.07),2.5+.065*i,.35,)
+# 2,93–3,36 s: silhueta. grave que cresce com a torcida
+pancada(2.93,.55,.45); poe(gr,b808(26,.43),2.93,.75); q=T(.43); poe(mu,metal([26,38],.43,.4,0)*(.25+.75*(q/.43)[:,None]**2),2.93,.7)
+poe(tc,banco("Grito Publico",.43,TC0)*(q/.43)[:,None]**2,2.93,.5)
+# 3,5 s: explosão
+pancada(3.5,1.25,2.2,("Hit Orquestra Épico","Impacto Épico")); poe(mu,metal([26,38,45,50],.95,.02),3.5,1.05)
+batida(3.5,(0,3,4,6,8,9),(4,8),((0,26,3),(3,26,1),(4,29,2),(6,31,2),(8,26,1),(9,24,1.7)),((0,74),(1,74),(2,77),(3,74),(4,81),(5,79),(6,77),(7,79),(8,82),(9,81),(10,77)),12,1.1)
+poe(tc,banco("Grito Publico",2.2,TC0),3.5,.7); poe(tc,banco("Gritos Comemorando2",2.2,.9),3.5,.6)
+for t in(4.,4.25,4.5): poe(fx,fl(banco("Impacto Distorcido3",.35),"high",120),t,.45)
+# 5–6 s: uma pancada por palavra, subindo de tom, com rufo no fim
+for i,(t,m) in enumerate(((5.,26),(5.25,29),(5.5,31),(5.75,32))):
+    poe(bt,bumbo(.24,50),t,1.1); poe(bt,palma(.22),t,.6); poe(gr,b808(m,.235),t,.85); poe(mu,metal([m,m+12,m+19],.235,.01),t,.85+.08*i); poe(mu,sino(m+48,.2),t,.5); poe(mu,sino(m+60,.2),t,.35); poe(fx,banco("Impacto Distorcido3",.24),t,.6+.07*i)
+for i in range(4): poe(bt,palma(.055),5.75+i*.0625,.35+.12*i)
+# 6 s: título. a maior pancada, torcida e o tema ecoando até sumir
+pancada(6.,1.5,2.,("Impacto Épico","Hit Orquestra Épico")); poe(bt,bumbo(.5,46),6.,1.3); poe(gr,b808(26,1.7),6.,.95); poe(mu,metal([26,38,45,50,57],1.75,.02,1.2),6.,1.25); poe(tc,banco("Grito Publico",2.,TC0+2.3),6.,.8); poe(tc,banco("Gritos Comemorando2",2.,.9),6.,.6)
+for k,m,g in((0,86,1),(2,86,.8),(3,89,.75),(4,86,.7),(6,93,.65),(8,91,.45),(9,89,.35),(10,86,.28)): poe(mu,sino(m,.35),6.+k*S,.52*g,.3*(-1)**k); poe(mu,sino(m-12,.35),6.+k*S,.4*g,-.3*(-1)**k)
+for k in(6,): poe(bt,bumbo(),6+k*S,.8); poe(bt,palma(),6+k*S+.25,.5)
+# mixagem: a música abre espaço para cada bumbo; sala só na música e nas pancadas
+tt=np.arange(N+3*R)/R; dk=np.ones(len(tt))
+for h in(1,1.375,1.75,2,2.375,3.5,3.875,4,4.25,4.5,4.625,5,5.25,5.5,5.75,6,6.75): dk*=1-.55*np.exp(-np.maximum(0,tt-h)*16)*(tt>=h-.004)
+t=T(1.8); IR=np.stack([fl(rng.normal(0,1,len(t)),"band",(250,6500))*np.exp(-t*3.6) for _ in"ab"],1); IR/=np.sqrt((IR**2).sum(0))
+sala=lambda b,g:b+g*np.stack([fftconvolve(b[:,c],IR[:,c])[:len(b)] for c in(0,1)],1)
+m=sala(mu,.16)*dk[:,None]*.80+gr*.80*(1-(1-dk)*.5)[:,None]+bt*1.0+sala(fx,.10)*.60+fl(tc,"band",(250,9000))*(.45+.55*dk)[:,None]*.75
+vz=np.ones(len(tt))
+for a,b in((.955,.993),(2.77,2.92),(3.365,3.49),(4.845,4.99),(5.965,5.993)): vz[(tt>a)&(tt<b)]=0     # respiro antes das quedas
+k=int(.008*R); m*=np.convolve(vz,np.ones(k)/k,"same")[:,None]
+m*=np.interp(tt,(0,.99,1,2.9,3.49,3.5,4.9,4.99,5,5.99,6,8),(1.05,1.05,.84,.84,.84,1.12,1.12,.85,.85,1,1.35,1.35))[:,None]   # degraus: as quedas de 3,5 e 6 s são as mais fortes
+m=fl(m,"high",32)[:N]; m+=.55*fl(m,"band",(700,3800)); m/=np.quantile(np.abs(m),.9995); m=np.tanh(m*.8); q=int(.8*R); m[-q:]*=(np.cos(np.linspace(0,np.pi/2,q))**1.3)[:,None]; m/=np.abs(m).max()*1.05
+w=wave.open("bruto.wav","wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(R); w.writeframes((m*32767).astype("<i2").tobytes()); w.close()
+g=0
+for _ in range(5):
+    subprocess.run(["ffmpeg","-v","error","-y","-i","bruto.wav","-af",f"treble=g=2.5:f=3500,volume={g}dB,alimiter=limit=0.84:attack=1.5:release=50:level=0,aresample=48000","-t","8","som.wav"],check=True)
+    l=float([y for y in subprocess.run(["ffmpeg","-i","som.wav","-af","ebur128=peak=true","-f","null","-"],capture_output=True,text=True).stderr.split("\n") if " I: " in y][-1].split()[1]); g+=-14-l
+print("LUFS",l); assert abs(l+14)<.3

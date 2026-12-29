@@ -104,13 +104,13 @@ function final(t){ // 6–8: assinatura viva
     losangos(t,6,40,[Y,B,Y],x,480,1400);
     adesivo("heroi","",x+45,mix(1150,905,bk(t,6.02,6.32,1.3))-u*6,900,{ay:1,r:.015-.012*u});
     // faixa do título cobre a cintura do recorte
-    const L="ROBOZÃO",yb=835;g.font=`${300/.7}px L`;const k=1760/g.measureText(L).width;let px=x-880;g.textAlign="left";
+    em(960,985,0,.78,.78,()=>{g.translate(-960,-985);const L="ROBOZÃO",yb=835;g.font=`${300/.7}px L`;const k=1760/g.measureText(L).width;let px=x-880;g.textAlign="left";
     if(t>6.42){g.fillStyle=P;g.fillRect(130,765,1660,165)} // tapa a camisa que aparecia no miolo das letras
     [...L].forEach((q,i)=>{const w=g.measureText(q).width*k,a=6+i*.022,m=bk(t,a,a+.24,1.6),br=Math.exp(-(((t-6.95-i*.05)/.07)**2)),cx=px+w/2;g.save();g.translate(cx,yb+mix(520,0,m)-14*br);g.scale(k,1+.05*br);g.translate(-w/k/2,150);
       g.lineJoin="round";g.strokeStyle=P;g.lineWidth=104;g.strokeText(q,0,0);g.restore();px+=w});
     px=x-880;[...L].forEach((q,i)=>{const w=g.measureText(q).width*k,a=6+i*.022,m=bk(t,a,a+.24,1.6),br=Math.exp(-(((t-6.95-i*.05)/.07)**2)),cx=px+w/2;g.save();g.translate(cx,yb+mix(520,0,m)-14*br);g.scale(k,1+.05*br);g.translate(-w/k/2,150);g.fillStyle=br>.35?B:Y;g.fillText(q,0,0);g.restore();px+=w});
     const c=eo(t,6.12,6.36);em(mix(-900,470,c),608,-.035,1,1,()=>{g.fillStyle=B;g.fillRect(-405,-58,810,116);letra("CENTRAL DO",0,0,66,{c:P,w:740})});
-    const l=bk(t,6.3,6.55,1.6),i=A.goat,lw=290;if(l>0)em(205,150,-.035,l,l,()=>g.drawImage(i,-lw/2,-lw*i.height/i.width/2,lw,lw*i.height/i.width));
+    });
   },{z:mix(1.35,.985,eo(t,6,6.4))+u*.018,r:mix(.07,0,eo(t,6,6.45))});
 }
 // ---------- montagem
@@ -145,4 +145,4 @@ window.desenha=(f,fps,sub)=>{const N=sub||6,q=saida;
   if(tr>.5){const c=cR.getContext("2d");c.globalCompositeOperation="source-over";c.drawImage(cv,0,0);let y=0,i=0;while(y<H){const h=20+rnd(f*3+i)*130,d=rnd(f*5+i*2)<.5?(rnd(f*7+i)-.5)*260*tr:0;q.drawImage(cR,0,y,W,h,d,y,W,h);y+=h;i++}}
   };
 window.pronto=(async()=>{const L=["olho-y.jpg","rosto-y.jpg","rosto-p.jpg","f1-y.jpg","f2-y.jpg"];for(const n of["heroi","lingua","cr7a","cr7b","cr7c"])L.push(n+".webp",n+"-s.webp",n+"-y.webp");const car=async(k,u)=>{const i=new Image();i.src=u;await i.decode();const c=tela(i.width,i.height);c.getContext("2d").drawImage(i,0,0);A[k]=c};
-  await Promise.all([...L.map(n=>car(n.split(".")[0],"a/"+n)),car("goat","img/goat.png"),document.fonts.load("40px L"),document.fonts.load("40px B")])})();
+  await Promise.all([...L.map(n=>car(n.split(".")[0],"a/"+n)),document.fonts.load("40px L"),document.fonts.load("40px B")])})();
