@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("assets/fonts/BarlowCondensed-Bold.woff2") format("woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+/* fundo transparente: o letreiro vai por cima do vídeo do dono */
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: transparent; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Barlow Condensed"; font-weight: 700; text-transform: uppercase; line-height: 1; }
+#cam, #shake { position: absolute; inset: 0; transform-origin: 50% 50%; }
+#skew { position: absolute; inset: 0; transform: rotate(-3deg) skewX(-7deg); }
+/* número: amarelo cheio, com espessura preta */
+#num { position: absolute; left: 176px; top: 99px; width: 268px; height: 820px; transform-origin: 50% 52%; }
+.d { position: absolute; left: -100px; top: 0; width: 468px; height: 820px; text-align: center; font-size: 610px; line-height: 820px; color: #ffd318; opacity: 0; }
+.solid { text-shadow: 2px 2px 0 #0b0b0b, 4px 4px 0 #0b0b0b, 6px 6px 0 #0b0b0b, 8px 8px 0 #0b0b0b, 10px 10px 0 #0b0b0b, 12px 12px 0 #0b0b0b, 14px 14px 0 #0b0b0b, 16px 16px 0 #0b0b0b, 18px 18px 0 #0b0b0b, 0 14px 40px rgba(0,0,0,.45); }
+#d1 { opacity: 1; }
+#hit { color: #fff; text-shadow: none; }
+/* linha 1: sai de trás do número */
+.mask { position: absolute; overflow: hidden; white-space: nowrap; }
+#l1 { left: 460px; top: 286px; width: 1360px; height: 269px; }
+#l1 .t { position: absolute; left: 14px; top: -15px; font-size: 276px; color: #fff; display: flex; }
+#l1 span { display: inline-block; text-shadow: 2px 2px 0 #0b0b0b, 4px 4px 0 #0b0b0b, 6px 6px 0 #0b0b0b, 8px 8px 0 #0b0b0b, 10px 10px 0 #0b0b0b, 0 10px 26px rgba(0,0,0,.45); }
+#l1 .y { color: #ffd318; }
+#l1 .sp { width: 56px; }
+/* tarja amarela */
+#bk { position: absolute; left: 488px; top: 579px; width: 1270px; height: 188px; background: #0b0b0b; transform-origin: 0 50%; }
+#bar { position: absolute; left: 474px; top: 565px; width: 1270px; height: 188px; background: #ffd318; overflow: hidden; transform-origin: 0 50%; }
+#l2 { position: absolute; left: 0; top: 0px; width: 1270px; text-align: center; font-size: 172px; color: #0b0b0b; white-space: nowrap; }
+#l2 span { display: inline-block; }
+#l2 .sp { width: 36px; }
+#glint { position: absolute; top: -20px; left: -260px; width: 150px; height: 280px; background: rgba(255,255,255,.75); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+  <div id="cam"><div id="shake"><div id="skew">
+    <div id="bk"></div>
+    <div id="bar"><div id="glint"></div><div id="l2"></div></div>
+    <div class="mask" id="l1"><div class="t"></div></div>
+    <div id="num"></div>
+  </div></div></div>
+</div>
+<script>
+const $ = (s) => document.querySelector(s);
+const letras = (s, y) => [...s].map((c) => c === " " ? '<span class="sp"></span>' : `<span class="${y ? "y" : ""}">${c}</span>`).join("");
+$("#l1 .t").innerHTML = letras("GOLS DO ") + letras("CR7", true);
+$("#l2").innerHTML = letras("CONTRA O AL HILAL");
+$("#num").innerHTML = [1,2,3,4,5,6].map((n) => `<div class="d solid" id="d${n}">${n}</div>`).join("") + '<div class="d" id="hit">6</div>';
+
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+// 1) contagem dos gols: 1 a 5 batendo, 6 crava
+const QPS = +(new URLSearchParams(location.search).get('qps') || 30);
+const C = [0, 5, 10, 14, 17, 20].map((q) => Math.round(q / 30 * QPS) / QPS); // sempre no começo de um quadro do vídeo de destino
+C.forEach((t, i) => {
+  const d = "#d" + (i + 1);
+  tl.set(d, { opacity: 1 }, t);
+  if (i < 5) {
+    tl.fromTo(d, { y: i ? -90 : 0, scale: i ? 1.04 : 1.5 }, { y: 0, scale: 1, duration: C[i + 1] - t - 0.02, ease: "expo.out", immediateRender: false }, t);
+    tl.set(d, { opacity: 0 }, C[i + 1]);
+  }
+});
+const K = C[5];
+tl.fromTo("#d6", { scale: 1.75, rotation: 7 }, { scale: 1, rotation: 0, duration: 0.2, ease: "power4.in", immediateRender: false }, K);
+const H = K + 0.2; // pancada
+tl.set("#hit", { opacity: 1 }, H);
+tl.to("#hit", { opacity: 0, duration: 0.3, ease: "power2.out" }, H + 0.03);
+tl.fromTo("#num", { scale: 0.93 }, { scale: 1, duration: 0.45, ease: "back.out(2.5)", immediateRender: false }, H);
+tl.to("#shake", { keyframes: { x: [0, -20, 15, -9, 5, 0], y: [0, 13, -9, 5, -2, 0] }, duration: 0.36, ease: "none" }, H);
+// 2) GOLS DO CR7 sai de trás do 6
+tl.fromTo("#l1 span", { x: -1600 }, { x: 0, duration: 0.55, ease: "expo.out", stagger: { each: 0.028, from: "end" } }, H + 0.06);
+// 3) tarja abre e as letras sobem
+const B = H + 0.5;
+tl.fromTo("#bar", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, B);
+tl.fromTo("#bk", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, B + 0.07);
+tl.fromTo("#l2 span", { y: 230 }, { y: 0, duration: 0.42, ease: "back.out(1.5)", stagger: 0.018 }, B + 0.1);
+// 4) leitura: aproximação lenta e brilho que cruza a tarja
+tl.fromTo("#cam", { scale: 0.965 }, { scale: 1.02, duration: 6, ease: "none" }, 0);
+tl.fromTo("#glint", { x: 0 }, { x: 1750, duration: 0.7, ease: "power2.inOut" }, 3.1);
+tl.fromTo("#num", { scale: 1 }, { keyframes: { scale: [1, 1.05, 1] }, duration: 0.5, ease: "sine.inOut", immediateRender: false }, 3.0);
+// 5) saída: tudo volta para dentro do 6 e ele some
+const S = 5.15;
+tl.to("#l2 span", { y: -240, duration: 0.24, ease: "power3.in", stagger: 0.006 }, S);
+tl.to("#bar", { scaleX: 0, duration: 0.3, ease: "expo.in" }, S + 0.16);
+tl.to("#bk", { scaleX: 0, duration: 0.3, ease: "expo.in" }, S + 0.12);
+tl.to("#l1 span", { x: -1600, duration: 0.34, ease: "expo.in", stagger: 0.01 }, S + 0.06);
+tl.to("#num", { scale: 0, rotation: -14, duration: 0.3, ease: "back.in(1.6)" }, S + 0.46);
+tl.set("#num", { opacity: 0 }, S + 0.76);
+tl.set({}, {}, 6);
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
