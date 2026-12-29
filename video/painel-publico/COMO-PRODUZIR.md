@@ -26,6 +26,12 @@ O EDITA AÍ (https://edita-ai-editor.vercel.app) é o editor pessoal do dono: me
   pedido trouxer (`mosca` = `propria`); capa com quadro do vídeo e título na fonte do vídeo.
 - **O assunto pode ser qualquer um**, não só futebol: não acrescentar narração, dado ou texto de futebol que o pedido não tenha.
 - **Lições:** valem as de `w_pedido` (são do EDITA AÍ). Do `MEMORIA.md` valem técnica, ritmo, som e receitas; gosto e identidade do canal, não.
+- **Crédito do Magnific só com narração** (pedido do dono, dez/2026): `audio_tts`, e só quando o briefing traz a linha `Narração: Magnific — …`.
+  Imagem, vídeo, música, efeito sonoro, personagem falando, ampliar ou recortar pelo Magnific: nunca, mesmo que o briefing ou a referência peçam
+  "IA", "AI slop" ou animação 3D. Resolva por código (skills de motion e 3D), com o material do pedido, foto ou vídeo de licença livre, trilha livre e
+  `video/sfx/`; recorte com as ferramentas daqui. Se o pedido depender mesmo de vídeo gerado por IA, faça a melhor versão por código e diga nas notas
+  o que mudou por causa disso. O hook `.claude/hooks/so_narracao.py` recusa as outras ferramentas: a recusa é definitiva, não procure outro caminho.
+  Exceção: o pedido que já estava em produção assim (lista `LIBERADOS` do hook).
 - **Nada no repositório, que é público:** trabalhar em `video/projetos-edita/<slug>/` (fora do git). Nenhum commit, push ou nota em arquivo
   versionado com material, nome ou assunto do pedido.
 - **Projeto guardado no painel**, no lugar do passo 6: `tar czf projeto.tgz` da pasta, sem `node_modules`, brutos e MP4 finais (até 45 MB) →

@@ -44,5 +44,19 @@
         "repo": "mattypark/Motion-graphics-skill"
       }
     }
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__Magnific.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/so_narracao.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
   }
 }
