@@ -132,3 +132,6 @@ fontes, `assets/sfx-limpo/`, grão, poeira e a estrutura de `index.html` já est
   fica cheia. Se a narração chegar depois, seguir "Como refazer" no `CREDITOS.md` do projeto. `cima=1` numa batida põe a palavra na frente do recorte quando um braço cobriria uma letra;
   grupo de jogadores e braços erguidos: descer o recorte até a palavra ficar livre. Neymar no Santos e fotos novas de clubes ainda faltam no banco `fotos/`.
 - **Narração Supertonic 3** (pedido do dono, dez/2026): opção sem crédito nos dois editores; "as vozes devem seguir a entonação e estilo de fala descrito no pedido" (vale também para o Magnific). Tom por frase em `tools/narrar.py`; o dono ainda não disse qual voz prefere.
+- **Vinheta CENTRAL DO ROBOZÃO** (dez/2026, `projetos/central-robozao-v2-film/`, 8 s, 1080p60, ainda sem aprovação do dono): ele recusou a versão 3D escura ("queria algo mais dinâmico e moderno")
+  e pediu para não usar nada de robô que tenha enviado antes. A v2 é colagem gráfica: letra gigante, foto real em retícula, anel que abre a próxima cena, uma troca a cada 0,25 a 0,5 s, só preto, amarelo e branco.
+  `bash gerar.sh` faz tudo em ~1 min (Canvas quadro a quadro, 4 páginas do Chromium em paralelo); a 3D no Cycles levaria mais de 2 h. Mostrar a prévia ao dono ANTES do render longo.
