@@ -34,7 +34,15 @@ def main():
                 L.append({"n": n, "arquivo": os.path.basename(f), "tamanho": list(im.size), "pagina": u, "imagem": img, "autor": autor, "texto": texto, "licenca": "não confirmada", "status": "consulta"}); json.dump(L, open(o, "w"), ensure_ascii=False, indent=1); print(f'{n}: {im.width}×{im.height} · {autor} · {texto[:70]!r}'.replace("\\n", " "))
         except Exception as e: print(f"{u}: {e}")
     if not L: sys.exit("Nenhuma foto. Tente outros links.")
+    pai = os.path.dirname(os.path.abspath(d)); usou = set()
+    if os.path.exists(os.path.join(pai, ".fotos-usadas.json")):
+        from encaixe import inteira, ja_saiu, ler, le_sinal
+        U = [(x, le_sinal(x["sinal"])) for x in ler(os.path.join(pai, ".fotos-usadas.json"))]
+        for x in L if U else []:
+            F = inteira(os.path.join(d, x["arquivo"])); q = next((y for y, S in U if ja_saiu(S, F)), None)
+            if q: usou.add(x["n"]); print(f'{x["n"]}: JÁ USADA no pedido "{q["titulo"]}". Escolha outra.')
     C = 4; T = [Image.open(os.path.join(d, x["arquivo"])).convert("RGB") for x in L]; k = [i.resize((400, max(1, round(400 * i.height / i.width)))).crop((0, 0, 400, 540)) for i in T]; S = Image.new("RGB", (C * 410, -(-len(k) // C) * 550), "#222"); D = ImageDraw.Draw(S)
     for i, t in enumerate(k): x, y = i % C * 410, i // C * 550; S.paste(t, (x, y)); D.rectangle([x, y, x + 60, y + 44], fill="#ffd318"); D.text((x + 30, y + 22), str(L[i]["n"]), fill="#000", font=rotulo(30), anchor="mm")
+        if L[i]["n"] in usou: D.rectangle([x, y, x + 400, y + 540], outline="#ff3b30", width=10); D.rectangle([x, y + 230, x + 400, y + 300], fill="#ff3b30"); D.text((x + 200, y + 265), "JÁ USADA", fill="#fff", font=rotulo(40), anchor="mm")
     S.save(os.path.join(d, "folha.jpg"), quality=86); print("Abra", os.path.join(d, "folha.jpg"), "e escolha pela pose. Licença não confirmada: avise na entrega.")
 main()

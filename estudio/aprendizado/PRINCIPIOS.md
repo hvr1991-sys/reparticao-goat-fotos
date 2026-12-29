@@ -20,6 +20,7 @@ Gerado por `cli.mjs aprender`. Leia antes de cada projeto. Vale o mais recente q
 ## Escopo: goat
 
 - **Sem referência, o logo do Canal GOAT vai centralizado embaixo (ou no topo, se o pé estiver ocupado) e a letra é Goatsark com Barlow Condensed. Canto superior direito só quando a pessoa pedir, como na arte da Alexia** — quando não houver uma referencia no pedido, deve-se usar a fonte padrão do canal GOAT e seu logo na posição padrão também _(composicao, preferencia, 1x, última 2026-12-29, estudio)_
+- **Nunca use em um pedido a foto que já saiu em outro, nem cortada, virada ou com outra cor. Todas as boas já saíram: procure outro jogo, treino ou ensaio da mesma pessoa** — nao pode repetir a foto de um pedido em outro pedido _(fotos, preferencia, 1x, última 2026-12-29, estudio)_
 
 ## Escopo: usuario
 

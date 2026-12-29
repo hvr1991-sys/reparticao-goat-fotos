@@ -35,6 +35,8 @@ Abaixo de 90: liste os 3 defeitos que mais custam, corrija, renderize e olhe de 
 
 6. Confira no relatório a reabertura do PSD: camadas, textos vivos, diferença. Diga ao usuário o que ficou em pixels.
 
+**Foto repetida reprova:** na mesma arte (`ref repetidas`) ou já usada em outro pedido (`ref usadas`).
+
 ## Ambientação
 Olhe a arte a 360 px e pergunte: alguém parece colado, mais nítido, mais escuro ou de outra foto? Duas pessoas ou mais: `ref ambiente` sem CORRIGIR. "Fotografia e recorte" abaixo de 4 em 5 volta para o compositor. Confira também as três lições escolhidas no começo.
 

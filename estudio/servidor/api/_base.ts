@@ -21,6 +21,9 @@ const ESQUEMA = [
   "alter table dg_pedidos add column if not exists aprovada int",
   "create table if not exists dg_avisos (endpoint text primary key, usuario uuid not null references dg_usuarios(id) on delete cascade, p256dh text not null, auth text not null, criado_em timestamptz not null default now())",
   "create table if not exists dg_referencias (id uuid primary key default gen_random_uuid(), dono uuid references dg_usuarios(id) on delete set null, nome text not null, notas text not null default '', path text not null unique, criado_em timestamptz not null default now())",
+  // dg_fotos não se liga a dg_pedidos: a foto continua proibida depois que o pedido é apagado
+  "create table if not exists dg_fotos (pedido uuid not null, titulo text not null default '', nome text not null default '', sinal text not null, em timestamptz not null default now())",
+  "create unique index if not exists dg_fotos_uma on dg_fotos(pedido, md5(sinal))",
   "create table if not exists dg_arquivos (path text primary key, tam bigint not null default 0, em timestamptz not null default now())",
 ];
 let _c: any, pronto: Promise<unknown> | null = null;

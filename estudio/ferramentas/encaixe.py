@@ -4,9 +4,11 @@
   encaixar <projeto.json> <camada> <fotos.json> <n> --cabeca x,y,w,h     (cabeça na NOSSA foto, em % da imagem)
   conferir <projeto.json> <fotos.json>
   repetidas <projeto.json>
+  sinais <projeto.json>                        impressão digital das fotos da arte, para nenhum outro pedido repetir
+  usadas <pasta do pedido> <imagem|projeto.json> [...]    acusa foto que já saiu em outro pedido
 fotos.json: {"alinhar": "proporcional" | "alto", "fotos": [{"n": 1, "papel": "principal", "caixa": [x,y,w,h], "cabeca": [x,y,w,h], "pose": "…", "frente_de": "…", "atras_de": "…"}]}
 Tudo em % da referência. "cabeca" vai do alto do cabelo ao queixo. Sem pessoa, deixe "cabeca" fora: vale a "caixa". Foto que não vai ter equivalente leva "motivo"."""
-import argparse, json, os, sys
+import argparse, base64, json, os, sys
 import cv2, numpy as np
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -140,11 +142,68 @@ def repetidas(a):
     if ruim: print("FOTO REPETIDA, proibido: " + "; ".join(ruim) + ". Procure outra foto; se não houver, tire uma das duas."); sys.exit(1)
     print(f"{len(F)} foto(s), nenhuma repetida.")
 
+# ---------- foto que já saiu em outro pedido ----------
+NAO_FOTO = ("escudo", "logo", "textura", "grao", "grão", "patroc", "bandeira", "icone", "ícone", "papel", "fumaça", "fumaca", "névoa", "nevoa", "brilho", "lut")
+def grafico(f):
+    """escudo, ícone e textura lisa podem repetir: cor chapada na maior parte"""
+    im = Image.open(f).convert("RGBA"); im.thumbnail((1400, 1400)); x = np.asarray(im).astype(int); c = x[..., :3]; op = x[..., 3] > 250; d = (np.abs(c[:-1, :-1] - c[1:, :-1]).max(2) == 0) & (np.abs(c[:-1, :-1] - c[:-1, 1:]).max(2) == 0); m = op[:-1, :-1] & op[1:, :-1] & op[:-1, 1:]
+    escuro = c[:-1, :-1].max(2) < 6; m &= ~escuro; return m.sum() < 400 or d[m].mean() > .6
+def pontos(g, a):
+    k, d = cv2.SIFT_create(2500, contrastThreshold=.02).detectAndCompute(g, a); return (np.float32([p.pt for p in k]), np.round(np.sqrt(d)).clip(0, 15).astype(np.uint8), np.float32([p.response for p in k])) if d is not None else (np.zeros((0, 2), np.float32), np.zeros((0, 128), np.uint8), np.zeros(0))
+def sinal(f, n=250):
+    """até 250 pontos marcantes espalhados pela foto, em cerca de 17 KB de texto. Não dá para refazer a imagem a partir disto"""
+    g, a, area = traços(f); P, d, r = pontos(g, a)
+    if len(P) < 30: return None
+    casa = (P[:, 1] * 6 // g.shape[0]).astype(int) * 6 + (P[:, 0] * 6 // g.shape[1]).astype(int); vez = np.zeros(len(P), int); conta = {}
+    for i in np.argsort(-r): vez[i] = conta.get(casa[i], 0); conta[casa[i]] = vez[i] + 1
+    e = np.lexsort((-r, vez))[:n]; q = d[e]; return f"{area}." + base64.b64encode(P[e].round().astype("<u2").tobytes() + (q[:, ::2] << 4 | q[:, 1::2]).tobytes()).decode()
+def le_sinal(t):
+    area, b = t.split(".", 1); b = np.frombuffer(base64.b64decode(b), np.uint8); n = len(b) // 68; P = np.frombuffer(b[:n * 4].tobytes(), "<u2").reshape(n, 2).astype(np.float32); q = b[n * 4:].reshape(n, 64); d = np.empty((n, 128), np.float32); d[:, ::2] = q >> 4; d[:, 1::2] = q & 15; return int(area), P, d
+def inteira(f):
+    g, a, area = traços(f); return area, [(p[0], p[1].astype(np.float32)) for p in (pontos(g, a), pontos(cv2.flip(g, 1), cv2.flip(a, 1)))]
+def bate(S, F):
+    """(pontos que casam, quanto da foto eles cobrem)"""
+    area, P, d = S; melhor = (0, 0., 0.)
+    for Q, e in F[1]:
+        if len(Q) < 12 or len(P) < 12: continue
+        bons = [m[0] for m in cv2.BFMatcher().knnMatch(d, e, k=2) if len(m) == 2 and m[0].distance < .78 * m[1].distance]
+        if len(bons) < 8: continue
+        A, B = P[[m.queryIdx for m in bons]], Q[[m.trainIdx for m in bons]]; M, ok = cv2.estimateAffinePartial2D(A, B, ransacReprojThreshold=5)
+        if M is None: continue
+        k = ok.ravel() > 0; esc = np.hypot(M[0, 0], M[0, 1])
+        if k.sum() < 8 or not .12 < esc < 8: continue
+        cob = max(cv2.contourArea(cv2.convexHull(A[k])) / area, cv2.contourArea(cv2.convexHull(B[k])) / F[0])
+        # dos pontos que deveriam aparecer nas duas, quantos aparecem: painel de patrocínio igual atrás de outra pessoa fica baixo
+        dentro = lambda X, Y: int(((X >= Y.min(0)) & (X <= Y.max(0))).all(1).sum()); I = cv2.invertAffineTransform(M); ha = min(dentro(cv2.transform(P[None], M)[0], Q), dentro(cv2.transform(Q[None], I)[0], P)); melhor = max(melhor, (int(k.sum()), float(cob), float(k.sum() / max(ha, 1))))
+    return melhor
+def ja_saiu(S, F): n, c, q = bate(S, F); return n >= 12 and c > .22 and q > .2
+def fotos_da_arte(proj):
+    p = ler(proj); W, H = p["w"], p["h"]; r = {}
+    for L, v in camadas(p["camadas"]):
+        if not v or L["tipo"] != "imagem" or (p.get("assets") or {}).get(L["asset"], {}).get("marca"): continue
+        f = arquivo(proj, p, L)
+        if not f or not os.path.exists(f) or f.lower().endswith(".svg") or (not L.get("quad") and L["w"] * L["h"] < W * H * .02): continue
+        if any(x in (L.get("nome", "") + " " + os.path.basename(f)).lower() for x in NAO_FOTO) or grafico(f): continue
+        r.setdefault(f, L.get("nome") or os.path.basename(f))
+    return r
+def sinais(a): print(json.dumps([{"nome": n, "sinal": s} for f, n in fotos_da_arte(a.projeto).items() for s in [sinal(f)] if s], ensure_ascii=False))
+def usadas(a):
+    u = os.path.join(a.pasta, ".fotos-usadas.json"); U = [(x, le_sinal(x["sinal"])) for x in (ler(u) if os.path.exists(u) else [])]; F = {}
+    for i in a.arquivos: F.update(fotos_da_arte(i) if i.endswith(".json") else {i: os.path.basename(i)})
+    mandou = [os.path.join(d, x) for d, _, l in os.walk(os.path.join(a.pasta, "anexos")) for x in l if x.lower().endswith((".png", ".jpg", ".jpeg", ".webp", ".avif"))]; dela = [le_sinal(s) for s in map(sinal, mandou) if s]; ruim = []
+    for f, n in F.items():
+        T = inteira(f); q = next((x for x, S in U if ja_saiu(S, T)), None)
+        if q and not any(ja_saiu(S, T) for S in dela): ruim.append(f'"{n}" já saiu no pedido "{q["titulo"]}"')
+    if ruim: print("FOTO DE OUTRO PEDIDO, proibido: " + "; ".join(ruim) + ". Procure outra foto."); sys.exit(1)
+    print(f"{len(F)} foto(s), nenhuma usada em outro pedido.")
+
 
 P = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = P.add_subparsers(dest="cmd", required=True)
 q = s.add_parser("fotos"); q.add_argument("ref"); q.add_argument("mapa")
 q = s.add_parser("encaixar"); q.add_argument("projeto"); q.add_argument("camada"); q.add_argument("mapa"); q.add_argument("n", type=int); q.add_argument("--cabeca")
 q = s.add_parser("conferir"); q.add_argument("projeto"); q.add_argument("mapa")
 q = s.add_parser("repetidas"); q.add_argument("projeto")
+q = s.add_parser("sinais"); q.add_argument("projeto")
+q = s.add_parser("usadas"); q.add_argument("pasta"); q.add_argument("arquivos", nargs="+")
 if __name__ == "__main__":
     a = P.parse_args(); globals()[a.cmd](a)

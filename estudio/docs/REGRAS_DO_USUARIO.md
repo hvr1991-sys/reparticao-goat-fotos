@@ -19,6 +19,7 @@ Fonte única de qualidade. Vem do pedido inicial, do pacote enviado e das mensag
 - O catálogo do estúdio (`editorial/`) segue sendo estudo: serve quando o pedido vem sem referência. Aí, consultar de 3 a 5 e conceber pelo menos 2 direções.
 
 **Fotos e fatos**
+- **Proibido repetir em um pedido a foto que já saiu em outro** (29/12/2026), mesmo com outro corte, virada ou cor, e mesmo que o outro pedido tenha sido apagado. Só volta a foto que a própria pessoa anexar ou pedir de novo.
 - **Proibido repetir a mesma foto na mesma arte** (27/12/2026). Se a referência ou o pedido usa duas fotos, procuram-se duas fotos diferentes. Corte, espelho, cor ou tamanho diferente da mesma foto continua sendo repetição.
 - Nunca alterar rosto, corpo, cabelo, uniforme, escudo, patrocinador, medalha ou troféu.
 - Procedência e licença registradas. Sem licença clara, a foto é de consulta.

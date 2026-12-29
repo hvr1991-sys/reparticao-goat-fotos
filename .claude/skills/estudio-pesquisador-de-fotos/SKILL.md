@@ -8,6 +8,7 @@ description: Encontra, confere e registra fotografias para o estúdio com proced
 Dono de `estudio/assets/fotos.json`.
 
 0. Saiba quantas fotos a arte pede e que pose cada lugar quer. Traga essa quantidade de fotos **diferentes**: repetir a mesma, mesmo com outro corte, é proibido.
+   **Foto que já saiu em outro pedido é proibida.** Em pedido do site, `foto trazer` escreve JÁ USADA na folha; foto do acervo ou de outro caminho, confira com `node cli.mjs ref usadas pedidos/<id> <foto>` antes de recortar.
    **Antes de procurar**, leia as lições de fotos: `node cli.mjs aprendizados fotos` e, em pedido do site, `licoes.fotos` do `pedido.json`.
 1. Procure primeiro no acervo: `cli.mjs foto buscar "<nome>"` e as pastas do repositório.
 2. Depois: clube, liga, federação, assessoria, bancos com licença compatível. Busca de imagens serve para achar a página original.
