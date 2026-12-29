@@ -96,6 +96,10 @@ async function claude(acao: string, b: any) {
     return { pedido: { ...pub, anexos: await comFicha(p.anexos), artes: await comUrl(p.artes), mensagens: await Promise.all(p.mensagens.map(async (m: any) => ({ ...m, anexos: await comFicha(m.anexos ?? []) }))) }, identidade: idv ? { nome: idv.nome, cores: idv.cores, notas: idv.notas, arquivos: await comUrl(idv.arquivos) } : null, licoes, ajustes, aprovadas };
   }
   if (acao === "w_projeto") { const a = p.artes.find((x: any) => x.projeto === b.projeto); if (!a) falha("Projeto não encontrado.", 404); return { url: (await links([a.projeto]))[a.projeto] ?? null, pecas: await pecasDe(p.id) }; }
+  if (acao === "w_fotosUsei") { // poucas por vez: cada impressão digital tem uns 22 KB
+    for (const f of (Array.isArray(b.fotos) ? b.fotos : []).slice(0, 40)) if (/^\d+\.[A-Za-z0-9+/=]{100,40000}$/.test(String(f?.sinal))) await q("insert into dg_fotos (pedido, titulo, nome, sinal) values ($1, $2, $3, $4) on conflict do nothing", [p.id, p.titulo, txt(f.nome, 80), f.sinal]);
+    return { ok: true };
+  }
   if (acao === "w_fotos") return { fotos: await q("select titulo, nome, sinal from dg_fotos where pedido <> $1 order by em desc limit 120 offset $2", [p.id, Math.max(0, Math.min(5000, Number(b.pula) || 0))]) }; // fotos que já saíram em outros pedidos
   if (acao === "w_passo") {
     const passo = txt(b.passo, 160), ult = (p.evolucao ?? []).filter((x: any) => x.rodada === p.rodada).at(-1), etapa = ETAPAS.slice(1, 5).includes(b.etapa) ? b.etapa : ETAPAS.slice(1, 5).includes(ult?.etapa) ? ult.etapa : "estudo", base = `artes/${p.id}/r${p.rodada}/`, previa = typeof b.previa === "string" && b.previa.startsWith(base) && !b.previa.includes("..") && /\.jpg$/.test(b.previa) && await chegou(b.previa) ? b.previa : undefined;
@@ -107,7 +111,6 @@ async function claude(acao: string, b: any) {
     const base = `artes/${p.id}/r${p.rodada}/`, lista = (Array.isArray(b.artes) ? b.artes : []).slice(0, 12).map((a: any) => ({ nome: txt(a?.nome, 80) || "Arte", formato: txt(a?.formato, 30), w: Number(a?.w) || 0, h: Number(a?.h) || 0, rodada: p.rodada, tipo: "imagem", path: String(a?.png ?? ""), projeto: String(a?.projeto ?? "") }));
     const vieram = await Promise.all(lista.flatMap((a: any) => [a.path, a.projeto]).map((x: string) => x.startsWith(base) && !x.includes("..") ? chegou(x) : false));
     if (!lista.length || vieram.includes(false)) falha("Envie PNG e projeto de cada arte antes de concluir."); await vieramPecas(p.id, b.pecas);
-    for (const f of (Array.isArray(b.fotos) ? b.fotos : []).slice(0, 40)) if (/^\d+\.[A-Za-z0-9+/=]{100,40000}$/.test(String(f?.sinal))) await q("insert into dg_fotos (pedido, titulo, nome, sinal) values ($1, $2, $3, $4) on conflict do nothing", [p.id, p.titulo, txt(f.nome, 80), f.sinal]);
     ok(await sb.from("dg_pedidos").update({ status: "pronto", passo: "", artes: [...p.artes.filter((a: any) => a.rodada !== p.rodada), ...lista], mensagens: [...p.mensagens, { de: "claude", texto: txt(b.texto, 3000) || "Arte pronta.", em: agora(), rodada: p.rodada }], atualizado_em: agora() }).eq("id", p.id).select("id")); await anota(p, "pronto", "Arte pronta");
     await avisa(p.dono, { titulo: p.rodada > 1 ? "Mudança pronta" : "Arte pronta", texto: p.titulo, url: `./#arte/${p.id}`, tag: p.id });
     return { ok: true };

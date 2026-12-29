@@ -75,6 +75,6 @@ const C = {
         const { texto, P: novas } = separa(pj); for (const [h, b] of novas) if (!pecas.has(h)) { sobe('', b, 'application/octet-stream', h); pecas.add(h); } for (const s of JSON.parse(py('encaixe.py', 'sinais', f))) if (!fotos.some(x => x.sinal === s.sinal)) fotos.push(s);
         artes.push({ nome, formato: op.formato || limpo(nome).toLowerCase(), w: doc.w, h: doc.h, png: sobe(chave + '.png', by(path.join(D, 'arte.png')), 'image/png'), projeto: sobe(chave + '.estudio', texto, 'application/json') });
       } } finally { await e.fechar(); }
-    api('w_pronto', { artes, texto: op.texto, pecas: [...pecas], fotos }); console.log('entregue:', artes.map(x => x.nome).join(', '));
+    for (let i = 0; i < fotos.length; i += 5) api('w_fotosUsei', { fotos: fotos.slice(i, i + 5) }); api('w_pronto', { artes, texto: op.texto, pecas: [...pecas] }); console.log('entregue:', artes.map(x => x.nome).join(', '));
   } };
 try { if (!C[cmd]) throw new Error('Comandos: baixar, passo, ficha, entregar, licao, erro'); await C[cmd](); } catch (e) { console.error('ERRO:', e.message); process.exit(1); }
