@@ -641,6 +641,8 @@ body[data-v=lance] #vLance{display:grid}body[data-v=lance] #ordem{display:none}
 .t2P{display:flex;align-items:center;height:20px;border-top:1px solid #0b0b0b}.t2P>div:first-child{flex:0 0 160px;display:flex;gap:6px;padding-left:8px;box-sizing:border-box}.t2P button{width:18px;height:19px;font-size:13px}
 #t2Barra{flex:1;min-width:0;position:relative;height:11px;margin:0 8px;background:#141414;touch-action:none}#t2Barra>div{position:absolute;top:1px;bottom:1px;background:#4c4c4c;border-radius:5px;cursor:grab}#t2Barra i{position:absolute;top:0;width:9px;height:9px;box-sizing:border-box;border:1px solid #b4b4b4;border-radius:5px;background:#1d1d1d;cursor:ew-resize}#t2Barra [data-b=l]{left:0}#t2Barra [data-b=r]{right:0}
 }
+/* celular: o fim da edição completa passa do rodapé fixo (Produzir + abas, 72 px), com qualquer altura dele */
+@media(max-width:820px){#vCompleta .cols{padding-bottom:calc(var(--ordemH,74px) + 100px)}}
 </style>
 </head>
 <body data-v="inicio">
